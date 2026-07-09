@@ -14,7 +14,8 @@ image blocks from `src`, so we use `src`, not the buggy convertOne `value`.)
 """
 import json, os
 
-SUBJECT = "Rheumatology"   # adjustable — all five samples are rheumatology/immunology
+SUBJECT = "Internal Medicine"   # the purchasable subject
+TOPIC = "Rheumatology"          # topic within the subject (all five samples)
 
 Q = []
 
@@ -209,6 +210,12 @@ def to_friendly(a):
         "stem": a["stem"], "choices": choices, "explanation": explanation,
         "whyNot": a["wrongWhy"],
     }
+
+# Per the owner's taxonomy: subject = Internal Medicine, topic = Rheumatology.
+# (Each question's specific condition remains visible in its stem.)
+for a in Q:
+    a["subject"] = SUBJECT
+    a["topic"] = TOPIC
 
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "rheumatology-sample.admin.json"), "w") as f:

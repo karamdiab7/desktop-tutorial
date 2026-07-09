@@ -194,7 +194,15 @@
                 <sc-for list="{{ explImages }}" as="im" hint-placeholder-count="0">
                   <figure style="margin:4px 0 14px"><img src="{{ im.src }}" alt="" style="display:block;max-width:100%;border-radius:10px;border:1px solid #ececf0"><sc-if value="{{ im.hasCaption }}" hint-placeholder-val="{{ false }}"><figcaption style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:6px">{{ im.caption }}</figcaption></sc-if></figure>
                 </sc-for>
-                <sc-if value="{{ hasWhyNot }}" hint-placeholder-val="{{ true }}">
+                <sc-if value="{{ hasWhyNotList }}" hint-placeholder-val="{{ true }}">
+                <div style="margin:2px 0 18px">
+                  <div style="font-size:14px;font-weight:600;letter-spacing:-.2px;color:rgba(0,0,0,.72);margin-bottom:9px">Why the other options are incorrect</div>
+                  <sc-for list="{{ whyNotList }}" as="w" hint-placeholder-count="3">
+                    <p style="margin:0 0 9px;font-size:14px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.62)"><b style="color:rgba(0,0,0,.82);font-weight:600">{{ w.letter }})</b> {{ w.text }}</p>
+                  </sc-for>
+                </div>
+                </sc-if>
+                <sc-if value="{{ hasWhyNotPlain }}" hint-placeholder-val="{{ false }}">
                 <p style="margin:0 0 18px;font-size:14px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.56)"><b style="color:rgba(0,0,0,.72);font-weight:600">Why not the others:</b> {{ whyNot }}</p>
                 </sc-if>
 
@@ -469,11 +477,15 @@ class Component extends DCLogic {
     (a.choices || []).forEach(c => { letterText[c.letter] = c.text; });
     const whyNot = Object.keys(ww).filter(k => ww[k] && ww[k].trim() && k !== a.correct)
       .map(k => (letterText[k] ? letterText[k] + ' \u2014 ' + ww[k] : ww[k])).join('  ');
+    // Per-option list (PDF style): one line per wrong choice, "B) <reason>", in letter order
+    const whyNotList = (a.choices || [])
+      .filter(c => c.letter !== a.correct && ww[c.letter] && String(ww[c.letter]).trim())
+      .map(c => ({ letter: c.letter, name: c.text, text: String(ww[c.letter]).trim() }));
     return {
       qid: a.id, topic: a.topic || 'General', paper: '',
       stem: a.stem || '', question: '',
       questionImage: a.image || '',
-      choices, explanation, explImages, explTables, whyNot,
+      choices, explanation, explImages, explTables, whyNot, whyNotList,
       objective: '', ref: '', lecture: '', lectureBy: '',
       authored: true
     };
@@ -736,7 +748,10 @@ class Component extends DCLogic {
       })),
       authored: !!q.authored, showStemSlot: !q.authored, showExplSlot: !q.authored,
       hasQImage: !!(q.authored && q.questionImage), qImage: q.questionImage || '',
-      whyNot: q.whyNot || '', hasWhyNot: !!(q.whyNot && q.whyNot.trim()),
+      whyNot: q.whyNot || '',
+      whyNotList: (q.whyNotList || []).map(w => ({ letter: w.letter, name: w.name, text: w.text })),
+      hasWhyNotList: !!(q.whyNotList && q.whyNotList.length),
+      hasWhyNotPlain: !!(q.whyNot && q.whyNot.trim()) && !(q.whyNotList && q.whyNotList.length),
       objective: q.objective || '', hasObjective: !!(q.objective && q.objective.trim()),
       refLabel: q.ref || '', hasRef: !!(q.ref && q.ref.trim()),
       lectureLabel: q.lecture ? ('Lecture: ' + q.lecture) : '', hasLecture: !!q.lecture, lectureBy: q.lectureBy || '',

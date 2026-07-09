@@ -1,8 +1,8 @@
 [
   {
     "id": "mcq-aps-01",
-    "subject": "Rheumatology",
-    "topic": "Antiphospholipid syndrome",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
     "status": "Published",
     "stem": "Which of the following conditions is most commonly associated with Antiphospholipid Syndrome (APS)?",
     "choices": [
@@ -48,8 +48,8 @@
   },
   {
     "id": "mcq-sle-02",
-    "subject": "Rheumatology",
-    "topic": "Systemic lupus erythematosus",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
     "status": "Published",
     "stem": "A patient who has been treated for rheumatoid arthritis is prescribed medications. Two weeks later, she develops fever, hematuria, proteinuria, and hypertension.\n\nWhat diagnosis should be considered in this case?",
     "choices": [
@@ -131,8 +131,8 @@
   },
   {
     "id": "mcq-pm-03",
-    "subject": "Rheumatology",
-    "topic": "Idiopathic inflammatory myopathies",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
     "status": "Published",
     "stem": "A 40-year-old woman presents with muscle weakness, difficulty climbing stairs, and muscle pain. Laboratory results show elevated muscle enzymes. The physician suspects polymyositis and is deciding on the most useful diagnostic test.\n\nWhich of the following tests is the most useful for diagnosing polymyositis?",
     "choices": [
@@ -200,8 +200,8 @@
   },
   {
     "id": "mcq-fmf-04",
-    "subject": "Rheumatology",
-    "topic": "Familial Mediterranean Fever",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
     "status": "Published",
     "stem": "A patient presents with recurrent fever and abdominal pain. The physician is trying to identify the most useful diagnostic clue to guide further investigation.\n\nWhat will guide you in the diagnosis?",
     "choices": [
@@ -286,8 +286,8 @@
   },
   {
     "id": "mcq-oa-05",
-    "subject": "Rheumatology",
-    "topic": "Osteoarthritis",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
     "status": "Published",
     "stem": "A 65-year-old female presents with bilateral knee pain, no morning stiffness, and a pain score of 6/10. The pain is relieved by rest and aggravated by movement.\n\nWhat is the next step in the management of this patient?",
     "choices": [
