@@ -55,7 +55,17 @@ The user hands over one or more MCQology question PDFs (the multi-page
    Present the summary to the user: how many are ready, how many need a review
    pass, and any failures/conflicts. **Never publish a `Draft`.**
 
-3. **Human polish pass** (only for questions flagged with tables/figures):
+3. **Duplicate check** (within the batch, and against what's already imported):
+   ```bash
+   # export existing questions first (via Supabase MCP) to existing.json:
+   #   select id, stem, choices from public.questions;
+   python .claude/skills/mcq-import/scripts/dedupe_mcq.py /tmp/batch.admin.json \
+     --existing /tmp/existing.json
+   ```
+   Report any duplicates to the user and skip already-in-database matches; do not
+   silently drop — let the user confirm which to keep.
+
+4. **Human polish pass** (only for questions flagged with tables/figures):
    - Convert a preserved comparison table into a `{type:"table", title, headers,
      rows}` block in the question's `explanationBlocks`.
    - Review each `_media.figure_candidates` image; attach the relevant ones as
@@ -63,12 +73,12 @@ The user hands over one or more MCQology question PDFs (the multi-page
    - Flip the question's `status` to `"Published"` once it looks right.
    - Spot-check the correct letter against the PDF on a sample.
 
-4. **Preview** (optional, recommended before publishing a new batch): seed the
+5. **Preview** (optional, recommended before publishing a new batch): seed the
    questions into the Question Bank via `localStorage['recall-admin-questions']`
    and screenshot with the repo's preview harness pattern, so the user can eyeball
    the rendering (stem, choices, correct answer, explanation, tables, figures).
 
-5. **Load into the database** — generate idempotent SQL, then apply via the
+6. **Load into the database** — generate idempotent SQL, then apply via the
    Supabase MCP (`apply_migration`):
    ```bash
    python .claude/skills/mcq-import/scripts/gen_seed.py \
