@@ -1,0 +1,103 @@
+---
+name: mcq-import
+description: >-
+  Extract exam questions from MCQology "Finish & review" PDF exports into the
+  777Uni question bank (the public.questions table / admin question schema).
+  Use when the user provides MCQ / MCQology / question-session PDFs (or asks to
+  import, ingest, or bulk-load exam questions) and wants them turned into
+  structured, database-ready questions. The skill transcribes the answer the PDF
+  already gives — it never answers or grades the questions — and validates the
+  extraction for accuracy, flagging tables/figures for a human formatting pass.
+---
+
+# MCQ Import (MCQology → 777Uni question bank)
+
+## Principle
+This skill **extracts**, it does not **answer**. The correct option is taken
+verbatim from each PDF's own `Correct Answer:` line. All validation is about
+faithful extraction, never about deciding the medicine. See
+`references/accuracy.md` for the full contract.
+
+## When to use
+The user hands over one or more MCQology question PDFs (the multi-page
+"Finish & review" export) and wants them in the question bank, and/or says
+"import / ingest / bulk-load these questions". Always ask for the **subject** and
+**topic** for the batch if not given (e.g. subject "Internal Medicine", topic
+"Rheumatology").
+
+## Inputs the user provides
+- The **PDFs** (one question per PDF, or a whole session PDF — if multi-question,
+  say so and split before extracting).
+- The **subject** and **topic** for the batch.
+- Optional but recommended: an **answer key** CSV (`source,letter`) so extracted
+  answers can be double-checked against the user's own key.
+
+## Pipeline
+
+1. **Extract** (produces admin-schema JSON + validation flags; saves figure
+   candidates):
+   ```bash
+   python .claude/skills/mcq-import/scripts/extract_mcq.py \
+     --subject "Internal Medicine" --topic "Rheumatology" \
+     --assets assets/imported --asset-prefix assets/imported \
+     --out /tmp/batch.admin.json  path/to/*.pdf
+   ```
+   Work in **chunks of ~25** and report per chunk.
+
+2. **Validate / report** (gate — non-zero exit on any core failure or key conflict):
+   ```bash
+   python .claude/skills/mcq-import/scripts/validate_mcq.py /tmp/batch.admin.json \
+     [--answer-key key.csv]
+   ```
+   Present the summary to the user: how many are ready, how many need a review
+   pass, and any failures/conflicts. **Never publish a `Draft`.**
+
+3. **Human polish pass** (only for questions flagged with tables/figures):
+   - Convert a preserved comparison table into a `{type:"table", title, headers,
+     rows}` block in the question's `explanationBlocks`.
+   - Review each `_media.figure_candidates` image; attach the relevant ones as
+     `{type:"image", src, caption}` (the app renders image blocks from `src`).
+   - Flip the question's `status` to `"Published"` once it looks right.
+   - Spot-check the correct letter against the PDF on a sample.
+
+4. **Preview** (optional, recommended before publishing a new batch): seed the
+   questions into the Question Bank via `localStorage['recall-admin-questions']`
+   and screenshot with the repo's preview harness pattern, so the user can eyeball
+   the rendering (stem, choices, correct answer, explanation, tables, figures).
+
+5. **Load into the database** — generate idempotent SQL, then apply via the
+   Supabase MCP (`apply_migration`):
+   ```bash
+   python .claude/skills/mcq-import/scripts/gen_seed.py \
+     --in /tmp/batch.admin.json --out /tmp/batch.seed.sql
+   ```
+   By default only non-Draft rows are emitted. Ensure the subject exists in
+   `public.subjects` and the topic in `public.topics`, then backfill
+   `subject_id`/`topic_id` (see `supabase/migrations/0003_catalog_and_links.sql`
+   for the pattern).
+
+## Question schema (admin/internal shape)
+```json
+{
+  "id": "mcq-...", "subject": "Internal Medicine", "topic": "Rheumatology",
+  "status": "Published|Draft",
+  "stem": "…", "choices": [{"letter":"A","text":"…"}, …],
+  "correct": "A",
+  "image": "",
+  "explanationBlocks": [
+    {"type":"text","value":"…"},
+    {"type":"table","title":"…","headers":["…"],"rows":[["…"]]},
+    {"type":"image","src":"assets/imported/…png","caption":"…"}
+  ],
+  "wrongWhy": {"B":"…","C":"…"}
+}
+```
+Image blocks use `src` (not `value`) — that is what the app renders.
+
+## Hard rules
+- Never guess, change, or infer a correct answer — transcribe the PDF's.
+- Never auto-publish a question flagged `Draft` (core failure, or unreviewed
+  table/figure).
+- Report a per-batch summary (counts, subjects/topics, anything unparsed) so the
+  user can verify before publish.
+- Keep the frontend visuals unchanged; only add question data.
