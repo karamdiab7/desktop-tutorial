@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<style>
+  .apx{
+    --ph:52px;--dur:.6s;--ease:cubic-bezier(.5,.15,.15,1);
+    display:inline-flex;align-items:center;justify-content:flex-end;position:relative;
+    height:var(--ph);width:var(--ph);padding:0;border:none;cursor:pointer;
+    border-radius:980px;background:#e3e3e8;color:#1d1d1f;
+    font-family:var(--font-display,-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif);
+    font-size:16px;font-weight:600;letter-spacing:-.25px;
+    transition:width var(--dur) var(--ease),background var(--dur) var(--ease);
+    overflow:hidden;white-space:nowrap;text-decoration:none;
+  }
+  .apx-label{flex:1 1 auto;min-width:0;overflow:hidden;padding-left:22px;padding-right:14px;text-align:left;
+    opacity:0;transform:translateX(-8px);
+    transition:opacity calc(var(--dur)*.7) var(--ease) .05s,transform var(--dur) var(--ease) .04s;}
+  .apx-dot{flex:0 0 auto;width:calc(var(--ph) - 8px);height:calc(var(--ph) - 8px);margin-right:4px;
+    border-radius:50%;background:var(--accent-blue,#0071e3);display:flex;align-items:center;justify-content:center;color:#fff;
+    transition:background .3s var(--ease),transform .3s var(--ease);}
+  .apx-dot svg{width:22px;height:22px;display:block;transition:transform var(--dur) var(--ease);}
+  .apx:hover,.apx:focus-visible,.apx.is-open{width:var(--w,300px);background:#e8e8ed;outline:none;}
+  .apx:hover .apx-label,.apx:focus-visible .apx-label,.apx.is-open .apx-label{opacity:1;transform:none;}
+  .apx:hover .apx-dot svg,.apx.is-open .apx-dot svg{transform:translateX(2px);}
+  .apx:active .apx-dot{transform:scale(.9);}
+  .apx:focus-visible{box-shadow:0 0 0 4px rgba(0,113,227,.35);}
+  .apx.on-dark{background:rgba(255,255,255,.1);color:#f5f5f7;}
+  .apx.on-dark:hover,.apx.on-dark.is-open{background:rgba(255,255,255,.18);}
+  /* top-to-bottom reveal shell */
+  .drop{display:inline-block;clip-path:inset(0 0 100% 0 round 980px);opacity:0;transform:translateY(-12px);
+    transition:clip-path .68s cubic-bezier(.5,.15,.15,1),opacity .42s ease,transform .68s cubic-bezier(.5,.15,.15,1);}
+  .drop.is-in{clip-path:inset(0 0 0 0 round 980px);opacity:1;transform:none;}
+  .drop .apx{width:var(--w,300px);background:#e8e8ed;}
+  .drop.on-dark-wrap .apx{background:rgba(255,255,255,.1);color:#f5f5f7;}
+  .drop .apx-label{opacity:0;transform:translateY(-9px);
+    transition:opacity .5s cubic-bezier(.5,.15,.15,1) .16s,transform .55s cubic-bezier(.5,.15,.15,1) .14s;}
+  .drop.is-in .apx-label{opacity:1;transform:none;}
+  .drop .apx-dot{opacity:0;transform:translateY(-14px);
+    transition:opacity .4s ease .22s,transform .55s cubic-bezier(.5,.15,.15,1) .22s,background .3s ease;}
+  .drop.is-in .apx-dot{opacity:1;transform:none;}
+</style>
+</helmet>
+<sc-if value="{{ isDrop }}" hint-placeholder-val="{{ false }}">
+  <span ref="{{ dropRef }}" class="{{ dropClass }}" style="{{ sizeVars }}">
+    <a href="{{ href }}" class="{{ pillClass }}" style="{{ sizeVars }}" onClick="{{ onClickGuard }}">
+      <span class="apx-label">{{ label }}</span>
+      <span class="apx-dot">{{ chevron }}</span>
+    </a>
+  </span>
+</sc-if>
+<sc-if value="{{ isHover }}" hint-placeholder-val="{{ true }}">
+  <a ref="{{ hoverRef }}" href="{{ href }}" class="{{ pillClass }}" style="{{ sizeVars }}" onClick="{{ onClickGuard }}">
+    <span class="apx-label">{{ label }}</span>
+    <span class="apx-dot">{{ chevron }}</span>
+  </a>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:360,&quot;height&quot;:90},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Compare all models&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;href&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;trigger&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hover&quot;,&quot;inview&quot;,&quot;drop&quot;],&quot;default&quot;:&quot;hover&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;open&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;onDark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;width&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:300,&quot;min&quot;:160,&quot;max&quot;:460,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;height&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:52,&quot;min&quot;:40,&quot;max&quot;:76,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  hoverRef = React.createRef();
+  dropRef = React.createRef();
+
+  componentDidMount() { this.setupObservers(); }
+  componentDidUpdate() { this.setupObservers(); }
+
+  setupObservers() {
+    if (!('IntersectionObserver' in window)) return;
+    const trig = this.props.trigger || 'hover';
+    // in-view for hover-style pills that opt into 'inview'
+    if (trig === 'inview' && this.hoverRef.current && !this._ioHover) {
+      const el = this.hoverRef.current;
+      this._ioHover = new IntersectionObserver((ents) => ents.forEach(e => {
+        el.classList.toggle('is-open', e.isIntersecting && e.intersectionRatio > 0.6);
+      }), { threshold: [0, 0.6, 1] });
+      this._ioHover.observe(el);
+    }
+    // hover pills auto-open (persistent reveal) when they scroll into view — so they're
+    // never stuck collapsed on touch devices. Hover styling still applies on top.
+    if (trig === 'hover' && this.hoverRef.current && !this._ioAuto) {
+      const el = this.hoverRef.current;
+      this._ioAuto = new IntersectionObserver((ents) => ents.forEach(e => {
+        if (e.isIntersecting && e.intersectionRatio > 0.35) {
+          el.classList.add('is-open');
+          if (this._ioAuto) { this._ioAuto.disconnect(); this._ioAuto = null; }
+        }
+      }), { threshold: [0, 0.35, 1] });
+      this._ioAuto.observe(el);
+    }
+    // drop reveal
+    if (trig === 'drop' && this.dropRef.current && !this._ioDrop) {
+      const el = this.dropRef.current;
+      this._ioDrop = new IntersectionObserver((ents) => ents.forEach(e => {
+        el.classList.toggle('is-in', e.isIntersecting && e.intersectionRatio > 0.5);
+      }), { threshold: [0, 0.5, 1] });
+      this._ioDrop.observe(el);
+    }
+  }
+  componentWillUnmount() { if (this._ioHover) this._ioHover.disconnect(); if (this._ioDrop) this._ioDrop.disconnect(); if (this._ioAuto) this._ioAuto.disconnect(); }
+
+  renderVals() {
+    const p = this.props;
+    const trigger = p.trigger || 'hover';
+    const isDrop = trigger === 'drop';
+    const onDark = p.onDark === true || p.onDark === 'true';
+    const openAlways = p.open === true || p.open === 'true';
+    const width = Number(p.width) || 300;
+    const ph = Number(p.height) || 52;
+    const font = Number(p.fontSize) || (ph >= 60 ? 19 : ph >= 52 ? 16 : 15);
+
+    const chevron = React.createElement('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' },
+      React.createElement('polyline', { points: '9 6 15 12 9 18' }));
+
+    return {
+      isDrop, isHover: !isDrop,
+      label: p.label || 'Learn more',
+      href: p.href || '#',
+      chevron,
+      sizeVars: { '--w': width + 'px', '--ph': ph + 'px', fontSize: font + 'px' },
+      pillClass: 'apx' + (onDark ? ' on-dark' : '') + (openAlways ? ' is-open' : ''),
+      dropClass: 'drop' + (onDark ? ' on-dark-wrap' : ''),
+      dropRef: this.dropRef, hoverRef: this.hoverRef,
+      onClickGuard: (e) => { if ((p.href || '#') === '#') e.preventDefault(); if (typeof p.onActivate === 'function') p.onActivate(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

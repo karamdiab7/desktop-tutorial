@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<style>
+  .pw-scrim{position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:24px;font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif)}
+  .pw-card{width:100%;max-width:460px;background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.3) 0 24px 70px;overflow:hidden;text-align:center}
+</style>
+</helmet>
+<sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+  <div class="pw-scrim">
+    <div class="pw-card">
+      <div style="background:#000;padding:34px 30px 28px;color:#fff">
+        <div style="width:56px;height:56px;margin:0 auto 16px;border-radius:15px;background:rgba(41,151,255,.16);display:flex;align-items:center;justify-content:center;color:#2997ff">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2"></rect><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path></svg>
+        </div>
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#2997ff;margin-bottom:8px">Subject locked</div>
+        <h2 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-.4px;line-height:1.15;font-family:var(--font-display,sans-serif)">{{ subject }}</h2>
+        <p style="margin:10px auto 0;max-width:320px;font-size:14.5px;line-height:1.5;letter-spacing:-.2px;color:rgba(255,255,255,.62)">You haven't unlocked this subject yet. Get a full year of {{ subjectShort }} lectures, the past-paper bank, and analytics.</p>
+      </div>
+      <div style="padding:22px 30px 26px">
+        <div style="display:flex;align-items:baseline;justify-content:center;gap:8px;margin-bottom:18px">
+          <span style="font-size:30px;font-weight:600;letter-spacing:-.6px;color:#1d1d1f;font-family:var(--font-display,sans-serif)">{{ price }}</span>
+          <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">one-time · 1 year access</span>
+        </div>
+        <a href="Payment.dc.html" onClick="{{ onBuy }}" style="display:flex;align-items:center;justify-content:center;height:50px;border-radius:980px;background:#0071e3;color:#fff;font-size:16px;font-weight:500;letter-spacing:-.3px;margin-bottom:10px">{{ unlockLabel }}</a>
+        <div style="display:flex;gap:10px">
+          <a href="Browse.dc.html" style="flex:1;display:flex;align-items:center;justify-content:center;height:44px;border-radius:980px;background:#ededf2;color:#1d1d1f;font-size:14.5px;font-weight:500;letter-spacing:-.2px">Browse catalogue</a>
+          <button onClick="{{ onSwitch }}" style="flex:1;height:44px;border-radius:980px;border:1px solid #d2d2d7;background:#fff;color:#1d1d1f;font-size:14.5px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">My subjects</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ unlocked }}" hint-placeholder-val="{{ true }}"><span style="display:none"></span></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 460, &quot;height&quot;: 520 }, &quot;locked&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }, &quot;subject&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Neurology&quot;, &quot;tsType&quot;: &quot;string&quot; }, &quot;onSwitch&quot;: { &quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot; } }">
+class Component extends DCLogic {
+  PRICES = {
+    'Cardiovascular System': 14, 'Respiratory System': 10, 'Internal Medicine': 12,
+    'Surgery': 11, 'Neurology': 14, 'Renal Medicine': 8
+  };
+  price(name) { return this.PRICES[name] || 12; }
+
+  renderVals() {
+    const p = this.props;
+    const locked = (p.locked === true || p.locked === 'true');
+    const subject = p.subject || 'This subject';
+    const short = subject.replace(/ System$/, '').replace(/ Medicine$/, '');
+    return {
+      locked, unlocked: !locked,
+      subject, subjectShort: short,
+      unlockLabel: 'Unlock ' + short,
+      price: '$' + this.price(subject).toFixed(2),
+      onBuy: () => { try { localStorage.setItem('recall-pay-subject', subject); } catch (e) {} },
+      onSwitch: () => { if (typeof p.onSwitch === 'function') p.onSwitch(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

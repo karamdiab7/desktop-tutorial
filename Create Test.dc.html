@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#f5f5f7}
+  a{text-decoration:none;color:inherit}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:#e2e2e7;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);cursor:pointer}
+  @media(max-width:900px){ .ccols{grid-template-columns:1fr !important} .summary{position:static !important} .subgrid{grid-template-columns:1fr 1fr !important} }
+  @media(max-width:520px){ .subgrid{grid-template-columns:1fr !important} }
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
+
+  <dc-import name="AppHeader" hint-size="100%,48px"></dc-import>
+
+  <div style="max-width:980px;margin:0 auto;padding:34px 22px 80px">
+    <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Create a test</h1>
+    <p style="margin:0 0 26px;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">Pick a subject, choose the topics, then the questions you want to be tested on.</p>
+
+    <div class="ccols" style="display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start">
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- STEP 1 · SUBJECT -->
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+          <div style="display:flex;align-items:center;gap:11px;margin-bottom:16px">
+            <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#0071e3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">1</span>
+            <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Subject</h2>
+            <span style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.42)">{{ programLine }}</span>
+          </div>
+          <div class="subgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <sc-for list="{{ subjects }}" as="s" hint-placeholder-count="2">
+              <button onClick="{{ s.onClick }}" style="{{ s.style }}">
+                <span style="{{ s.radioStyle }}"></span>
+                <span style="flex:1;text-align:left">
+                  <span style="display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">{{ s.name }}</span>
+                  <span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ s.count }} questions</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ hasLocked }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+              <sc-for list="{{ locked }}" as="l" hint-placeholder-count="2">
+                <a href="Payment.dc.html" onClick="{{ l.buy }}" style="display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:980px;background:#fafafc;border:1px dashed rgba(0,0,0,.16);font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.55)"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"></rect><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path></svg>{{ l.name }}<span style="font-weight:600;color:#0071e3">Buy</span></a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </x-import>
+
+        <!-- STEP 2 · TOPICS -->
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <div style="display:flex;align-items:center;gap:11px">
+              <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#0071e3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">2</span>
+              <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Topics</h2>
+            </div>
+            <button onClick="{{ toggleAllTopics }}" style="background:none;border:none;font-family:inherit;font-size:14px;letter-spacing:-.22px;color:#0066cc;cursor:pointer">{{ topicsAllLabel }}</button>
+          </div>
+          <p style="margin:0 0 16px;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ topicsHint }}</p>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+              <button onClick="{{ t.onClick }}" style="{{ t.style }}">
+                <span style="{{ t.checkStyle }}">{{ t.check }}</span>
+                <span style="flex:1;text-align:left;font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ t.name }}</span>
+                <span style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.42)">{{ t.count }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </x-import>
+
+        <!-- STEP 3 · QUESTION TYPE -->
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+          <div style="display:flex;align-items:center;gap:11px;margin-bottom:16px">
+            <span style="flex:none;width:24px;height:24px;border-radius:50%;background:#0071e3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">3</span>
+            <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Which questions</h2>
+          </div>
+          <div class="subgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <sc-for list="{{ pools }}" as="p" hint-placeholder-count="4">
+              <button onClick="{{ p.onClick }}" style="{{ p.style }}">
+                <span style="{{ p.checkStyle }}">{{ p.check }}</span>
+                <span style="flex:1;text-align:left">
+                  <span style="display:block;font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ p.name }}</span>
+                  <span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ p.desc }}</span>
+                </span>
+                <span style="font-size:12.5px;font-weight:600;letter-spacing:-.12px;color:{{ p.countColor }}">{{ p.count }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </x-import>
+
+      </div>
+
+      <!-- SUMMARY RAIL -->
+      <div class="summary" style="position:sticky;top:64px;display:flex;flex-direction:column;gap:16px">
+
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+          <h2 style="margin:0 0 16px;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Mode</h2>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button onClick="{{ setTutor }}" style="{{ tutorStyle }}">
+              <span style="{{ tutorRadio }}"></span>
+              <span style="flex:1;text-align:left"><span style="display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">Tutor</span><span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">Instant feedback &amp; explanation per item</span></span>
+            </button>
+            <button onClick="{{ setExam }}" style="{{ examStyle }}">
+              <span style="{{ examRadio }}"></span>
+              <span style="flex:1;text-align:left"><span style="display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">Exam</span><span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">Timed, feedback at the end</span></span>
+            </button>
+          </div>
+          <div style="margin-top:22px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
+              <h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Number of questions</h2>
+              <span style="font-size:22px;font-weight:600;letter-spacing:-.4px;color:#0071e3">{{ count }}</span>
+            </div>
+            <input type="range" min="5" max="{{ maxCount }}" step="5" value="{{ count }}" onInput="{{ onCount }}" style="width:100%">
+            <div style="display:flex;justify-content:space-between;font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.4);margin-top:6px"><span>5</span><span>{{ availLabel }}</span></div>
+          </div>
+        </x-import>
+
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="22px 24px" hint-size="100%,auto">
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#2997ff;margin-bottom:12px">Summary</div>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;letter-spacing:-.2px">
+            <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:rgba(255,255,255,.6)">Subject</span><span style="color:#fff;font-weight:500;text-align:right">{{ subjectSummary }}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:rgba(255,255,255,.6)">Topics</span><span style="color:#fff;font-weight:500;text-align:right">{{ topicSummary }}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:rgba(255,255,255,.6)">Questions</span><span style="color:#fff;font-weight:500;text-align:right">{{ poolSummary }}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:rgba(255,255,255,.6)">Mode</span><span style="color:#fff;font-weight:500;text-align:right">{{ modeSummary }}</span></div>
+          </div>
+          <div style="height:1px;background:rgba(255,255,255,.14);margin:16px 0"></div>
+          <button onClick="{{ goStart }}" disabled="{{ startDisabled }}" style="{{ startBtnStyle }}">{{ startLabel }}</button>
+          <div style="text-align:center;font-size:12px;letter-spacing:-.12px;color:rgba(255,255,255,.42);margin-top:10px">{{ availableNote }}</div>
+        </x-import>
+
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 980 } }">
+class Component extends DCLogic {
+  // Each subject → its topics with an available-question count
+  SUBJECT_TOPICS = {
+    'Cardiovascular System': [
+      { name: 'Anatomy & conduction system', n: 180 },
+      { name: 'Cardiac cycle & PV loops', n: 150 },
+      { name: 'Action potentials & pharmacology', n: 210 },
+      { name: 'Coronary circulation & ischaemia', n: 240 },
+      { name: 'Heart failure', n: 190 },
+      { name: 'Valvular disease', n: 130 },
+      { name: 'Arrhythmias & the 12-lead ECG', n: 220 },
+      { name: 'Blood pressure & antihypertensives', n: 100 }
+    ],
+    'Respiratory System': [
+      { name: 'Airway anatomy & mechanics', n: 150 },
+      { name: 'Gas exchange & transport', n: 140 },
+      { name: 'Obstructive disease (asthma, COPD)', n: 200 },
+      { name: 'Restrictive & interstitial disease', n: 110 },
+      { name: 'Pulmonary circulation & PE', n: 160 },
+      { name: 'Respiratory infections', n: 130 },
+      { name: 'ABG interpretation', n: 90 }
+    ],
+    'Internal Medicine': [
+      { name: 'Endocrine & diabetes', n: 220 }, { name: 'Haematology', n: 180 },
+      { name: 'Infectious disease & sepsis', n: 200 }, { name: 'Rheumatology', n: 140 }, { name: 'Fluids & electrolytes', n: 160 }
+    ],
+    'Surgery': [
+      { name: 'Acute abdomen', n: 210 }, { name: 'Hernias', n: 120 },
+      { name: 'Trauma & resuscitation', n: 180 }, { name: 'Perioperative care', n: 150 }
+    ],
+    'Neurology': [
+      { name: 'Stroke & localisation', n: 240 }, { name: 'Seizures & epilepsy', n: 170 },
+      { name: 'CNS infections', n: 130 }, { name: 'Movement disorders', n: 150 }, { name: 'Peripheral neuropathy', n: 120 }
+    ],
+    'Renal Medicine': [
+      { name: 'Acid–base balance', n: 160 }, { name: 'Acute kidney injury', n: 150 },
+      { name: 'Chronic kidney disease', n: 140 }, { name: 'Glomerular disease', n: 130 }
+    ]
+  };
+
+  YEAR_SUBJECTS = {
+    'Year 1': ['Anatomy & Embryology', 'Physiology', 'Biochemistry', 'Histology'],
+    'Year 2': ['Pathology', 'Microbiology', 'Pharmacology I', 'Immunology'],
+    'Year 3': ['Pharmacology II', 'Pathophysiology', 'Clinical Skills'],
+    'Year 4': ['Internal Medicine', 'Surgery', 'Cardiovascular System', 'Respiratory System'],
+    'Year 5': ['Obstetrics & Gynaecology', 'Paediatrics', 'Psychiatry', 'Neurology'],
+    'Final year': ['Final MBBS Comprehensive Review', 'Emergency Medicine', 'Renal Medicine']
+  };
+
+  // pool availability as a fraction of selected-topic total
+  POOL_FRACTION = { unused: 0.62, incorrect: 0.14, flagged: 0.05, all: 1 };
+
+  constructor(props) {
+    super(props);
+    let courses = [], prog = null;
+    try { courses = JSON.parse(localStorage.getItem('recall-courses') || '[]'); prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
+    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
+    let subject = null;
+    try { const st = localStorage.getItem('recall-subject'); if (st && courses.indexOf(st) !== -1) subject = st; } catch (e) {}
+    if (!subject) subject = courses[0];
+    const topicSel = {};
+    (this.SUBJECT_TOPICS[subject] || []).forEach(t => topicSel[t.name] = true);
+    this.state = { registered: courses, program: prog, subject, topicSel, pool: 'unused', mode: 'tutor', count: 40 };
+  }
+
+  topicsFor(subject) { return this.SUBJECT_TOPICS[subject] || [{ name: 'General', n: 400 }]; }
+
+  selectSubject(name) {
+    const topicSel = {};
+    this.topicsFor(name).forEach(t => topicSel[t.name] = true);
+    this.setState({ subject: name, topicSel });
+  }
+  toggleTopic(name) { this.setState(s => ({ topicSel: { ...s.topicSel, [name]: !s.topicSel[name] } })); }
+  toggleAllTopics() {
+    const list = this.topicsFor(this.state.subject);
+    const anyOff = list.some(t => !this.state.topicSel[t.name]);
+    const next = {}; list.forEach(t => next[t.name] = anyOff);
+    this.setState({ topicSel: next });
+  }
+  setPool(p) { this.setState({ pool: p }); }
+  buyLocked(name) { try { localStorage.setItem('recall-pay-subject', name); } catch (e) {} }
+
+  selectedTopicTotal() {
+    return this.topicsFor(this.state.subject).filter(t => this.state.topicSel[t.name]).reduce((a, b) => a + b.n, 0);
+  }
+  poolCount(pool) { return Math.round(this.selectedTopicTotal() * this.POOL_FRACTION[pool]); }
+
+  nav(label) {
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const dest = map[label];
+    if (dest) window.location.href = dest;
+  }
+
+  renderVals() {
+    const st = this.state;
+    const accent = '#0071e3';
+    const chip = (active) => ({ display: 'flex', alignItems: 'center', gap: '11px', padding: '13px 14px', borderRadius: '11px', cursor: 'pointer', fontFamily: 'inherit', background: active ? '#e8f1fd' : '#fafafc', border: '2px solid ' + (active ? accent : 'rgba(0,0,0,.06)') });
+    const check = (active) => ({ width: '20px', height: '20px', flex: 'none', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', color: '#fff', background: active ? accent : 'transparent', border: active ? '2px solid ' + accent : '2px solid #c7c7cc' });
+    const radio = (active) => ({ width: '20px', height: '20px', flex: 'none', borderRadius: '50%', border: active ? '6px solid ' + accent : '2px solid #c7c7cc', background: '#fff' });
+
+    // STEP 1 — subject (single-select from registered)
+    const subjTotals = {}; Object.keys(this.SUBJECT_TOPICS).forEach(k => subjTotals[k] = this.SUBJECT_TOPICS[k].reduce((a, b) => a + b.n, 0));
+    const subjects = st.registered.map(name => ({
+      name, count: (subjTotals[name] || 400).toLocaleString(),
+      onClick: () => this.selectSubject(name),
+      style: chip(st.subject === name), radioStyle: radio(st.subject === name)
+    }));
+
+    const prog = st.program || {};
+    const year = prog.year || 'Year 4';
+    const regSet = new Set(st.registered);
+    const locked = (this.YEAR_SUBJECTS[year] || []).filter(n => !regSet.has(n)).map(name => ({ name, buy: () => this.buyLocked(name) }));
+    const programLine = [prog.year, prog.major].filter(Boolean).join(' · ') || 'Your unlocked subjects';
+
+    // STEP 2 — topics for the chosen subject
+    const topicList = this.topicsFor(st.subject);
+    const topics = topicList.map(t => {
+      const on = !!st.topicSel[t.name];
+      return { name: t.name, count: t.n, onClick: () => this.toggleTopic(t.name), style: chip(on), checkStyle: check(on), check: on ? '✓' : '' };
+    });
+    const selTopicCount = topicList.filter(t => st.topicSel[t.name]).length;
+    const allTopicsOn = selTopicCount === topicList.length;
+    const topicsHint = selTopicCount === 0 ? 'Select at least one topic within ' + st.subject + '.' : selTopicCount + ' of ' + topicList.length + ' topics in ' + st.subject;
+
+    // STEP 3 — question type
+    const poolDefs = [
+      { k: 'unused', name: 'Unused', desc: 'Not attempted yet' },
+      { k: 'incorrect', name: 'Incorrect', desc: 'Got wrong before' },
+      { k: 'flagged', name: 'Flagged', desc: 'Marked for review' },
+      { k: 'all', name: 'All questions', desc: 'Everything in these topics' }
+    ];
+    const pools = poolDefs.map(p => {
+      const on = st.pool === p.k;
+      const cnt = this.poolCount(p.k);
+      return { name: p.name, desc: p.desc, count: cnt.toLocaleString(), countColor: on ? accent : 'rgba(0,0,0,.4)', onClick: () => this.setPool(p.k), style: chip(on), checkStyle: check(on), check: on ? '✓' : '' };
+    });
+
+    const avail = this.poolCount(st.pool);
+    const maxCount = Math.max(5, Math.min(80, Math.floor(avail / 5) * 5)) || 5;
+    const count = Math.min(st.count, maxCount);
+    const poolName = poolDefs.find(p => p.k === st.pool).name;
+    const canStart = selTopicCount > 0 && avail > 0;
+
+    return {
+      yes: true, n12: 12,
+      navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
+      onNav: (l) => this.nav(l),
+      programLine,
+      subjects, locked, hasLocked: locked.length > 0,
+      topics, topicsHint,
+      toggleAllTopics: () => this.toggleAllTopics(),
+      topicsAllLabel: allTopicsOn ? 'Clear all' : 'Select all',
+      pools,
+      setTutor: () => this.setState({ mode: 'tutor' }),
+      setExam: () => this.setState({ mode: 'exam' }),
+      tutorStyle: chip(st.mode === 'tutor'), tutorRadio: radio(st.mode === 'tutor'),
+      examStyle: chip(st.mode === 'exam'), examRadio: radio(st.mode === 'exam'),
+      count, maxCount, availLabel: maxCount,
+      onCount: (e) => this.setState({ count: parseInt(e.target.value, 10) }),
+      subjectSummary: st.subject,
+      topicSummary: allTopicsOn ? 'All (' + topicList.length + ')' : selTopicCount + ' selected',
+      poolSummary: poolName + ' · ' + avail.toLocaleString(),
+      modeSummary: st.mode === 'tutor' ? 'Tutor' : 'Exam',
+      availableNote: canStart ? avail.toLocaleString() + ' questions match your filters' : 'Pick a topic to continue',
+      startDisabled: !canStart,
+      startLabel: canStart ? 'Start ' + count + '-question test ›' : 'Select a topic',
+      startBtnStyle: { width: '100%', height: '50px', borderRadius: '11px', border: 'none', background: canStart ? accent : 'rgba(255,255,255,.18)', color: '#fff', fontSize: '16px', fontWeight: '600', letterSpacing: '-.3px', fontFamily: 'inherit', cursor: canStart ? 'pointer' : 'default' },
+      goStart: () => {
+        if (!canStart) return;
+        try {
+          // save this manual test as a practice block (resumable from the Practice page)
+          const topics = Object.keys(st.topicSel).filter(t => st.topicSel[t]);
+          const tests = JSON.parse(localStorage.getItem('recall-custom-tests') || '[]');
+          tests.unshift({ id: 't' + Date.now(), subject: st.subject, topics, count, mode: st.mode, pool: st.pool, done: 0, created: 'Jul 6, 2026' });
+          localStorage.setItem('recall-custom-tests', JSON.stringify(tests.slice(0, 20)));
+          localStorage.setItem('recall-subject', st.subject);
+          sessionStorage.setItem('recall-direct', '1');
+        } catch (e) {}
+        window.location.href = 'Question Bank.dc.html';
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

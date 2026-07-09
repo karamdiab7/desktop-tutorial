@@ -1,0 +1,21 @@
+/* Cupertino — spacing tokens. Dense at small sizes for 1px micro-adjustment. */
+:root {
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: 8px;
+  --space-9: 9px;
+  --space-10: 10px;
+  --space-11: 11px;
+  --space-14: 14px;
+  --space-15: 15px;
+  --space-17: 17px;
+  --space-20: 20px;
+  --space-24: 24px;
+
+  /* Layout */
+  --content-max-width: 980px;
+  --nav-height: 48px;
+}

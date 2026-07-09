@@ -1,0 +1,295 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/buttons/**",
+              "components/forms/**",
+              "components/marketing/**",
+              "components/navigation/**",
+              "components/surfaces/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|disabled|children|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, disabled, children, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:blue|dark)$/]",
+        "message": "<Button> variant must be one of 'blue' | 'dark'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:md|lg)$/]",
+        "message": "<Button> size must be one of 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:dark|elevated|radius|padding|children|style|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: dark, elevated, radius, padding, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlassNav'] > JSXAttribute > JSXIdentifier[name!=/^(?:brand|links|onNavigate|sticky|style|key|ref|className|style|children)$/]",
+        "message": "<GlassNav> doesn't accept that prop. Declared props: brand, links, onNavigate, sticky, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MediaControl'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|size|ariaLabel|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<MediaControl> doesn't accept that prop. Declared props: label, size, ariaLabel, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PillLink'] > JSXAttribute > JSXIdentifier[name!=/^(?:onDark|filled|href|children|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<PillLink> doesn't accept that prop. Declared props: onDark, filled, href, children, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProductHero'] > JSXAttribute > JSXIdentifier[name!=/^(?:dark|title|subtitle|image|minHeight|onBuy|onLearnMore|children|key|ref|className|style|children)$/]",
+        "message": "<ProductHero> doesn't accept that prop. Declared props: dark, title, subtitle, image, minHeight, onBuy, onLearnMore, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProductTile'] > JSXAttribute > JSXIdentifier[name!=/^(?:dark|title|caption|image|imageHeight|onLearnMore|onShop|style|key|ref|className|style|children)$/]",
+        "message": "<ProductTile> doesn't accept that prop. Declared props: dark, title, caption, image, imageHeight, onLearnMore, onShop, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SearchInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:placeholder|value|onChange|style|key|ref|className|style|children)$/]",
+        "message": "<SearchInput> doesn't accept that prop. Declared props: placeholder, value, onChange, style."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "GlassNav": {
+        "replaces": []
+      },
+      "MediaControl": {
+        "replaces": []
+      },
+      "PillLink": {
+        "replaces": []
+      },
+      "ProductHero": {
+        "replaces": []
+      },
+      "ProductTile": {
+        "replaces": []
+      },
+      "SearchInput": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--bg-page-dark",
+      "--bg-page-light",
+      "--black",
+      "--black-48",
+      "--black-80",
+      "--blue",
+      "--blue-link",
+      "--blue-link-dark-bg",
+      "--button-active",
+      "--button-light",
+      "--content-max-width",
+      "--cta-bg",
+      "--cta-text",
+      "--focus-ring",
+      "--font-display",
+      "--font-text",
+      "--glass-blur",
+      "--gray-light",
+      "--lh-body",
+      "--lh-caption",
+      "--lh-card",
+      "--lh-emphasis",
+      "--lh-hero",
+      "--lh-section",
+      "--lh-tile",
+      "--link-color",
+      "--link-color-on-dark",
+      "--ls-body",
+      "--ls-caption",
+      "--ls-card",
+      "--ls-hero",
+      "--ls-micro",
+      "--ls-nano",
+      "--ls-tile",
+      "--nav-glass-bg",
+      "--nav-height",
+      "--near-black",
+      "--overlay-media",
+      "--radius-circle",
+      "--radius-comfortable",
+      "--radius-large",
+      "--radius-micro",
+      "--radius-pill",
+      "--radius-standard",
+      "--shadow-card",
+      "--sk-body-link-color",
+      "--sk-focus-color",
+      "--space-10",
+      "--space-11",
+      "--space-14",
+      "--space-15",
+      "--space-17",
+      "--space-2",
+      "--space-20",
+      "--space-24",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-7",
+      "--space-8",
+      "--space-9",
+      "--surface-card-dark",
+      "--surface-card-light",
+      "--surface-dark-1",
+      "--surface-dark-2",
+      "--surface-dark-3",
+      "--surface-dark-4",
+      "--surface-dark-5",
+      "--text-body",
+      "--text-button-lg",
+      "--text-caption",
+      "--text-card-title",
+      "--text-heading",
+      "--text-hero",
+      "--text-micro",
+      "--text-nano",
+      "--text-nav-heading",
+      "--text-on-dark",
+      "--text-section",
+      "--text-subheading",
+      "--text-subnav",
+      "--text-tertiary",
+      "--text-tile",
+      "--white",
+      "--white-32"
+    ],
+    "tokenKinds": {
+      "--black": "color",
+      "--white": "color",
+      "--gray-light": "color",
+      "--near-black": "color",
+      "--blue": "color",
+      "--blue-link": "color",
+      "--blue-link-dark-bg": "color",
+      "--black-80": "color",
+      "--black-48": "color",
+      "--surface-dark-1": "color",
+      "--surface-dark-2": "color",
+      "--surface-dark-3": "color",
+      "--surface-dark-4": "color",
+      "--surface-dark-5": "color",
+      "--button-active": "color",
+      "--button-light": "color",
+      "--overlay-media": "color",
+      "--white-32": "color",
+      "--bg-page-light": "color",
+      "--bg-page-dark": "color",
+      "--text-heading": "font",
+      "--text-body": "font",
+      "--text-tertiary": "font",
+      "--text-on-dark": "font",
+      "--link-color": "color",
+      "--link-color-on-dark": "color",
+      "--cta-bg": "color",
+      "--cta-text": "font",
+      "--surface-card-light": "color",
+      "--surface-card-dark": "color",
+      "--nav-glass-bg": "color",
+      "--sk-focus-color": "color",
+      "--sk-body-link-color": "color",
+      "--font-display": "font",
+      "--font-text": "font",
+      "--text-hero": "font",
+      "--text-section": "font",
+      "--text-nav-heading": "font",
+      "--text-tile": "font",
+      "--text-subnav": "font",
+      "--text-card-title": "font",
+      "--text-subheading": "font",
+      "--text-button-lg": "font",
+      "--text-caption": "font",
+      "--text-micro": "font",
+      "--text-nano": "font",
+      "--lh-hero": "other",
+      "--lh-section": "other",
+      "--lh-tile": "other",
+      "--lh-card": "other",
+      "--lh-emphasis": "other",
+      "--lh-caption": "other",
+      "--lh-body": "other",
+      "--ls-hero": "spacing",
+      "--ls-body": "spacing",
+      "--ls-caption": "spacing",
+      "--ls-micro": "spacing",
+      "--ls-nano": "spacing",
+      "--ls-tile": "spacing",
+      "--ls-card": "spacing",
+      "--space-2": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-7": "spacing",
+      "--space-8": "spacing",
+      "--space-9": "spacing",
+      "--space-10": "spacing",
+      "--space-11": "spacing",
+      "--space-14": "spacing",
+      "--space-15": "spacing",
+      "--space-17": "spacing",
+      "--space-20": "spacing",
+      "--space-24": "spacing",
+      "--content-max-width": "spacing",
+      "--nav-height": "spacing",
+      "--radius-micro": "radius",
+      "--radius-standard": "radius",
+      "--radius-comfortable": "radius",
+      "--radius-large": "radius",
+      "--radius-pill": "radius",
+      "--radius-circle": "radius",
+      "--shadow-card": "shadow",
+      "--glass-blur": "other",
+      "--focus-ring": "other"
+    },
+    "fontFamilies": []
+  }
+}

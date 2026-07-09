@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#f5f5f7}
+  a{text-decoration:none;color:inherit}
+  input,textarea,select{font-family:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .qcols{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+  .prirow{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 96px;gap:12px;align-items:center}
+  .lecrow{display:grid;grid-template-columns:2.2fr 1fr 1fr 90px;gap:12px;align-items:center}
+  .ovcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .ovcols{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+  .fld{width:100%;height:40px;border-radius:10px;border:1px solid rgba(0,0,0,.14);padding:0 12px;font-size:14px;letter-spacing:-.15px;color:#1d1d1f;background:#fff}
+  .fld:focus{outline:2px solid #0071e3;border-color:transparent}
+  .lbl{font-size:12px;font-weight:600;letter-spacing:-.1px;color:rgba(0,0,0,.5);margin-bottom:6px}
+  .sheet{width:100%;max-width:600px;background:#fff;border-radius:16px;padding:26px;box-shadow:rgba(0,0,0,.3) 0 30px 80px;max-height:90vh;overflow-y:auto}
+  @media(max-width:880px){ .qcols{grid-template-columns:1fr !important} .subrail{display:flex !important;flex-wrap:wrap;gap:8px !important} .prirow{grid-template-columns:1fr 1fr 72px !important} .prirow .prihide{display:none !important} .lecrow{grid-template-columns:1fr 84px !important} .lecrow .lechide{display:none !important} .adminnav{display:none !important} .ovcards{grid-template-columns:1fr 1fr !important} .ovcols{grid-template-columns:1fr !important} }
+</style>
+</helmet>
+<div style="min-height:100vh;background:#f5f5f7;font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:#1d1d1f;-webkit-font-smoothing:antialiased">
+
+  <!-- Admin top bar -->
+  <header style="position:sticky;top:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.1)">
+    <div class="wrap" style="height:52px;display:flex;align-items:center;gap:18px">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:9px">
+        <span style="display:flex;align-items:baseline"><span style="font-size:17px;font-weight:700;letter-spacing:-.6px;color:#2997ff">777</span><span style="font-size:17px;font-weight:500;letter-spacing:-.4px;color:#f5f5f7">Uni</span></span>
+        <span style="font-size:13px;font-weight:500;letter-spacing:-.1px;color:rgba(245,245,247,.5);border-left:1px solid rgba(255,255,255,.2);padding-left:10px">Admin</span>
+      </a>
+      <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+      <nav class="adminnav" style="display:flex;align-items:center;gap:4px;margin-left:4px">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+          <button onClick="{{ t.onClick }}" style="{{ t.style }}">{{ t.label }}</button>
+        </sc-for>
+      </nav>
+      </sc-if>
+      <span style="flex:1"></span>
+      <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+      <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:980px;background:rgba(48,209,88,.16);border:1px solid rgba(48,209,88,.35);color:#30d158;font-size:11.5px;font-weight:600;letter-spacing:-.05px">Owner access</span>
+      </sc-if>
+      <a href="Dashboard.dc.html" style="font-size:13px;letter-spacing:-.15px;color:rgba(245,245,247,.6)">Exit ›</a>
+    </div>
+  </header>
+
+  <!-- ACCESS GATE -->
+  <sc-if value="{{ gated }}" hint-placeholder-val="{{ false }}">
+    <div class="wrap" style="padding:90px 22px;text-align:center;max-width:560px">
+      <div style="width:52px;height:52px;border-radius:14px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 18px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"></rect><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path></svg></div>
+      <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">Admin access only.</h1>
+      <p style="margin:10px 0 22px;font-size:15px;line-height:1.5;letter-spacing:-.2px;color:rgba(0,0,0,.55)">This console manages the question database, pricing, lectures, and accounts. It is restricted to the platform owner.</p>
+      <button onClick="{{ demoSignIn }}" style="height:44px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Sign in as owner (demo)</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+  <div class="wrap" style="padding:28px 22px 90px">
+
+    <!-- ===== OVERVIEW TAB ===== -->
+    <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
+      <h1 style="margin:0 0 4px;font-size:28px;letter-spacing:-.6px;font-weight:600">Overview</h1>
+      <p style="margin:0 0 22px;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ ovSubtitle }}</p>
+
+      <div class="ovcards" style="margin-bottom:20px">
+        <sc-for list="{{ ovStats }}" as="c" hint-placeholder-count="4">
+          <div style="background:#fff;border-radius:14px;padding:18px 20px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <div style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ c.label }}</div>
+            <div style="font-size:30px;font-weight:600;letter-spacing:-.8px;margin-top:6px;font-variant-numeric:tabular-nums">{{ c.value }}</div>
+            <div style="font-size:12px;letter-spacing:-.1px;color:{{ c.subColor }};margin-top:4px">{{ c.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div class="ovcols">
+        <!-- Questions per subject -->
+        <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px">
+            <h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-.3px">Questions per subject</h2>
+            <button onClick="{{ goQuestions }}" style="border:none;background:none;font-family:inherit;font-size:13px;letter-spacing:-.12px;color:#0071e3;cursor:pointer">Manage ›</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <sc-for list="{{ ovBars }}" as="b" hint-placeholder-count="4">
+              <div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px"><span style="font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f">{{ b.name }}</span><span style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);font-variant-numeric:tabular-nums">{{ b.count }}</span></div>
+                <div style="height:8px;border-radius:4px;background:#f0f0f4;overflow:hidden"><span style="{{ b.barStyle }}"></span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- Coverage: thin topics -->
+        <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <h2 style="margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:-.3px">Coverage gaps</h2>
+          <p style="margin:0 0 14px;font-size:12.5px;line-height:1.5;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Topics with fewer than 5 questions — write more here.</p>
+          <sc-if value="{{ hasThin }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <sc-for list="{{ thinTopics }}" as="t" hint-placeholder-count="4">
+                <button onClick="{{ t.onClick }}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;background:#fafafc;border-radius:10px;padding:10px 12px;cursor:pointer;font-family:inherit">
+                  <span style="{{ t.dotStyle }}"></span>
+                  <span style="flex:1;min-width:0"><span style="display:block;font-size:13.5px;font-weight:500;letter-spacing:-.15px;color:#1d1d1f">{{ t.topic }}</span><span style="display:block;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ t.subject }}</span></span>
+                  <span style="{{ t.countStyle }}">{{ t.count }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noThin }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:#1a7f37">Every topic has solid coverage.</p></sc-if>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;margin-top:16px">
+        <h2 style="margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:-.3px">Recently edited</h2>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
+            <button onClick="{{ r.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;padding:9px 4px;cursor:pointer;font-family:inherit;border-bottom:1px solid rgba(0,0,0,.05)">
+              <span style="{{ r.statusDot }}"></span>
+              <span style="flex:1;min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.stem }}</span>
+              <span style="flex:none;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">{{ r.meta }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== QUESTIONS TAB ===== -->
+    <sc-if value="{{ tabQuestions }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap">
+        <div>
+          <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">Question database</h1>
+          <p style="margin:6px 0 0;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ qCountLabel }}</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <a href="Question Import.dc.html" style="height:40px;padding:0 17px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:14px;font-weight:500;letter-spacing:-.15px;display:inline-flex;align-items:center">Bulk import</a>
+          <button onClick="{{ openNewQ }}" style="height:40px;padding:0 18px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:14px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px"><span style="font-size:17px;line-height:1">+</span>New question</button>
+        </div>
+      </div>
+
+      <div class="qcols">
+        <!-- Subject / topic folder rail -->
+        <div class="subrail" style="display:flex;flex-direction:column;gap:3px;position:sticky;top:70px">
+          <sc-for list="{{ subjectRail }}" as="r" hint-placeholder-count="5">
+            <button onClick="{{ r.onClick }}" style="{{ r.style }}"><span style="{{ r.iconStyle }}">{{ r.icon }}</span><span style="flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="{{ r.countStyle }}">{{ r.count }}</span></button>
+          </sc-for>
+        </div>
+
+        <!-- Question list -->
+        <div>
+          <sc-if value="{{ showBack }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ goBack }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;color:#0071e3;font-family:inherit;font-size:13.5px;font-weight:500;letter-spacing:-.15px;cursor:pointer;padding:0;margin-bottom:12px"><span style="font-size:16px;line-height:1">‹</span>{{ backLabel }}</button>
+          </sc-if>
+          <div style="position:relative;margin-bottom:12px">
+            <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(0,0,0,.35)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+            <input value="{{ searchVal }}" onChange="{{ onSearch }}" placeholder="Search question text or topic…" style="width:100%;height:42px;border-radius:11px;border:1px solid rgba(0,0,0,.12);padding:0 14px 0 40px;font-size:14px;letter-spacing:-.15px;background:#fff">
+          </div>
+
+          <!-- Sort + filter toolbar -->
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:7px"><span style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">Sort</span>
+              <select value="{{ sortVal }}" onChange="{{ onSort }}" style="height:32px;border-radius:9px;border:1px solid rgba(0,0,0,.14);padding:0 10px;font-size:13px;letter-spacing:-.12px;background:#fff;color:#1d1d1f">
+                <option value="recent">Recently edited</option>
+                <option value="topic">Topic (A–Z)</option>
+                <option value="id">Newest ID</option>
+              </select>
+            </div>
+            <span style="width:1px;height:20px;background:rgba(0,0,0,.1)"></span>
+            <sc-for list="{{ filterChips }}" as="f" hint-placeholder-count="3"><button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+            <span style="flex:1"></span>
+            <button onClick="{{ toggleSelectAll }}" style="border:none;background:none;font-family:inherit;font-size:12.5px;letter-spacing:-.12px;color:#0071e3;cursor:pointer">{{ selectAllLabel }}</button>
+          </div>
+
+          <sc-if value="{{ hasGroups }}" hint-placeholder-val="{{ true }}">
+            <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+              <div style="margin-bottom:22px">
+                <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;padding:0 2px">
+                  <span style="font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f">{{ g.heading }}</span>
+                  <span style="height:1px;flex:1;background:rgba(0,0,0,.08)"></span>
+                  <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">{{ g.count }}</span>
+                </div>
+                <div style="background:#fff;border-radius:14px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow:hidden">
+                  <sc-for list="{{ g.items }}" as="q" hint-placeholder-count="3">
+                    <div style="{{ q.rowStyle }}">
+                      <button onClick="{{ q.toggleSel }}" title="Select" style="{{ q.checkStyle }}"><sc-if value="{{ q.selected }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"></path></svg></sc-if></button>
+                      <span style="flex:1;min-width:0">
+                        <span style="display:block;font-size:14px;letter-spacing:-.2px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ q.stem }}</span>
+                        <span style="display:flex;align-items:center;gap:8px;margin-top:3px"><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42);font-variant-numeric:tabular-nums">#{{ q.id }}</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42)">·</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42)">{{ q.choiceCount }} choices</span><sc-if value="{{ q.hasImg }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:#0071e3;background:#eaf3ff;padding:1px 6px;border-radius:5px">image</span></sc-if><sc-if value="{{ q.noExp }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:#b25000;background:#fff4e5;padding:1px 6px;border-radius:5px">no explanation</span></sc-if></span>
+                      </span>
+                      <span style="{{ q.statusStyle }}">{{ q.status }}</span>
+                      <span style="display:flex;gap:6px">
+                        <button onClick="{{ q.edit }}" title="Edit" style="width:30px;height:30px;border-radius:8px;border:none;background:#f0f0f4;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button>
+                        <button onClick="{{ q.dup }}" title="Duplicate" style="width:30px;height:30px;border-radius:8px;border:none;background:#f0f0f4;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
+                        <button onClick="{{ q.del }}" title="Delete" style="width:30px;height:30px;border-radius:8px;border:none;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg></button>
+                      </span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{ noGroups }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border-radius:14px;padding:48px 22px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+              <p style="margin:0;font-size:15px;letter-spacing:-.2px;color:rgba(0,0,0,.5)">No questions match. Try a different subject, search, or filter.</p>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== PRICING TAB ===== -->
+    <sc-if value="{{ tabPricing }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap">
+        <div>
+          <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">Pricing</h1>
+          <p style="margin:6px 0 0;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Per-subject subscription prices. These drive checkout across the site.</p>
+        </div>
+        <button onClick="{{ addSubject }}" style="height:40px;padding:0 18px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:14px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px"><span style="font-size:17px;line-height:1;color:#0071e3">+</span>Add subject</button>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow:hidden;margin-bottom:18px">
+        <div class="prirow" style="padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">
+          <span>Subject</span><span>Monthly $</span><span class="prihide">Weekly $</span><span class="prihide">Status</span><span style="text-align:right">Remove</span>
+        </div>
+        <sc-for list="{{ pricing }}" as="p" hint-placeholder-count="4">
+          <div class="prirow" style="padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.05)">
+            <span style="font-size:14px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+            <input value="{{ p.monthly }}" onChange="{{ p.onMonthly }}" inputmode="decimal" class="fld" style="height:36px">
+            <input value="{{ p.weekly }}" onChange="{{ p.onWeekly }}" inputmode="decimal" class="fld prihide" style="height:36px">
+            <button class="prihide" onClick="{{ p.toggleActive }}" style="{{ p.activeStyle }}">{{ p.activeLabel }}</button>
+            <span style="display:flex;justify-content:flex-end"><button onClick="{{ p.remove }}" title="Remove" style="width:30px;height:30px;border-radius:8px;border:none;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg></button></span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;padding:20px 22px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px">
+          <div style="font-size:15px;font-weight:600;letter-spacing:-.2px">Full-year bundle discount</div>
+          <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-top:2px">Applied when a student subscribes to every subject in their year.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input value="{{ bundle }}" onChange="{{ onBundle }}" inputmode="numeric" class="fld" style="width:88px;height:38px;text-align:center">
+          <span style="font-size:15px;font-weight:600;color:rgba(0,0,0,.55)">%</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:18px">
+        <button onClick="{{ savePricing }}" style="height:44px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Save pricing</button>
+        <sc-if value="{{ pricingSaved }}" hint-placeholder-val="{{ false }}"><span style="font-size:13.5px;letter-spacing:-.15px;color:#1a7f37;font-weight:500">Saved ✓</span></sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===== LECTURES TAB ===== -->
+    <sc-if value="{{ tabLectures }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap">
+        <div>
+          <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">Lectures</h1>
+          <p style="margin:6px 0 0;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ lecCountLabel }}</p>
+        </div>
+        <button onClick="{{ openNewLec }}" style="height:40px;padding:0 18px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:14px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px"><span style="font-size:17px;line-height:1">+</span>Add lecture</button>
+      </div>
+      <div style="background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow:hidden">
+        <div class="lecrow" style="padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">
+          <span>Lecture</span><span class="lechide">Subject</span><span>Status</span><span style="text-align:right">Actions</span>
+        </div>
+        <sc-for list="{{ lectures }}" as="l" hint-placeholder-count="5">
+          <div class="lecrow" style="padding:13px 18px;border-bottom:1px solid rgba(0,0,0,.05)">
+            <span style="min-width:0"><span style="display:block;font-size:14px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.title }}</span><span style="display:block;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:2px">{{ l.meta }}</span></span>
+            <span class="lechide" style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.subject }}</span>
+            <span><span style="{{ l.statusStyle }}">{{ l.status }}</span></span>
+            <span style="display:flex;gap:6px;justify-content:flex-end">
+              <button onClick="{{ l.edit }}" title="Edit" style="width:30px;height:30px;border-radius:8px;border:none;background:#f0f0f4;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button>
+              <button onClick="{{ l.del }}" title="Delete" style="width:30px;height:30px;border-radius:8px;border:none;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg></button>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ===== ACCOUNTS TAB ===== -->
+    <sc-if value="{{ tabAccounts }}" hint-placeholder-val="{{ false }}">
+      <h1 style="margin:0 0 6px;font-size:28px;letter-spacing:-.6px;font-weight:600">Accounts</h1>
+      <p style="margin:0 0 20px;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Students and creators. Approve, suspend, or change roles.</p>
+      <div style="background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow:hidden">
+        <sc-for list="{{ accounts }}" as="a" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.05)">
+            <span style="{{ a.avStyle }}">{{ a.initials }}</span>
+            <span style="flex:1;min-width:0">
+              <span style="display:block;font-size:14.5px;font-weight:500;letter-spacing:-.2px">{{ a.name }}</span>
+              <span style="display:block;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">{{ a.meta }}</span>
+            </span>
+            <span style="{{ a.roleStyle }}">{{ a.role }}</span>
+            <button onClick="{{ a.toggle }}" style="{{ a.btnStyle }}">{{ a.btnLabel }}</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+  </div>
+  </sc-if>
+
+  <!-- BULK ACTION BAR -->
+  <sc-if value="{{ bulkOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;justify-content:center;padding:0 20px 22px;pointer-events:none">
+      <div style="pointer-events:auto;display:flex;align-items:center;gap:12px;background:#000;color:#fff;border-radius:14px;padding:11px 12px 11px 18px;box-shadow:rgba(0,0,0,.3) 0 20px 50px;flex-wrap:wrap;max-width:100%">
+        <span style="font-size:13.5px;font-weight:600;letter-spacing:-.15px;white-space:nowrap">{{ bulkCount }} selected</span>
+        <span style="width:1px;height:22px;background:rgba(255,255,255,.2)"></span>
+        <select value="{{ bulkMoveVal }}" onChange="{{ onBulkMove }}" style="height:34px;border-radius:9px;border:none;background:rgba(255,255,255,.14);color:#fff;padding:0 10px;font-size:13px;letter-spacing:-.12px;max-width:220px">
+          <option value="">Move to…</option>
+          <sc-for list="{{ moveTargets }}" as="m" hint-placeholder-count="4"><option value="{{ m.value }}">{{ m.label }}</option></sc-for>
+        </select>
+        <button onClick="{{ bulkPublish }}" style="height:34px;padding:0 14px;border-radius:9px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.12px;font-family:inherit;cursor:pointer">Publish</button>
+        <button onClick="{{ bulkDraft }}" style="height:34px;padding:0 14px;border-radius:9px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.12px;font-family:inherit;cursor:pointer">Draft</button>
+        <button onClick="{{ bulkDelete }}" style="height:34px;padding:0 14px;border-radius:9px;border:none;background:rgba(215,0,21,.9);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.12px;font-family:inherit;cursor:pointer">Delete</button>
+        <button onClick="{{ clearSel }}" title="Clear" style="width:34px;height:34px;border-radius:9px;border:none;background:none;color:rgba(255,255,255,.6);font-size:15px;cursor:pointer;font-family:inherit">✕</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- QUESTION EDITOR SHEET -->
+  <sc-if value="{{ qEditorOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeQ }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:24px 20px;overflow-y:auto">
+      <div onClick="{{ stop }}" class="sheet">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px">
+          <div>
+            <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.4px">{{ qEditorTitle }}</h2>
+            <p style="margin:4px 0 0;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ qEditorSub }}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <button onClick="{{ togglePreview }}" style="{{ previewBtnStyle }}">{{ previewBtnLabel }}</button>
+            <button onClick="{{ closeQ }}" style="width:30px;height:30px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:16px;cursor:pointer;font-family:inherit">✕</button>
+          </div>
+        </div>
+
+        <!-- PREVIEW MODE -->
+        <sc-if value="{{ previewOn }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#f5f5f7;border-radius:12px;padding:20px;margin-bottom:18px">
+            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:10px">Student preview</div>
+            <div style="font-size:16px;line-height:1.5;letter-spacing:-.2px;color:#1d1d1f;margin-bottom:14px">{{ pvStem }}</div>
+            <sc-if value="{{ pvHasImage }}" hint-placeholder-val="{{ false }}"><img src="{{ pvImage }}" alt="" style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid rgba(0,0,0,.08);margin-bottom:14px;display:block"></sc-if>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+              <sc-for list="{{ pvChoices }}" as="c" hint-placeholder-count="4">
+                <div style="{{ c.style }}"><span style="{{ c.letterStyle }}">{{ c.letter }}</span><span style="font-size:14px;letter-spacing:-.15px">{{ c.text }}</span></div>
+              </sc-for>
+            </div>
+            <div style="background:#fff;border-radius:10px;padding:16px 18px">
+              <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#1a7f37;margin-bottom:10px">Explanation</div>
+              <sc-for list="{{ pvBlocks }}" as="b" hint-placeholder-count="2">
+                <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 12px;font-size:14px;line-height:1.6;letter-spacing:-.15px;color:rgba(0,0,0,.8)">{{ b.value }}</p></sc-if>
+                <sc-if value="{{ b.isImage }}" hint-placeholder-val="{{ false }}"><figure style="margin:0 0 12px"><img src="{{ b.src }}" alt="" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block"><figcaption style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:5px">{{ b.caption }}</figcaption></figure></sc-if>
+              </sc-for>
+              <sc-if value="{{ pvHasWrong }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:6px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)">
+                  <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#b25000;margin-bottom:10px">Why the other options are wrong</div>
+                  <sc-for list="{{ pvWrong }}" as="w" hint-placeholder-count="3">
+                    <div style="display:flex;gap:9px;margin-bottom:9px"><span style="flex:none;width:20px;height:20px;border-radius:50%;background:#fdecec;color:#d70015;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{ w.letter }}</span><span style="font-size:13.5px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.7)">{{ w.why }}</span></div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- EDIT MODE -->
+        <sc-if value="{{ editOn }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+          <div><div class="lbl">Subject</div><select value="{{ dSubject }}" onChange="{{ onDSubject }}" class="fld"><sc-for list="{{ subjectOptions }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+          <div><div class="lbl">Topic (category)</div>
+            <select value="{{ dTopicSel }}" onChange="{{ onDTopicSel }}" class="fld">
+              <sc-for list="{{ topicOptions }}" as="t" hint-placeholder-count="5"><option value="{{ t.value }}">{{ t.label }}</option></sc-for>
+            </select>
+            <sc-if value="{{ addingTopic }}" hint-placeholder-val="{{ false }}"><input value="{{ dTopicNew }}" onChange="{{ onDTopicNew }}" class="fld" style="margin-top:8px" placeholder="Type the new topic name"></sc-if>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px"><div class="lbl">Publish status</div><div style="display:flex;gap:6px"><sc-for list="{{ qStatusOptions }}" as="st" hint-placeholder-count="2"><button onClick="{{ st.onClick }}" style="{{ st.style }}">{{ st.label }}</button></sc-for></div></div>
+
+        <div style="margin-bottom:14px"><div class="lbl">Question stem</div><textarea value="{{ dStem }}" onChange="{{ onDStem }}" rows="3" style="width:100%;border-radius:10px;border:1px solid rgba(0,0,0,.14);padding:10px 12px;font-size:14px;letter-spacing:-.15px;resize:vertical;line-height:1.5"></textarea></div>
+
+        <div style="margin-bottom:16px">
+          <div class="lbl">Question image (optional)</div>
+          <input type="file" ref="{{ qFileRef }}" accept="image/*" onChange="{{ onQFile }}" style="display:none">
+          <sc-if value="{{ dHasImage }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;display:inline-block"><img src="{{ dImage }}" alt="" style="max-height:170px;border-radius:10px;border:1px solid rgba(0,0,0,.08);display:block"><button onClick="{{ removeQImage }}" title="Remove" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-family:inherit">✕</button></div>
+          </sc-if>
+          <sc-if value="{{ dNoImage }}" hint-placeholder-val="{{ true }}">
+            <div onClick="{{ openQFile }}" onDrop="{{ onDropQ }}" onDragOver="{{ onDragOver }}" style="border:2px dashed rgba(0,0,0,.16);border-radius:11px;padding:22px;text-align:center;cursor:pointer;background:#fafafc">
+              <div style="font-size:14px;letter-spacing:-.15px;color:#1d1d1f">Drag an image here, or <span style="color:#0071e3">browse</span></div>
+              <div style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:3px">ECG strip, X-ray, histology… PNG or JPG</div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="margin-bottom:8px;display:flex;align-items:center;justify-content:space-between"><div class="lbl" style="margin-bottom:0">Answer choices · tap the circle to mark the correct one</div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+          <sc-for list="{{ choiceRows }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:10px">
+              <button onClick="{{ c.onPick }}" title="Mark correct" style="{{ c.radioStyle }}"><sc-if value="{{ c.correct }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"></path></svg></sc-if></button>
+              <span style="{{ c.letterStyle }}">{{ c.letter }}</span>
+              <input value="{{ c.text }}" onChange="{{ c.onText }}" class="fld" style="flex:1" placeholder="Choice text">
+              <button onClick="{{ c.onRemove }}" style="{{ c.removeStyle }}" title="Remove choice">✕</button>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ canAddChoice }}" hint-placeholder-val="{{ true }}"><button onClick="{{ addChoice }}" style="margin-bottom:16px;height:34px;padding:0 14px;border-radius:980px;border:1px dashed rgba(0,0,0,.2);background:#fff;color:#0071e3;font-size:13px;font-weight:500;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add choice</button></sc-if>
+
+        <div class="lbl">Explanation · arrange text and images in the order students see them</div>
+        <input type="file" ref="{{ expFileRef }}" accept="image/*" multiple onChange="{{ onExpFiles }}" style="display:none">
+        <div onDrop="{{ onDropExp }}" onDragOver="{{ onDragOver }}" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px">
+          <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="2">
+            <div style="border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:12px;background:#fafafc">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <span style="{{ b.tagStyle }}">{{ b.tag }}</span>
+                <span style="display:flex;gap:4px">
+                  <button onClick="{{ b.moveUp }}" title="Move up" style="{{ b.ctrlStyle }}">↑</button>
+                  <button onClick="{{ b.moveDown }}" title="Move down" style="{{ b.ctrlStyle }}">↓</button>
+                  <button onClick="{{ b.remove }}" title="Remove" style="{{ b.delStyle }}">✕</button>
+                </span>
+              </div>
+              <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><textarea value="{{ b.value }}" onChange="{{ b.onText }}" rows="3" style="width:100%;border-radius:8px;border:1px solid rgba(0,0,0,.14);padding:9px 11px;font-size:14px;letter-spacing:-.15px;resize:vertical;line-height:1.55"></textarea></sc-if>
+              <sc-if value="{{ b.isImage }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ b.src }}" alt="" style="max-width:100%;max-height:170px;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block;margin-bottom:8px">
+                <input value="{{ b.caption }}" onChange="{{ b.onCaption }}" class="fld" style="height:34px" placeholder="Caption (optional) — shown under the image">
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:18px">
+          <button onClick="{{ addText }}" style="height:36px;padding:0 14px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:13px;font-weight:500;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add paragraph</button>
+          <button onClick="{{ openExpFiles }}" style="height:36px;padding:0 14px;border-radius:980px;border:1px dashed rgba(0,113,227,.4);background:#eaf3ff;color:#0071e3;font-size:13px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add image(s)</button>
+        </div>
+
+        <!-- Why each wrong option is wrong (after the explanation) -->
+        <sc-if value="{{ hasWrongRows }}" hint-placeholder-val="{{ false }}">
+          <div class="lbl">Why the other options are wrong (optional) · shown after the explanation</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
+            <sc-for list="{{ wrongRows }}" as="w" hint-placeholder-count="3">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="flex:none;width:20px;height:20px;border-radius:50%;background:#fdecec;color:#d70015;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{ w.letter }}</span><span style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ w.choiceText }}</span></div>
+                <textarea value="{{ w.why }}" onChange="{{ w.onWhy }}" rows="2" style="width:100%;border-radius:8px;border:1px solid rgba(0,0,0,.14);padding:8px 11px;font-size:13.5px;letter-spacing:-.12px;resize:vertical;line-height:1.5" placeholder="Why this option is incorrect…"></textarea>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ qError }}" hint-placeholder-val="{{ false }}"><div style="margin-bottom:12px;font-size:13px;letter-spacing:-.12px;color:#d70015">{{ qErrorMsg }}</div></sc-if>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button onClick="{{ closeQ }}" style="height:42px;padding:0 20px;border-radius:980px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Cancel</button>
+          <button onClick="{{ saveQ }}" style="height:42px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">{{ qSaveLabel }}</button>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- LECTURE EDITOR SHEET -->
+  <sc-if value="{{ lecEditorOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLec }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:24px 20px;overflow-y:auto">
+      <div onClick="{{ stop }}" class="sheet" style="max-width:520px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px">
+          <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.4px">{{ lecEditorTitle }}</h2>
+          <button onClick="{{ closeLec }}" style="width:30px;height:30px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:16px;cursor:pointer;font-family:inherit">✕</button>
+        </div>
+        <div style="margin-bottom:13px"><div class="lbl">Lecture title</div><input value="{{ lTitle }}" onChange="{{ onLTitle }}" class="fld" placeholder="e.g. Coronary circulation & ischaemic heart disease"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px">
+          <div><div class="lbl">Subject</div><select value="{{ lSubject }}" onChange="{{ onLSubject }}" class="fld"><sc-for list="{{ subjectOptions }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
+          <div><div class="lbl">Duration</div><input value="{{ lDur }}" onChange="{{ onLDur }}" class="fld" placeholder="e.g. 28:40"></div>
+        </div>
+        <div style="margin-bottom:13px"><div class="lbl">Topic</div><input value="{{ lTopic }}" onChange="{{ onLTopic }}" class="fld" placeholder="e.g. Pathology"></div>
+        <div style="margin-bottom:13px"><div class="lbl">Video URL</div><input value="{{ lUrl }}" onChange="{{ onLUrl }}" class="fld" placeholder="Protected stream URL (Mux / Cloudflare Stream)"></div>
+        <div style="margin-bottom:18px"><div class="lbl">Status</div><div style="display:flex;gap:6px"><sc-for list="{{ statusOptions }}" as="st" hint-placeholder-count="3"><button onClick="{{ st.onClick }}" style="{{ st.style }}">{{ st.label }}</button></sc-for></div></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button onClick="{{ closeLec }}" style="height:42px;padding:0 20px;border-radius:980px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Cancel</button>
+          <button onClick="{{ saveLec }}" style="height:42px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">{{ lecSaveLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1120, &quot;height&quot;: 940 } }">
+class Component extends DCLogic {
+  qFileRef = React.createRef();
+  expFileRef = React.createRef();
+  state = {
+    role: 'guest', tab: 'overview',
+    questions: [], pricing: [], lectures: [], accounts: [],
+    subjectFilter: 'All', topicFilter: null, search: '', sort: 'recent', fHasImage: false, fMissingExp: false,
+    selectedIds: {}, bulkMoveVal: '',
+    qEditorOpen: false, qEditIndex: null, draftQ: null, qErrorMsg: '', previewOn: false,
+    lecEditorOpen: false, lecEditIndex: null, draftLec: null,
+    pricingSaved: false
+  };
+
+  LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  TOPICS = {
+    'Cardiovascular System': ['Cardiac anatomy', 'Cardiac physiology', 'ECG interpretation', 'Ischaemic heart disease', 'Heart failure', 'Valvular disease', 'Arrhythmias', 'Antihypertensives'],
+    'Respiratory System': ['Lung mechanics', 'Obstructive disease', 'Restrictive disease', 'Infection', 'Gas exchange'],
+    'Internal Medicine': ['Endocrine', 'Renal', 'Gastrointestinal', 'Rheumatology', 'Haematology'],
+    'Surgery': ['General surgery', 'Trauma', 'Perioperative care', 'Vascular'],
+    'Neurology': ['Stroke', 'Epilepsy', 'Neuromuscular', 'Headache', 'Movement disorders']
+  };
+
+  topicsForSubject(subject) {
+    const curated = this.TOPICS[subject] || [];
+    const fromQ = (this.state.questions || []).filter(q => q.subject === subject).map(q => q.topic).filter(Boolean);
+    return Array.from(new Set([...curated, ...fromQ]));
+  }
+  firstTopic(subject) { const t = this.topicsForSubject(subject); return t[0] || ''; }
+
+  SEED_Q = [
+    { id: '11427', subject: 'Cardiovascular System', topic: 'Ischaemic heart disease', status: 'Published',
+      stem: 'A 67-year-old man presents with crushing central chest pain radiating to the left arm for 40 minutes. ECG shows ST elevation in leads II, III and aVF. Which coronary artery is most likely occluded?',
+      choices: [{ letter: 'A', text: 'Left anterior descending' }, { letter: 'B', text: 'Right coronary artery' }, { letter: 'C', text: 'Left circumflex' }, { letter: 'D', text: 'Left main stem' }],
+      correct: 'B', image: '', explanationBlocks: [{ type: 'text', value: 'ST elevation in the inferior leads (II, III, aVF) indicates an inferior STEMI, most commonly caused by occlusion of the right coronary artery, which supplies the inferior wall in a right-dominant circulation.' }],
+      wrongWhy: { A: 'The LAD supplies the anterior wall — occlusion causes ST elevation in V1–V4, not the inferior leads.', C: 'The circumflex typically produces lateral changes (I, aVL, V5–V6).', D: 'Left main occlusion is usually catastrophic with widespread changes, not isolated inferior elevation.' } },
+    { id: '11429', subject: 'Cardiovascular System', topic: 'ECG interpretation', status: 'Published',
+      stem: 'An ECG shows a regular narrow-complex tachycardia at 180 bpm with no clearly visible P waves. Vagal manoeuvres transiently slow the rate then it resumes. What is the most likely diagnosis?',
+      choices: [{ letter: 'A', text: 'Atrial fibrillation' }, { letter: 'B', text: 'Sinus tachycardia' }, { letter: 'C', text: 'AV nodal re-entrant tachycardia' }, { letter: 'D', text: 'Ventricular tachycardia' }],
+      correct: 'C', image: '', explanationBlocks: [{ type: 'text', value: 'A regular narrow-complex tachycardia with absent P waves that responds transiently to vagal manoeuvres is characteristic of AVNRT, a re-entrant circuit within the AV node.' }],
+      wrongWhy: { A: 'AF is irregularly irregular, not regular.', B: 'Sinus tachycardia has visible P waves and rarely reaches 180 at rest.', D: 'VT is a broad-complex tachycardia.' } },
+    { id: '11430', subject: 'Cardiovascular System', topic: 'Valvular disease', status: 'Published',
+      stem: 'A 79-year-old woman has an ejection systolic murmur radiating to the carotids, a slow-rising pulse and narrow pulse pressure. Which valve lesion is most likely?',
+      choices: [{ letter: 'A', text: 'Aortic stenosis' }, { letter: 'B', text: 'Mitral regurgitation' }, { letter: 'C', text: 'Aortic regurgitation' }, { letter: 'D', text: 'Mitral stenosis' }],
+      correct: 'A', image: '', explanationBlocks: [{ type: 'text', value: 'An ejection systolic murmur radiating to the carotids with a slow-rising (plateau) pulse and narrow pulse pressure is the classic triad of aortic stenosis.' }],
+      wrongWhy: { B: 'MR is pansystolic and radiates to the axilla, not the carotids.', C: 'AR is an early diastolic murmur with a collapsing pulse and wide pulse pressure.', D: 'MS is a mid-diastolic murmur best heard at the apex.' } },
+    { id: '11431', subject: 'Cardiovascular System', topic: 'Heart failure', status: 'Draft',
+      stem: 'A 58-year-old man with orthopnoea and bilateral ankle swelling has a raised JVP and bibasal crackles. Which first-line drug class improves mortality in heart failure with reduced ejection fraction?',
+      choices: [{ letter: 'A', text: 'Calcium channel blockers' }, { letter: 'B', text: 'ACE inhibitors' }, { letter: 'C', text: 'Loop diuretics' }, { letter: 'D', text: 'Digoxin' }],
+      correct: 'B', image: '', explanationBlocks: [{ type: 'text', value: 'ACE inhibitors reduce mortality in HFrEF through neurohormonal blockade. Loop diuretics relieve symptoms but do not improve survival.' }],
+      wrongWhy: { A: 'Non-dihydropyridine CCBs are negatively inotropic and can worsen HFrEF.', C: 'Loop diuretics relieve congestion but do not improve mortality.', D: 'Digoxin reduces hospitalisation but has no mortality benefit.' } },
+    { id: '11428', subject: 'Respiratory System', topic: 'Obstructive disease', status: 'Published',
+      stem: 'A 24-year-old woman has a 2-week history of episodic wheeze and nocturnal cough, worse after exercise. Spirometry shows a reversible obstructive pattern. What is the diagnosis?',
+      choices: [{ letter: 'A', text: 'COPD' }, { letter: 'B', text: 'Asthma' }, { letter: 'C', text: 'Bronchiectasis' }, { letter: 'D', text: 'Pulmonary fibrosis' }],
+      correct: 'B', image: '', explanationBlocks: [{ type: 'text', value: 'Episodic, reversible airflow obstruction with nocturnal and exercise-related symptoms in a young patient is characteristic of asthma.' }],
+      wrongWhy: { A: 'COPD shows irreversible obstruction, usually in older smokers.', C: 'Bronchiectasis causes chronic productive cough with copious sputum.', D: 'Fibrosis gives a restrictive, not obstructive, pattern.' } },
+    { id: '11432', subject: 'Respiratory System', topic: 'Infection', status: 'Published',
+      stem: 'A 70-year-old man has fever, productive cough and right-sided pleuritic chest pain. CXR shows right lower lobe consolidation. What is the most appropriate first-line assessment of severity?',
+      choices: [{ letter: 'A', text: 'CURB-65 score' }, { letter: 'B', text: 'Wells score' }, { letter: 'C', text: 'GRACE score' }, { letter: 'D', text: 'CHA2DS2-VASc' }],
+      correct: 'A', image: '', explanationBlocks: [{ type: 'text', value: 'CURB-65 (Confusion, Urea, Respiratory rate, Blood pressure, age ≥65) stratifies community-acquired pneumonia severity and guides admission decisions.' }],
+      wrongWhy: { B: 'The Wells score assesses probability of PE or DVT.', C: 'GRACE stratifies risk in acute coronary syndromes.', D: 'CHA2DS2-VASc estimates stroke risk in atrial fibrillation.' } }
+  ];
+  SEED_PRICING = [
+    { name: 'Cardiovascular System', monthly: '12', weekly: '5', active: true },
+    { name: 'Respiratory System', monthly: '12', weekly: '5', active: true },
+    { name: 'Internal Medicine', monthly: '14', weekly: '6', active: true },
+    { name: 'Surgery', monthly: '14', weekly: '6', active: true },
+    { name: 'Neurology', monthly: '13', weekly: '5', active: false }
+  ];
+  SEED_LECTURES = [
+    { id: 'L1', title: 'Coronary circulation & ischaemic heart disease', subject: 'Cardiovascular System', topic: 'Pathology', dur: '33:52', url: '', status: 'Published' },
+    { id: 'L2', title: 'The cardiac cycle & pressure–volume loops', subject: 'Cardiovascular System', topic: 'Physiology', dur: '31:05', url: '', status: 'Published' },
+    { id: 'L3', title: 'Arrhythmias & the 12-lead ECG', subject: 'Cardiovascular System', topic: 'ECG', dur: '35:26', url: '', status: 'In review' },
+    { id: 'L4', title: 'Obstructive airway disease — asthma & COPD', subject: 'Respiratory System', topic: 'Clinical', dur: '29:12', url: '', status: 'Published' },
+    { id: 'L5', title: 'Pneumonia — diagnosis & management', subject: 'Respiratory System', topic: 'Infection', dur: '26:40', url: '', status: 'Draft' }
+  ];
+  SEED_ACCOUNTS = [
+    { name: 'Alex Morgan', meta: 'Student · Cairo University · Year 4', role: 'Student', active: true },
+    { name: 'Dr. S. Patel', meta: 'Creator · 12 lectures · 2,480 students', role: 'Creator', active: true },
+    { name: 'Hana Adel', meta: 'Student · Cairo University · Year 4', role: 'Student', active: true },
+    { name: 'Dr. Y. Kamal', meta: 'Creator applicant · applied 2 days ago', role: 'Pending', active: false },
+    { name: 'Mariam Rashad', meta: 'Student · University of Jordan · Final year', role: 'Student', active: true }
+  ];
+
+  componentDidMount() {
+    let role = 'guest', questions = null, pricing = null, lectures = null, accounts = null, bundle = null;
+    try {
+      role = localStorage.getItem('recall-role') || 'guest';
+      questions = JSON.parse(localStorage.getItem('recall-admin-questions') || 'null');
+      pricing = JSON.parse(localStorage.getItem('recall-admin-pricing') || 'null');
+      lectures = JSON.parse(localStorage.getItem('recall-admin-lectures') || 'null');
+      accounts = JSON.parse(localStorage.getItem('recall-admin-accounts') || 'null');
+      bundle = localStorage.getItem('recall-admin-bundle');
+    } catch (e) {}
+    let seeded = this.SEED_Q.map((q, i) => ({ ...q, updated: Date.now() - i * 3600000 }));
+    if (Array.isArray(questions)) questions = questions.map(q => this.normalizeQ(q));
+    this.setState({
+      role,
+      questions: questions && questions.length ? questions : seeded,
+      pricing: pricing && pricing.length ? pricing : this.SEED_PRICING.slice(),
+      lectures: lectures && lectures.length ? lectures : this.SEED_LECTURES.slice(),
+      accounts: accounts && accounts.length ? accounts : this.SEED_ACCOUNTS.slice(),
+      bundle: bundle != null ? bundle : '20'
+    });
+  }
+
+  normalizeQ(q) {
+    return {
+      id: q.id || String(Date.now()),
+      subject: q.subject || 'Cardiovascular System',
+      topic: q.topic || 'General',
+      status: q.status || 'Published',
+      stem: q.stem || '',
+      choices: Array.isArray(q.choices) && q.choices.length ? q.choices : [{ letter: 'A', text: '' }, { letter: 'B', text: '' }],
+      correct: q.correct || 'A',
+      image: q.image || '',
+      explanationBlocks: this.blocksFrom(q),
+      wrongWhy: q.wrongWhy || {},
+      updated: q.updated || Date.now()
+    };
+  }
+  blocksFrom(q) {
+    if (Array.isArray(q.explanationBlocks) && q.explanationBlocks.length) return q.explanationBlocks;
+    const b = [];
+    if (q.explanation) b.push({ type: 'text', value: q.explanation });
+    if (q.expImage) b.push({ type: 'image', src: q.expImage, caption: '' });
+    if (!b.length) b.push({ type: 'text', value: '' });
+    return b;
+  }
+  readFile(file) { return new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(file); }); }
+
+  persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+  saveQuestions(qs) { this.persist('recall-admin-questions', qs); }
+  demoSignIn() { try { localStorage.setItem('recall-role', 'admin'); } catch (e) {} this.setState({ role: 'admin' }); }
+
+  subjectNames() {
+    const fromPricing = (this.state.pricing || []).map(p => p.name);
+    const fromQ = (this.state.questions || []).map(q => q.subject);
+    return Array.from(new Set([...fromPricing, ...fromQ]));
+  }
+
+  // ---- Question editor ----
+  openNewQ() {
+    const subj = this.state.subjectFilter !== 'All' ? this.state.subjectFilter : (this.subjectNames()[0] || 'Cardiovascular System');
+    this.setState({ qEditorOpen: true, qEditIndex: null, qErrorMsg: '', previewOn: false,
+      draftQ: { id: '', subject: subj, topic: this.firstTopic(subj), _addingTopic: false, status: 'Published', stem: '', choices: [{ letter: 'A', text: '' }, { letter: 'B', text: '' }, { letter: 'C', text: '' }, { letter: 'D', text: '' }], correct: 'A', image: '', explanationBlocks: [{ type: 'text', value: '' }], wrongWhy: {} } });
+  }
+  editQ(i) { this.setState({ qEditorOpen: true, qEditIndex: i, qErrorMsg: '', previewOn: false, draftQ: JSON.parse(JSON.stringify(this.normalizeQ(this.state.questions[i]))) }); }
+  duplicateQ(i) {
+    const src = this.normalizeQ(this.state.questions[i]);
+    const qs = this.state.questions.slice();
+    const maxId = qs.reduce((m, q) => Math.max(m, parseInt(q.id, 10) || 0), 11400);
+    const copy = JSON.parse(JSON.stringify(src));
+    copy.id = String(maxId + 1); copy.stem = src.stem + ' (copy)'; copy.status = 'Draft'; copy.updated = Date.now();
+    qs.unshift(copy); this.saveQuestions(qs); this.setState({ questions: qs });
+  }
+  closeQ() { this.setState({ qEditorOpen: false, qEditIndex: null, draftQ: null, previewOn: false }); }
+  togglePreview() { this.setState(s => ({ previewOn: !s.previewOn })); }
+  patchQ(patch) { this.setState(s => ({ draftQ: { ...s.draftQ, ...patch } })); }
+  setChoiceText(i, text) { this.setState(s => { const c = s.draftQ.choices.slice(); c[i] = { ...c[i], text }; return { draftQ: { ...s.draftQ, choices: c } }; }); }
+  setCorrect(letter) { this.patchQ({ correct: letter }); }
+  setWrongWhy(letter, val) { this.setState(s => ({ draftQ: { ...s.draftQ, wrongWhy: { ...(s.draftQ.wrongWhy || {}), [letter]: val } } })); }
+  addChoice() { this.setState(s => { if (s.draftQ.choices.length >= 6) return null; const c = s.draftQ.choices.slice(); c.push({ letter: this.LETTERS[c.length], text: '' }); return { draftQ: { ...s.draftQ, choices: c } }; }); }
+  removeChoice(i) {
+    this.setState(s => {
+      if (s.draftQ.choices.length <= 2) return null;
+      let c = s.draftQ.choices.slice(); c.splice(i, 1);
+      c = c.map((ch, k) => ({ ...ch, letter: this.LETTERS[k] }));
+      let correct = s.draftQ.correct;
+      const idx = this.LETTERS.indexOf(correct);
+      if (idx >= c.length) correct = c[c.length - 1].letter; else if (idx === i) correct = 'A';
+      return { draftQ: { ...s.draftQ, choices: c, correct } };
+    });
+  }
+  openQFile() { if (this.qFileRef.current) this.qFileRef.current.click(); }
+  onQFile(e) { const f = e.target.files && e.target.files[0]; if (f) this.readFile(f).then(src => this.patchQ({ image: src })); e.target.value = ''; }
+  removeQImage() { this.patchQ({ image: '' }); }
+  onDropQ(e) { e.preventDefault(); const f = [...(e.dataTransfer.files || [])].find(x => x.type.indexOf('image/') === 0); if (f) this.readFile(f).then(src => this.patchQ({ image: src })); }
+  onDragOver(e) { e.preventDefault(); }
+
+  pushBlock(b) { this.setState(s => ({ draftQ: { ...s.draftQ, explanationBlocks: [...(s.draftQ.explanationBlocks || []), b] } })); }
+  addText() { this.pushBlock({ type: 'text', value: '' }); }
+  openExpFiles() { if (this.expFileRef.current) this.expFileRef.current.click(); }
+  onExpFiles(e) { const files = [...(e.target.files || [])]; files.forEach(f => this.readFile(f).then(src => this.pushBlock({ type: 'image', src, caption: '' }))); e.target.value = ''; }
+  onDropExp(e) { e.preventDefault(); const files = [...(e.dataTransfer.files || [])].filter(x => x.type.indexOf('image/') === 0); files.forEach(f => this.readFile(f).then(src => this.pushBlock({ type: 'image', src, caption: '' }))); }
+  setBlockText(i, v) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); b[i] = { ...b[i], value: v }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }
+  setBlockCaption(i, v) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); b[i] = { ...b[i], caption: v }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }
+  moveBlock(i, dir) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const j = i + dir; if (j < 0 || j >= b.length) return null; const t = b[i]; b[i] = b[j]; b[j] = t; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }
+  removeBlock(i) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); b.splice(i, 1); if (!b.length) b.push({ type: 'text', value: '' }); return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }
+
+  saveQ() {
+    const s = this.state, d = s.draftQ;
+    if (!d.stem.trim()) { this.setState({ qErrorMsg: 'Add a question stem.' }); return; }
+    const filled = d.choices.filter(c => c.text.trim());
+    if (filled.length < 2) { this.setState({ qErrorMsg: 'Add at least two answer choices.' }); return; }
+    if (!d.choices.find(c => c.letter === d.correct && c.text.trim())) { this.setState({ qErrorMsg: 'Mark which choice is the correct answer.' }); return; }
+    const blocks = (d.explanationBlocks || []).filter(b => b.type === 'image' ? b.src : (b.value && b.value.trim()));
+    const keepLetters = filled.map(c => c.letter);
+    const wrongWhy = {};
+    Object.keys(d.wrongWhy || {}).forEach(k => { if (keepLetters.indexOf(k) !== -1 && k !== d.correct && d.wrongWhy[k] && d.wrongWhy[k].trim()) wrongWhy[k] = d.wrongWhy[k]; });
+    const clean = { ...d, choices: filled, explanationBlocks: blocks, explanation: blocks.filter(b => b.type === 'text').map(b => b.value).join('\n\n'), wrongWhy, updated: Date.now() };
+    delete clean._addingTopic;
+    const qs = s.questions.slice();
+    if (s.qEditIndex != null) { clean.id = qs[s.qEditIndex].id; qs[s.qEditIndex] = clean; }
+    else { const maxId = qs.reduce((m, q) => Math.max(m, parseInt(q.id, 10) || 0), 11400); clean.id = String(maxId + 1); qs.unshift(clean); }
+    this.saveQuestions(qs);
+    this.setState({ questions: qs, qEditorOpen: false, qEditIndex: null, draftQ: null, qErrorMsg: '', previewOn: false });
+  }
+  deleteQ(i) { const qs = this.state.questions.slice(); qs.splice(i, 1); this.saveQuestions(qs); this.setState({ questions: qs }); }
+
+  // ---- Bulk ----
+  toggleSel(id) { this.setState(s => { const sel = { ...s.selectedIds }; if (sel[id]) delete sel[id]; else sel[id] = true; return { selectedIds: sel }; }); }
+  clearSel() { this.setState({ selectedIds: {}, bulkMoveVal: '' }); }
+  selectAllVisible(ids) {
+    this.setState(s => {
+      const allOn = ids.length && ids.every(id => s.selectedIds[id]);
+      if (allOn) return { selectedIds: {} };
+      const sel = { ...s.selectedIds }; ids.forEach(id => sel[id] = true); return { selectedIds: sel };
+    });
+  }
+  bulkStatus(st) {
+    const sel = this.state.selectedIds;
+    const qs = this.state.questions.map(q => sel[q.id] ? { ...q, status: st, updated: Date.now() } : q);
+    this.saveQuestions(qs); this.setState({ questions: qs, selectedIds: {} });
+  }
+  bulkDelete() {
+    const sel = this.state.selectedIds;
+    const qs = this.state.questions.filter(q => !sel[q.id]);
+    this.saveQuestions(qs); this.setState({ questions: qs, selectedIds: {} });
+  }
+  bulkMove(value) {
+    if (!value) return;
+    const [subject, topic] = value.split('||');
+    const sel = this.state.selectedIds;
+    const qs = this.state.questions.map(q => sel[q.id] ? { ...q, subject, topic, updated: Date.now() } : q);
+    this.saveQuestions(qs); this.setState({ questions: qs, selectedIds: {}, bulkMoveVal: '' });
+  }
+
+  // ---- Pricing ----
+  setPrice(i, field, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], [field]: val.replace(/[^0-9.]/g, '') }; return { pricing: p, pricingSaved: false }; }); }
+  toggleActive(i) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], active: !p[i].active }; return { pricing: p, pricingSaved: false }; }); }
+  removeSubject(i) { const p = this.state.pricing.slice(); p.splice(i, 1); this.setState({ pricing: p, pricingSaved: false }); }
+  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { name: 'New subject', monthly: '12', weekly: '5', active: false }], pricingSaved: false })); }
+  savePricing() { this.persist('recall-admin-pricing', this.state.pricing); this.persist('recall-admin-bundle', this.state.bundle || '20'); this.setState({ pricingSaved: true }); }
+  setBundle(v) { this.setState({ bundle: v.replace(/[^0-9]/g, ''), pricingSaved: false }); }
+
+  // ---- Lectures ----
+  openNewLec() { this.setState({ lecEditorOpen: true, lecEditIndex: null, draftLec: { id: '', title: '', subject: this.subjectNames()[0] || 'Cardiovascular System', topic: '', dur: '', url: '', status: 'Draft' } }); }
+  editLec(i) { this.setState({ lecEditorOpen: true, lecEditIndex: i, draftLec: { ...this.state.lectures[i] } }); }
+  closeLec() { this.setState({ lecEditorOpen: false, lecEditIndex: null, draftLec: null }); }
+  patchLec(patch) { this.setState(s => ({ draftLec: { ...s.draftLec, ...patch } })); }
+  saveLec() {
+    const s = this.state, d = s.draftLec;
+    if (!d.title.trim()) { this.closeLec(); return; }
+    const ls = s.lectures.slice();
+    if (s.lecEditIndex != null) ls[s.lecEditIndex] = d;
+    else { d.id = 'L' + Date.now(); ls.unshift(d); }
+    this.persist('recall-admin-lectures', ls);
+    this.setState({ lectures: ls, lecEditorOpen: false, lecEditIndex: null, draftLec: null });
+  }
+  deleteLec(i) { const ls = this.state.lectures.slice(); ls.splice(i, 1); this.persist('recall-admin-lectures', ls); this.setState({ lectures: ls }); }
+
+  toggleAccount(i) {
+    const as = this.state.accounts.slice(); const a = { ...as[i] };
+    if (a.role === 'Pending') { a.role = 'Creator'; a.active = true; } else a.active = !a.active;
+    as[i] = a; this.persist('recall-admin-accounts', as); this.setState({ accounts: as });
+  }
+
+  timeAgo(ts) {
+    if (!ts) return '';
+    const d = Date.now() - ts, h = Math.floor(d / 3600000);
+    if (h < 1) return 'just now';
+    if (h < 24) return h + 'h ago';
+    const days = Math.floor(h / 24); return days + 'd ago';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const isAdmin = s.role === 'admin';
+    const subjectOptions = this.subjectNames();
+    const QSTAT = { Published: ['#1a7f37', '#e5f5ea'], Draft: ['#b25000', '#fff4e5'] };
+
+    const tabs = [['overview', 'Overview'], ['questions', 'Questions'], ['pricing', 'Pricing'], ['lectures', 'Lectures'], ['accounts', 'Accounts']].map(([k, label]) => ({
+      label, onClick: () => this.setState({ tab: k }),
+      style: { border: 'none', background: k === s.tab ? 'rgba(255,255,255,.14)' : 'none', fontFamily: 'inherit', fontSize: '13.5px', fontWeight: k === s.tab ? '600' : '400', letterSpacing: '-.15px', color: k === s.tab ? '#f5f5f7' : 'rgba(245,245,247,.55)', padding: '6px 13px', borderRadius: '980px', cursor: 'pointer' }
+    }));
+
+    // ---- Overview ----
+    const total = s.questions.length;
+    const published = s.questions.filter(q => q.status === 'Published').length;
+    const drafts = total - published;
+    const counts = {};
+    s.questions.forEach(q => { counts[q.subject] = (counts[q.subject] || 0) + 1; });
+    const maxCount = Math.max(1, ...Object.values(counts));
+    const HUES = ['#0071e3', '#1a7f37', '#b25000', '#7856ff', '#d70015', '#2997ff'];
+    const ovStats = [
+      { label: 'Total questions', value: String(total), sub: published + ' live · ' + drafts + ' draft', subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Subjects', value: String(subjectOptions.length), sub: 'across the catalogue', subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Lectures', value: String(s.lectures.length), sub: s.lectures.filter(l => l.status === 'Published').length + ' published', subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Accounts', value: String(s.accounts.length), sub: s.accounts.filter(a => a.role === 'Pending').length + ' pending review', subColor: s.accounts.some(a => a.role === 'Pending') ? '#b25000' : 'rgba(0,0,0,.45)' }
+    ];
+    const ovBars = subjectOptions.map((n, i) => ({
+      name: n, count: counts[n] || 0,
+      barStyle: { display: 'block', height: '100%', width: ((counts[n] || 0) / maxCount * 100) + '%', background: HUES[i % HUES.length], borderRadius: '4px' }
+    }));
+    // thin topics (coverage gaps)
+    const topicCounts = {};
+    s.questions.forEach(q => { const key = q.subject + '||' + q.topic; topicCounts[key] = (topicCounts[key] || 0) + 1; });
+    const thin = [];
+    subjectOptions.forEach(subj => { this.topicsForSubject(subj).forEach(tp => { const c = topicCounts[subj + '||' + tp] || 0; if (c < 5) thin.push({ subject: subj, topic: tp, count: c }); }); });
+    thin.sort((a, b) => a.count - b.count);
+    const thinTopics = thin.slice(0, 6).map(t => ({
+      subject: t.subject, topic: t.topic, count: t.count + '/5',
+      onClick: () => this.setState({ tab: 'questions', subjectFilter: t.subject, search: '' }),
+      dotStyle: { flex: 'none', width: '9px', height: '9px', borderRadius: '50%', background: t.count === 0 ? '#d70015' : '#b25000' },
+      countStyle: { flex: 'none', fontSize: '11.5px', fontWeight: '600', color: t.count === 0 ? '#d70015' : '#b25000', background: t.count === 0 ? '#fdecec' : '#fff4e5', padding: '2px 9px', borderRadius: '980px', fontVariantNumeric: 'tabular-nums' }
+    }));
+    const recent = s.questions.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 6).map(q => {
+      const idx = s.questions.indexOf(q); const st = QSTAT[q.status] || QSTAT.Published;
+      return { stem: q.stem, meta: q.topic + ' · ' + this.timeAgo(q.updated),
+        statusDot: { flex: 'none', width: '8px', height: '8px', borderRadius: '50%', background: st[0] },
+        onClick: () => this.editQ(idx) };
+    });
+
+    // ---- Questions: folder rail (subjects → nested topics) ----
+    const folderSvg = '📁'; const openFolderSvg = '📂'; const fileSvg = '›';
+    const rail = [];
+    rail.push({ key: 'All', name: 'All subjects', count: total, kind: 'all', active: s.subjectFilter === 'All' });
+    subjectOptions.forEach(n => {
+      const expanded = s.subjectFilter === n;
+      rail.push({ key: n, name: n, count: counts[n] || 0, kind: 'subject', active: expanded && !s.topicFilter, expanded });
+      if (expanded) {
+        this.topicsForSubject(n).forEach(tp => {
+          rail.push({ key: n + '||' + tp, name: tp, count: topicCounts[n + '||' + tp] || 0, kind: 'topic', active: s.topicFilter === tp });
+        });
+      }
+    });
+    const subjectRail = rail.map(r => {
+      const on = r.active; const isTopic = r.kind === 'topic';
+      let onClick;
+      if (r.kind === 'all') onClick = () => this.setState({ subjectFilter: 'All', topicFilter: null, selectedIds: {} });
+      else if (r.kind === 'subject') onClick = () => this.setState(st => ({ subjectFilter: st.subjectFilter === r.key ? 'All' : r.key, topicFilter: null, selectedIds: {} }));
+      else { const tp = r.name; onClick = () => this.setState(st => ({ topicFilter: st.topicFilter === tp ? null : tp, selectedIds: {} })); }
+      return { name: r.name, count: r.count, onClick,
+        icon: r.kind === 'topic' ? fileSvg : (r.expanded ? openFolderSvg : folderSvg),
+        iconStyle: { flex: 'none', fontSize: isTopic ? '13px' : '13px', width: '16px', textAlign: 'center', color: on ? (isTopic ? '#fff' : '#fff') : 'rgba(0,0,0,.4)', opacity: isTopic ? 0.7 : 1 },
+        style: { display: 'flex', alignItems: 'center', gap: '7px', width: '100%', padding: isTopic ? '7px 12px 7px 22px' : '9px 12px', borderRadius: '10px', border: 'none', background: on ? '#0071e3' : (isTopic ? 'transparent' : '#fff'), color: on ? '#fff' : (isTopic ? 'rgba(0,0,0,.72)' : '#1d1d1f'), fontSize: isTopic ? '12.5px' : '13.5px', fontWeight: on ? '600' : '400', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer', boxShadow: (on || isTopic) ? 'none' : 'rgba(0,0,0,.04) 0 1px 2px' },
+        countStyle: { fontSize: '11px', fontWeight: '600', color: on ? '#fff' : 'rgba(0,0,0,.4)', background: on ? 'rgba(255,255,255,.2)' : '#f0f0f4', padding: '1px 7px', borderRadius: '980px', minWidth: '22px', textAlign: 'center' } };
+    });
+
+    // filter + sort + group
+    const query = s.search.trim().toLowerCase();
+    let filtered = s.questions.map((qq, i) => ({ qq, i }));
+    if (s.subjectFilter !== 'All') filtered = filtered.filter(x => x.qq.subject === s.subjectFilter);
+    if (s.topicFilter) filtered = filtered.filter(x => x.qq.topic === s.topicFilter);
+    if (query) filtered = filtered.filter(x => (x.qq.stem + ' ' + x.qq.topic).toLowerCase().includes(query));
+    if (s.fHasImage) filtered = filtered.filter(x => x.qq.image || (x.qq.explanationBlocks || []).some(b => b.type === 'image' && b.src));
+    if (s.fMissingExp) filtered = filtered.filter(x => !(x.qq.explanationBlocks || []).some(b => b.type === 'text' && b.value && b.value.trim()));
+    if (s.sort === 'topic') filtered.sort((a, b) => (a.qq.topic || '').localeCompare(b.qq.topic || ''));
+    else if (s.sort === 'id') filtered.sort((a, b) => (parseInt(b.qq.id, 10) || 0) - (parseInt(a.qq.id, 10) || 0));
+    else filtered.sort((a, b) => (b.qq.updated || 0) - (a.qq.updated || 0));
+
+    const visibleIds = filtered.map(x => x.qq.id);
+    const groupBy = s.topicFilter ? null : (s.subjectFilter === 'All' ? 'subject' : 'topic');
+    const gmap = {};
+    if (!groupBy) { gmap[s.topicFilter] = filtered.slice(); }
+    else filtered.forEach(x => { const key = x.qq[groupBy] || 'General'; (gmap[key] || (gmap[key] = [])).push(x); });
+    const groups = Object.keys(gmap).map(key => ({
+      heading: key, count: gmap[key].length + (gmap[key].length === 1 ? ' question' : ' questions'),
+      items: gmap[key].map(({ qq, i }) => {
+        const imgN = (qq.image ? 1 : 0) + ((qq.explanationBlocks || []).filter(b => b.type === 'image' && b.src).length);
+        const noExp = !(qq.explanationBlocks || []).some(b => b.type === 'text' && b.value && b.value.trim());
+        const sel = !!s.selectedIds[qq.id]; const st = QSTAT[qq.status] || QSTAT.Published;
+        return { id: qq.id, stem: qq.stem, choiceCount: (qq.choices || []).length, hasImg: imgN > 0, noExp, status: qq.status, selected: sel,
+          rowStyle: { display: 'flex', alignItems: 'center', gap: '12px', padding: '13px 16px', borderBottom: '1px solid rgba(0,0,0,.05)', background: sel ? '#eaf3ff' : 'transparent' },
+          checkStyle: { flex: 'none', width: '22px', height: '22px', borderRadius: '6px', border: sel ? 'none' : '2px solid rgba(0,0,0,.2)', background: sel ? '#0071e3' : '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 },
+          statusStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: st[0], background: st[1], padding: '3px 9px', borderRadius: '980px' },
+          toggleSel: () => this.toggleSel(qq.id), edit: () => this.editQ(i), dup: () => this.duplicateQ(i), del: () => this.deleteQ(i) };
+      })
+    }));
+
+    const filterChips = [
+      { key: 'img', label: 'Has image', on: s.fHasImage, onClick: () => this.setState({ fHasImage: !s.fHasImage }) },
+      { key: 'exp', label: 'Missing explanation', on: s.fMissingExp, onClick: () => this.setState({ fMissingExp: !s.fMissingExp }) }
+    ].map(f => ({ label: f.label, onClick: f.onClick,
+      style: { height: '32px', padding: '0 13px', borderRadius: '980px', border: f.on ? 'none' : '1px solid rgba(0,0,0,.14)', background: f.on ? '#0071e3' : '#fff', color: f.on ? '#fff' : 'rgba(0,0,0,.6)', fontSize: '12.5px', fontWeight: f.on ? '600' : '400', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' } }));
+
+    const allSelected = visibleIds.length && visibleIds.every(id => s.selectedIds[id]);
+    const selCount = Object.keys(s.selectedIds).filter(k => s.selectedIds[k]).length;
+
+    // bulk move targets: all subject·topic pairs
+    const moveTargets = [];
+    subjectOptions.forEach(subj => this.topicsForSubject(subj).forEach(tp => moveTargets.push({ value: subj + '||' + tp, label: subj + ' · ' + tp })));
+
+    // ---- Question editor ----
+    const d = s.draftQ || {};
+    const choiceRows = (d.choices || []).map((c, i) => {
+      const on = d.correct === c.letter;
+      return { letter: c.letter, text: c.text, correct: on,
+        onText: (e) => this.setChoiceText(i, e.target.value), onPick: () => this.setCorrect(c.letter), onRemove: () => this.removeChoice(i),
+        radioStyle: { flex: 'none', width: '26px', height: '26px', borderRadius: '50%', border: on ? 'none' : '2px solid rgba(0,0,0,.2)', background: on ? '#1a7f37' : '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 },
+        letterStyle: { flex: 'none', width: '22px', fontSize: '13px', fontWeight: '600', color: on ? '#1a7f37' : 'rgba(0,0,0,.5)', textAlign: 'center' },
+        removeStyle: { flex: 'none', width: '30px', height: '30px', borderRadius: '8px', border: 'none', background: (d.choices.length > 2) ? '#f0f0f4' : '#f7f7fa', color: (d.choices.length > 2) ? 'rgba(0,0,0,.45)' : 'rgba(0,0,0,.2)', cursor: (d.choices.length > 2) ? 'pointer' : 'not-allowed', fontSize: '13px', fontFamily: 'inherit' } };
+    });
+    const wrongRows = (d.choices || []).filter(c => c.text.trim() && c.letter !== d.correct).map(c => ({
+      letter: c.letter, choiceText: c.text, why: (d.wrongWhy || {})[c.letter] || '',
+      onWhy: (e) => this.setWrongWhy(c.letter, e.target.value)
+    }));
+    const qStatusOptions = ['Published', 'Draft'].map(st => ({
+      label: st, onClick: () => this.patchQ({ status: st }),
+      style: { flex: 1, height: '38px', borderRadius: '980px', border: st === d.status ? 'none' : '1px solid rgba(0,0,0,.16)', background: st === d.status ? (st === 'Published' ? '#1a7f37' : '#b25000') : '#fff', color: st === d.status ? '#fff' : '#1d1d1f', fontSize: '13.5px', fontWeight: st === d.status ? '600' : '400', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer' }
+    }));
+
+    // preview
+    const pvChoices = (d.choices || []).filter(c => c.text.trim()).map(c => {
+      const on = c.letter === d.correct;
+      return { letter: c.letter, text: c.text,
+        style: { display: 'flex', alignItems: 'center', gap: '11px', padding: '11px 14px', borderRadius: '10px', border: on ? '1.5px solid #1a7f37' : '1px solid rgba(0,0,0,.12)', background: on ? '#e5f5ea' : '#fff' },
+        letterStyle: { flex: 'none', width: '24px', height: '24px', borderRadius: '50%', background: on ? '#1a7f37' : '#f0f0f4', color: on ? '#fff' : 'rgba(0,0,0,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '600' } };
+    });
+    const pvBlocks = (d.explanationBlocks || []).filter(b => b.type === 'image' ? b.src : (b.value && b.value.trim())).map(b => ({ isText: b.type === 'text', isImage: b.type === 'image', value: b.value || '', src: b.src || '', caption: b.caption || '' }));
+    const pvWrong = wrongRows.filter(w => w.why.trim());
+
+    // lectures
+    const LSTAT = { Published: ['#1a7f37', '#e5f5ea'], 'In review': ['#0071e3', '#eaf3ff'], Draft: ['rgba(0,0,0,.5)', '#f0f0f4'] };
+    const lectures = s.lectures.map((l, i) => {
+      const st = LSTAT[l.status] || LSTAT.Draft;
+      return { title: l.title, subject: l.subject, status: l.status, meta: (l.topic || '') + (l.dur ? ' · ' + l.dur : ''),
+        statusStyle: { fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.05px', color: st[0], background: st[1], padding: '3px 9px', borderRadius: '980px', whiteSpace: 'nowrap' },
+        edit: () => this.editLec(i), del: () => this.deleteLec(i) };
+    });
+    const ld = s.draftLec || {};
+    const statusOptions = ['Draft', 'In review', 'Published'].map(st => ({
+      label: st, onClick: () => this.patchLec({ status: st }),
+      style: { flex: 1, height: '38px', borderRadius: '980px', border: st === ld.status ? 'none' : '1px solid rgba(0,0,0,.16)', background: st === ld.status ? '#0071e3' : '#fff', color: st === ld.status ? '#fff' : '#1d1d1f', fontSize: '13px', fontWeight: st === ld.status ? '600' : '400', letterSpacing: '-.12px', fontFamily: 'inherit', cursor: 'pointer' }
+    }));
+
+    // accounts
+    const accounts = (s.accounts || []).map((a, i) => {
+      const initials = a.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      const pending = a.role === 'Pending';
+      const roleColor = a.role === 'Creator' ? '#0071e3' : pending ? '#b25000' : 'rgba(0,0,0,.55)';
+      return { name: a.name, meta: a.meta, role: a.role, initials,
+        avStyle: { flex: 'none', width: '38px', height: '38px', borderRadius: '50%', background: HUES[i % HUES.length] + '1a', color: HUES[i % HUES.length], display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: '600' },
+        roleStyle: { flex: 'none', fontSize: '11.5px', fontWeight: '600', color: roleColor, background: pending ? '#fff4e5' : '#f0f0f4', padding: '3px 10px', borderRadius: '980px' },
+        btnLabel: pending ? 'Approve' : (a.active ? 'Suspend' : 'Restore'),
+        btnStyle: { flex: 'none', height: '32px', padding: '0 14px', borderRadius: '980px', border: pending ? 'none' : '1px solid rgba(0,0,0,.16)', background: pending ? '#0071e3' : '#fff', color: pending ? '#fff' : (a.active ? '#d70015' : '#1a7f37'), fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' },
+        toggle: () => this.toggleAccount(i) };
+    });
+
+    const editQ = s.qEditIndex != null;
+    const editLec = s.lecEditIndex != null;
+
+    return {
+      isAdmin, gated: !isAdmin, demoSignIn: () => this.demoSignIn(),
+      tabs, tabOverview: s.tab === 'overview', tabQuestions: s.tab === 'questions', tabPricing: s.tab === 'pricing', tabLectures: s.tab === 'lectures', tabAccounts: s.tab === 'accounts',
+
+      // overview
+      ovSubtitle: total + ' questions · ' + published + ' live · ' + drafts + ' in draft',
+      ovStats, ovBars, thinTopics, hasThin: thinTopics.length > 0, noThin: thinTopics.length === 0, recent,
+      goQuestions: () => this.setState({ tab: 'questions' }),
+
+      qCountLabel: total + ' questions · ' + published + ' live · ' + drafts + ' draft · changes save automatically',
+      subjectRail, subjectOptions,
+      showBack: s.subjectFilter !== 'All',
+      backLabel: s.topicFilter ? ('Back to ' + s.subjectFilter) : 'All subjects',
+      goBack: () => { if (this.state.topicFilter) this.setState({ topicFilter: null }); else this.setState({ subjectFilter: 'All' }); },
+      searchVal: s.search, onSearch: (e) => this.setState({ search: e.target.value }),
+      sortVal: s.sort, onSort: (e) => this.setState({ sort: e.target.value }),
+      filterChips,
+      toggleSelectAll: () => this.selectAllVisible(visibleIds), selectAllLabel: allSelected ? 'Clear selection' : 'Select all',
+      groups, hasGroups: groups.length > 0, noGroups: groups.length === 0,
+      openNewQ: () => this.openNewQ(),
+
+      // bulk bar
+      bulkOpen: selCount > 0, bulkCount: selCount,
+      bulkMoveVal: s.bulkMoveVal, onBulkMove: (e) => this.bulkMove(e.target.value),
+      moveTargets, bulkPublish: () => this.bulkStatus('Published'), bulkDraft: () => this.bulkStatus('Draft'), bulkDelete: () => this.bulkDelete(), clearSel: () => this.clearSel(),
+
+      // question editor
+      qEditorOpen: s.qEditorOpen, closeQ: () => this.closeQ(), saveQ: () => this.saveQ(),
+      previewOn: s.previewOn, editOn: !s.previewOn, togglePreview: () => this.togglePreview(),
+      previewBtnLabel: s.previewOn ? 'Back to editing' : 'Preview as student',
+      previewBtnStyle: { height: '30px', padding: '0 13px', borderRadius: '980px', border: '1px solid rgba(0,0,0,.16)', background: s.previewOn ? '#0071e3' : '#fff', color: s.previewOn ? '#fff' : '#0071e3', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' },
+      qEditorTitle: editQ ? ('Edit question #' + d.id) : 'New question',
+      qEditorSub: editQ ? 'Update any field — saved to the question bank instantly.' : 'Add a question to the bank. Students see the stem, choices, then your explanation.',
+      qSaveLabel: editQ ? 'Save changes' : 'Add to bank',
+      qFileRef: this.qFileRef, expFileRef: this.expFileRef,
+      dImage: d.image, dHasImage: !!(d.image && d.image.length), dNoImage: !(d.image && d.image.length),
+      openQFile: () => this.openQFile(), onQFile: (e) => this.onQFile(e), removeQImage: () => this.removeQImage(),
+      onDropQ: (e) => this.onDropQ(e), onDragOver: (e) => this.onDragOver(e),
+      blocks: (d.explanationBlocks || []).map((b, i) => ({
+        isText: b.type === 'text', isImage: b.type === 'image',
+        value: b.value || '', src: b.src || '', caption: b.caption || '',
+        tag: b.type === 'image' ? 'Image' : 'Paragraph',
+        tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: b.type === 'image' ? '#0071e3' : 'rgba(0,0,0,.45)', background: b.type === 'image' ? '#eaf3ff' : '#f0f0f4', padding: '2px 8px', borderRadius: '980px' },
+        ctrlStyle: { width: '28px', height: '28px', borderRadius: '7px', border: 'none', background: '#f0f0f4', color: 'rgba(0,0,0,.6)', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px' },
+        delStyle: { width: '28px', height: '28px', borderRadius: '7px', border: 'none', background: '#fdecec', color: '#d70015', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12px' },
+        onText: (e) => this.setBlockText(i, e.target.value), onCaption: (e) => this.setBlockCaption(i, e.target.value),
+        moveUp: () => this.moveBlock(i, -1), moveDown: () => this.moveBlock(i, 1), remove: () => this.removeBlock(i)
+      })),
+      addText: () => this.addText(), openExpFiles: () => this.openExpFiles(), onExpFiles: (e) => this.onExpFiles(e), onDropExp: (e) => this.onDropExp(e),
+      wrongRows, hasWrongRows: wrongRows.length > 0,
+      qStatusOptions,
+      pvStem: d.stem || '(no stem yet)', pvImage: d.image, pvHasImage: !!(d.image && d.image.length),
+      pvChoices, pvBlocks, pvWrong, pvHasWrong: pvWrong.length > 0,
+      dSubject: d.subject, onDSubject: (e) => this.patchQ({ subject: e.target.value, topic: this.firstTopic(e.target.value), _addingTopic: false }),
+      topicOptions: (() => {
+        const list = this.topicsForSubject(d.subject || '');
+        if (d.topic && !d._addingTopic && list.indexOf(d.topic) === -1) list.push(d.topic);
+        return list.map(t => ({ value: t, label: t })).concat([{ value: '__new', label: '+ Add new topic…' }]);
+      })(),
+      dTopicSel: d._addingTopic ? '__new' : (d.topic || ''),
+      onDTopicSel: (e) => { const v = e.target.value; if (v === '__new') this.patchQ({ _addingTopic: true, topic: '' }); else this.patchQ({ _addingTopic: false, topic: v }); },
+      addingTopic: !!d._addingTopic,
+      dTopicNew: d.topic, onDTopicNew: (e) => this.patchQ({ topic: e.target.value }),
+      dStem: d.stem, onDStem: (e) => this.patchQ({ stem: e.target.value }),
+      choiceRows, addChoice: () => this.addChoice(), canAddChoice: (d.choices || []).length < 6,
+      qError: !!s.qErrorMsg, qErrorMsg: s.qErrorMsg,
+
+      // pricing
+      pricing: s.pricing.map((p, i) => ({
+        name: p.name, monthly: p.monthly, weekly: p.weekly,
+        onMonthly: (e) => this.setPrice(i, 'monthly', e.target.value),
+        onWeekly: (e) => this.setPrice(i, 'weekly', e.target.value),
+        toggleActive: () => this.toggleActive(i), remove: () => this.removeSubject(i),
+        activeLabel: p.active ? 'Live' : 'Hidden',
+        activeStyle: { height: '30px', padding: '0 12px', borderRadius: '980px', border: 'none', background: p.active ? '#e5f5ea' : '#f0f0f4', color: p.active ? '#1a7f37' : 'rgba(0,0,0,.5)', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' }
+      })),
+      addSubject: () => this.addSubject(), savePricing: () => this.savePricing(), pricingSaved: s.pricingSaved,
+      bundle: s.bundle != null ? s.bundle : '20', onBundle: (e) => this.setBundle(e.target.value),
+
+      // lectures
+      lecCountLabel: s.lectures.length + ' lectures · edit titles, subjects, and publish status',
+      lectures, openNewLec: () => this.openNewLec(),
+      lecEditorOpen: s.lecEditorOpen, closeLec: () => this.closeLec(), saveLec: () => this.saveLec(),
+      lecEditorTitle: editLec ? 'Edit lecture' : 'Add lecture', lecSaveLabel: editLec ? 'Save changes' : 'Add lecture',
+      lTitle: ld.title, onLTitle: (e) => this.patchLec({ title: e.target.value }),
+      lSubject: ld.subject, onLSubject: (e) => this.patchLec({ subject: e.target.value }),
+      lTopic: ld.topic, onLTopic: (e) => this.patchLec({ topic: e.target.value }),
+      lDur: ld.dur, onLDur: (e) => this.patchLec({ dur: e.target.value }),
+      lUrl: ld.url, onLUrl: (e) => this.patchLec({ url: e.target.value }),
+      statusOptions,
+
+      accounts,
+      stop: (e) => e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>

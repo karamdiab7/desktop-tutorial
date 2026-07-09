@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#f5f5f7}
+  a{text-decoration:none;color:inherit}
+  textarea{font-family:inherit}
+  textarea:focus{outline:2px solid #0071e3;outline-offset:1px}
+  .wrap{max-width:980px;margin:0 auto;padding:34px 22px 80px}
+  .savehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+  .libgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){ .savehead{flex-direction:column !important;align-items:flex-start !important;gap:14px !important} .libgrid{grid-template-columns:1fr !important} }
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
+
+  <dc-import name="AppHeader" hint-size="100%,48px"></dc-import>
+
+  <!-- ===== STAGE 1 · LIBRARY (funnel by subject) ===== -->
+  <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ true }}">
+    <div class="wrap">
+      <div class="savehead">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Saved & flagged</h1>
+          <p style="margin:0;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">{{ librarySub }}</p>
+        </div>
+      </div>
+
+      <sc-if value="{{ libraryEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border-radius:12px;padding:54px 24px;text-align:center;box-shadow:rgba(0,0,0,.05) 0 1px 6px">
+          <div style="font-size:17px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Nothing saved yet</div>
+          <p style="margin:6px 0 18px;font-size:14px;letter-spacing:-.2px;color:rgba(0,0,0,.5)">Flag or bookmark a question while practising and it lands here, sorted by subject.</p>
+          <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" onClick="{{ goPractice }}" hint-size="auto,40px">Start practising</x-import>
+        </div>
+      </sc-if>
+
+      <div class="libgrid">
+        <sc-for list="{{ subjectCards }}" as="c" hint-placeholder-count="2">
+          <button onClick="{{ c.onClick }}" style="{{ c.cardStyle }}">
+            <span style="display:flex;align-items:flex-start;gap:14px">
+              <span style="{{ c.iconStyle }}">{{ c.tag }}</span>
+              <span style="flex:1;min-width:0;text-align:left">
+                <span style="display:block;font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</span>
+                <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.total }} saved</span>
+              </span>
+            </span>
+            <span style="display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,0,0,.07)">
+              <span style="{{ c.flagPillStyle }}">{{ c.flagged }} flagged</span>
+              <span style="{{ c.savePillStyle }}">{{ c.saved }} bookmarked</span>
+              <span style="flex:1"></span>
+              <span style="font-size:13px;font-weight:500;letter-spacing:-.15px;color:#0071e3">Review ›</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== STAGE 2 · SUBJECT DETAIL ===== -->
+  <sc-if value="{{ isSubject }}" hint-placeholder-val="{{ false }}">
+    <div class="wrap">
+      <button onClick="{{ backToLibrary }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;color:rgba(0,0,0,.5);font-family:inherit;font-size:13.5px;letter-spacing:-.15px;cursor:pointer;padding:0;margin-bottom:16px"><span style="font-size:16px">‹</span>All subjects</button>
+
+      <div class="savehead">
+        <div>
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#0071e3;margin-bottom:7px">Saved & flagged</div>
+          <h1 style="margin:0;font-size:32px;line-height:1.08;letter-spacing:-.6px;font-weight:600">{{ subjName }}</h1>
+          <p style="margin:6px 0 0;font-size:15px;letter-spacing:-.2px;color:rgba(0,0,0,.5)">{{ subjMeta }}</p>
+        </div>
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" onClick="{{ studyAll }}" hint-size="auto,40px">Study these ({{ visibleCount }})</x-import>
+      </div>
+
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+          <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}<span style="{{ f.countStyle }}">{{ f.count }}</span></button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border-radius:12px;padding:44px 24px;text-align:center;box-shadow:rgba(0,0,0,.05) 0 1px 6px">
+          <div style="font-size:16px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Nothing in this filter</div>
+          <p style="margin:6px 0 0;font-size:14px;letter-spacing:-.2px;color:rgba(0,0,0,.5)">Try a different filter above.</p>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ items }}" as="q" hint-placeholder-count="4">
+          <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="0" hint-size="100%,auto">
+            <div style="padding:20px 22px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px;flex-wrap:wrap">
+                <span style="{{ q.badgeStyle }}">{{ q.badge }}</span>
+                <span style="font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:rgba(0,0,0,.42)">{{ q.topic }}</span>
+                <span style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.38)">· {{ q.source }}</span>
+                <span style="flex:1"></span>
+                <button onClick="{{ q.remove }}" title="Remove" style="border:none;background:none;padding:4px;font-family:inherit;font-size:13px;letter-spacing:-.1px;color:rgba(0,0,0,.4);cursor:pointer">Remove</button>
+              </div>
+              <p style="margin:0 0 4px;font-size:16px;line-height:1.45;letter-spacing:-.2px;font-weight:500;color:#1d1d1f">{{ q.stem }}</p>
+              <div style="font-size:13.5px;letter-spacing:-.12px;color:#1a7f37;margin-top:6px"><span style="font-weight:600">Answer:</span> {{ q.answer }}</div>
+
+              <div style="margin-top:15px;background:#f7f7f9;border-radius:11px;padding:13px 15px">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">
+                  <span style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#0071e3">Your note</span>
+                  <sc-if value="{{ q.savedTick }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">Saved</span></sc-if>
+                </div>
+                <textarea value="{{ q.note }}" onInput="{{ q.onNote }}" placeholder="Add a note — a mnemonic, why you missed it, a page reference…" style="{{ q.noteStyle }}"></textarea>
+              </div>
+
+              <div style="display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;align-items:center">
+                <button onClick="{{ q.openReader }}" style="border:none;background:none;padding:0;font-family:inherit;font-size:14px;font-weight:500;letter-spacing:-.22px;color:#0066cc;cursor:pointer">Review with explanation ›</button>
+                <sc-if value="{{ q.hasLecture }}" hint-placeholder-val="{{ false }}">
+                  <a href="Lectures.dc.html" style="font-size:14px;letter-spacing:-.22px;color:#0066cc">{{ q.lectureLabel }} ›</a>
+                  <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">{{ q.lectureBy }}</span>
+                </sc-if>
+              </div>
+            </div>
+          </x-import>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== STAGE 3 · READER (full question experience with explanation) ===== -->
+  <sc-if value="{{ isReader }}" hint-placeholder-val="{{ false }}">
+    <div class="wrap" style="max-width:760px">
+      <button onClick="{{ backToSubject }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;color:rgba(0,0,0,.5);font-family:inherit;font-size:13.5px;letter-spacing:-.15px;cursor:pointer;padding:0;margin-bottom:16px"><span style="font-size:16px">‹</span>Back to {{ subjName }}</button>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+        <span style="{{ rd.badgeStyle }}">{{ rd.badge }}</span>
+        <span style="font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:rgba(0,0,0,.42)">{{ rd.topic }}</span>
+        <span style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.38)">· {{ rd.source }}</span>
+        <span style="flex:1"></span>
+        <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.45);font-variant-numeric:tabular-nums">{{ rd.counter }}</span>
+      </div>
+
+      <div style="background:#fff;border-radius:14px;padding:26px 26px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+        <p style="margin:0 0 20px;font-size:19px;line-height:1.5;letter-spacing:-.3px;font-weight:500;color:#1d1d1f">{{ rd.stem }}</p>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ rd.choices }}" as="c" hint-placeholder-count="4">
+            <div style="{{ c.rowStyle }}">
+              <span style="{{ c.letterStyle }}">{{ c.letter }}</span>
+              <span style="flex:1;font-size:15px;letter-spacing:-.2px;line-height:1.4;color:#1d1d1f">{{ c.text }}</span>
+              <sc-if value="{{ c.correct }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:12px;font-weight:600;letter-spacing:-.05px;color:#1a7f37">Correct</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:22px;background:#eef5ff;border-radius:12px;padding:18px 20px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#0071e3;margin-bottom:9px">Explanation</div>
+          <sc-for list="{{ rd.explanation }}" as="p" hint-placeholder-count="1">
+            <p style="margin:0 0 10px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:#1d1d1f">{{ p }}</p>
+          </sc-for>
+          <sc-if value="{{ rd.hasWhyNot }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:6px;padding-top:13px;border-top:1px solid rgba(0,113,227,.18)">
+              <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(0,0,0,.45);margin-bottom:6px">Why the other options are wrong</div>
+              <p style="margin:0;font-size:14.5px;line-height:1.6;letter-spacing:-.18px;color:rgba(0,0,0,.7)">{{ rd.whyNot }}</p>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="margin-top:18px;background:#f7f7f9;border-radius:11px;padding:14px 16px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#0071e3;margin-bottom:8px">Your note</div>
+          <textarea value="{{ rd.note }}" onInput="{{ rd.onNote }}" placeholder="Add a note — a mnemonic, why you missed it, a page reference…" style="{{ rd.noteStyle }}"></textarea>
+        </div>
+
+        <sc-if value="{{ rd.hasLecture }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <a href="Lectures.dc.html" style="font-size:14px;font-weight:500;letter-spacing:-.22px;color:#0066cc">{{ rd.lectureLabel }} ›</a>
+            <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">{{ rd.lectureBy }}</span>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;margin-top:18px">
+        <button onClick="{{ rd.prev }}" style="{{ rd.prevStyle }}"><span style="font-size:16px">‹</span> Previous</button>
+        <span style="flex:1"></span>
+        <button onClick="{{ rd.next }}" style="{{ rd.nextStyle }}">Next <span style="font-size:16px">›</span></button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1120, &quot;height&quot;: 900 } }">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let notes = {}, cleared = [], registered = [];
+    try { notes = JSON.parse(localStorage.getItem('recall-saved-notes') || '{}'); } catch (e) {}
+    try { cleared = JSON.parse(localStorage.getItem('recall-saved-cleared') || '[]'); } catch (e) {}
+    try { registered = JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) {}
+    registered = (registered || []).map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
+    if (registered.length === 0) registered = ['Cardiovascular System', 'Respiratory System'];
+    this.state = { view: 'library', subject: null, filter: 'all', notes, savedFlash: {}, removed: {}, cleared, registered, readerId: null };
+  }
+
+  META = {
+    'Cardiovascular System': { tag: 'CV', hue: '#ff453a' },
+    'Respiratory System': { tag: 'RS', hue: '#2997ff' },
+    'Internal Medicine': { tag: 'IM', hue: '#30d158' },
+    'Surgery': { tag: 'SU', hue: '#ff9f0a' },
+    'Neurology': { tag: 'NE', hue: '#bf5af2' }
+  };
+
+  QUESTIONS = [
+    { id: 'q1', subject: 'Cardiovascular System', kind: 'flagged', topic: 'Arrhythmias', source: '2023 Final · Q17', stem: 'A patient has an irregularly irregular pulse with no P waves on ECG. Which is the most likely rhythm?', answer: 'Atrial fibrillation', note: 'I keep confusing this with atrial flutter — flutter has sawtooth F waves, AF has none.', lecture: { title: 'Arrhythmias & the 12-lead ECG', by: 'Dr. S. Patel' },
+      choices: ['Atrial fibrillation', 'Atrial flutter', 'Sinus arrhythmia', 'Ventricular tachycardia'], correctIndex: 0,
+      explanation: ['An irregularly irregular pulse with completely absent P waves and a fibrillating baseline is diagnostic of atrial fibrillation. The atria depolarise chaotically, so no organised P wave is produced and ventricular response is irregular.'],
+      whyNot: 'Atrial flutter shows regular sawtooth flutter waves and is often regular; sinus arrhythmia has normal P waves that vary with respiration; ventricular tachycardia is a broad-complex, usually regular rhythm.' },
+    { id: 'q2', subject: 'Cardiovascular System', kind: 'saved', topic: 'Pharmacology', source: '2022 Midyear · Q08', stem: 'Which antihypertensive class is first-line in a diabetic patient with proteinuria?', answer: 'ACE inhibitors', note: '',
+      choices: ['ACE inhibitors', 'Calcium channel blockers', 'Thiazide diuretics', 'Beta blockers'], correctIndex: 0,
+      explanation: ['ACE inhibitors reduce intraglomerular pressure and proteinuria, slowing progression of diabetic nephropathy. They are first-line in diabetics with albuminuria for this renoprotective effect, independent of blood-pressure lowering.'],
+      whyNot: 'Calcium channel blockers, thiazides and beta blockers all lower blood pressure but lack the specific proteinuria-reducing, renoprotective benefit of ACE inhibitors (or ARBs).' },
+    { id: 'q3', subject: 'Cardiovascular System', kind: 'flagged', topic: 'Valvular disease', source: '2024 Mock · Q31', stem: 'A mid-systolic click followed by a late systolic murmur is characteristic of which valve lesion?', answer: 'Mitral valve prolapse', note: '',
+      choices: ['Mitral valve prolapse', 'Aortic stenosis', 'Mitral stenosis', 'Tricuspid regurgitation'], correctIndex: 0,
+      explanation: ['A mid-systolic click caused by sudden tensing of the redundant mitral leaflets, followed by a late systolic murmur of mitral regurgitation, is the classic auscultatory signature of mitral valve prolapse.'],
+      whyNot: 'Aortic stenosis is an ejection systolic murmur radiating to the carotids; mitral stenosis is a mid-diastolic rumble with an opening snap; tricuspid regurgitation is a pansystolic murmur that gets louder on inspiration.' },
+    { id: 'q4', subject: 'Cardiovascular System', kind: 'saved', topic: 'Heart failure', source: '2023 Final · Q24', stem: 'Which biomarker is most useful to rule out heart failure in a breathless patient?', answer: 'BNP / NT-proBNP', note: 'High negative predictive value — good for ruling OUT.', lecture: { title: 'Heart failure — mechanisms & management', by: 'Dr. S. Patel' },
+      choices: ['BNP / NT-proBNP', 'Troponin', 'D-dimer', 'CRP'], correctIndex: 0,
+      explanation: ['BNP and NT-proBNP are released by stretched ventricular myocardium. Their high negative predictive value means a normal level effectively rules OUT heart failure as the cause of breathlessness.'],
+      whyNot: 'Troponin marks myocardial injury (e.g. MI); D-dimer is used for venous thromboembolism; CRP is a non-specific inflammatory marker.' },
+    { id: 'q5', subject: 'Cardiovascular System', kind: 'flagged', topic: 'Ischaemia', source: '2021 Final · Q12', stem: 'ST elevation in leads II, III and aVF localises infarction to which territory?', answer: 'Inferior wall (right coronary artery)', note: '',
+      choices: ['Inferior wall (right coronary artery)', 'Anterior wall (LAD)', 'Lateral wall (circumflex)', 'Posterior wall'], correctIndex: 0,
+      explanation: ['Leads II, III and aVF view the inferior surface of the heart. ST elevation here indicates an inferior STEMI, most commonly from occlusion of the right coronary artery in a right-dominant circulation.'],
+      whyNot: 'Anterior infarcts show changes in V1–V4 (LAD); lateral in I, aVL, V5–V6 (circumflex); posterior gives tall R waves and ST depression in V1–V2.' },
+    { id: 'q6', subject: 'Respiratory System', kind: 'flagged', topic: 'Obstructive disease', source: '2023 Final · Q05', stem: 'A reduced FEV1/FVC ratio with reversibility after bronchodilator is characteristic of which condition?', answer: 'Asthma', note: '', lecture: { title: 'Obstructive disease', by: 'Dr. L. Haddad' },
+      choices: ['Asthma', 'COPD', 'Bronchiectasis', 'Pulmonary fibrosis'], correctIndex: 0,
+      explanation: ['An obstructive spirometry pattern (FEV1/FVC < 0.70) that significantly reverses after a bronchodilator indicates variable airflow obstruction — the hallmark of asthma.'],
+      whyNot: 'COPD obstruction is largely irreversible; bronchiectasis presents with chronic productive cough and recurrent infection; pulmonary fibrosis gives a restrictive pattern with a raised ratio.' },
+    { id: 'q7', subject: 'Respiratory System', kind: 'saved', topic: 'Gas exchange', source: '2022 Final · Q19', stem: 'Which value on an arterial blood gas best reflects alveolar ventilation?', answer: 'PaCO₂', note: 'Rises when ventilation falls.',
+      choices: ['PaCO₂', 'PaO₂', 'HCO₃⁻', 'pH'], correctIndex: 0,
+      explanation: ['PaCO₂ is inversely proportional to alveolar ventilation: as ventilation falls, CO₂ accumulates and PaCO₂ rises. It is therefore the best single index of how well the alveoli are being ventilated.'],
+      whyNot: 'PaO₂ reflects oxygenation and gas transfer; HCO₃⁻ reflects the metabolic component; pH reflects the net acid–base balance, not ventilation alone.' },
+    { id: 'q8', subject: 'Respiratory System', kind: 'flagged', topic: 'Infection', source: '2024 Mock · Q22', stem: 'Which organism is the most common cause of community-acquired pneumonia?', answer: 'Streptococcus pneumoniae', note: '',
+      choices: ['Streptococcus pneumoniae', 'Haemophilus influenzae', 'Mycoplasma pneumoniae', 'Legionella pneumophila'], correctIndex: 0,
+      explanation: ['Streptococcus pneumoniae is the single most common cause of community-acquired pneumonia across all age groups, classically producing lobar consolidation and rusty sputum.'],
+      whyNot: 'Haemophilus influenzae is commoner in COPD; Mycoplasma causes atypical pneumonia in younger patients; Legionella is linked to contaminated water and outbreaks.' }
+  ];
+
+  // questions live only for subjects the student is registered in AND not cleared via reset
+  liveAll() {
+    const s = this.state;
+    return this.QUESTIONS.filter(q =>
+      !s.removed[q.id] &&
+      s.registered.indexOf(q.subject) !== -1 &&
+      s.cleared.indexOf(q.subject) === -1
+    );
+  }
+
+  enterSubject(name) { this.setState({ subject: name, view: 'subject', filter: 'all' }); }
+  backToLibrary() { this.setState({ view: 'library' }); }
+  setFilter(f) { this.setState({ filter: f }); }
+
+  onNote(id, val) {
+    this.setState(s => {
+      const notes = { ...s.notes, [id]: val };
+      try { localStorage.setItem('recall-saved-notes', JSON.stringify(notes)); } catch (e) {}
+      return { notes, savedFlash: { ...s.savedFlash, [id]: true } };
+    });
+  }
+  remove(id) { this.setState(s => ({ removed: { ...s.removed, [id]: true } })); }
+
+  // Stage 3 reader
+  readerList() {
+    const s = this.state;
+    return this.liveAll().filter(q => q.subject === s.subject && (s.filter === 'all' || q.kind === s.filter));
+  }
+  openReader(id) { this.setState({ view: 'reader', readerId: id }); }
+  backToSubject() { this.setState({ view: 'subject' }); }
+  readerStep(dir) {
+    const list = this.readerList();
+    const i = list.findIndex(q => q.id === this.state.readerId);
+    const n = i + dir;
+    if (n < 0 || n >= list.length) return;
+    this.setState({ readerId: list[n].id });
+  }
+
+  nav(label) {
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Practice': 'Practice.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const dest = map[label]; if (dest) window.location.href = dest;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const live = this.liveAll();
+
+    // STAGE 1 — subject cards
+    const bySubject = {};
+    live.forEach(q => { (bySubject[q.subject] = bySubject[q.subject] || []).push(q); });
+    const subjectCards = Object.keys(bySubject).map(name => {
+      const arr = bySubject[name];
+      const m = this.META[name] || { tag: name.slice(0, 2).toUpperCase(), hue: '#0071e3' };
+      const flagged = arr.filter(q => q.kind === 'flagged').length;
+      const saved = arr.filter(q => q.kind === 'saved').length;
+      return {
+        name, tag: m.tag, total: arr.length, flagged, saved,
+        onClick: () => this.enterSubject(name),
+        iconStyle: { flex: 'none', width: '46px', height: '46px', borderRadius: '12px', background: m.hue + '1a', color: m.hue, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: '700', letterSpacing: '-.3px' },
+        cardStyle: { display: 'block', width: '100%', background: '#fff', border: 'none', borderRadius: '16px', padding: '20px 22px', cursor: 'pointer', fontFamily: 'inherit', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px' },
+        flagPillStyle: { fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.05px', color: '#0071e3', background: '#e8f1fd', padding: '3px 9px', borderRadius: '980px' },
+        savePillStyle: { fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.05px', color: '#8a5a00', background: '#fdf3e0', padding: '3px 9px', borderRadius: '980px' }
+      };
+    });
+
+    // STAGE 2 — subject detail
+    const subjName = s.subject || '';
+    const subjLive = live.filter(q => q.subject === subjName);
+    const counts = { all: subjLive.length, flagged: subjLive.filter(q => q.kind === 'flagged').length, saved: subjLive.filter(q => q.kind === 'saved').length };
+    const filters = [['all', 'All'], ['flagged', 'Flagged'], ['saved', 'Bookmarked']].map(([k, label]) => {
+      const on = k === s.filter;
+      return { label, count: counts[k], onClick: () => this.setFilter(k),
+        style: { display: 'inline-flex', alignItems: 'center', gap: '7px', height: '36px', padding: '0 15px', borderRadius: '980px', border: '1px solid ' + (on ? '#0071e3' : 'rgba(0,0,0,.12)'), background: on ? '#0071e3' : '#fff', color: on ? '#fff' : '#1d1d1f', fontSize: '14px', fontWeight: on ? '600' : '400', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: 'pointer' },
+        countStyle: { fontSize: '11.5px', fontWeight: '600', padding: '1px 7px', borderRadius: '980px', background: on ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.06)', color: on ? '#fff' : 'rgba(0,0,0,.5)' } };
+    });
+    const shown = subjLive.filter(q => s.filter === 'all' || q.kind === s.filter);
+    const items = shown.map(q => {
+      const flag = q.kind === 'flagged';
+      const note = s.notes[q.id] !== undefined ? s.notes[q.id] : q.note;
+      return {
+        badge: flag ? 'Flagged' : 'Bookmarked',
+        badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: flag ? '#0071e3' : '#8a5a00', background: flag ? '#e8f1fd' : '#fdf3e0', padding: '3px 9px', borderRadius: '980px' },
+        topic: q.topic, source: q.source, stem: q.stem, answer: q.answer,
+        note, savedTick: !!s.savedFlash[q.id],
+        hasLecture: !!q.lecture,
+        lectureLabel: q.lecture ? ('Lecture: ' + q.lecture.title) : '',
+        lectureBy: q.lecture ? ('by ' + q.lecture.by) : '',
+        onNote: (e) => this.onNote(q.id, e.target.value),
+        remove: () => this.remove(q.id),
+        openReader: () => this.openReader(q.id),
+        noteStyle: { width: '100%', minHeight: '54px', resize: 'vertical', border: '1px solid rgba(0,0,0,.1)', borderRadius: '8px', padding: '9px 11px', fontSize: '14px', lineHeight: '1.45', letterSpacing: '-.15px', color: '#1d1d1f', background: '#fff' }
+      };
+    });
+
+    // STAGE 3 — reader
+    const rlist = this.readerList();
+    const rIdx = rlist.findIndex(q => q.id === s.readerId);
+    const rq = rIdx !== -1 ? rlist[rIdx] : null;
+    let rd = { choices: [], explanation: [], noteStyle: {}, badgeStyle: {}, prevStyle: {}, nextStyle: {} };
+    if (rq) {
+      const flag = rq.kind === 'flagged';
+      const note = s.notes[rq.id] !== undefined ? s.notes[rq.id] : rq.note;
+      const atStart = rIdx <= 0, atEnd = rIdx >= rlist.length - 1;
+      const navBase = { display: 'inline-flex', alignItems: 'center', gap: '6px', height: '44px', padding: '0 20px', borderRadius: '980px', fontSize: '15px', fontWeight: '500', letterSpacing: '-.2px', fontFamily: 'inherit' };
+      rd = {
+        badge: flag ? 'Flagged' : 'Bookmarked',
+        badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: flag ? '#0071e3' : '#8a5a00', background: flag ? '#e8f1fd' : '#fdf3e0', padding: '3px 9px', borderRadius: '980px' },
+        topic: rq.topic, source: rq.source, stem: rq.stem,
+        counter: (rIdx + 1) + ' of ' + rlist.length,
+        choices: (rq.choices || []).map((text, i) => {
+          const correct = i === rq.correctIndex;
+          return {
+            text, letter: String.fromCharCode(65 + i), correct,
+            rowStyle: { display: 'flex', alignItems: 'center', gap: '12px', padding: '13px 15px', borderRadius: '11px', border: '1px solid ' + (correct ? '#b6ddc2' : 'rgba(0,0,0,.1)'), background: correct ? '#eaf6ee' : '#fff' },
+            letterStyle: { flex: 'none', width: '26px', height: '26px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: '600', background: correct ? '#1a7f37' : '#f0f0f4', color: correct ? '#fff' : 'rgba(0,0,0,.55)' }
+          };
+        }),
+        explanation: rq.explanation || [],
+        hasWhyNot: !!rq.whyNot, whyNot: rq.whyNot || '',
+        note, onNote: (e) => this.onNote(rq.id, e.target.value),
+        noteStyle: { width: '100%', minHeight: '56px', resize: 'vertical', border: '1px solid rgba(0,0,0,.1)', borderRadius: '8px', padding: '9px 11px', fontSize: '14px', lineHeight: '1.45', letterSpacing: '-.15px', color: '#1d1d1f', background: '#fff' },
+        hasLecture: !!rq.lecture, lectureLabel: rq.lecture ? ('Lecture: ' + rq.lecture.title) : '', lectureBy: rq.lecture ? ('by ' + rq.lecture.by) : '',
+        prev: () => this.readerStep(-1), next: () => this.readerStep(1),
+        prevStyle: { ...navBase, border: '1px solid rgba(0,0,0,.16)', background: '#fff', color: atStart ? 'rgba(0,0,0,.3)' : '#1d1d1f', cursor: atStart ? 'not-allowed' : 'pointer' },
+        nextStyle: { ...navBase, border: 'none', background: atEnd ? 'rgba(0,0,0,.15)' : '#0071e3', color: '#fff', cursor: atEnd ? 'not-allowed' : 'pointer' }
+      };
+    }
+
+    return {
+      yes: true, n12: 12,
+      isReader: s.view === 'reader', rd,
+      navLinks: ['Dashboard', 'My courses', 'Browse', 'Practice', 'Lectures', 'Performance', 'Search'],
+      onNav: (l) => this.nav(l),
+      isLibrary: s.view === 'library', isSubject: s.view === 'subject',
+      librarySub: live.length + ' saved across ' + subjectCards.length + ' subject' + (subjectCards.length === 1 ? '' : 's') + ' — pick one to review',
+      libraryEmpty: subjectCards.length === 0, subjectCards,
+      goPractice: () => { window.location.href = 'Practice.dc.html'; },
+      backToLibrary: () => this.backToLibrary(),
+      subjName, subjMeta: counts.flagged + ' flagged · ' + counts.saved + ' bookmarked',
+      filters, items, visibleCount: shown.length, isEmpty: shown.length === 0,
+      studyAll: () => { try { localStorage.setItem('recall-subject', subjName); sessionStorage.setItem('recall-direct', '1'); } catch (e) {} window.location.href = 'Question Bank.dc.html'; }
+    };
+  }
+}
+</script>
+</body>
+</html>

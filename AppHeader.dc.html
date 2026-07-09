@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<style>
+  .ah *{box-sizing:border-box}
+  .ah{font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text',Helvetica,Arial,sans-serif)}
+  .ah-link{position:relative;color:rgba(245,245,247,.82);font-size:13px;letter-spacing:-.1px;text-decoration:none;padding:6px 2px;transition:color .18s}
+  .ah-link:hover{color:#fff}
+  .ah-link.on{color:#fff}
+  .ah-link.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#2997ff}
+  .ah-mi{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:11px;text-decoration:none;transition:background .16s,transform .16s}
+  .ah-mi:hover{background:rgba(255,255,255,.06)}
+  .ah-mi:hover .ah-ico{border-color:rgba(41,151,255,.55);color:#2997ff}
+  .ah-ico{flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(245,245,247,.9);transition:border-color .16s,color .16s}
+  .ah-ico svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .ah-mt{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.15px;color:#f5f5f7;line-height:1.2}
+  .ah-md{display:block;font-size:11.5px;letter-spacing:-.1px;color:rgba(245,245,247,.5);line-height:1.25;margin-top:2px}
+  .ah-grp{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(245,245,247,.4);padding:0 10px 8px}
+  .ah-panel{animation:ahDrop .22s cubic-bezier(.22,1,.36,1)}
+  @keyframes ahDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @media(max-width:1080px){ .ah-quick{display:none !important} }
+  @media(max-width:720px){ .ah-unlock{display:none !important} .ah-cols{grid-template-columns:1fr 1fr !important} .ah-feat{display:none !important} }
+  @media(max-width:520px){ .ah-cols{grid-template-columns:1fr !important} }
+</style>
+</helmet>
+<div class="ah" style="position:sticky;top:0;z-index:200">
+
+  <!-- BAR -->
+  <div style="position:relative;z-index:2;height:52px;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.09)">
+    <div style="max-width:1200px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;gap:18px">
+
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;flex:none">
+        <span style="display:flex;align-items:baseline;font-size:16px;letter-spacing:-.5px;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,sans-serif);line-height:1"><span style="color:#2997ff;font-weight:700">777</span><span style="font-weight:500;color:#f5f5f7">Uni</span></span>
+      </a>
+
+      <div class="ah-quick" style="display:flex;align-items:center;gap:20px;margin-left:6px">
+        <sc-for list="{{ quick }}" as="q" hint-placeholder-count="4">
+          <a href="{{ q.href }}" class="{{ q.cls }}" onClick="{{ closeMenu }}">{{ q.label }}</a>
+        </sc-for>
+      </div>
+
+      <div style="flex:1"></div>
+
+      <button onClick="{{ toggleMenu }}" aria-label="All pages" style="{{ menuBtnStyle }}">
+        <span style="display:grid;grid-template-columns:repeat(3,3px);grid-template-rows:repeat(3,3px);gap:2.5px">
+          <sc-for list="{{ dots }}" as="d" hint-placeholder-count="9"><span style="width:3px;height:3px;border-radius:1px;background:currentColor"></span></sc-for>
+        </span>
+        <span style="font-size:13px;font-weight:500;letter-spacing:-.1px">Menu</span>
+      </button>
+
+      <a href="Search.dc.html" title="Search" onClick="{{ closeMenu }}" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:rgba(245,245,247,.8);text-decoration:none">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.2-3.2"></path></svg>
+      </a>
+
+      <a class="ah-unlock" href="Payment.dc.html" onClick="{{ closeMenu }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 14px;border-radius:980px;background:#0071e3;color:#fff;font-size:12.5px;font-weight:600;letter-spacing:-.1px;text-decoration:none;flex:none">Unlock a subject</a>
+
+      <sc-if value="{{ showStudio }}" hint-placeholder-val="{{ false }}">
+      <a href="Creator Studio.dc.html" title="{{ studioTitle }}" onClick="{{ closeMenu }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:980px;background:rgba(255,255,255,.12);color:#f5f5f7;font-size:12.5px;font-weight:500;letter-spacing:-.1px;text-decoration:none;flex:none">{{ studioLabel }}</a>
+      </sc-if>
+
+      <sc-if value="{{ showAdmin }}" hint-placeholder-val="{{ false }}">
+      <a href="Admin Console.dc.html" title="Admin console — owner access" onClick="{{ closeMenu }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:980px;background:rgba(48,209,88,.14);border:1px solid rgba(48,209,88,.3);color:#30d158;font-size:12.5px;font-weight:600;letter-spacing:-.1px;text-decoration:none;flex:none">Admin</a>
+      </sc-if>
+
+      <a href="Account.dc.html" title="Your account" onClick="{{ closeMenu }}" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);color:#f5f5f7;font-size:11.5px;font-weight:600;text-decoration:none;flex:none">AM</a>
+    </div>
+  </div>
+
+  <!-- MEGA MENU -->
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeMenu }}" style="position:fixed;inset:0;top:52px;z-index:1;background:rgba(0,0,0,.4)"></div>
+    <div class="ah-panel" style="position:absolute;left:0;right:0;top:52px;z-index:2;display:flex;justify-content:center;padding:14px 20px 0">
+      <div style="width:100%;max-width:1160px;border-radius:20px;overflow:hidden;background:rgba(18,18,20,.72);backdrop-filter:saturate(180%) blur(30px);-webkit-backdrop-filter:saturate(180%) blur(30px);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)">
+        <div style="display:grid;grid-template-columns:1fr 340px">
+
+          <!-- link groups -->
+          <div class="ah-cols" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:22px 20px">
+            <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+              <div>
+                <div class="ah-grp">{{ g.title }}</div>
+                <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+                  <a href="{{ it.href }}" class="ah-mi" onClick="{{ closeMenu }}">
+                    <span class="ah-ico"><span data-icon="{{ it.icon }}">{{ it.svg }}</span></span>
+                    <span><span class="ah-mt">{{ it.label }}</span><span class="ah-md">{{ it.desc }}</span></span>
+                  </a>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- featured glass promo -->
+          <a href="Payment.dc.html" class="ah-feat" onClick="{{ closeMenu }}" style="position:relative;text-decoration:none;display:block;margin:14px 14px 14px 0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:radial-gradient(120% 90% at 20% 10%,rgba(41,151,255,.28) 0%,rgba(10,12,16,0) 55%),#0b0d12">
+            <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px"></div>
+            <div style="position:relative;padding:22px 22px 20px;height:100%;display:flex;flex-direction:column">
+              <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#2997ff">Get full access</div>
+              <div style="font-size:26px;line-height:1.08;font-weight:600;letter-spacing:-.5px;color:#f5f5f7;font-family:var(--font-display,sans-serif);margin-top:10px">Unlock<br>your course.</div>
+              <div style="font-size:13px;line-height:1.5;letter-spacing:-.15px;color:rgba(245,245,247,.6);margin-top:8px">Thousands of exam-matched questions and protected video lectures, per subject.</div>
+              <div style="flex:1"></div>
+              <div style="display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:16px;height:34px;padding:0 16px;border-radius:980px;background:#0071e3;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.15px">See pricing<span>›</span></div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 460 } }">
+class Component extends DCLogic {
+  state = { open: false, path: '' };
+
+  ROUTES = {
+    'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html',
+    'Question bank': 'Question Bank.dc.html', 'Practice': 'Practice.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html',
+    'Performance': 'Performance.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html',
+    'Saved': 'Saved.dc.html', 'Account': 'Account.dc.html', 'Pricing': 'Payment.dc.html', 'Home': 'Home.dc.html'
+  };
+
+  ICONS = {
+    grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    book: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-6-3-6 3z"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M10 8.5l4 2.5-4 2.5z"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+    search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>',
+    home: '<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>',
+    chart: '<svg viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M13 16V8M18 16v-6"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></svg>',
+    flag: '<svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
+    courses: '<svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 11v5c0 1 2 2 5 2s5-1 5-2v-5"/></svg>',
+    user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>',
+    tag: '<svg viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>'
+  };
+
+  GROUPS = [
+    { title: 'Study', items: [
+      { label: 'Browse courses', desc: 'Find your subject', icon: 'book', route: 'Browse' },
+      { label: 'Practice', desc: 'Resume by topic block', icon: 'list', route: 'Practice' },
+      { label: 'Create a test', desc: 'Build a custom set', icon: 'plus', route: 'Create test' },
+      { label: 'Lectures', desc: 'Protected video library', icon: 'play', route: 'Lectures' }
+    ]},
+    { title: 'Progress', items: [
+      { label: 'Dashboard', desc: 'Your study home', icon: 'home', route: 'Dashboard' },
+      { label: 'Performance', desc: 'Analytics & trends', icon: 'chart', route: 'Performance' },
+      { label: 'Results', desc: 'Latest score report', icon: 'trophy', route: 'Results' },
+      { label: 'Saved & flagged', desc: 'Marked questions', icon: 'flag', route: 'Saved' }
+    ]},
+    { title: 'Account', items: [
+      { label: 'My courses', desc: 'Subjects you own', icon: 'courses', route: 'My courses' },
+      { label: 'Account', desc: 'Profile & devices', icon: 'user', route: 'Account' },
+      { label: 'Pricing', desc: 'Plans & unlock', icon: 'tag', route: 'Pricing' },
+      { label: 'Search', desc: 'Across everything', icon: 'search', route: 'Search' }
+    ]}
+  ];
+
+  QUICK = [
+    { label: 'Dashboard', route: 'Dashboard' },
+    { label: 'Browse', route: 'Browse' },
+    { label: 'Practice', route: 'Practice' },
+    { label: 'Lectures', route: 'Lectures' },
+    { label: 'Performance', route: 'Performance' }
+  ];
+
+  componentDidMount() {
+    let p = '';
+    try { p = decodeURIComponent((location.pathname.split('/').pop() || '')); } catch (e) {}
+    let role = 'guest';
+    try { role = localStorage.getItem('recall-role') || 'guest'; } catch (e) {}
+    this.setState({ path: p, role });
+    this._esc = (e) => { if (e.key === 'Escape') this.setState({ open: false }); };
+    document.addEventListener('keydown', this._esc);
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this._esc); }
+
+  toggleMenu() { this.setState(s => ({ open: !s.open })); }
+  closeMenu() { this.setState({ open: false }); }
+
+  html(s) { return React.createElement('span', { dangerouslySetInnerHTML: { __html: s } }); }
+
+  renderVals() {
+    const s = this.state;
+    const cur = s.path;
+    const quick = this.QUICK.map(q => {
+      const href = this.ROUTES[q.route];
+      return { label: q.label, href, cls: 'ah-link' + (href === cur ? ' on' : '') };
+    });
+    const groups = this.GROUPS.map(g => ({
+      title: g.title,
+      items: g.items.map(it => ({ label: it.label, desc: it.desc, icon: it.icon, href: this.ROUTES[it.route], svg: this.html(this.ICONS[it.icon] || this.ICONS.grid) }))
+    }));
+
+    const creator = s.role === 'creator';
+    const pending = s.role === 'creator-pending';
+    return {
+      open: s.open, quick, groups,
+      showStudio: creator,
+      showAdmin: s.role === 'admin',
+      studioLabel: creator ? 'Studio' : (pending ? 'Studio · pending' : 'Teach'),
+      studioTitle: creator ? 'Your Creator Studio' : (pending ? 'Application under review' : 'Teach on 777Uni — apply to become a creator'),
+      dots: [0,1,2,3,4,5,6,7,8],
+      toggleMenu: () => this.toggleMenu(),
+      closeMenu: () => this.closeMenu(),
+      menuBtnStyle: {
+        display: 'inline-flex', alignItems: 'center', gap: '9px', height: '32px', padding: '0 13px 0 11px',
+        borderRadius: '980px', border: '1px solid ' + (s.open ? 'rgba(41,151,255,.6)' : 'rgba(255,255,255,.16)'),
+        background: s.open ? 'rgba(41,151,255,.16)' : 'rgba(255,255,255,.06)', color: '#f5f5f7',
+        cursor: 'pointer', fontFamily: 'inherit', flex: 'none'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

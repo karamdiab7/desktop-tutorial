@@ -1,0 +1,9 @@
+/* Cupertino — border radius scale */
+:root {
+  --radius-micro: 5px;    /* small containers, tags */
+  --radius-standard: 8px; /* buttons, cards, image containers */
+  --radius-comfortable: 11px; /* search inputs, filter buttons */
+  --radius-large: 12px;   /* feature panels, lifestyle images (max for rectangles) */
+  --radius-pill: 980px;   /* CTA pill links */
+  --radius-circle: 50%;   /* media controls */
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#f5f5f7}
+  a{text-decoration:none;color:inherit}
+  @media(max-width:900px){ .dcols{grid-template-columns:1fr !important} .stat4{grid-template-columns:1fr 1fr !important} }
+  @media(max-width:480px){ .stat4{grid-template-columns:1fr 1fr !important;gap:10px !important} }
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
+
+  <dc-import name="AppHeader" hint-size="100%,48px"></dc-import>
+
+  <div style="max-width:980px;margin:0 auto;padding:34px 22px 70px">
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap">
+      <div>
+        <h1 style="margin:0;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Good evening, Alex.</h1>
+        <p style="margin:6px 0 0;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">You're 62% through the 2019 Final MBBS bank. Keep the momentum.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;background:#1d1d1f;color:#fff;padding:9px 15px;border-radius:980px">
+        <span style="width:7px;height:7px;border-radius:50%;background:#0071e3"></span><span style="font-size:15px;font-weight:600;letter-spacing:-.2px">12-day streak</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px">
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="26px 28px" hint-size="100%,auto">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+          <div style="max-width:520px">
+            <div style="font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#2997ff;margin-bottom:8px">Continue where you left off</div>
+            <div style="font-size:24px;font-weight:600;letter-spacing:-.4px;color:#fff">Cardiovascular System — Block 3</div>
+            <div style="font-size:15px;letter-spacing:-.2px;color:rgba(255,255,255,.62);margin-top:6px">Item 24 of 40 · Tutor mode · 23 answered, 3 flagged</div>
+            <div style="margin-top:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;width:280px;max-width:100%"><span style="display:block;height:100%;width:60%;background:#0071e3;border-radius:3px"></span></div>
+          </div>
+          <dc-import name="PillCTA" label="Resume block" href="Question Bank.dc.html" on-dark="{{ yes }}" open="true" width="222" height="48" trigger="hover" hint-size="222px,48px"></dc-import>
+        </div>
+      </x-import>
+    </div>
+
+    <div class="stat4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="18px 20px" style="{{ fullH }}" hint-size="100%,auto">
+          <div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ s.label }}</div>
+          <div style="font-size:30px;font-weight:600;letter-spacing:-.6px;color:#1d1d1f;margin-top:4px">{{ s.value }}</div>
+          <div style="font-size:12px;letter-spacing:-.12px;color:{{ s.deltaColor }};margin-top:2px">{{ s.delta }}</div>
+        </x-import>
+      </sc-for>
+    </div>
+
+    <div class="dcols" style="display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px">
+
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" style="{{ fullH }}" hint-size="100%,auto">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px">
+          <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Your subjects</h2>
+          <a href="Performance.dc.html" style="font-size:14px;letter-spacing:-.22px;color:#0066cc">Full analytics ›</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <sc-for list="{{ subjects }}" as="sub" hint-placeholder-count="6">
+            <div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px">
+                <span style="font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ sub.name }}</span>
+                <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ sub.done }} · <span style="color:{{ sub.pctColor }};font-weight:600">{{ sub.pct }}</span></span>
+              </div>
+              <div style="height:7px;border-radius:4px;background:#ececf0;overflow:hidden"><span style="{{ sub.barStyle }}"></span></div>
+            </div>
+          </sc-for>
+        </div>
+      </x-import>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+          <h2 style="margin:0 0 4px;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Build a test</h2>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.45;letter-spacing:-.2px;color:rgba(0,0,0,.6)">Choose subjects, years, mode and length — then start a custom block.</p>
+          <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" size="lg" onClick="{{ goCreate }}" style="{{ fullBtn }}" hint-size="100%,48px">Create a test</x-import>
+        </x-import>
+
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" style="{{ fullH }}" hint-size="100%,auto">
+          <h2 style="margin:0 0 14px;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Focus next</h2>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ weakAreas }}" as="w" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div>
+                  <div style="font-size:14px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ w.name }}</div>
+                  <div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ w.note }}</div>
+                </div>
+                <span style="font-size:15px;font-weight:600;letter-spacing:-.2px;color:#d70015">{{ w.score }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </x-import>
+      </div>
+    </div>
+
+    <div style="margin-top:14px">
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px">
+          <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Recent blocks</h2>
+          <a href="Saved.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc">Saved &amp; flagged ›</a>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
+            <div style="{{ r.rowStyle }}">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ r.name }}</div>
+                <div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ r.meta }}</div>
+              </div>
+              <span style="{{ r.scoreStyle }}">{{ r.score }}</span>
+              <a href="Performance.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc;flex:none">Review ›</a>
+            </div>
+          </sc-for>
+        </div>
+      </x-import>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 960 } }">
+class Component extends DCLogic {
+  PROGRESS = {
+    'Cardiovascular System': { done: 148, pct: 78 },
+    'Respiratory System': { done: 96, pct: 71 },
+    'Internal Medicine': { done: 82, pct: 64 },
+    'Surgery': { done: 54, pct: 52 },
+    'Neurology': { done: 38, pct: 44 },
+    'Renal Medicine': { done: 41, pct: 58 }
+  };
+
+  constructor(props) {
+    super(props);
+    let courses = [];
+    try { courses = JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) {}
+    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
+    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
+    this.state = { registered: courses };
+  }
+
+  nav(label) {
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const dest = map[label];
+    if (dest) window.location.href = dest;
+  }
+
+  bar(pct, color) {
+    return { display: 'block', height: '100%', width: pct + '%', background: color, borderRadius: '4px' };
+  }
+
+  renderVals() {
+    const blue = '#0071e3', green = '#1a7f37', amber = '#b25000', red = '#d70015';
+    const band = (p) => p >= 70 ? green : (p >= 60 ? blue : (p >= 50 ? amber : red));
+    const subjects = this.state.registered.map(name => {
+      const pr = this.PROGRESS[name] || { done: 0, pct: 0 };
+      const c = pr.pct === 0 ? blue : band(pr.pct);
+      return { name, done: pr.done + ' done', pct: pr.pct + '%', pctColor: c, barStyle: this.bar(pr.pct, c) };
+    });
+
+    const recent = [
+      { name: 'Cardiovascular — Block 3', meta: '40 items · Tutor · 2 days ago', score: '78%', good: true },
+      { name: 'Mixed timed exam', meta: '80 items · Exam · 4 days ago', score: '69%', good: true },
+      { name: 'Renal — Block 1', meta: '40 items · Tutor · 6 days ago', score: '52%', good: false },
+      { name: 'Neurology — Block 2', meta: '40 items · Tutor · 1 week ago', score: '44%', good: false }
+    ].map((r, i, arr) => ({
+      name: r.name, meta: r.meta, score: r.score,
+      rowStyle: { display: 'flex', alignItems: 'center', gap: '14px', padding: '13px 0', borderBottom: i < arr.length - 1 ? '1px solid #ececf0' : 'none' },
+      scoreStyle: { fontSize: '15px', fontWeight: '600', letterSpacing: '-.2px', color: r.good ? green : red, flex: 'none', width: '46px', textAlign: 'right' }
+    }));
+
+    return {
+      yes: true, n12: 12, fullH: { height: '100%' }, fullBtn: { width: '100%', textAlign: 'center', borderRadius: '11px' },
+      navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
+      onNav: (l) => this.nav(l),
+      goResume: () => { window.location.href = 'Question Bank.dc.html'; },
+      goCreate: () => { window.location.href = 'Create Test.dc.html'; },
+      stats: [
+        { label: 'Questions done', value: '1,840', delta: '+128 this week', deltaColor: green },
+        { label: 'Overall correct', value: '68%', delta: '+3% vs last week', deltaColor: green },
+        { label: 'Avg time / item', value: '1:04', delta: '−7s faster', deltaColor: green },
+        { label: 'Flagged', value: '46', delta: '12 to review', deltaColor: amber }
+      ],
+      subjects,
+      weakAreas: [
+        { name: 'Neurology', note: 'Stroke localisation', score: '44%' },
+        { name: 'Renal', note: 'Acid–base balance', score: '52%' },
+        { name: 'Pharmacology', note: 'Antiarrhythmics', score: '55%' }
+      ],
+      recent
+    };
+  }
+}
+</script>
+</body>
+</html>

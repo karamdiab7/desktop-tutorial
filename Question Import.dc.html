@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#f5f5f7}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  .maprow{display:grid;grid-template-columns:1fr 150px 150px 88px;gap:12px;align-items:center}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:760px){ .srcgrid{grid-template-columns:1fr !important} .maprow{grid-template-columns:1fr 1fr !important} .maphead{display:none !important} .steplabels{display:none !important} }
+</style>
+</helmet>
+<div style="min-height:100vh;background:#f5f5f7;font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:#1d1d1f;-webkit-font-smoothing:antialiased">
+
+  <!-- Owner top bar -->
+  <header style="position:sticky;top:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.1)">
+    <div class="wrap" style="height:52px;display:flex;align-items:center;gap:14px">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:9px"><span style="display:flex;align-items:baseline;font-size:16px;font-weight:600;letter-spacing:-.5px;color:#f5f5f7;line-height:1"><span style="color:#2997ff;font-weight:700">777</span><span style="font-weight:500">Uni</span></span><span style="font-size:13px;font-weight:500;letter-spacing:-.1px;color:rgba(245,245,247,.5);border-left:1px solid rgba(255,255,255,.2);padding-left:10px;margin-left:1px">Admin</span></a>
+      <span style="flex:1"></span>
+      <span style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;letter-spacing:-.1px;color:rgba(245,245,247,.6)"><span style="width:6px;height:6px;border-radius:50%;background:#30d158"></span>Question bank · 2,480 live</span>
+    </div>
+  </header>
+
+  <!-- Title + stepper -->
+  <section style="background:#000;color:#f5f5f7">
+    <div class="wrap" style="padding:34px 22px 26px">
+      <div style="display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#2997ff;margin-bottom:10px"><span style="width:6px;height:6px;border-radius:50%;background:#2997ff;box-shadow:0 0 8px #2997ff"></span>Import questions</div>
+      <h1 style="margin:0;font-size:31px;line-height:1.08;letter-spacing:-.7px;font-weight:600">Bring a question set into the bank.</h1>
+      <div class="steplabels" style="display:flex;align-items:center;gap:8px;margin-top:22px">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="{{ st.dotStyle }}">{{ st.mark }}</span>
+            <span style="{{ st.labelStyle }}">{{ st.label }}</span>
+          </div>
+          <span style="{{ st.barStyle }}"></span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding:26px 22px 90px">
+
+    <!-- STEP 1 · SOURCE -->
+    <sc-if value="{{ isSource }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#fff;border-radius:16px;padding:26px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+        <h2 style="margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.3px">Choose a source</h2>
+        <p style="margin:0 0 20px;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Where are these questions coming from?</p>
+        <div class="srcgrid" style="margin-bottom:24px">
+          <sc-for list="{{ sources }}" as="s" hint-placeholder-count="3">
+            <button onClick="{{ s.onClick }}" style="{{ s.cardStyle }}">
+              <span style="{{ s.iconStyle }}">{{ s.icon }}</span>
+              <span style="display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;margin-top:12px">{{ s.title }}</span>
+              <span style="display:block;font-size:12.5px;line-height:1.45;letter-spacing:-.1px;color:rgba(0,0,0,.5);margin-top:4px">{{ s.desc }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="border:2px dashed rgba(0,0,0,.14);border-radius:12px;padding:30px 20px;text-align:center;background:#fafafc">
+          <div style="width:44px;height:44px;border-radius:12px;background:#eaf3ff;color:#0071e3;display:flex;align-items:center;justify-content:center;margin:0 auto 11px"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"></path></svg></div>
+          <div style="font-size:15px;font-weight:500;letter-spacing:-.2px">Drop <b>{{ srcFile }}</b> here, or <button onClick="{{ openFile }}" style="color:#0071e3;background:none;border:none;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;padding:0">browse</button></div>
+          <div style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:4px">JSON file · the schema in IMPORT-GUIDE.md · up to 50,000 questions</div>
+          <input ref="{{ fileRef }}" type="file" accept="application/json,.json" onChange="{{ onFile }}" style="display:none">
+        </div>
+
+        <sc-if value="{{ isPaste }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px">
+            <textarea value="{{ pasteText }}" onChange="{{ onPaste }}" rows="6" placeholder='Paste a JSON array of questions, e.g. [{ "subject": "...", "stem": "...", "choices": [...] }]' style="width:100%;border-radius:11px;border:1px solid rgba(0,0,0,.14);padding:12px 14px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.1px;resize:vertical"></textarea>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px"><button onClick="{{ parsePaste }}" style="height:36px;padding:0 16px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:13.5px;font-weight:500;font-family:inherit;cursor:pointer">Parse pasted JSON</button></div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ parseError }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-top:16px;background:#fdecec;border-radius:11px;padding:12px 15px">
+            <span style="flex:none;width:22px;height:22px;border-radius:6px;background:#d70015;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">!</span>
+            <span style="font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f">{{ parseError }}</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasImport }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px;margin-top:16px;background:#eaf3ff;border-radius:11px;padding:12px 15px">
+            <span style="flex:none;width:22px;height:22px;border-radius:6px;background:#0071e3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">✓</span>
+            <span style="font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f"><b style="font-weight:600">{{ detectedCount }} questions</b> validated from {{ fileName }} · {{ detectedMeta }}</span>
+          </div>
+        </sc-if>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:22px">
+          <button onClick="{{ next }}" style="{{ nextStyle }}">Map categories ›</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- STEP 2 · MAP -->
+    <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border-radius:16px;padding:26px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:6px">
+          <h2 style="margin:0;font-size:19px;font-weight:600;letter-spacing:-.3px">Map to categories</h2>
+          <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ mappedMeta }}</span>
+        </div>
+        <p style="margin:0 0 20px;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">We grouped the incoming questions by their tag. Assign each group to a subject and topic so students find them in the right bank.</p>
+        <div class="maprow maphead" style="padding:0 4px 10px;border-bottom:1px solid rgba(0,0,0,.08);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">
+          <span>Incoming group</span><span>Subject</span><span>Topic</span><span style="text-align:right">Count</span>
+        </div>
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+          <div class="maprow" style="padding:13px 4px;border-bottom:1px solid rgba(0,0,0,.05)">
+            <div style="min-width:0">
+              <div style="font-size:14.5px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ g.name }}</div>
+              <div style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.42);margin-top:1px">{{ g.sample }}</div>
+            </div>
+            <button onClick="{{ g.cycleSubject }}" style="{{ g.subjStyle }}">{{ g.subject }}<span style="color:rgba(0,0,0,.35);margin-left:6px">▾</span></button>
+            <button onClick="{{ g.cycleTopic }}" style="{{ g.topicStyle }}">{{ g.topic }}<span style="color:rgba(0,0,0,.35);margin-left:6px">▾</span></button>
+            <div style="text-align:right;font-size:13.5px;letter-spacing:-.12px;color:rgba(0,0,0,.6);font-variant-numeric:tabular-nums">{{ g.count }}</div>
+          </div>
+        </sc-for>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:22px">
+          <button onClick="{{ back }}" style="height:44px;padding:0 18px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">‹ Source</button>
+          <button onClick="{{ next }}" style="height:44px;padding:0 24px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Review ›</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- STEP 3 · REVIEW -->
+    <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ published }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border-radius:16px;padding:44px 26px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <div style="width:56px;height:56px;border-radius:50%;background:#e5f5ea;color:#1a7f37;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px">✓</div>
+          <h2 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-.4px">Import published</h2>
+          <p style="margin:8px auto 22px;max-width:380px;font-size:15px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.6)">{{ detectedCount }} questions are now live across {{ subjectsTouched }} subjects. Students will see them on their next practice session.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a href="Practice.dc.html" style="height:44px;padding:0 22px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;display:inline-flex;align-items:center">View in Practice</a>
+            <button onClick="{{ restart }}" style="height:44px;padding:0 22px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Import another set</button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notPublished }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;border-radius:16px;padding:26px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <h2 style="margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.3px">Review before publishing</h2>
+          <p style="margin:0 0 20px;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Here's how the import will land. Nothing goes live until you publish.</p>
+          <div class="srcgrid" style="margin-bottom:22px">
+            <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
+              <div style="background:#f7f7f9;border-radius:12px;padding:16px 18px">
+                <div style="font-size:26px;font-weight:600;letter-spacing:-.6px;font-variant-numeric:tabular-nums">{{ s.value }}</div>
+                <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-top:3px">{{ s.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.45);margin-bottom:11px">Destination breakdown</div>
+          <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:20px">
+            <sc-for list="{{ destinations }}" as="d" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;background:#f7f7f9">
+                <span style="{{ d.dotStyle }}"></span>
+                <span style="flex:1;font-size:14px;letter-spacing:-.15px;color:#1d1d1f">{{ d.name }}</span>
+                <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.55);font-variant-numeric:tabular-nums">+{{ d.count }} questions</span>
+              </div>
+            </sc-for>
+          </div>
+          <label style="display:flex;align-items:flex-start;gap:11px;cursor:pointer;margin-bottom:22px">
+            <button onClick="{{ toggleReviewed }}" style="{{ reviewBoxStyle }}">{{ reviewMark }}</button>
+            <span style="font-size:13.5px;line-height:1.45;letter-spacing:-.12px;color:rgba(0,0,0,.6)">I've checked these questions for duplicates and licensing, and they're cleared to publish to students.</span>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <button onClick="{{ back }}" style="height:44px;padding:0 18px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">‹ Map</button>
+            <button onClick="{{ publish }}" style="{{ publishStyle }}">Publish {{ detectedCount }} questions</button>
+          </div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 920, &quot;height&quot;: 860 } }">
+class Component extends DCLogic {
+  state = { step: 0, source: 'file', reviewed: false, published: false, groupMap: null, imported: null, parseError: '', fileName: '', pasteText: '' };
+  fileRef = React.createRef();
+
+  SUBJECTS = ['Cardiovascular System', 'Respiratory System', 'Internal Medicine', 'Surgery', 'Neurology'];
+  TOPICS = {
+    'Cardiovascular System': ['ECG interpretation', 'Ischaemic heart disease', 'Heart failure', 'Valvular disease', 'Arrhythmias'],
+    'Respiratory System': ['Obstructive disease', 'Gas exchange', 'Infection', 'Lung mechanics'],
+    'Internal Medicine': ['Endocrine', 'Renal', 'Gastro'],
+    'Surgery': ['General', 'Orthopaedics', 'Trauma'],
+    'Neurology': ['Stroke', 'Epilepsy', 'Neuromuscular']
+  };
+  HUE = { 'Cardiovascular System': '#ff453a', 'Respiratory System': '#2997ff', 'Internal Medicine': '#30d158', 'Surgery': '#ff9f0a', 'Neurology': '#bf5af2' };
+
+  GROUPS = [
+    { name: 'ECG_basics', sample: 'e.g. "irregularly irregular pulse…"', count: 320, subject: 'Cardiovascular System', topic: 'ECG interpretation' },
+    { name: 'MI_localisation', sample: 'e.g. "ST elevation II, III, aVF…"', count: 240, subject: 'Cardiovascular System', topic: 'Ischaemic heart disease' },
+    { name: 'HF_management', sample: 'e.g. "BNP to rule out…"', count: 180, subject: 'Cardiovascular System', topic: 'Heart failure' },
+    { name: 'asthma_copd', sample: 'e.g. "reduced FEV1/FVC…"', count: 260, subject: 'Respiratory System', topic: 'Obstructive disease' },
+    { name: 'abg_cases', sample: 'e.g. "PaCO2 reflects…"', count: 140, subject: 'Respiratory System', topic: 'Gas exchange' }
+  ];
+
+  componentDidMount() {
+    // deep-clone the seed groups into editable state
+    this.setState({ groupMap: this.GROUPS.map(g => ({ ...g })) });
+  }
+
+  LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  // Convert one IMPORT-GUIDE-shaped question into the admin internal schema.
+  convertOne(q, i) {
+    if (!q || typeof q !== 'object') throw new Error('Question ' + (i + 1) + ' is not an object');
+    const rawChoices = Array.isArray(q.choices) ? q.choices : [];
+    if (rawChoices.length < 2) throw new Error('Question ' + (i + 1) + ' needs at least 2 choices');
+    const choices = rawChoices.map((c, ci) => ({ letter: this.LETTERS[ci], text: typeof c === 'string' ? c : (c.text || '') }));
+    let correctIdx = rawChoices.findIndex(c => c && typeof c === 'object' && (c.correct === true || c.correct === 'true'));
+    if (correctIdx < 0 && typeof q.correct === 'string') correctIdx = this.LETTERS.indexOf(q.correct.trim().toUpperCase());
+    if (correctIdx < 0 && typeof q.answer === 'string') correctIdx = this.LETTERS.indexOf(q.answer.trim().toUpperCase());
+    if (correctIdx < 0) throw new Error('Question ' + (i + 1) + ' has no correct answer marked');
+    const stem = (q.stem || q.question || '').toString().trim();
+    if (!stem) throw new Error('Question ' + (i + 1) + ' has no stem');
+    // explanation → blocks (text paragraphs + any explanation images)
+    const blocks = [];
+    const exp = q.explanation;
+    if (Array.isArray(exp)) exp.forEach(p => { if (p) blocks.push({ type: 'text', value: String(p) }); });
+    else if (exp) blocks.push({ type: 'text', value: String(exp) });
+    const imgs = Array.isArray(q.explanationImages) ? q.explanationImages : (q.explanationImage ? [q.explanationImage] : []);
+    imgs.forEach(u => { if (u) blocks.push({ type: 'image', value: String(u) }); });
+    // whyNot → wrongWhy per non-correct letter
+    const wrongWhy = {};
+    if (q.whyNot && typeof q.whyNot === 'object') {
+      Object.keys(q.whyNot).forEach(k => { const L = k.trim().toUpperCase(); if (this.LETTERS.includes(L)) wrongWhy[L] = String(q.whyNot[k]); });
+    }
+    rawChoices.forEach((c, ci) => { if (c && typeof c === 'object' && c.why && ci !== correctIdx) wrongWhy[this.LETTERS[ci]] = String(c.why); });
+    if (typeof q.whyNot === 'string' && q.whyNot.trim()) {
+      choices.forEach((c, ci) => { if (ci !== correctIdx && !wrongWhy[c.letter]) wrongWhy[c.letter] = ''; });
+      const firstWrong = choices.findIndex((c, ci) => ci !== correctIdx);
+      if (firstWrong >= 0) wrongWhy[this.LETTERS[firstWrong]] = q.whyNot.trim();
+    }
+    return {
+      id: (q.id ? String(q.id) : 'imp-' + Date.now().toString(36) + '-' + i),
+      subject: (q.subject || 'Cardiovascular System').toString(),
+      topic: (q.topic || '').toString(),
+      status: (q.status === 'Draft' || q.status === 'In review') ? q.status : 'Published',
+      stem,
+      choices,
+      correct: this.LETTERS[correctIdx],
+      image: (q.stemImage || q.image || '').toString(),
+      explanationBlocks: blocks.length ? blocks : [{ type: 'text', value: '' }],
+      wrongWhy
+    };
+  }
+
+  ingest(text, fileName) {
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) { this.setState({ imported: null, parseError: 'That file isn’t valid JSON. ' + e.message, fileName }); return; }
+    const arr = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : null);
+    if (!arr) { this.setState({ imported: null, parseError: 'Expected a JSON array of questions, or an object with a “questions” array.', fileName }); return; }
+    const out = [];
+    try { arr.forEach((q, i) => out.push(this.convertOne(q, i))); }
+    catch (e) { this.setState({ imported: null, parseError: e.message, fileName }); return; }
+    // build editable groups (subject · topic) from the real data
+    const gmap = {};
+    out.forEach(q => { const key = q.subject + ' · ' + (q.topic || 'General'); if (!gmap[key]) gmap[key] = { name: key, sample: q.stem.slice(0, 46) + '…', count: 0, subject: q.subject, topic: q.topic || (this.TOPICS[q.subject] ? this.TOPICS[q.subject][0] : 'General') }; gmap[key].count++; });
+    this.setState({ imported: out, parseError: '', fileName, groupMap: Object.values(gmap) });
+  }
+
+  onFile(e) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => this.ingest(String(r.result), f.name);
+    r.readAsText(f);
+  }
+  onPaste(e) { this.setState({ pasteText: e.target.value }); }
+  parsePaste() { if (this.state.pasteText.trim()) this.ingest(this.state.pasteText, 'pasted text'); }
+
+  groups() { return this.state.groupMap || this.GROUPS; }
+  next() { if (this.state.step === 0 && !(this.state.imported && this.state.imported.length)) return; this.setState(s => ({ step: Math.min(2, s.step + 1) })); }
+  back() { this.setState(s => ({ step: Math.max(0, s.step - 1) })); }
+  setSource(src) { this.setState({ source: src }); }
+  toggleReviewed() { this.setState(s => ({ reviewed: !s.reviewed })); }
+  publish() {
+    if (!this.state.reviewed) return;
+    const imported = this.state.imported;
+    if (imported && imported.length) {
+      // apply the (possibly edited) group mapping back onto each question, then merge into the bank
+      const gm = this.state.groupMap || [];
+      const keyOf = q => q.subject + ' · ' + (q.topic || 'General');
+      const mapByOrigKey = {};
+      // group rows keep their original name key; re-map by matching the row a question belongs to
+      const out = imported.map(q => {
+        const row = gm.find(g => g.subject === q.subject && (g.topic === q.topic || g.name === keyOf(q))) || gm.find(g => g.name === keyOf(q));
+        return row ? { ...q, subject: row.subject, topic: row.topic } : q;
+      });
+      let bank = [];
+      try { bank = JSON.parse(localStorage.getItem('recall-admin-questions') || '[]'); } catch (e) { bank = []; }
+      if (!Array.isArray(bank)) bank = [];
+      const byId = {};
+      bank.forEach(q => { if (q && q.id) byId[q.id] = q; });
+      out.forEach(q => { byId[q.id] = q; });
+      const merged = Object.values(byId);
+      try { localStorage.setItem('recall-admin-questions', JSON.stringify(merged)); } catch (e) {}
+    }
+    this.setState({ published: true });
+  }
+  restart() { this.setState({ step: 0, reviewed: false, published: false, imported: null, parseError: '', fileName: '', pasteText: '', groupMap: this.GROUPS.map(g => ({ ...g })) }); }
+
+  cycleSubject(i) {
+    this.setState(s => {
+      const gm = s.groupMap.map(g => ({ ...g }));
+      const cur = this.SUBJECTS.indexOf(gm[i].subject);
+      const nextSubj = this.SUBJECTS[(cur + 1) % this.SUBJECTS.length];
+      gm[i].subject = nextSubj;
+      gm[i].topic = this.TOPICS[nextSubj][0];
+      return { groupMap: gm };
+    });
+  }
+  cycleTopic(i) {
+    this.setState(s => {
+      const gm = s.groupMap.map(g => ({ ...g }));
+      const tops = this.TOPICS[gm[i].subject];
+      const cur = tops.indexOf(gm[i].topic);
+      gm[i].topic = tops[(cur + 1) % tops.length];
+      return { groupMap: gm };
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const groups = this.groups();
+    const total = groups.reduce((a, g) => a + g.count, 0);
+    const subjectsTouched = new Set(groups.map(g => g.subject)).size;
+
+    const stepDefs = ['Source', 'Map categories', 'Review & publish'];
+    const steps = stepDefs.map((label, i) => {
+      const done = i < s.step, active = i === s.step;
+      return {
+        label, mark: done ? '✓' : String(i + 1),
+        dotStyle: { flex: 'none', width: '24px', height: '24px', borderRadius: '50%', background: (done || active) ? '#2997ff' : 'rgba(255,255,255,.14)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700' },
+        labelStyle: { fontSize: '13.5px', fontWeight: active ? '600' : '400', letterSpacing: '-.15px', color: (done || active) ? '#f5f5f7' : 'rgba(245,245,247,.5)' },
+        barStyle: { width: i === stepDefs.length - 1 ? '0' : '30px', height: '2px', background: done ? '#2997ff' : 'rgba(255,255,255,.14)', borderRadius: '2px', margin: '0 4px' }
+      };
+    });
+
+    const sourceDefs = [
+      { key: 'file', icon: '⤓', title: 'Upload a file', desc: 'CSV, JSON or QTI export from your existing bank' },
+      { key: 'connect', icon: '⇄', title: 'Connect a source', desc: 'Sync from a subscribed provider via API key' },
+      { key: 'paste', icon: '¶', title: 'Paste questions', desc: 'Drop in plain text and we\u2019ll parse it' }
+    ];
+    const sources = sourceDefs.map(d => {
+      const on = d.key === s.source;
+      return {
+        icon: d.icon, title: d.title, desc: d.desc, onClick: () => this.setSource(d.key),
+        cardStyle: { display: 'block', width: '100%', textAlign: 'left', background: on ? '#eaf3ff' : '#fafafc', border: '1px solid ' + (on ? '#0071e3' : 'rgba(0,0,0,.09)'), borderRadius: '13px', padding: '18px', cursor: 'pointer', fontFamily: 'inherit' },
+        iconStyle: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '38px', height: '38px', borderRadius: '10px', background: on ? '#0071e3' : '#eaf3ff', color: on ? '#fff' : '#0071e3', fontSize: '19px', fontWeight: '600' }
+      };
+    });
+    const srcFileMap = { file: 'questions.csv', connect: 'your provider feed', paste: 'your text' };
+
+    const groupRows = groups.map((g, i) => ({
+      name: g.name, sample: g.sample, count: g.count.toLocaleString(),
+      subject: g.subject, topic: g.topic,
+      cycleSubject: () => this.cycleSubject(i), cycleTopic: () => this.cycleTopic(i),
+      subjStyle: { display: 'inline-flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', height: '36px', padding: '0 11px', borderRadius: '9px', border: '1px solid rgba(0,0,0,.12)', background: '#fff', color: '#1d1d1f', fontSize: '13px', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden' },
+      topicStyle: { display: 'inline-flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', height: '36px', padding: '0 11px', borderRadius: '9px', border: '1px solid rgba(0,0,0,.12)', background: '#fff', color: '#1d1d1f', fontSize: '13px', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden' }
+    }));
+
+    // destination breakdown (aggregate by subject)
+    const bySubj = {};
+    groups.forEach(g => { bySubj[g.subject] = (bySubj[g.subject] || 0) + g.count; });
+    const destinations = Object.keys(bySubj).map(name => ({
+      name, count: bySubj[name].toLocaleString(),
+      dotStyle: { flex: 'none', width: '10px', height: '10px', borderRadius: '50%', background: this.HUE[name] || '#0071e3' }
+    }));
+
+    const summary = [
+      { value: total.toLocaleString(), label: 'Questions importing' },
+      { value: String(subjectsTouched), label: 'Subjects touched' },
+      { value: String(groups.length), label: 'Category mappings' }
+    ];
+
+    return {
+      steps,
+      isSource: s.step === 0, isMap: s.step === 1, isReview: s.step === 2,
+      sources, srcFile: srcFileMap[s.source],
+      hasImport: !!(s.imported && s.imported.length), parseError: s.parseError, fileName: s.fileName,
+      onFile: (e) => this.onFile(e), fileRef: this.fileRef, openFile: () => { if (this.fileRef.current) this.fileRef.current.click(); },
+      isPaste: s.source === 'paste', pasteText: s.pasteText, onPaste: (e) => this.onPaste(e), parsePaste: () => this.parsePaste(),
+      detectedCount: total.toLocaleString(), detectedMeta: (s.imported && s.imported.length) ? (groups.length + ' subject·topic groups · validated') : '5 tag groups · multiple-choice single-best-answer',
+      canNext: !(s.step === 0) || !!(s.imported && s.imported.length),
+      nextStyle: { height: '44px', padding: '0 24px', borderRadius: '980px', border: 'none', background: (s.imported && s.imported.length) ? '#0071e3' : 'rgba(0,0,0,.15)', color: '#fff', fontSize: '15px', fontWeight: '500', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: (s.imported && s.imported.length) ? 'pointer' : 'not-allowed' },
+      next: () => this.next(), back: () => this.back(),
+      groups: groupRows, mappedMeta: groups.length + ' groups · all mapped',
+      summary, destinations, subjectsTouched,
+      published: s.published, notPublished: !s.published,
+      toggleReviewed: () => this.toggleReviewed(), reviewMark: s.reviewed ? '✓' : '',
+      reviewBoxStyle: { flex: 'none', width: '22px', height: '22px', borderRadius: '6px', marginTop: '0', background: s.reviewed ? '#0071e3' : '#fff', border: s.reviewed ? 'none' : '2px solid rgba(0,0,0,.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit' },
+      publish: () => this.publish(),
+      publishStyle: { height: '44px', padding: '0 24px', borderRadius: '980px', border: 'none', background: s.reviewed ? '#0071e3' : 'rgba(0,0,0,.15)', color: '#fff', fontSize: '15px', fontWeight: '500', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: s.reviewed ? 'pointer' : 'not-allowed' },
+      restart: () => this.restart()
+    };
+  }
+}
+</script>
+</body>
+</html>

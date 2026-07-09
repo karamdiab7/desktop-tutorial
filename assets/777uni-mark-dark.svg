@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="777Uni glass mark on dark">
+  <defs>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2997ff" stop-opacity="0.42"></stop>
+      <stop offset="1" stop-color="#0071e3" stop-opacity="0.24"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="27" fill="#0a0a0c"></rect>
+  <rect width="120" height="120" rx="27" fill="url(#gd)"></rect>
+  <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="26.25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"></rect>
+  <path d="M24 19 H96 L53 106" fill="none" stroke="#ffffff" stroke-width="16" stroke-linejoin="round"></path>
+</svg>

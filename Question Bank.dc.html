@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="./image-slot.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  .lucide{width:18px;height:18px;stroke-width:1.9;vertical-align:middle;color:currentColor}
+  mark{background:#ffef9f;color:inherit;border-radius:3px;padding:0 1px}
+  ::selection{background:#b9d6fb}
+  textarea{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif}
+  @media(max-width:880px){ .qgrid{grid-template-columns:1fr !important} .toolhide{display:none !important} }
+  .palette::-webkit-scrollbar{height:6px}
+  .palette::-webkit-scrollbar-thumb{background:#d2d2d7;border-radius:3px}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
+
+  <header style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 20px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #d2d2d7;z-index:5">
+    <div style="display:flex;align-items:center;gap:16px;min-width:0">
+      <a href="Dashboard.dc.html" title="Back to dashboard" style="display:flex;align-items:center;gap:6px;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,sans-serif);font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;flex:none"><span style="font-size:17px;line-height:1;color:rgba(0,0,0,.4)">‹</span>777Uni</a>
+      <div style="height:24px;width:1px;background:#d2d2d7"></div>
+      <button onClick="{{ toggleFlag }}" title="Flag this item for review" style="{{ flagBtnStyle }}">
+        <i data-lucide="flag"></i><span style="font-size:13px;font-weight:400">{{ flagLabel }}</span>
+      </button>
+      <sc-if value="{{ isFlagged }}" hint-placeholder-val="{{ false }}">
+        <a href="Saved.dc.html" title="View your saved & flagged questions" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;letter-spacing:-.1px;color:#0066cc">In Saved<span style="font-size:10px;color:rgba(0,0,0,.4)">›</span></a>
+      </sc-if>
+      <div style="height:24px;width:1px;background:#d2d2d7"></div>
+      <div style="display:flex;flex-direction:column;line-height:1.25;min-width:0">
+        <span style="font-size:14px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">Item {{ itemNo }} <span style="color:rgba(0,0,0,.4);font-weight:400">of {{ itemTotal }}</span></span>
+        <button onClick="{{ openFunnel }}" title="Change subject" style="display:inline-flex;align-items:center;gap:5px;border:none;background:none;padding:0;font-family:inherit;font-size:11px;letter-spacing:-.1px;color:#0066cc;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ subjectContext }} · QID {{ qidLabel }}<span style="font-size:9px;color:rgba(0,0,0,.4)">▾</span></button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:9px">
+      <button onClick="{{ toggleMode }}" style="{{ modeBtnStyle }}">
+        <span style="{{ modeDotStyle }}"></span>{{ modeLabel }}
+      </button>
+      <div style="display:flex;align-items:center;gap:7px;font-family:ui-monospace,'SF Mono',Menlo,Monaco,monospace;font-size:13px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f;background:#ededf2;padding:6px 11px;border-radius:8px">
+        <i data-lucide="clock" style="color:rgba(0,0,0,.5)"></i><span ref="{{ timerRef }}">0:00</span>
+      </div>
+      <a href="Results.dc.html" title="End test and see your results" style="display:flex;align-items:center;gap:6px;padding:6px 13px;border-radius:980px;font-size:13px;font-weight:400;letter-spacing:-.1px;color:rgba(0,0,0,.7);background:#ededf2;flex:none"><i data-lucide="flag-triangle-right"></i>End test</a>
+      <div style="height:24px;width:1px;background:#d2d2d7" class="toolhide"></div>
+      <button onClick="{{ toggleHighlighter }}" title="Highlighter" style="{{ hlBtnStyle }}"><i data-lucide="highlighter"></i></button>
+      <button onClick="{{ toggleNotes }}" title="My notes" style="{{ notesBtnStyle }}"><i data-lucide="pencil-line"></i></button>
+      <button title="Lab values" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="flask-conical"></i></button>
+      <button title="Calculator" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="calculator"></i></button>
+    </div>
+  </header>
+
+  <sc-if value="{{ trialActive }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:none;display:flex;align-items:center;gap:14px;padding:10px 20px;background:#0d0d0f;color:#fff">
+      <span style="flex:none;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#2997ff"><span style="width:6px;height:6px;border-radius:50%;background:#2997ff;box-shadow:0 0 8px #2997ff"></span>Free trial</span>
+      <span style="font-size:13px;letter-spacing:-.15px;color:rgba(255,255,255,.82)">{{ trialLabel }} · <b style="color:#fff;font-weight:600">{{ lockedSubject }}</b></span>
+      <span style="flex:1;min-width:60px;max-width:220px;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden"><span style="{{ trialBarStyle }}"></span></span>
+      <span style="flex:none;font-size:12px;letter-spacing:-.1px;color:rgba(255,255,255,.6)">{{ trialLeft }}</span>
+      <a href="Payment.dc.html" style="flex:none;height:32px;display:inline-flex;align-items:center;padding:0 15px;border-radius:980px;background:#0071e3;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.15px">Subscribe</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ needSignIn }}" hint-placeholder-val="{{ false }}">
+    <div style="flex:none;display:flex;align-items:center;gap:14px;padding:11px 20px;background:#eaf3ff;border-bottom:1px solid rgba(0,113,227,.18)">
+      <span style="font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f"><b style="font-weight:600">Try {{ trialLimit }} questions free.</b> Sign in to start your trial of <b style="font-weight:600">{{ lockedSubject }}</b> — no card required.</span>
+      <span style="flex:1"></span>
+      <button onClick="{{ goSignIn }}" style="flex:none;height:34px;padding:0 16px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.15px;font-family:inherit;cursor:pointer">Sign in to start</button>
+    </div>
+  </sc-if>
+
+  <div style="flex:1;overflow-y:auto;padding:24px 22px 28px;display:flex;justify-content:center">
+    <div class="qgrid" style="width:100%;max-width:1160px;display:grid;grid-template-columns:{{ gridCols }};gap:20px;align-items:start">
+
+      <div style="background:#fff;border-radius:12px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px;padding:28px 30px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+          <span style="{{ subjectChipStyle }}">{{ subjectChip }}</span>
+          <span style="{{ paperChipStyle }}"><i data-lucide="book-marked" style="width:14px;height:14px"></i>{{ paperLabel }}</span>
+        </div>
+        <div ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
+          <p style="margin:0 0 14px">{{ stemText }}</p>
+          <p style="margin:0;font-weight:600;color:#1d1d1f">{{ questionText }}</p>
+        </div>
+        <sc-if value="{{ showStemSlot }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:18px">
+          <image-slot id="{{ stemFigId }}" placeholder="Drop the question figure — ECG, X-ray, photo (optional)" shape="rounded" radius="12" style="display:block;width:100%;height:200px"></image-slot>
+        </div>
+        </sc-if>
+        <sc-if value="{{ hasQImage }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:18px"><img src="{{ qImage }}" alt="" style="display:block;width:100%;border-radius:12px;border:1px solid #ececf0"></div>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
+          <sc-for list="{{ choices }}" as="c" hint-placeholder-count="5">
+            <button onClick="{{ c.onSelect }}" disabled="{{ c.disabled }}" style="{{ c.boxStyle }}">
+              <span style="{{ c.badgeStyle }}">{{ c.letter }}</span>
+              <span style="flex:1;text-align:left">{{ c.text }}</span>
+              <sc-if value="{{ c.showStatus }}" hint-placeholder-val="{{ false }}">
+                <span style="display:flex;align-items:center;gap:10px;flex:none;margin-left:8px">
+                  <sc-if value="{{ c.showBar }}" hint-placeholder-val="{{ false }}">
+                    <span style="{{ c.barOuterStyle }}"><span style="{{ c.barInnerStyle }}"></span></span>
+                    <span style="{{ c.pctStyle }}">{{ c.pctLabel }}</span>
+                  </sc-if>
+                  <span style="{{ c.statusStyle }}">{{ c.statusChar }}</span>
+                </span>
+              </sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div>
+        <sc-if value="{{ locked }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#fff;border-radius:12px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;color:rgba(0,0,0,.5);min-height:320px;justify-content:center;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px">
+            <div style="width:52px;height:52px;border-radius:50%;background:#ededf2;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.42)"><i data-lucide="lock" style="width:22px;height:22px"></i></div>
+            <div style="font-size:19px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Explanation locked</div>
+            <div style="font-size:14px;line-height:1.5;letter-spacing:-.2px;max-width:270px">Choose an answer and select <b style="color:#1d1d1f;font-weight:600">Submit</b> to unlock the full explanation, peer answer stats, and references.</div>
+            <div style="display:flex;flex-direction:column;gap:9px;width:100%;max-width:240px;margin-top:8px">
+              <div style="height:9px;border-radius:5px;background:#ececf0"></div>
+              <div style="height:9px;border-radius:5px;background:#ececf0;width:85%"></div>
+              <div style="height:9px;border-radius:5px;background:#ececf0;width:65%"></div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <div style="{{ bannerStyle }}">
+              <div style="{{ bannerIconWrap }}"><i data-lucide="{{ bannerIcon }}" style="width:22px;height:22px"></i></div>
+              <div>
+                <div style="font-size:17px;font-weight:600;letter-spacing:-.3px">{{ bannerTitle }}</div>
+                <div style="font-size:13px;letter-spacing:-.1px;opacity:.85;margin-top:2px">{{ bannerSub }}</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+              <div style="background:#fff;border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.48);font-weight:400">Correct answer</span>
+                <span style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ correctStat }}</span>
+              </div>
+              <div style="background:#fff;border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.48);font-weight:400">Got it right</span>
+                <span style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ peerPct }}</span>
+              </div>
+              <div style="background:#fff;border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:3px">
+                <span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.48);font-weight:400">Your time</span>
+                <span style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ yourTime }}</span>
+              </div>
+            </div>
+
+            <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px">
+              <sc-if value="{{ showExplSlot }}" hint-placeholder-val="{{ true }}">
+              <div style="border-bottom:1px solid #ececf0">
+                <image-slot id="{{ explFigId }}" placeholder="Drop the explanation figure — ECG, histology, imaging…" shape="rect" style="display:block;width:100%;height:230px;background:#f5f5f7"></image-slot>
+              </div>
+              </sc-if>
+              <div style="padding:22px 24px">
+                <h3 style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Explanation</h3>
+                <sc-for list="{{ explParas }}" as="para" hint-placeholder-count="2">
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:rgba(0,0,0,.82)">{{ para.text }}</p>
+                </sc-for>
+                <sc-for list="{{ explImages }}" as="im" hint-placeholder-count="0">
+                  <figure style="margin:4px 0 14px"><img src="{{ im.src }}" alt="" style="display:block;max-width:100%;border-radius:10px;border:1px solid #ececf0"><sc-if value="{{ im.hasCaption }}" hint-placeholder-val="{{ false }}"><figcaption style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:6px">{{ im.caption }}</figcaption></sc-if></figure>
+                </sc-for>
+                <sc-if value="{{ hasWhyNot }}" hint-placeholder-val="{{ true }}">
+                <p style="margin:0 0 18px;font-size:14px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.56)"><b style="color:rgba(0,0,0,.72);font-weight:600">Why not the others:</b> {{ whyNot }}</p>
+                </sc-if>
+
+                <sc-if value="{{ hasObjective }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;gap:12px;background:#e8f1fd;border-radius:12px;padding:15px 16px">
+                  <i data-lucide="target" style="color:#0071e3;flex:none;margin-top:1px"></i>
+                  <div>
+                    <div style="font-size:11px;letter-spacing:-.05px;font-weight:600;color:#0071e3;margin-bottom:4px">Educational objective</div>
+                    <div style="font-size:14px;line-height:1.5;letter-spacing:-.2px;color:rgba(0,0,0,.78)">{{ objective }}</div>
+                  </div>
+                </div>
+                </sc-if>
+
+                <sc-if value="{{ hasRef }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;align-items:center;gap:7px;margin-top:16px;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.42);font-family:ui-monospace,'SF Mono',Menlo,Monaco,monospace">
+                  <i data-lucide="book-open" style="width:13px;height:13px"></i>{{ refLabel }}
+                </div>
+                </sc-if>
+
+                <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid #ececf0">
+                  <a href="Saved.dc.html" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:980px;background:#0071e3;color:#fff;font-size:13.5px;font-weight:500;letter-spacing:-.15px"><i data-lucide="bookmark" style="width:15px;height:15px"></i>Save to my list</a>
+                  <sc-if value="{{ hasLecture }}" hint-placeholder-val="{{ true }}">
+                    <a href="Lectures.dc.html" title="{{ lectureBy }}" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:980px;background:#ededf2;color:#1d1d1f;font-size:13.5px;font-weight:500;letter-spacing:-.15px"><i data-lucide="play-circle" style="width:15px;height:15px"></i>{{ lectureLabel }}</a>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+    </div>
+  </div>
+
+  <footer style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px;padding:0 20px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #d2d2d7;z-index:5">
+    <button onClick="{{ onPrev }}" style="display:flex;align-items:center;gap:5px;padding:8px 16px;border-radius:980px;border:none;background:#ededf2;color:#1d1d1f;font-weight:400;font-size:14px;letter-spacing:-.2px;font-family:inherit;cursor:pointer">
+      <i data-lucide="chevron-left"></i>Previous
+    </button>
+    <div class="palette" style="display:flex;align-items:center;gap:6px;overflow-x:auto;max-width:560px;padding:6px 2px">
+      <sc-for list="{{ palette }}" as="p" hint-placeholder-count="4">
+        <span onClick="{{ p.onGo }}" style="{{ p.style }}">{{ p.n }}<sc-if value="{{ p.flagged }}" hint-placeholder-val="{{ false }}"><span style="{{ p.flagDot }}"></span></sc-if></span>
+      </sc-for>
+    </div>
+    <button onClick="{{ primaryAction }}" disabled="{{ primaryDisabled }}" style="{{ primaryBtnStyle }}">
+      {{ primaryLabel }}<i data-lucide="{{ primaryIcon }}"></i>
+    </button>
+  </footer>
+
+  <sc-if value="{{ notesOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ toggleNotes }}" style="position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:20"></div>
+    <div style="position:fixed;top:0;right:0;height:100vh;width:340px;max-width:88vw;background:#fff;box-shadow:rgba(0,0,0,.22) -3px 5px 30px 0px;z-index:21;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #ececf0">
+        <div style="display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f"><i data-lucide="pencil-line" style="color:#0071e3"></i>My notes</div>
+        <button onClick="{{ toggleNotes }}" style="width:32px;height:32px;border-radius:50%;border:none;background:#ededf2;color:rgba(0,0,0,.6);cursor:pointer;display:flex;align-items:center;justify-content:center"><i data-lucide="x"></i></button>
+      </div>
+      <textarea value="{{ notes }}" onChange="{{ onNotesChange }}" placeholder="Jot down mnemonics, key facts, or anything to revisit for this item…" style="flex:1;border:none;outline:none;resize:none;padding:16px 18px;font-size:15px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.82)"></textarea>
+      <div style="padding:11px 18px;border-top:1px solid #ececf0;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.42);display:flex;align-items:center;gap:6px"><i data-lucide="check" style="width:14px;height:14px;color:#1a7f37"></i>Saved automatically to this item</div>
+    </div>
+  </sc-if>
+
+  <dc-import name="ProgramFunnel" open="{{ funnelOpen }}" registered-only="true" title="Choose a subject to practise" dismissible="{{ funnelDismissible }}" on-pick="{{ onPickSubject }}" on-close="{{ closeFunnel }}" hint-size="0,0"></dc-import>
+  <dc-import name="Paywall" locked="{{ subjectLocked }}" subject="{{ lockedSubject }}" on-switch="{{ goSwitch }}" hint-size="0,0"></dc-import>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 860 },
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#0071e3&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#0071e3&quot;, &quot;#0066cc&quot;, &quot;#1d1d1f&quot;], &quot;section&quot;: &quot;Theme&quot; },
+  &quot;paperLabel&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;2019 · Paper II · Q14&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Content&quot; },
+  &quot;showPeerStats&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Content&quot; }
+}">
+class Component extends DCLogic {
+  timerRef = React.createRef();
+  stemRef = React.createRef();
+  _sec = 0;
+
+  // ── Question bank dataset ─────────────────────────────────────────────
+  CARDIO_Q = [
+    {
+      qid: '11427', topic: 'Ischaemic heart disease', difficulty: 'Moderate', paper: '2019 · Paper II · Q14',
+      stem: 'A 67-year-old man comes to the emergency department because of crushing substernal chest pain that began 90 minutes ago while shoveling snow. The pain radiates to his left arm and is accompanied by diaphoresis and nausea. He has a history of hypertension and type 2 diabetes mellitus. Temperature is 37.0°C (98.6°F), pulse is 96/min, and blood pressure is 148/92 mm Hg. A 12-lead ECG shows ST-segment elevation in leads II, III, and aVF.',
+      question: 'Which of the following coronary arteries is most likely occluded?',
+      choices: [
+        { text: 'Left anterior descending artery', pct: 12 },
+        { text: 'Left circumflex artery', pct: 9 },
+        { text: 'Posterior descending artery', pct: 5 },
+        { text: 'Right coronary artery', pct: 71, correct: true },
+        { text: 'Left main coronary artery', pct: 3 }
+      ],
+      explanation: [
+        'ST-segment elevation in the inferior leads (II, III, and aVF) is the hallmark of an inferior wall myocardial infarction. In the ~85% of people with right-dominant coronary circulation, the inferior wall of the left ventricle is supplied by the right coronary artery (RCA), so acute RCA occlusion is the most common cause of an inferior STEMI.',
+        'The RCA also gives rise to the AV nodal artery, which is why inferior MIs are frequently accompanied by sinus bradycardia and AV block. Coexisting right ventricular involvement can cause hypotension that is dangerously worsened by nitrates.'
+      ],
+      whyNot: 'LAD occlusion causes anterior infarcts (V1–V4); left circumflex causes lateral changes (I, aVL, V5–V6); left main occlusion produces extensive anterior-lateral injury with hemodynamic collapse; the posterior descending artery is usually a branch of the RCA, not the primary culprit vessel.',
+      objective: 'Inferior wall STEMI (ST elevation in II, III, aVF) is most commonly caused by occlusion of the right coronary artery, which supplies the inferior LV and the AV node in right-dominant circulation.',
+      ref: 'First Aid 2024 · Cardiovascular p.305 · 2019 Final MBBS, Paper II, Q14',
+      lecture: 'Coronary circulation', lectureBy: 'by Dr. S. Patel'
+    },
+    {
+      qid: '11428', topic: 'ECG interpretation', difficulty: 'Easy', paper: '2020 · Paper I · Q7',
+      stem: 'A 24-year-old woman is seen for a routine pre-employment examination. She is asymptomatic and takes no medications. Her pulse is 58/min and regular. A 12-lead ECG shows a PR interval of 240 ms that is constant, with every P wave followed by a QRS complex.',
+      question: 'Which of the following best describes this ECG finding?',
+      choices: [
+        { text: 'First-degree AV block', pct: 64, correct: true },
+        { text: 'Mobitz type I (Wenckebach)', pct: 18 },
+        { text: 'Mobitz type II', pct: 9 },
+        { text: 'Third-degree AV block', pct: 5 },
+        { text: 'Sinus arrhythmia', pct: 4 }
+      ],
+      explanation: [
+        'A constant, prolonged PR interval greater than 200 ms (one large box) with a 1:1 relationship between P waves and QRS complexes defines first-degree AV block. Every atrial impulse is conducted to the ventricles — just with delay at the AV node.',
+        'It is usually benign and asymptomatic, often an incidental finding in young, healthy, or athletic individuals with high vagal tone.'
+      ],
+      whyNot: 'Mobitz I shows progressive PR lengthening until a dropped beat; Mobitz II has intermittent non-conducted P waves with a constant PR; third-degree block shows AV dissociation; sinus arrhythmia varies with respiration and has a normal PR.',
+      objective: 'A constant PR interval >200 ms with 1:1 AV conduction defines first-degree AV block, typically benign.',
+      ref: 'First Aid 2024 · Cardiovascular p.291',
+      lecture: 'Arrhythmias & the 12-lead ECG', lectureBy: 'by Dr. S. Patel'
+    },
+    {
+      qid: '11429', topic: 'Heart failure', difficulty: 'Hard', paper: '2021 · Paper II · Q22',
+      stem: 'A 58-year-old man with a history of ischaemic cardiomyopathy (ejection fraction 30%) is reviewed in clinic. He remains breathless on moderate exertion despite treatment with an ACE inhibitor and a beta-blocker at target doses. His blood pressure is 118/74 mm Hg, potassium is 4.2 mmol/L, and eGFR is 68 mL/min.',
+      question: 'Which of the following additions is most likely to reduce his mortality?',
+      choices: [
+        { text: 'Digoxin', pct: 11 },
+        { text: 'Spironolactone', pct: 68, correct: true },
+        { text: 'Furosemide', pct: 12 },
+        { text: 'Amlodipine', pct: 5 },
+        { text: 'Ivabradine', pct: 4 }
+      ],
+      explanation: [
+        'In patients with heart failure with reduced ejection fraction (HFrEF) who remain symptomatic on an ACE inhibitor and beta-blocker, adding a mineralocorticoid receptor antagonist such as spironolactone reduces both mortality and hospitalisation (RALES, EMPHASIS-HF).',
+        'His normal potassium and preserved renal function make him a safe candidate, though both must be monitored after starting therapy.'
+      ],
+      whyNot: 'Digoxin reduces hospitalisations but not mortality; furosemide relieves congestion symptomatically without a mortality benefit; amlodipine is neutral in HFrEF; ivabradine helps only if the heart rate stays ≥70/min in sinus rhythm.',
+      objective: 'Adding a mineralocorticoid receptor antagonist to an ACE inhibitor and beta-blocker reduces mortality in symptomatic HFrEF.',
+      ref: 'First Aid 2024 · Cardiovascular p.312',
+      lecture: 'Heart failure — mechanisms & management', lectureBy: 'by Dr. S. Patel'
+    },
+    {
+      qid: '11430', topic: 'Valvular disease', difficulty: 'Moderate', paper: '2018 · Paper I · Q19',
+      stem: 'A 72-year-old man reports exertional dyspnoea, chest tightness, and two episodes of syncope. On examination there is a harsh late-peaking systolic murmur at the right second intercostal space that radiates to the carotids, with a slow-rising carotid pulse and a soft second heart sound.',
+      question: 'Which of the following is the most likely diagnosis?',
+      choices: [
+        { text: 'Aortic stenosis', pct: 74, correct: true },
+        { text: 'Mitral regurgitation', pct: 10 },
+        { text: 'Aortic regurgitation', pct: 8 },
+        { text: 'Hypertrophic cardiomyopathy', pct: 6 },
+        { text: 'Mitral stenosis', pct: 2 }
+      ],
+      explanation: [
+        'The triad of exertional dyspnoea, angina, and syncope with a harsh, late-peaking ejection systolic murmur radiating to the carotids, a slow-rising (pulsus parvus et tardus) carotid pulse, and a soft A2 is classic for severe aortic stenosis.',
+        'Once symptoms appear, prognosis without valve replacement is poor, making prompt referral for intervention essential.'
+      ],
+      whyNot: 'Mitral regurgitation gives a pansystolic murmur at the apex radiating to the axilla; aortic regurgitation is an early diastolic murmur with a collapsing pulse; HCM murmur increases with Valsalva and has a jerky pulse; mitral stenosis is a mid-diastolic rumble.',
+      objective: 'Angina, syncope, and exertional dyspnoea with an ejection systolic murmur radiating to the carotids and a slow-rising pulse indicate aortic stenosis.',
+      ref: 'First Aid 2024 · Cardiovascular p.308',
+      lecture: 'Valvular heart disease', lectureBy: 'by Dr. S. Patel'
+    }
+  ];
+
+  RESP_Q = [
+    {
+      qid: '21510', topic: 'Obstructive disease', difficulty: 'Easy', paper: '2020 · Paper I · Q9',
+      stem: 'A 24-year-old woman presents with a 3-month history of episodic breathlessness, wheeze, and a nocturnal cough that wakes her most nights. Symptoms are worse after exercise and during the spring. Between episodes she is asymptomatic. Spirometry shows an FEV1/FVC ratio of 0.62 that improves to 0.79 fifteen minutes after inhaled salbutamol.',
+      question: 'Which of the following is the most likely diagnosis?',
+      choices: [
+        { text: 'Asthma', pct: 78, correct: true },
+        { text: 'Chronic obstructive pulmonary disease', pct: 9 },
+        { text: 'Bronchiectasis', pct: 6 },
+        { text: 'Idiopathic pulmonary fibrosis', pct: 4 },
+        { text: 'Vocal cord dysfunction', pct: 3 }
+      ],
+      explanation: [
+        'Episodic, variable airflow obstruction with nocturnal and exercise-related symptoms in a young atopic patient, together with an obstructive spirometry pattern (FEV1/FVC < 0.70) that is significantly reversible after a bronchodilator, is diagnostic of asthma.',
+        'Reversibility of ≥12% and 200 mL in FEV1 after salbutamol is the key objective feature separating asthma from fixed obstruction.'
+      ],
+      whyNot: 'COPD occurs in older smokers with largely irreversible obstruction; bronchiectasis causes chronic productive cough with recurrent infections; idiopathic pulmonary fibrosis gives a restrictive pattern with a raised ratio; vocal cord dysfunction produces inspiratory stridor with normal spirometry.',
+      objective: 'Variable, reversible airflow obstruction (FEV1/FVC < 0.70 improving ≥12% post-bronchodilator) with nocturnal and exercise symptoms indicates asthma.',
+      ref: 'First Aid 2024 · Respiratory p.661 · 2020 Final MBBS, Paper I, Q9',
+      lecture: 'Obstructive airway disease — asthma & COPD', lectureBy: 'by Dr. R. Nasser'
+    },
+    {
+      qid: '21511', topic: 'Infection', difficulty: 'Moderate', paper: '2019 · Paper II · Q17',
+      stem: 'A 70-year-old man presents with a 3-day history of fever, productive cough with rusty sputum, and right-sided pleuritic chest pain. Temperature is 38.7°C, respiratory rate 26/min, blood pressure 104/68 mm Hg, and he is newly confused. Urea is 8.1 mmol/L. Chest X-ray shows right lower lobe consolidation.',
+      question: 'According to CURB-65, what is the most appropriate management setting?',
+      choices: [
+        { text: 'Discharge with oral antibiotics', pct: 8 },
+        { text: 'Hospital admission for assessment', pct: 15 },
+        { text: 'Admission with consideration of intensive care', pct: 70, correct: true },
+        { text: 'Outpatient review in 48 hours', pct: 4 },
+        { text: 'Antivirals and isolation only', pct: 3 }
+      ],
+      explanation: [
+        'CURB-65 scores one point each for Confusion, Urea > 7 mmol/L, Respiratory rate ≥ 30, Blood pressure < 90/60, and age ≥ 65. This man scores 4 (confusion, urea, age, and borderline blood pressure/RR), indicating severe community-acquired pneumonia.',
+        'A score of 3–5 carries high mortality and warrants urgent hospital admission with consideration of intensive care and prompt IV antibiotics.'
+      ],
+      whyNot: 'Scores of 0–1 may be managed at home; a score of 2 usually warrants hospital assessment; outpatient or antiviral-only strategies are unsafe with a high CURB-65 score and lobar consolidation.',
+      objective: 'CURB-65 stratifies community-acquired pneumonia severity; a score of 3–5 indicates severe disease requiring admission and possible intensive care.',
+      ref: 'First Aid 2024 · Respiratory p.674',
+      lecture: 'Pneumonia — diagnosis & management', lectureBy: 'by Dr. R. Nasser'
+    },
+    {
+      qid: '21512', topic: 'Pulmonary vascular', difficulty: 'Hard', paper: '2021 · Paper I · Q24',
+      stem: 'A 34-year-old woman presents with sudden-onset pleuritic chest pain and breathlessness 6 days after a long-haul flight. She takes the combined oral contraceptive pill. Heart rate is 112/min, respiratory rate 24/min, and oxygen saturation 92% on air. Her chest X-ray is normal and her Wells score is 6.',
+      question: 'Which of the following is the most appropriate next step?',
+      choices: [
+        { text: 'D-dimer measurement', pct: 22 },
+        { text: 'CT pulmonary angiography', pct: 64, correct: true },
+        { text: 'Ventilation–perfusion (V/Q) scan', pct: 8 },
+        { text: 'Lower-limb venous ultrasound', pct: 4 },
+        { text: 'Reassurance and discharge', pct: 2 }
+      ],
+      explanation: [
+        'With a Wells score > 4 (“PE likely”), pulmonary embolism is sufficiently probable that imaging — not a D-dimer — is indicated. CT pulmonary angiography is the first-line confirmatory investigation.',
+        'A D-dimer is only useful to rule out PE when clinical probability is low; ordering it in a high-probability patient risks a false-negative delaying treatment.'
+      ],
+      whyNot: 'D-dimer is reserved for “PE unlikely” (Wells ≤ 4); a V/Q scan is an alternative when CTPA is contraindicated (e.g. renal failure, contrast allergy, pregnancy); leg ultrasound helps only if DVT signs are present; discharge is unsafe with a high Wells score and hypoxia.',
+      objective: 'When PE is clinically likely (Wells > 4), proceed directly to CT pulmonary angiography rather than measuring D-dimer.',
+      ref: 'First Aid 2024 · Respiratory p.681',
+      lecture: 'Pulmonary embolism', lectureBy: 'by Dr. R. Nasser'
+    }
+  ];
+
+  QUESTIONS = this.CARDIO_Q;
+
+  demoBanks() { return { 'Cardiovascular System': this.CARDIO_Q, 'Respiratory System': this.RESP_Q }; }
+  genericFor(subject) {
+    const s = subject || 'This subject';
+    return [{
+      qid: '0000', topic: s, difficulty: '', paper: '',
+      stem: 'Questions for ' + s + ' haven’t been published to the bank yet.',
+      question: 'What would you like to do?',
+      choices: [{ text: 'Pick another subject from Practice', correct: true }],
+      explanation: ['Your tutor hasn’t published a question set for ' + s + ' yet. Choose a different subject from the Practice page, or check back soon.'],
+      whyNot: '', objective: '', ref: '', lecture: '', lectureBy: ''
+    }];
+  }
+
+  state = {
+    idx: 0,
+    selected: null,
+    submitted: false,
+    answers: {},        // idx -> chosen letter
+    submittedMap: {},   // idx -> true once submitted
+    flags: {},          // idx -> true
+    times: {},          // idx -> seconds spent
+    mode: 'tutor',
+    highlighterOn: false,
+    notesOpen: false,
+    funnelOpen: false,
+    subject: null,
+    program: null,
+    signedIn: false,
+    trialUsed: 0,
+    needSignIn: false,
+    notes: ''
+  };
+  TRIAL_LIMIT = 30;
+  letterFor(i) { return 'ABCDE'[i]; }
+  cur() { return this.QUESTIONS[this.state.idx]; }
+  correctLetterOf(q) { return this.letterFor(q.choices.findIndex(c => c.correct)); }
+
+  // Map an admin-authored question (Admin Console shape) into the Question Bank shape
+  adminToQB(a) {
+    const blocks = a.explanationBlocks || [];
+    const explanation = blocks.filter(b => b.type === 'text' && b.value && b.value.trim()).map(b => b.value);
+    const explImages = blocks.filter(b => b.type === 'image' && b.src).map(b => ({ src: b.src, caption: b.caption || '' }));
+    const choices = (a.choices || []).map(c => ({ text: c.text, correct: c.letter === a.correct }));
+    const ww = a.wrongWhy || {}, letterText = {};
+    (a.choices || []).forEach(c => { letterText[c.letter] = c.text; });
+    const whyNot = Object.keys(ww).filter(k => ww[k] && ww[k].trim() && k !== a.correct)
+      .map(k => (letterText[k] ? letterText[k] + ' \u2014 ' + ww[k] : ww[k])).join('  ');
+    return {
+      qid: a.id, topic: a.topic || 'General', paper: '',
+      stem: a.stem || '', question: '',
+      questionImage: a.image || '',
+      choices, explanation, explImages, whyNot,
+      objective: '', ref: '', lecture: '', lectureBy: '',
+      authored: true
+    };
+  }
+  // Replace the working set with admin-authored Published questions for a subject, if any exist
+  loadQuestionsFor(subject) {
+    if (!subject) return false;
+    // 1. admin-authored Published questions for this exact subject
+    let admin = null;
+    try { admin = JSON.parse(localStorage.getItem('recall-admin-questions') || 'null'); } catch (e) { admin = null; }
+    if (Array.isArray(admin) && admin.length) {
+      const pool = admin.filter(a => a && (a.status ? a.status === 'Published' : true) && a.subject === subject);
+      const mapped = pool.map(a => this.adminToQB(a)).filter(q => q.choices.length >= 2 && q.choices.some(c => c.correct) && q.stem.trim());
+      if (mapped.length) { this.QUESTIONS = mapped; return true; }
+    }
+    // 2. built-in demo bank matching this subject (exact, then first-word fuzzy)
+    const banks = this.demoBanks();
+    let demo = banks[subject];
+    if (!demo) {
+      const key = Object.keys(banks).find(k => k.toLowerCase() === String(subject).toLowerCase()
+        || k.split(' ')[0].toLowerCase() === String(subject).split(' ')[0].toLowerCase());
+      if (key) demo = banks[key];
+    }
+    if (demo && demo.length) { this.QUESTIONS = demo; return true; }
+    // 3. never show the wrong subject — fall back to a subject-named placeholder
+    this.QUESTIONS = this.genericFor(subject);
+    return true;
+  }
+
+  componentDidMount() {
+    let subj = null, prog = null, direct = false, courses = [];
+    try { subj = localStorage.getItem('recall-subject'); prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); courses = JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) {}
+    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
+    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
+    let signedIn = false, trialUsed = 0;
+    try { signedIn = localStorage.getItem('recall-signed-in') === '1'; trialUsed = parseInt(localStorage.getItem('recall-trial-used') || '0', 10) || 0; } catch (e) {}
+    try { direct = sessionStorage.getItem('recall-direct') === '1'; if (direct) sessionStorage.removeItem('recall-direct'); } catch (e) {}
+    // The Question Bank is a pure runtime — subjects/topics are chosen in Practice / Create Test.
+    // If someone lands here with nothing selected, send them to Practice instead of showing a picker.
+    if (!subj) { window.location.href = 'Practice.dc.html'; return; }
+    this.loadQuestionsFor(subj);
+    this.setState({ subject: subj, program: prog, registered: courses, funnelOpen: false, signedIn, trialUsed, notes: this.loadNote(0) });
+    this._timer = setInterval(() => {
+      this._sec++;
+      if (this.timerRef.current) this.timerRef.current.textContent = this.fmt(this._sec);
+      // accrue time against the current, not-yet-submitted question
+      const i = this.state.idx;
+      if (!this.state.submittedMap[i]) {
+        this.setState(st => ({ times: { ...st.times, [i]: (st.times[i] || 0) + 1 } }));
+      }
+    }, 1000);
+    this.refreshIcons();
+  }
+  componentDidUpdate() { this.refreshIcons(); }
+  componentWillUnmount() { clearInterval(this._timer); }
+
+  refreshIcons() {
+    if (window.lucide && window.lucide.createIcons) {
+      try { window.lucide.createIcons(); } catch (e) {}
+    }
+  }
+
+  fmt(s) { const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); }
+
+  isLocked() { const s = this.state; return !!(s.subject && s.registered && s.registered.indexOf(s.subject) === -1); }
+  select(letter) { const i = this.state.idx; if (this.state.submittedMap[i]) return; this.setState(st => ({ selected: letter, answers: { ...st.answers, [i]: letter } })); }
+  submit() {
+    const i = this.state.idx;
+    if (!this.state.selected || this.state.submittedMap[i]) return;
+    if (this.isLocked()) {
+      if (!this.state.signedIn) { this.setState({ needSignIn: true }); return; }
+      if (this.state.trialUsed >= this.TRIAL_LIMIT) return;
+      const used = this.state.trialUsed + 1;
+      try { localStorage.setItem('recall-trial-used', String(used)); } catch (e) {}
+      this.setState({ trialUsed: used });
+    }
+    this.setState(st => ({ submitted: true, submittedMap: { ...st.submittedMap, [i]: true } }));
+  }
+  goSignIn() { try { localStorage.setItem('recall-return', 'Question Bank.dc.html'); } catch (e) {} window.location.href = 'Auth.dc.html'; }
+  finishSet() {
+    // persist a summary of this set for the results page, then leave
+    const s = this.state;
+    const total = this.QUESTIONS.length;
+    let correct = 0, answered = 0, time = 0;
+    this.QUESTIONS.forEach((q, i) => {
+      if (s.submittedMap[i]) { answered++; if (s.answers[i] === this.correctLetterOf(q)) correct++; }
+      time += s.times[i] || 0;
+    });
+    const items = this.QUESTIONS.map((q, i) => ({
+      topic: q.topic, lecture: q.lecture || '',
+      status: s.submittedMap[i] ? (s.answers[i] === this.correctLetterOf(q) ? 'correct' : 'wrong') : 'unanswered',
+      flagged: !!s.flags[i]
+    }));
+    const summary = {
+      subject: s.subject || 'Cardiovascular System', total, answered, correct,
+      flagged: Object.keys(s.flags).filter(k => s.flags[k]).length,
+      timeSec: time, when: Date.now(), mode: s.mode, items
+    };
+    try {
+      localStorage.setItem('recall-last-set', JSON.stringify(summary));
+      // append to history so Performance can show real cumulative stats
+      const hist = JSON.parse(localStorage.getItem('recall-set-history') || '[]');
+      hist.push({ subject: summary.subject, total, answered, correct, flagged: summary.flagged, timeSec: time, when: summary.when, mode: s.mode,
+        topics: items.map(it => ({ topic: it.topic, status: it.status })) });
+      localStorage.setItem('recall-set-history', JSON.stringify(hist.slice(-50)));
+    } catch (e) {}
+    window.location.href = 'Results.dc.html';
+  }
+  goTo(i) {
+    if (i < 0 || i >= this.QUESTIONS.length) return;
+    this.setState(st => ({ idx: i, selected: st.answers[i] || null, submitted: !!st.submittedMap[i], notes: this.loadNote(i) }));
+  }
+  next() { this.goTo(this.state.idx + 1); }
+  prev() { this.goTo(this.state.idx - 1); }
+  toggleFlag() { const i = this.state.idx; this.setState(st => ({ flags: { ...st.flags, [i]: !st.flags[i] } })); }
+  toggleMode() { this.setState(s => ({ mode: s.mode === 'tutor' ? 'exam' : 'tutor' })); }
+  toggleHighlighter() { this.setState(s => ({ highlighterOn: !s.highlighterOn })); }
+  toggleNotes() { this.setState(s => ({ notesOpen: !s.notesOpen })); }
+
+  openFunnel() { this.setState({ funnelOpen: true }); }
+  closeFunnel() { this.setState(s => ({ funnelOpen: s.subject ? false : s.funnelOpen })); }
+  onPickSubject(subject) {
+    let prog = null; try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+    this.loadQuestionsFor(subject);
+    this.setState({ subject, program: prog, funnelOpen: false, idx: 0, selected: null, submitted: false, answers: {}, submittedMap: {}, times: {} });
+  }
+
+  onStemMouseUp() {
+    if (!this.state.highlighterOn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    const stem = this.stemRef.current;
+    if (!stem || !stem.contains(range.commonAncestorContainer)) return;
+    const mark = document.createElement('mark');
+    try { range.surroundContents(mark); sel.removeAllRanges(); } catch (e) {}
+  }
+
+  noteKey(i) { return 'pyq-notes-' + this.QUESTIONS[i == null ? this.state.idx : i].qid; }
+  loadNote(i) { try { return localStorage.getItem(this.noteKey(i)) || ''; } catch (_) { return ''; } }
+  onNotesChange(e) {
+    const v = e.target.value;
+    this.setState({ notes: v });
+    try { localStorage.setItem(this.noteKey(), v); } catch (_) {}
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accentColor || '#0071e3';
+    const subjName = s.subject || 'Cardiovascular system';
+    const prog = s.program || {};
+    const subjectContext = [prog.year, subjName].filter(Boolean).join(' · ') || subjName;
+    const peer = this.props.showPeerStats !== false && !(this.cur() || {}).authored;
+    const q = this.cur();
+    const paperLabel = q.paper || this.props.paperLabel || '';
+    const correct = this.correctLetterOf(q);
+    const isCorrect = s.selected === correct;
+    const correctChoice = q.choices[q.choices.findIndex(c => c.correct)];
+
+    // Functional semantic colors (answer correctness) — kept per usability
+    const GREEN = '#1a7f37', GREEN_BG = '#eaf6ee', GREEN_BORDER = '#b6ddc2';
+    const RED = '#d70015', RED_BG = '#fdecec', RED_BORDER = '#f2c2c2';
+    const BLUE_TINT = '#e8f1fd';
+
+    const data = q.choices.map((c, i) => ({ letter: this.letterFor(i), text: c.text, pct: c.pct, correct: !!c.correct }));
+
+    const choices = data.map(c => {
+      const sel = s.selected === c.letter;
+      let bg = '#fff', bc = '#d2d2d7', badgeBg = '#fff', badgeBc = '#c7c7cc', badgeColor = 'rgba(0,0,0,.55)';
+      let status = null;
+      if (s.submitted) {
+        if (c.correct) { bg = GREEN_BG; bc = GREEN_BORDER; badgeBg = GREEN; badgeBc = GREEN; badgeColor = '#fff'; status = 'correct'; }
+        else if (sel) { bg = RED_BG; bc = RED_BORDER; badgeBg = RED; badgeBc = RED; badgeColor = '#fff'; status = 'wrong'; }
+        else { bg = '#fff'; bc = '#e4e4e9'; }
+      } else if (sel) {
+        bg = BLUE_TINT; bc = accent; badgeBg = accent; badgeBc = accent; badgeColor = '#fff';
+      }
+      const boxStyle = { display: 'flex', alignItems: 'center', gap: '13px', width: '100%', textAlign: 'left', padding: '13px 15px', borderRadius: '11px', border: '1.5px solid ' + bc, background: bg, cursor: s.submitted ? 'default' : 'pointer', fontSize: '15px', letterSpacing: '-.2px', fontFamily: 'inherit', color: '#1d1d1f', transition: 'all .15s' };
+      const badgeStyle = { width: '29px', height: '29px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '600', fontSize: '13.5px', flex: 'none', border: '1.5px solid ' + badgeBc, color: badgeColor, background: badgeBg };
+      const barColor = c.correct ? GREEN : (sel ? RED : '#c7c7cc');
+      const barOuterStyle = { width: '58px', height: '7px', borderRadius: '4px', background: '#ececf0', overflow: 'hidden', flex: 'none' };
+      const barInnerStyle = { display: 'block', height: '100%', width: c.pct + '%', background: barColor, borderRadius: '4px' };
+      const pctStyle = { fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', color: c.correct ? GREEN : (sel ? RED : 'rgba(0,0,0,.5)'), width: '34px', textAlign: 'right' };
+      let statusStyle = { display: 'none' }, statusChar = '';
+      if (status === 'correct') { statusStyle = { width: '20px', height: '20px', borderRadius: '50%', background: GREEN, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flex: 'none' }; statusChar = '✓'; }
+      else if (status === 'wrong') { statusStyle = { width: '20px', height: '20px', borderRadius: '50%', background: RED, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flex: 'none' }; statusChar = '✕'; }
+      return { letter: c.letter, text: c.text, boxStyle, badgeStyle, disabled: s.submitted, onSelect: () => this.select(c.letter), showStatus: s.submitted, showBar: s.submitted && peer, barOuterStyle, barInnerStyle, pctStyle, pctLabel: c.pct + '%', statusStyle, statusChar };
+    });
+
+    const curFlagged = !!s.flags[s.idx];
+    const flagBtnStyle = { display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 13px', borderRadius: '980px', cursor: 'pointer', fontFamily: 'inherit', letterSpacing: '-.1px', border: 'none', background: curFlagged ? accent : '#ededf2', color: curFlagged ? '#fff' : 'rgba(0,0,0,.7)' };
+
+    const toolBase = { width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none', background: '#ededf2', color: 'rgba(0,0,0,.6)', cursor: 'pointer' };
+    const hlBtnStyle = s.highlighterOn ? { ...toolBase, background: '#ffef9f', color: '#8a6d00' } : toolBase;
+    const notesBtnStyle = s.notesOpen ? { ...toolBase, background: accent, color: '#fff' } : toolBase;
+
+    const modeTutor = s.mode === 'tutor';
+    const modeBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '980px', cursor: 'pointer', fontSize: '13px', fontWeight: '400', fontFamily: 'inherit', letterSpacing: '-.1px', border: 'none', background: modeTutor ? '#ededf2' : '#1d1d1f', color: modeTutor ? 'rgba(0,0,0,.75)' : '#fff' };
+    const modeDotStyle = { width: '7px', height: '7px', borderRadius: '50%', background: modeTutor ? accent : '#2997ff', flex: 'none' };
+
+    const subjectChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: BLUE_TINT, color: '#0066cc', display: 'inline-flex', alignItems: 'center' };
+    const paperChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#ececf0', color: 'rgba(0,0,0,.6)', display: 'inline-flex', alignItems: 'center', gap: '6px' };
+    const diffChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#ececf0', color: 'rgba(0,0,0,.6)', display: 'inline-flex', alignItems: 'center' };
+
+    const bb = { display: 'flex', alignItems: 'center', gap: '13px', padding: '16px 18px', borderRadius: '12px' };
+    let bannerStyle, bannerIcon, bannerTitle, bannerSub, bannerIconWrap;
+    if (isCorrect) {
+      bannerStyle = { ...bb, background: GREEN_BG, color: GREEN };
+      bannerIcon = 'circle-check-big'; bannerTitle = 'Correct'; bannerSub = 'You chose ' + correct + ' — ' + correctChoice.text + '.';
+      bannerIconWrap = { width: '40px', height: '40px', borderRadius: '50%', background: GREEN, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' };
+    } else {
+      bannerStyle = { ...bb, background: RED_BG, color: RED };
+      bannerIcon = 'circle-x'; bannerTitle = 'Incorrect'; bannerSub = s.selected ? ('You chose ' + s.selected + '. Correct answer: ' + correct + '.') : ('Correct answer: ' + correct + ' — ' + correctChoice.text + '.');
+      bannerIconWrap = { width: '40px', height: '40px', borderRadius: '50%', background: RED, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' };
+    }
+
+    const canSubmit = !!s.selected;
+    let primaryBtnStyle, primaryLabel, primaryIcon, primaryAction, primaryDisabled;
+    if (!s.submitted) {
+      primaryLabel = 'Submit answer'; primaryIcon = 'check'; primaryDisabled = !canSubmit;
+      primaryBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', padding: '9px 22px', borderRadius: '980px', border: 'none', background: canSubmit ? accent : '#c7c7cc', color: '#fff', fontWeight: '400', fontSize: '15px', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: canSubmit ? 'pointer' : 'not-allowed' };
+      primaryAction = () => this.submit();
+    } else {
+      const last = s.idx >= this.QUESTIONS.length - 1;
+      primaryLabel = last ? 'Finish set' : 'Next item'; primaryIcon = last ? 'flag-triangle-right' : 'chevron-right'; primaryDisabled = false;
+      primaryBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', padding: '9px 22px', borderRadius: '980px', border: 'none', background: accent, color: '#fff', fontWeight: '400', fontSize: '15px', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: 'pointer' };
+      primaryAction = last ? (() => this.finishSet()) : (() => this.next());
+    }
+
+    const palette = this.QUESTIONS.map((qq, i) => {
+      const isCur = i === s.idx;
+      const done = !!s.submittedMap[i];
+      const gotRight = done && s.answers[i] === this.correctLetterOf(qq);
+      let st = { width: '26px', height: '26px', flex: 'none', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11.5px', fontWeight: '500', border: '1px solid #d2d2d7', background: '#fff', color: 'rgba(0,0,0,.42)', cursor: 'pointer', position: 'relative' };
+      if (done) st = gotRight
+        ? { ...st, background: GREEN_BG, borderColor: GREEN_BORDER, color: GREEN }
+        : { ...st, background: RED_BG, borderColor: RED_BORDER, color: RED };
+      if (s.flags[i]) st = { ...st, borderColor: accent };
+      if (isCur) st = { ...st, background: accent, borderColor: accent, color: '#fff', fontWeight: '600' };
+      return { n: i + 1, style: st, flagged: !!s.flags[i], onGo: () => this.goTo(i), flagDot: { position: 'absolute', top: '-3px', right: '-3px', width: '7px', height: '7px', borderRadius: '50%', background: accent, border: '1.5px solid #fff' } };
+    });
+
+    const shortSubj = subjName.replace(/\s*System$/, '');
+    const yourTimeSec = s.times[s.idx] || 0;
+
+    return {
+      choices, paperLabel,
+      itemNo: s.idx + 1, itemTotal: this.QUESTIONS.length, qidLabel: q.qid,
+      subjectChip: shortSubj,
+      stemText: q.stem, questionText: q.question,
+      stemFigId: 'stem-fig-' + q.qid, explFigId: 'expl-fig-' + q.qid,
+      correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
+      yourTime: this.fmt(yourTimeSec),
+      explParas: (q.explanation || []).map(t => ({ text: t })),
+      explImages: (q.explImages || []).map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
+      authored: !!q.authored, showStemSlot: !q.authored, showExplSlot: !q.authored,
+      hasQImage: !!(q.authored && q.questionImage), qImage: q.questionImage || '',
+      whyNot: q.whyNot || '', hasWhyNot: !!(q.whyNot && q.whyNot.trim()),
+      objective: q.objective || '', hasObjective: !!(q.objective && q.objective.trim()),
+      refLabel: q.ref || '', hasRef: !!(q.ref && q.ref.trim()),
+      lectureLabel: q.lecture ? ('Lecture: ' + q.lecture) : '', hasLecture: !!q.lecture, lectureBy: q.lectureBy || '',
+      toggleFlag: () => this.toggleFlag(), flagBtnStyle, flagLabel: curFlagged ? 'Flagged' : 'Flag', isFlagged: curFlagged,
+      toggleMode: () => this.toggleMode(), modeBtnStyle, modeDotStyle, modeLabel: modeTutor ? 'Tutor mode' : 'Exam mode',
+      toggleHighlighter: () => this.toggleHighlighter(), hlBtnStyle,
+      toggleNotes: () => this.toggleNotes(), notesBtnStyle, toolBtnStyle: toolBase,
+      timerRef: this.timerRef, stemRef: this.stemRef, onStemMouseUp: () => this.onStemMouseUp(),
+      stemCursor: s.highlighterOn ? 'text' : 'auto',
+      subjectChipStyle, paperChipStyle,
+      gridCols: s.submitted ? 'minmax(0,1.04fr) minmax(0,0.96fr)' : 'minmax(0,1fr) minmax(0,0.74fr)',
+      locked: !s.submitted, submitted: s.submitted,
+      bannerStyle, bannerIcon, bannerTitle, bannerSub, bannerIconWrap,
+      peerPct: peer ? '71%' : 'Hidden',
+      onPrev: () => this.prev(), palette,
+      primaryAction, primaryBtnStyle, primaryLabel, primaryIcon, primaryDisabled,
+      notesOpen: s.notesOpen, notes: s.notes, onNotesChange: (e) => this.onNotesChange(e),
+      subjectContext,
+      funnelOpen: s.funnelOpen, funnelDismissible: !!s.subject,
+      openFunnel: () => this.openFunnel(), closeFunnel: () => this.closeFunnel(),
+      onPickSubject: (subject) => this.onPickSubject(subject),
+      subjectLocked: this.isLocked() && s.trialUsed >= this.TRIAL_LIMIT,
+      lockedSubject: s.subject || '',
+      trialActive: this.isLocked() && s.signedIn && s.trialUsed < this.TRIAL_LIMIT,
+      trialUsed: s.trialUsed, trialLimit: this.TRIAL_LIMIT,
+      trialLabel: s.trialUsed + ' of ' + this.TRIAL_LIMIT + ' free questions',
+      trialLeft: Math.max(0, this.TRIAL_LIMIT - s.trialUsed) + ' left',
+      trialBarStyle: { display: 'block', height: '100%', width: Math.min(100, (s.trialUsed / this.TRIAL_LIMIT) * 100) + '%', background: '#0071e3', borderRadius: '3px' },
+      needSignIn: this.isLocked() && !s.signedIn,
+      goSignIn: () => this.goSignIn(),
+      goSwitch: () => this.openFunnel()
+    };
+  }
+}
+</script>
+</body>
+</html>

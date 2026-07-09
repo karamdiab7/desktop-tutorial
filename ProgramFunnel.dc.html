@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<style>
+  .pf-scrim{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:8vh 18px 24px;overflow-y:auto}
+  .pf-card{width:100%;max-width:620px;background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.3) 0 24px 70px;overflow:hidden;font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif)}
+  .pf-optgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){ .pf-optgrid{grid-template-columns:1fr !important} }
+</style>
+</helmet>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+  <div class="pf-scrim" onClick="{{ onScrim }}">
+    <div class="pf-card" onClick="{{ stop }}">
+
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px 24px 16px;border-bottom:1px solid #ececf0">
+        <div>
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#0071e3;margin-bottom:5px">Find your course</div>
+          <div style="font-size:21px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f;font-family:var(--font-display,sans-serif)">{{ title }}</div>
+        </div>
+        <sc-if value="{{ dismissible }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ onClose }}" title="Close" style="flex:none;width:32px;height:32px;border-radius:50%;border:none;background:#ededf2;color:rgba(0,0,0,.6);font-size:15px;line-height:1;font-family:inherit;cursor:pointer">✕</button>
+        </sc-if>
+      </div>
+
+      <div style="padding:16px 24px 8px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+          <sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="1">
+            <button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
+            <sc-if value="{{ c.hasNext }}" hint-placeholder-val="{{ false }}"><span style="color:rgba(0,0,0,.35);font-size:13px">›</span></sc-if>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ hasRegistered }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:0 24px 8px">
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:9px">Your registered courses</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+            <sc-for list="{{ registered }}" as="r" hint-placeholder-count="2">
+              <button onClick="{{ r.onClick }}" style="display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:980px;border:1px solid #a9ccf5;background:#e8f1fd;color:#0066cc;font-size:13px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer">{{ r.name }}<span style="color:rgba(0,0,0,.3)">›</span></button>
+            </sc-for>
+          </div>
+          <div style="height:1px;background:#ececf0;margin-bottom:6px"></div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ noneRegistered }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:8px 24px 26px;text-align:center">
+          <div style="font-size:17px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">You haven't unlocked any subjects yet</div>
+          <p style="margin:7px auto 18px;max-width:360px;font-size:14px;line-height:1.5;letter-spacing:-.2px;color:rgba(0,0,0,.55)">Add a subject to your account to start watching lectures and practising questions.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <a href="Payment.dc.html" style="display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px">Buy subjects</a>
+            <a href="Browse.dc.html" style="display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:980px;background:#ededf2;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px">Browse catalogue</a>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showSteps }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:6px 24px 24px">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#0071e3;margin-bottom:12px">{{ stepLabel }}</div>
+        <div class="pf-optgrid">
+          <sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+            <button onClick="{{ o.onClick }}" style="{{ o.style }}">
+              <span style="display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">{{ o.name }}</span>
+              <span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-top:2px">{{ o.meta }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}"><span style="display:none"></span></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 620, &quot;height&quot;: 520 }, &quot;open&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }, &quot;title&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Pick a subject to study&quot;, &quot;tsType&quot;: &quot;string&quot; }, &quot;dismissible&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }, &quot;onPick&quot;: { &quot;editor&quot;: null, &quot;tsType&quot;: &quot;(subject: string) =&gt; void&quot; }, &quot;onClose&quot;: { &quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot; } }">
+class Component extends DCLogic {
+  DATA = {
+    'Cairo University': { city: 'Cairo, Egypt', majors: ['Medicine (MBBCh)', 'Dentistry', 'Pharmacy'] },
+    'King Saud University': { city: 'Riyadh, KSA', majors: ['Medicine (MBBS)', 'Dentistry', 'Nursing'] },
+    'University of Jordan': { city: 'Amman, Jordan', majors: ['Medicine (MD)', 'Pharmacy', 'Nursing'] },
+    'Ain Shams University': { city: 'Cairo, Egypt', majors: ['Medicine (MBBCh)', 'Dentistry', 'Pharmacy'] },
+    'King Abdulaziz University': { city: 'Jeddah, KSA', majors: ['Medicine (MBBS)', 'Pharmacy', 'Nursing'] },
+    'Kuwait University': { city: 'Kuwait City', majors: ['Medicine (MD)', 'Dentistry', 'Pharmacy'] }
+  };
+  YEARS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Final year'];
+  COURSES = {
+    'Year 1': ['Anatomy & Embryology', 'Physiology', 'Biochemistry', 'Histology'],
+    'Year 2': ['Pathology', 'Microbiology', 'Pharmacology I', 'Immunology'],
+    'Year 3': ['Pharmacology II', 'Pathophysiology', 'Clinical Skills'],
+    'Year 4': ['Internal Medicine', 'Surgery', 'Cardiovascular System', 'Respiratory System'],
+    'Year 5': ['Obstetrics & Gynaecology', 'Paediatrics', 'Psychiatry', 'Neurology'],
+    'Final year': ['Final MBBS Comprehensive Review', 'Emergency Medicine', 'Renal Medicine']
+  };
+
+  constructor(props) {
+    super(props);
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+    const regOnly = props && (props.registeredOnly === true || props.registeredOnly === 'true');
+    this.state = {
+      uni: saved && saved.uni ? saved.uni : null,
+      major: saved && saved.major ? saved.major : null,
+      // in registered-only mode always let the student pick which registered year/subject
+      year: (!regOnly && saved && saved.year) ? saved.year : null
+    };
+  }
+
+  registeredCourses() {
+    try { return JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) { return []; }
+  }
+
+  pickReg(name) {
+    try { localStorage.setItem('recall-subject', name); } catch (e) {}
+    if (typeof this.props.onPick === 'function') this.props.onPick(name);
+  }
+
+  pick(step, value) {
+    if (step === 'uni') this.setState({ uni: value, major: null, year: null });
+    else if (step === 'major') this.setState({ major: value, year: null });
+    else if (step === 'year') {
+      this.setState({ year: value });
+      try { localStorage.setItem('recall-program', JSON.stringify({ uni: this.state.uni, major: this.state.major, year: value })); } catch (e) {}
+    } else if (step === 'subject') {
+      try {
+        localStorage.setItem('recall-subject', value);
+        localStorage.setItem('recall-program', JSON.stringify({ uni: this.state.uni, major: this.state.major, year: this.state.year }));
+      } catch (e) {}
+      if (typeof this.props.onPick === 'function') this.props.onPick(value);
+    }
+  }
+
+  goCrumb(step) {
+    if (step === 'uni') this.setState({ uni: null, major: null, year: null });
+    else if (step === 'major') this.setState({ major: null, year: null });
+    else if (step === 'year') this.setState({ year: null });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const open = this.props.open === true || this.props.open === 'true';
+    const step = !s.uni ? 'uni' : !s.major ? 'major' : !s.year ? 'year' : 'subject';
+
+    const crumbBase = { border: 'none', background: 'none', fontFamily: 'inherit', padding: 0, cursor: 'pointer' };
+    const crumbs = [
+      { key: 'uni', label: s.uni || 'University', active: step === 'uni' },
+      { key: 'major', label: s.major || 'Major', active: step === 'major' },
+      { key: 'year', label: s.year || 'Year', active: step === 'year' }
+    ].filter((c, i) => i === 0 || (i === 1 && s.uni) || (i === 2 && s.major))
+     .map((c, i, arr) => ({
+       label: c.label, hasNext: i < arr.length - 1,
+       onClick: () => this.goCrumb(c.key),
+       style: { ...crumbBase, fontSize: '14px', letterSpacing: '-.2px', color: c.active ? '#1d1d1f' : '#0066cc', fontWeight: c.active ? '600' : '400' }
+     }));
+
+    const optBase = { textAlign: 'left', padding: '13px 15px', borderRadius: '11px', border: '1px solid rgba(0,0,0,.1)', background: '#fff', cursor: 'pointer', fontFamily: 'inherit' };
+
+    // Registered-only mode: reveal only the funnel paths that lead to a purchased subject.
+    const regOnly = this.props.registeredOnly === true || this.props.registeredOnly === 'true';
+    const reg = this.registeredCourses();
+    const R = new Set(reg.map(r => typeof r === 'string' ? r : r.name));
+    // which years contain a registered subject
+    const regYears = new Set();
+    Object.keys(this.COURSES).forEach(y => { if (this.COURSES[y].some(n => R.has(n))) regYears.add(y); });
+    // which unis / majors a registered subject can belong to = the student's own program only
+    let prog = null; try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+
+    let options = [], stepLabel = '';
+    if (step === 'uni') {
+      stepLabel = 'Choose your university';
+      let unis = Object.keys(this.DATA);
+      if (regOnly && prog && prog.uni) unis = unis.filter(u => u === prog.uni);
+      options = unis.map(name => ({ name, meta: this.DATA[name].city, onClick: () => this.pick('uni', name), style: optBase }));
+    } else if (step === 'major') {
+      stepLabel = 'Choose your major';
+      let majors = this.DATA[s.uni].majors;
+      if (regOnly && prog && prog.major) majors = majors.filter(m => m === prog.major);
+      options = majors.map(name => ({ name, meta: s.uni, onClick: () => this.pick('major', name), style: optBase }));
+    } else if (step === 'year') {
+      stepLabel = 'Choose your year';
+      let years = this.YEARS;
+      if (regOnly && regYears.size) years = years.filter(y => regYears.has(y));
+      options = years.map(name => ({ name, meta: s.major, onClick: () => this.pick('year', name), style: optBase }));
+    } else {
+      stepLabel = regOnly ? 'Choose a registered subject' : 'Choose your subject';
+      let subs = (this.COURSES[s.year] || []);
+      if (regOnly) subs = subs.filter(n => R.has(n));
+      options = subs.map(name => ({ name, meta: s.year, onClick: () => this.pick('subject', name), style: { ...optBase, border: '1.5px solid #a9ccf5', background: '#f2f8ff' } }));
+    }
+
+    const noneRegistered = regOnly && R.size === 0;
+    const registered = regOnly ? [] : reg.map(r => ({ name: typeof r === 'string' ? r : r.name, onClick: () => this.pickReg(typeof r === 'string' ? r : r.name) }));
+
+    return {
+      open, closed: !open,
+      title: this.props.title || 'Pick a subject to study',
+      dismissible: this.props.dismissible !== false && this.props.dismissible !== 'false',
+      onClose: () => { if (typeof this.props.onClose === 'function') this.props.onClose(); },
+      onScrim: () => { if (this.props.dismissible !== false && this.props.dismissible !== 'false' && typeof this.props.onClose === 'function') this.props.onClose(); },
+      stop: (e) => { e.stopPropagation(); },
+      crumbs, options, stepLabel,
+      noneRegistered, showSteps: !noneRegistered,
+      registered, hasRegistered: registered.length > 0
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#f5f5f7}
+  a{text-decoration:none;color:inherit}
+  .lucide{width:18px;height:18px;stroke-width:1.9;vertical-align:middle;color:currentColor}
+  @keyframes rvUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @media(max-width:880px){ .rcols{grid-template-columns:1fr !important} .herowrap{flex-direction:column !important;text-align:center} .rsum{justify-content:center !important} }
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
+
+  <dc-import name="AppHeader" hint-size="100%,48px"></dc-import>
+
+  <div style="max-width:980px;margin:0 auto;padding:34px 22px 70px">
+
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-bottom:18px">
+      <a href="Dashboard.dc.html" style="color:#0066cc">Dashboard</a><span style="color:rgba(0,0,0,.3)">›</span>
+      <a href="Create Test.dc.html" style="color:#0066cc">{{ crumbLabel }}</a><span style="color:rgba(0,0,0,.3)">›</span>
+      <span>Results</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+      <span style="display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#1a7f37;background:#eaf6ee;padding:6px 12px;border-radius:980px"><i data-lucide="circle-check-big" style="width:15px;height:15px"></i>Block complete</span>
+      <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ setMeta }}</span>
+    </div>
+
+    <div style="margin-bottom:16px">
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="30px 32px" hint-size="100%,auto">
+        <div class="herowrap" style="display:flex;align-items:center;gap:36px">
+          <div style="position:relative;flex:none;width:168px;height:168px">
+            <svg viewBox="0 0 200 200" style="width:168px;height:168px;transform:rotate(-90deg)">
+              <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="15"></circle>
+              <circle ref="{{ arcRef }}" cx="100" cy="100" r="82" fill="none" stroke="#0071e3" stroke-width="15" stroke-linecap="round" stroke-dasharray="515.2" stroke-dashoffset="515.2"></circle>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div style="display:flex;align-items:baseline;color:#fff"><span ref="{{ numRef }}" style="font-size:52px;font-weight:600;letter-spacing:-1.5px;font-family:var(--font-display,sans-serif)">0</span><span style="font-size:24px;font-weight:600;letter-spacing:-.5px">%</span></div>
+              <div style="font-size:12px;letter-spacing:-.1px;color:rgba(255,255,255,.5)">Your score</div>
+            </div>
+          </div>
+
+          <div style="flex:1;min-width:0">
+            <div style="font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#2997ff;margin-bottom:6px">{{ blockLabel }}</div>
+            <h1 style="margin:0;font-size:30px;line-height:1.1;letter-spacing:-.6px;font-weight:600;color:#fff;font-family:var(--font-display,sans-serif)">{{ headline }}</h1>
+            <p style="margin:9px 0 20px;font-size:15px;line-height:1.5;letter-spacing:-.2px;color:rgba(255,255,255,.62)">{{ headlineSub }}</p>
+            <div class="rsum" style="display:flex;gap:26px;flex-wrap:wrap">
+              <sc-for list="{{ summary }}" as="m" hint-placeholder-count="4">
+                <div>
+                  <div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:26px;font-weight:600;letter-spacing:-.5px;color:{{ m.color }};font-family:var(--font-display,sans-serif)">{{ m.value }}</span><span style="font-size:13px;color:rgba(255,255,255,.4)">{{ m.suffix }}</span></div>
+                  <div style="font-size:12px;letter-spacing:-.1px;color:rgba(255,255,255,.5);margin-top:1px">{{ m.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div style="display:flex;gap:11px;flex-wrap:wrap;margin-bottom:20px">
+      <sc-if value="{{ showReview }}" hint-placeholder-val="{{ true }}">
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" size="lg" onClick="{{ goReview }}" hint-size="auto,48px">{{ reviewLabel }}</x-import>
+      <button onClick="{{ toggleSpaced }}" style="{{ spacedBtnStyle }}"><i data-lucide="{{ spacedIcon }}"></i>{{ spacedLabel }}</button>
+      </sc-if>
+      <dc-import name="PillCTA" label="Full analytics" href="Performance.dc.html" open="true" width="212" height="48" trigger="hover" hint-size="212px,48px"></dc-import>
+    </div>
+
+    <div class="rcols" style="display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start">
+
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px">
+          <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">How each topic went</h2>
+          <span style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.45)">{{ correctFrac }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <sc-for list="{{ systems }}" as="sy" hint-placeholder-count="5">
+            <div>
+              <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px">
+                <span style="font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ sy.name }}</span>
+                <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ sy.frac }} · <span style="color:{{ sy.pctColor }};font-weight:600">{{ sy.pct }}</span></span>
+              </div>
+              <div style="height:8px;border-radius:4px;background:#ececf0;overflow:hidden"><span style="{{ sy.barStyle }}"></span></div>
+            </div>
+          </sc-for>
+        </div>
+      </x-import>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="22px 24px" hint-size="100%,auto">
+          <h2 style="margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Item map</h2>
+          <p style="margin:0 0 15px;font-size:13px;line-height:1.45;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Tap any item to reopen it with the full explanation.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:7px">
+            <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="40">
+              <a href="Question Bank.dc.html" title="{{ t.title }}" style="{{ t.style }}">{{ t.n }}<sc-if value="{{ t.flagged }}" hint-placeholder-val="{{ false }}"><span style="{{ t.flagDot }}"></span></sc-if></a>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.55)"><span style="width:11px;height:11px;border-radius:3px;background:#1a7f37"></span>Correct</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.55)"><span style="width:11px;height:11px;border-radius:3px;background:#d70015"></span>Incorrect</span>
+            <sc-if value="{{ hasUnanswered }}" hint-placeholder-val="{{ false }}">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.55)"><span style="width:11px;height:11px;border-radius:3px;background:#8e8e93"></span>Unanswered</span>
+            </sc-if>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.55)"><span style="width:11px;height:11px;border-radius:3px;border:1.5px solid #0071e3;background:#fff"></span>Flagged</span>
+          </div>
+        </x-import>
+
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="22px 24px" hint-size="100%,auto">
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#2997ff;margin-bottom:10px">What to do next</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ nextSteps }}" as="ns" hint-placeholder-count="3">
+              <a href="{{ ns.href }}" style="display:flex;align-items:center;gap:12px">
+                <span style="flex:none;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#2997ff"><i data-lucide="{{ ns.icon }}"></i></span>
+                <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:500;letter-spacing:-.2px;color:#fff">{{ ns.title }}</span><span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(255,255,255,.5)">{{ ns.sub }}</span></span>
+                <span style="flex:none;color:rgba(255,255,255,.4)">›</span>
+              </a>
+            </sc-for>
+          </div>
+        </x-import>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 980 } }">
+class Component extends DCLogic {
+  arcRef = React.createRef();
+  numRef = React.createRef();
+
+  state = { spaced: false, set: null };
+
+  SCORE = 72;
+  CIRC = 515.2; // 2 * PI * 82
+
+  componentDidMount() {
+    // read the summary the question bank stored on "Finish set"
+    try {
+      const raw = localStorage.getItem('recall-last-set');
+      if (raw) {
+        const set = JSON.parse(raw);
+        if (set && set.total) {
+          this.SCORE = Math.round((set.correct / set.total) * 100);
+          this.setState({ set });
+        }
+      }
+    } catch (e) {}
+    this.refreshIcons();
+    const t0 = performance.now(), dur = 1200;
+    const tick = (now) => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = this.SCORE * eased;
+      if (this.numRef.current) this.numRef.current.textContent = Math.round(val);
+      if (this.arcRef.current) this.arcRef.current.setAttribute('stroke-dashoffset', (this.CIRC * (1 - val / 100)).toFixed(1));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  componentDidUpdate() { this.refreshIcons(); }
+
+  refreshIcons() {
+    if (window.lucide && window.lucide.createIcons) { try { window.lucide.createIcons(); } catch (e) {} }
+  }
+
+  toggleSpaced() { this.setState(s => ({ spaced: !s.spaced })); }
+
+  nav(label) {
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const dest = map[label];
+    if (dest) window.location.href = dest;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const GREEN = '#1a7f37', RED = '#d70015', ACCENT = '#0071e3';
+
+    const items = (s.set && s.set.items && s.set.items.length) ? s.set.items : null;
+    let systemsRaw;
+    if (items) {
+      const byTopic = {};
+      items.forEach(it => {
+        const t = it.topic || 'General';
+        if (!byTopic[t]) byTopic[t] = { name: t, correct: 0, total: 0 };
+        byTopic[t].total++;
+        if (it.status === 'correct') byTopic[t].correct++;
+      });
+      systemsRaw = Object.values(byTopic);
+    } else {
+      systemsRaw = [
+        { name: 'Pharmacology', correct: 6, total: 7 },
+        { name: 'Ischaemic heart disease', correct: 8, total: 10 },
+        { name: 'Heart failure', correct: 6, total: 8 },
+        { name: 'Arrhythmias & ECG', correct: 5, total: 8 },
+        { name: 'Valvular disease', correct: 4, total: 7 }
+      ];
+    }
+    const systems = systemsRaw.map(sy => {
+      const pct = Math.round((sy.correct / sy.total) * 100);
+      const band = pct >= 75 ? GREEN : (pct >= 60 ? '#1d1d1f' : RED);
+      return {
+        name: sy.name, frac: sy.correct + '/' + sy.total, pct: pct + '%', pctColor: band,
+        barStyle: { display: 'block', height: '100%', width: pct + '%', background: pct >= 60 ? ACCENT : RED, borderRadius: '4px' }
+      };
+    });
+
+    const set = s.set;
+    const fmtT = (sec) => { const m = Math.floor(sec / 60); return m + ':' + String(sec % 60).padStart(2, '0'); };
+    const score = set ? Math.round((set.correct / set.total) * 100) : 72;
+    const vsPeers = score - 68;
+    const wrong = set ? (set.answered - set.correct) : 11;
+    const unanswered = set ? (set.total - set.answered) : 0;
+    const reviewable = wrong + unanswered;
+    const summary = set ? [
+      { value: String(set.correct), suffix: '/ ' + set.total, label: 'Correct', color: '#fff' },
+      { value: String(wrong), suffix: '', label: 'Incorrect', color: wrong > 0 ? '#ff6b60' : '#fff' }
+    ].concat(unanswered > 0 ? [{ value: String(unanswered), suffix: '', label: 'Unanswered', color: 'rgba(255,255,255,.55)' }] : []).concat([
+      { value: fmtT(set.timeSec || 0), suffix: '', label: 'Total time', color: '#fff' },
+      { value: (vsPeers >= 0 ? '+' : '') + vsPeers + '%', suffix: 'vs peers', label: vsPeers >= 0 ? 'Above average' : 'Below average', color: vsPeers >= 0 ? '#5fd07f' : '#ff6b60' }
+    ]) : [
+      { value: '29', suffix: '/ 40', label: 'Correct', color: '#fff' },
+      { value: '11', suffix: '', label: 'Incorrect', color: '#ff6b60' },
+      { value: '48:20', suffix: '', label: 'Total time', color: '#fff' },
+      { value: '+4%', suffix: 'vs peers', label: 'Above average', color: '#5fd07f' }
+    ];
+    const setMeta = set ? (set.total + ' items · ' + (set.mode === 'exam' ? 'Exam' : 'Tutor') + ' mode · finished just now') : '40 items · Tutor mode · finished just now';
+    const blockLabel = set ? ((set.subject || 'Cardiovascular System') + ' — Practice set') : 'Cardiovascular System — Block 3';
+    const correctFrac = set ? (set.correct + ' of ' + set.total + ' correct') : '29 of 40 correct';
+    const crumbLabel = set ? ((set.subject || 'Cardiovascular').replace(/\s*System$/, '') + ' · Practice set') : 'Cardiovascular · Block 3';
+
+    const GRAY = '#8e8e93';
+    const tiles = [];
+    if (items) {
+      items.forEach((it, idx) => {
+        const bad = it.status === 'wrong', open = it.status === 'unanswered';
+        const style = {
+          position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          height: '30px', borderRadius: '7px', fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.1px',
+          color: '#fff', background: open ? GRAY : (bad ? RED : GREEN), cursor: 'pointer',
+          border: it.flagged ? '1.5px solid #0071e3' : '1.5px solid transparent',
+          boxShadow: it.flagged ? '0 0 0 1.5px #fff inset' : 'none'
+        };
+        tiles.push({
+          n: idx + 1, style, flagged: !!it.flagged, title: 'Item ' + (idx + 1) + ' · ' + (open ? 'Unanswered' : (bad ? 'Incorrect' : 'Correct')),
+          flagDot: { position: 'absolute', top: '-4px', right: '-4px', width: '9px', height: '9px', borderRadius: '50%', background: '#0071e3', border: '1.5px solid #fff' }
+        });
+      });
+    } else {
+      const incorrect = {}; [3, 7, 9, 14, 17, 21, 24, 28, 31, 36, 40].forEach(n => incorrect[n] = 1);
+      const flagged = { 9: 1, 17: 1, 24: 1 };
+      for (let i = 1; i <= 40; i++) {
+        const bad = incorrect[i];
+        const style = {
+          position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          height: '30px', borderRadius: '7px', fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.1px',
+          color: '#fff', background: bad ? RED : GREEN, cursor: 'pointer',
+          border: flagged[i] ? '1.5px solid #0071e3' : '1.5px solid transparent',
+          boxShadow: flagged[i] ? '0 0 0 1.5px #fff inset' : 'none'
+        };
+        tiles.push({
+          n: i, style, flagged: !!flagged[i], title: 'Item ' + i + ' · ' + (bad ? 'Incorrect' : 'Correct'),
+          flagDot: { position: 'absolute', top: '-4px', right: '-4px', width: '9px', height: '9px', borderRadius: '50%', background: '#0071e3', border: '1.5px solid #fff' }
+        });
+      }
+    }
+
+    const spacedBtnStyle = {
+      display: 'inline-flex', alignItems: 'center', gap: '7px', height: '48px', padding: '0 18px',
+      borderRadius: '980px', border: '1px solid ' + (s.spaced ? '#b6ddc2' : '#d2d2d7'),
+      background: s.spaced ? '#eaf6ee' : '#fff', color: s.spaced ? GREEN : '#1d1d1f',
+      fontSize: '15px', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: 'pointer'
+    };
+
+    let nextSteps;
+    if (items) {
+      nextSteps = [{ icon: 'repeat', title: 'Retry this set in exam mode', sub: 'Same ' + set.total + ' items · timed, no feedback', href: 'Create Test.dc.html' }];
+      // weakest topic with at least one answered item
+      const weak = systemsRaw.filter(sy => sy.total > 0 && sy.correct < sy.total)
+        .sort((a, b) => (a.correct / a.total) - (b.correct / b.total))[0];
+      if (weak) {
+        const wl = (items.find(it => it.topic === weak.name && it.lecture) || {}).lecture;
+        nextSteps.push({ icon: 'graduation-cap', title: 'Watch: ' + (wl || weak.name), sub: 'Your weakest topic today — ' + Math.round((weak.correct / weak.total) * 100) + '%', href: 'Lectures.dc.html' });
+      }
+      const flaggedCount = items.filter(it => it.flagged).length;
+      if (flaggedCount > 0) nextSteps.push({ icon: 'bookmark', title: 'Review your flagged items', sub: flaggedCount + ' item' + (flaggedCount === 1 ? '' : 's') + ' you marked during the set', href: 'Saved.dc.html' });
+      if (unanswered > 0) nextSteps.push({ icon: 'circle-dashed', title: 'Finish the unanswered items', sub: unanswered + ' item' + (unanswered === 1 ? '' : 's') + ' still open in this set', href: 'Question Bank.dc.html' });
+    } else {
+      nextSteps = [
+        { icon: 'repeat', title: 'Retry this block in exam mode', sub: 'Same 40 items · timed, no feedback', href: 'Create Test.dc.html' },
+        { icon: 'graduation-cap', title: 'Watch: Arrhythmias & the 12-lead ECG', sub: 'Your weakest topic today — 63%', href: 'Lectures.dc.html' },
+        { icon: 'bookmark', title: 'Review your flagged valvular items', sub: 'Clear up the 4/7 you missed', href: 'Saved.dc.html' }
+      ];
+    }
+
+    return {
+      yes: true, n12: 12,
+      navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
+      onNav: (l) => this.nav(l),
+      arcRef: this.arcRef, numRef: this.numRef,
+      summary, systems, tiles, nextSteps, setMeta, blockLabel, correctFrac, crumbLabel,
+      hasUnanswered: unanswered > 0,
+      goReview: () => { window.location.href = 'Question Bank.dc.html'; },
+      toggleSpaced: () => this.toggleSpaced(),
+      headline: (() => {
+        if (!set) return 'Solid block. Now close the gaps.';
+        if (unanswered > 0) return 'Set ended early. Finish the rest.';
+        if (score >= 90) return 'Outstanding. Keep the streak.';
+        if (score >= 68) return 'Solid set. Now close the gaps.';
+        if (score >= 40) return 'Good start. The gaps are clear.';
+        return 'Tough set. Every miss is a lesson.';
+      })(),
+      headlineSub: (() => {
+        if (!set) return 'You scored above the peer average of 68%. Eleven items tripped you up — clear those and this system is yours.';
+        const peerBit = 'You scored ' + (vsPeers >= 0 ? 'above' : 'below') + ' the peer average of 68%. ';
+        const parts = [];
+        if (wrong > 0) parts.push(wrong + ' item' + (wrong === 1 ? '' : 's') + ' tripped you up');
+        if (unanswered > 0) parts.push(unanswered + ' left unanswered');
+        if (parts.length === 0) return peerBit + 'A clean sweep — nothing to review.';
+        return peerBit + parts.join(' and ') + ' — clear ' + (reviewable === 1 ? 'it' : 'those') + ' and this topic is yours.';
+      })(),
+      showReview: !set || reviewable > 0,
+      reviewLabel: set ? ('Review ' + reviewable + ' item' + (reviewable === 1 ? '' : 's')) : 'Review 11 incorrect',
+      spacedLabel: s.spaced ? 'Added to spaced review' : (set ? ('Add ' + reviewable + ' to spaced review') : 'Add 11 to spaced review'),
+      spacedIcon: s.spaced ? 'check' : 'layers', spacedBtnStyle
+    };
+  }
+}
+</script>
+</body>
+</html>

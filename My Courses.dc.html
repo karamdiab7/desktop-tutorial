@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/colors.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/typography.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/radius.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/tokens/depth.css">
+<link rel="stylesheet" href="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/styles.css">
+<script src="_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#f5f5f7}
+  a{text-decoration:none;color:inherit}
+  @media(max-width:900px){ .mcgrid{grid-template-columns:1fr !important} .buygrid{grid-template-columns:1fr !important} }
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
+
+  <dc-import name="AppHeader" hint-size="100%,48px"></dc-import>
+
+  <div style="max-width:980px;margin:0 auto;padding:34px 22px 80px">
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap">
+      <div>
+        <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">My courses</h1>
+        <p style="margin:0;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">{{ programLine }}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <a href="Account.dc.html" style="display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:980px;border:1px solid #d2d2d7;background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px">Account &amp; billing</a>
+        <a href="Payment.dc.html" style="display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 17px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px">Buy more subjects</a>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span style="width:24px;height:24px;border-radius:7px;background:#eaf3ff;color:#0071e3;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
+      <span style="font-size:14px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f">Lecture courses · {{ lecCount }}</span>
+      <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">· each taught by its own lecturer</span>
+    </div>
+    <div class="mcgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px">
+      <sc-for list="{{ lecCourses }}" as="c" hint-placeholder-count="2">
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="22px 24px" hint-size="100%,auto">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+            <div style="min-width:0">
+              <div style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</div>
+              <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.meta }}</div>
+            </div>
+            <span style="{{ c.badgeStyle }}">{{ c.badge }}</span>
+          </div>
+          <div style="margin-top:16px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
+              <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Watched</span>
+              <span style="font-size:12px;font-weight:600;letter-spacing:-.1px;color:#0071e3">{{ c.pct }}</span>
+            </div>
+            <div style="height:8px;border-radius:4px;background:#ececf0;overflow:hidden"><span style="{{ c.barStyle }}"></span></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+            <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ c.expiry }}</span>
+            <a href="Account.dc.html" style="font-size:12px;letter-spacing:-.1px;color:#0066cc">Manage ›</a>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <a href="Lectures.dc.html" onClick="{{ c.open }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;background:#0071e3;color:#fff;font-size:13.5px;font-weight:500;letter-spacing:-.15px">Continue watching</a>
+          </div>
+        </x-import>
+      </sc-for>
+      <sc-if value="{{ noLec }}" hint-placeholder-val="{{ false }}">
+        <a href="Payment.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2px dashed rgba(0,0,0,.14);border-radius:12px;background:#fafafc;color:rgba(0,0,0,.5)">
+          <span style="font-size:14px;font-weight:500;letter-spacing:-.15px">No lecture courses yet</span>
+          <span style="font-size:13px;font-weight:600;letter-spacing:-.15px;color:#0071e3">Browse lecture courses ›</span>
+        </a>
+      </sc-if>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span style="width:24px;height:24px;border-radius:7px;background:#e5f5ea;color:#1a7f37;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"></path></svg></span>
+      <span style="font-size:14px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f">Question banks · {{ qCount }}</span>
+      <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">· past-paper questions with explanations</span>
+    </div>
+    <div class="mcgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px">
+      <sc-for list="{{ qCourses }}" as="c" hint-placeholder-count="2">
+        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="22px 24px" hint-size="100%,auto">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+            <div style="min-width:0">
+              <div style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</div>
+              <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.meta }}</div>
+            </div>
+            <span style="{{ c.badgeStyle }}">{{ c.badge }}</span>
+          </div>
+          <div style="margin-top:16px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
+              <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Answered</span>
+              <span style="font-size:12px;font-weight:600;letter-spacing:-.1px;color:#0071e3">{{ c.pct }}</span>
+            </div>
+            <div style="height:8px;border-radius:4px;background:#ececf0;overflow:hidden"><span style="{{ c.barStyle }}"></span></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+            <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ c.expiry }}</span>
+            <a href="Account.dc.html" style="font-size:12px;letter-spacing:-.1px;color:#0066cc">Manage ›</a>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <a href="Practice.dc.html" onClick="{{ c.open }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;background:#1d1d1f;color:#fff;font-size:13.5px;font-weight:500;letter-spacing:-.15px">Practise</a>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:12px">
+            <a href="Saved.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc">Saved &amp; flagged ›</a>
+          </div>
+        </x-import>
+      </sc-for>
+      <sc-if value="{{ noQ }}" hint-placeholder-val="{{ false }}">
+        <a href="Payment.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2px dashed rgba(0,0,0,.14);border-radius:12px;background:#fafafc;color:rgba(0,0,0,.5)">
+          <span style="font-size:14px;font-weight:500;letter-spacing:-.15px">No question banks yet</span>
+          <span style="font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1a7f37">Browse question banks ›</span>
+        </a>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ hasRecs }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:5px">
+      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.5)">Recommended for you</div>
+      <a href="Browse.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc">Browse all ›</a>
+    </div>
+    <p style="margin:0 0 14px;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ recRationale }}</p>
+    <div class="buygrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <sc-for list="{{ recommended }}" as="r" hint-placeholder-count="3">
+        <div style="background:#fff;border-radius:12px;padding:18px 18px;box-shadow:rgba(0,0,0,.05) 0 1px 6px;display:flex;flex-direction:column;gap:4px">
+          <div style="font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">{{ r.name }}</div>
+          <div style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ r.meta }}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+            <span style="font-size:16px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ r.price }}</span>
+            <a href="Payment.dc.html" onClick="{{ r.buy }}" style="display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;letter-spacing:-.15px;color:#0071e3;background:#e8f1fd;padding:6px 12px;border-radius:980px">Buy</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1120, &quot;height&quot;: 900 } }">
+class Component extends DCLogic {
+  ALL = {
+    'Year 1': ['Anatomy & Embryology', 'Physiology', 'Biochemistry', 'Histology'],
+    'Year 2': ['Pathology', 'Microbiology', 'Pharmacology I', 'Immunology'],
+    'Year 3': ['Pharmacology II', 'Pathophysiology', 'Clinical Skills'],
+    'Year 4': ['Internal Medicine', 'Surgery', 'Cardiovascular System', 'Respiratory System'],
+    'Year 5': ['Obstetrics & Gynaecology', 'Paediatrics', 'Psychiatry', 'Neurology'],
+    'Final year': ['Final MBBS Comprehensive Review', 'Emergency Medicine', 'Renal Medicine']
+  };
+
+  META = {
+    'Cardiovascular System': { lec: 30, q: 1420, pct: 38 }, 'Respiratory System': { lec: 24, q: 980, pct: 12 },
+    'Internal Medicine': { lec: 48, q: 1120, pct: 0 }, 'Surgery': { lec: 44, q: 1040, pct: 0 },
+    'Neurology': { lec: 26, q: 1340, pct: 0 }, 'Anatomy & Embryology': { lec: 42, q: 860, pct: 0 }
+  };
+
+  constructor(props) {
+    super(props);
+    let courses = [], lecCourses = [], prog = null;
+    try {
+      courses = JSON.parse(localStorage.getItem('recall-courses') || '[]');
+      lecCourses = JSON.parse(localStorage.getItem('recall-lecture-courses') || '[]');
+      prog = JSON.parse(localStorage.getItem('recall-program') || 'null');
+    } catch (e) {}
+    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
+    lecCourses = (lecCourses || []).map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
+    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
+    if (lecCourses.length === 0) lecCourses = ['Cardiovascular System'];
+    this.state = { courses, lecCourses, prog };
+  }
+
+  metaOf(name) { return this.META[name] || { lec: 24, q: 900, pct: 0 }; }
+  priceOf(name) { const m = this.metaOf(name); return Math.min(18, Math.max(9, Math.round(m.q / 100))); }
+
+  go(name, dest) {
+    try { localStorage.setItem('recall-subject', name); } catch (e) {}
+    try { sessionStorage.setItem('recall-direct', '1'); } catch (e) {}
+  }
+  buy(name) { try { localStorage.setItem('recall-pay-subject', name); } catch (e) {} }
+
+  nav(label) {
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Payment': 'Payment.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const dest = map[label];
+    if (dest) window.location.href = dest;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const prog = s.prog || {};
+    const year = prog.year || 'Year 4';
+    const programLine = [prog.uni, prog.major, prog.year].filter(Boolean).join(' · ') || 'Set your program in Browse to personalise this.';
+
+    const mkCard = (name, kind) => {
+      const m = this.metaOf(name);
+      const started = m.pct > 0;
+      return {
+        name,
+        meta: kind === 'L' ? (m.lec + ' video lectures') : (m.q.toLocaleString() + ' exam questions'),
+        badge: started ? 'In progress' : 'Not started',
+        badgeStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', padding: '4px 9px', borderRadius: '980px', color: started ? '#0071e3' : 'rgba(0,0,0,.45)', background: started ? '#e8f1fd' : '#ededf2' },
+        pct: m.pct + '%',
+        expiry: kind === 'L' ? 'Renews Aug 3, 2026' : 'Renews Aug 6, 2026',
+        barStyle: { display: 'block', height: '100%', width: m.pct + '%', background: kind === 'L' ? '#0071e3' : '#1a7f37', borderRadius: '4px' },
+        open: () => this.go(name, kind === 'L' ? 'Lectures' : 'Questions')
+      };
+    };
+    const lecCourses = s.lecCourses.map(n => mkCard(n, 'L'));
+    const qCourses = s.courses.map(n => mkCard(n, 'Q'));
+
+    const owned = new Set([...s.courses, ...s.lecCourses]);
+    const sameYear = (this.ALL[year] || this.ALL['Year 4']).filter(n => !owned.has(n));
+    const recommended = sameYear.slice(0, 3).map(name => ({
+      name, meta: 'Lectures & Q bank sold separately',
+      price: 'from $' + Math.min(this.priceOf(name), 8).toFixed(2) + '/mo', buy: () => this.buy(name)
+    }));
+    const uniShort = (prog.uni || '').replace(/ University$/, '');
+    const recRationale = prog.uni
+      ? 'Core ' + year + ' subjects your peers in ' + prog.major + ' at ' + uniShort + ' are studying now.'
+      : 'Set your university and year in Browse to tailor these to your curriculum.';
+
+    return {
+      yes: true, n12: 12,
+      navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
+      onNav: (l) => this.nav(l),
+      programLine, courseCount: s.courses.length,
+      lecCourses, qCourses,
+      lecCount: lecCourses.length, qCount: qCourses.length,
+      noLec: lecCourses.length === 0, noQ: qCourses.length === 0,
+      recommended, hasRecs: recommended.length > 0, recRationale, progLevel: year
+    };
+  }
+}
+</script>
+</body>
+</html>
