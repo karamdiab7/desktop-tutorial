@@ -87,7 +87,7 @@
       <div style="background:#fff;border-radius:12px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px;padding:28px 30px">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px">
           <span style="{{ subjectChipStyle }}">{{ subjectChip }}</span>
-          <span style="{{ paperChipStyle }}"><i data-lucide="book-marked" style="width:14px;height:14px"></i>{{ paperLabel }}</span>
+          <sc-if value="{{ hasPaper }}" hint-placeholder-val="{{ true }}"><span style="{{ paperChipStyle }}"><i data-lucide="book-marked" style="width:14px;height:14px"></i>{{ paperLabel }}</span></sc-if>
         </div>
         <div ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
           <p style="margin:0 0 14px">{{ stemText }}</p>
@@ -628,7 +628,7 @@ class Component extends DCLogic {
     const subjectContext = [prog.year, subjName].filter(Boolean).join(' · ') || subjName;
     const peer = this.props.showPeerStats !== false && !(this.cur() || {}).authored;
     const q = this.cur();
-    const paperLabel = q.paper || this.props.paperLabel || '';
+    const paperLabel = q.paper || (q.authored ? '' : (this.props.paperLabel || ''));
     const correct = this.correctLetterOf(q);
     const isCorrect = s.selected === correct;
     const correctChoice = q.choices[q.choices.findIndex(c => c.correct)];
@@ -720,7 +720,7 @@ class Component extends DCLogic {
     const yourTimeSec = s.times[s.idx] || 0;
 
     return {
-      choices, paperLabel,
+      choices, paperLabel, hasPaper: !!(paperLabel && paperLabel.trim()),
       itemNo: s.idx + 1, itemTotal: this.QUESTIONS.length, qidLabel: q.qid,
       subjectChip: shortSubj,
       stemText: q.stem, questionText: q.question,
