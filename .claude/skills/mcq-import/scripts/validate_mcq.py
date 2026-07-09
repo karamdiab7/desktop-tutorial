@@ -38,11 +38,14 @@ def main():
     data = json.load(open(args.json))
     key = load_key(args.answer_key) if args.answer_key else {}
 
-    ready, review, failed, key_conflicts = [], [], [], []
+    ready, review, failed, key_conflicts, low_cov = [], [], [], [], []
     for q in data:
         v = q.get("_validation", {})
         conf = v.get("confidence", "fail")
         src = q.get("_source", q.get("id", "?"))
+        cov = v.get("coverage")
+        if cov is not None and cov < 0.99:
+            low_cov.append((src, cov, v.get("orphans", [])))
         if conf == "fail":
             failed.append((src, v.get("notes", [])))
         elif q.get("status") == "Published":
@@ -54,12 +57,27 @@ def main():
             if want and q.get("correct") and want != q["correct"]:
                 key_conflicts.append((src, q.get("correct"), want))
 
+    covs = [q.get("_validation", {}).get("coverage") for q in data
+            if q.get("_validation", {}).get("coverage") is not None]
+    figs_found = sum(q.get("_validation", {}).get("figures_found", 0) for q in data)
+    figs_got = sum(q.get("_validation", {}).get("figures_extracted", 0) for q in data)
+    avg_cov = sum(covs) / len(covs) if covs else 1.0
+
     print(f"\n{'='*64}\n  MCQ EXTRACTION REPORT  ({len(data)} questions)\n{'='*64}")
+    print(f"  📄 avg content coverage                 : {avg_cov:.1%}")
+    print(f"  🖼  figures found / extracted            : {figs_found} / {figs_got}")
     print(f"  ✅ ready to publish (clean, no media)   : {len(ready)}")
     print(f"  🟡 needs a review pass (tables/figures) : {len(review)}")
     print(f"  ❌ failed core validation               : {len(failed)}")
     if key:
         print(f"  🔑 answer-key conflicts                 : {len(key_conflicts)}")
+
+    if low_cov:
+        print("\n-- CONTENT NOT FULLY CAPTURED (review these) --")
+        for s, cov, orphans in low_cov:
+            print(f"  {s}: coverage {cov:.0%}")
+            for o in orphans[:5]:
+                print(f"      · missing: {o[:90]}")
 
     if failed:
         print("\n-- FAILED (fix before use) --")

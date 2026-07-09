@@ -148,6 +148,14 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
     lines = []
     for page in doc:
         lines.extend(l.rstrip() for l in page.get_text().split("\n"))
+    # drop the account-name line (a short line sitting right before "Ask the tutor")
+    cleaned = []
+    for i, l in enumerate(lines):
+        nxt = next((lines[j].strip() for j in range(i + 1, len(lines)) if lines[j].strip()), "")
+        if l.strip() and nxt.lower() == "ask the tutor" and len(l.split()) <= 3:
+            continue
+        cleaned.append(l)
+    lines = cleaned
 
     correct_idx = next((i for i, l in enumerate(lines)
                         if l.strip().lower().startswith("correct answer")), None)
@@ -251,6 +259,38 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
         for r in fig_rel:
             blocks.append({"type": "image", "src": r, "caption": ""})
 
+    # ---- COVERAGE: prove every piece of PDF content was captured ----
+    # Build a normalized blob of everything we extracted, then check that each
+    # meaningful PDF line is represented. Anything left over is an "orphan"
+    # (content we may have dropped) and is reported for review.
+    blob = norm(" ".join([stem] + [c["text"] for c in ordered] + [answer_text]
+                         + paras + list(wrong_why.values())))
+    cov_total, orphans = 0, []
+    for l in lines:
+        s = l.strip()
+        if not s or is_chrome(s):
+            continue
+        low = s.lower()
+        if low.startswith("correct answer") or low == "explanation" or WHYNOT_HDR_RE.search(s):
+            continue
+        m2 = ANSWER_LINE_RE.match(s)          # the echoed "X. <answer>" line — captured as the answer
+        if m2 and m2.group(1) == correct:
+            continue
+        ns = norm(s)
+        if len(ns) < 3:
+            continue
+        cov_total += 1
+        if ns in blob:
+            continue
+        toks = ns.split()
+        if len(toks) >= 3 and sum(1 for t in toks if t in blob) / len(toks) >= 0.8:
+            continue
+        orphans.append(s)
+    coverage = (cov_total - len(orphans)) / cov_total if cov_total else 1.0
+    val["coverage"] = round(coverage, 3)
+    val["figures_found"] = len(fig_cands)
+    val["figures_extracted"] = len(fig_paths)
+
     # ---------------- VALIDATION ----------------
     if not stem:
         val["notes"].append("empty stem"); val["confidence"] = "fail"
@@ -280,6 +320,17 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
         val["notes"].append("missing why-wrong: " + ",".join(missing))
         if val["confidence"] == "high":
             val["confidence"] = "review"
+
+    # coverage: did anything from the PDF get left behind?
+    if orphans:
+        val["orphans"] = orphans[:8]
+        val["notes"].append(f"{len(orphans)} PDF line(s) not captured (coverage {coverage:.0%})")
+        if val["confidence"] == "high":
+            val["confidence"] = "review"
+    if len(fig_paths) < len(fig_cands):
+        val["notes"].append(
+            f"only {len(fig_paths)}/{len(fig_cands)} figures extracted")
+        val["confidence"] = "fail"
 
     needs_media_review = bool(has_table or fig_rel)
     if has_table:

@@ -6,8 +6,11 @@ description: >-
   Use when the user provides MCQ / MCQology / question-session PDFs (or asks to
   import, ingest, or bulk-load exam questions) and wants them turned into
   structured, database-ready questions. The skill transcribes the answer the PDF
-  already gives — it never answers or grades the questions — and validates the
-  extraction for accuracy, flagging tables/figures for a human formatting pass.
+  already gives — it never answers or grades the questions. Its validation is a
+  COMPLETENESS check: it proves every part of the PDF (question, all choices,
+  every explanation paragraph, tables and figures) was captured, reporting
+  content-coverage % and any missed lines, and flags tables/figures for a human
+  formatting pass.
 ---
 
 # MCQ Import (MCQology → 777Uni question bank)
