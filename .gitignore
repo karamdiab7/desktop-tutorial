@@ -1,0 +1,8 @@
+# Local-only React/Babel copies used to render preview screenshots (not app code)
+.preview-vendor/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store

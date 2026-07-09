@@ -1,0 +1,172 @@
+[
+  {
+    "subject": "Rheumatology",
+    "topic": "Antiphospholipid syndrome",
+    "status": "Published",
+    "stem": "Which of the following conditions is most commonly associated with Antiphospholipid Syndrome (APS)?",
+    "choices": [
+      {
+        "text": "SLE (Systemic Lupus Erythematosus)",
+        "correct": true
+      },
+      {
+        "text": "RA (Rheumatoid Arthritis)"
+      },
+      {
+        "text": "IBD (Inflammatory Bowel Disease)"
+      },
+      {
+        "text": "Ankylosing spondylitis"
+      },
+      {
+        "text": "Hashimoto's thyroiditis"
+      }
+    ],
+    "explanation": [
+      "Antiphospholipid syndrome (APS) is an autoimmune disorder characterized by an increased risk of thrombosis and pregnancy-related complications (e.g., recurrent miscarriages) due to the presence of antiphospholipid antibodies (e.g., lupus anticoagulant, anticardiolipin antibodies).",
+      "While APS can occur as a primary condition, it is most frequently associated with other autoimmune diseases, with systemic lupus erythematosus (SLE) being the most common associated condition. Up to 40% of patients with SLE have antiphospholipid antibodies, and a significant proportion of these patients will eventually develop clinical manifestations of APS."
+    ],
+    "whyNot": {
+      "B": "RA (Rheumatoid Arthritis) can be associated with secondary APS, but this association is much less frequent than the association with SLE.",
+      "C": "IBD (Inflammatory Bowel Disease) is an inflammatory condition of the gastrointestinal tract and is not typically linked to the production of antiphospholipid antibodies.",
+      "D": "Ankylosing spondylitis is a seronegative spondyloarthropathy primarily involving the axial skeleton and is not a common cause or association of APS.",
+      "E": "Hashimoto's thyroiditis is an autoimmune thyroid disease that, while common, does not have a strong clinical or epidemiological association with antiphospholipid syndrome."
+    }
+  },
+  {
+    "subject": "Rheumatology",
+    "topic": "Systemic lupus erythematosus",
+    "status": "Published",
+    "stem": "A patient who has been treated for rheumatoid arthritis is prescribed medications. Two weeks later, she develops fever, hematuria, proteinuria, and hypertension.\n\nWhat diagnosis should be considered in this case?",
+    "choices": [
+      {
+        "text": "Reactive arthritis"
+      },
+      {
+        "text": "Nephritis of rheumatoid arthritis"
+      },
+      {
+        "text": "SLE (Systemic Lupus Erythematosus)",
+        "correct": true
+      },
+      {
+        "text": "Pseudogout"
+      },
+      {
+        "text": "Gout"
+      }
+    ],
+    "explanation": [
+      "The patient’s development of fever, hematuria, proteinuria, and hypertension after being treated for what was thought to be rheumatoid arthritis strongly suggests a diagnosis of Systemic Lupus Erythematosus (SLE) with associated lupus nephritis. SLE frequently presents with a symmetrical polyarthritis of the small joints that can be indistinguishable from RA in its early stages.",
+      "However, the emergence of nephritic syndrome (hematuria and hypertension) and constitutional symptoms like fever indicates multisystem involvement, which is a hallmark of SLE. While certain RA medications (TNF-alpha inhibitors or sulfasalazine) can trigger drug-induced lupus erythematosus (DILE), renal involvement and fever are much more characteristic of idiopathic SLE, as DILE typically spares the kidneys and CNS."
+    ],
+    "whyNot": {
+      "A": "Reactive arthritis typically presents as an asymmetric oligoarthritis following a GI or genitourinary infection, often with uveitis and urethritis, but it does not cause nephritic syndrome or acute hypertension.",
+      "B": "Nephritis of rheumatoid arthritis is not a recognized primary manifestation of RA; while RA patients can develop renal amyloidosis or medication-related injury (e.g., NSAIDs), the classic fever + hematuria + hypertension picture is diagnostic of lupus nephritis.",
+      "D": "Pseudogout is a calcium pyrophosphate crystal arthropathy that typically presents as acute monoarthritis of a large joint (e.g., knee) and does not cause systemic inflammation or renal disease.",
+      "E": "Gout results from monosodium urate crystal deposition and typically presents as an exquisitely painful monoarthritis (often podagra); while it can associate with CKD, it does not present as an acute nephritic syndrome with fever."
+    }
+  },
+  {
+    "subject": "Rheumatology",
+    "topic": "Idiopathic inflammatory myopathies",
+    "status": "Published",
+    "stem": "A 40-year-old woman presents with muscle weakness, difficulty climbing stairs, and muscle pain. Laboratory results show elevated muscle enzymes. The physician suspects polymyositis and is deciding on the most useful diagnostic test.\n\nWhich of the following tests is the most useful for diagnosing polymyositis?",
+    "choices": [
+      {
+        "text": "Elevated creatinine kinase",
+        "correct": true
+      },
+      {
+        "text": "ESR (Erythrocyte Sedimentation Rate)"
+      },
+      {
+        "text": "CRP (C-Reactive Protein)"
+      },
+      {
+        "text": "MRI of the muscles"
+      },
+      {
+        "text": "None of the above"
+      }
+    ],
+    "explanation": [
+      "In the initial evaluation of suspected idiopathic inflammatory myopathies such as polymyositis (PM) or dermatomyositis (DM), measurement of muscle enzymes is the most useful first-line diagnostic step. Creatinine kinase (CK) is typically elevated 2–100 times normal in active disease, reflecting significant skeletal muscle damage and necrosis.",
+      "While a muscle biopsy remains the gold standard for definitive diagnosis (showing cell-mediated inflammatory infiltrates involving CD8+ T cells in the endomysium for PM), elevated CK levels are highly sensitive and provide crucial biochemical evidence to support the clinical suspicion of an inflammatory myopathy in a patient with symmetric proximal muscle weakness."
+    ],
+    "whyNot": {
+      "B": "ESR is a nonspecific marker of systemic inflammation that may be normal or only mildly elevated in polymyositis, making it far less useful than CK for targeted diagnosis.",
+      "C": "CRP is another acute-phase reactant that, like ESR, does not specifically reflect muscle injury and may remain normal despite active myositis.",
+      "D": "MRI of the muscles helps identify muscle edema/inflammation and can guide biopsy site selection, but it is not the primary diagnostic test for identifying myositis.",
+      "E": "“None of the above” is incorrect because elevated creatinine kinase is indeed the most useful standard laboratory test among the choices provided."
+    }
+  },
+  {
+    "subject": "Rheumatology",
+    "topic": "Familial Mediterranean Fever",
+    "status": "Published",
+    "stem": "A patient presents with recurrent fever and abdominal pain. The physician is trying to identify the most useful diagnostic clue to guide further investigation.\n\nWhat will guide you in the diagnosis?",
+    "choices": [
+      {
+        "text": "Family history of brother with a similar condition",
+        "correct": true
+      },
+      {
+        "text": "Family history of lupus"
+      },
+      {
+        "text": "Diabetes"
+      },
+      {
+        "text": "Recent travel to an endemic area"
+      },
+      {
+        "text": "History of recent surgery"
+      }
+    ],
+    "explanation": [
+      "The patient’s presentation of recurrent fever and abdominal pain is highly suggestive of Familial Mediterranean Fever (FMF), a hereditary autoinflammatory disorder characterized by episodic, self-limiting attacks of fever and painful polyserositis (most commonly peritonitis causing abdominal pain).",
+      "FMF is an autosomal recessive condition caused by mutations in the MEFV gene, so a family history of a sibling (such as a brother) with a similar condition is the most significant diagnostic clue. This genetic link is particularly strong in eastern Mediterranean populations (e.g., Jordan, Syria, Turkey), where carrier frequency is high. Recognizing this familial pattern narrows the differential to a specific inherited fever syndrome and can prevent unnecessary procedures such as appendectomy."
+    ],
+    "whyNot": {
+      "B": "Family history of lupus increases the risk for SLE, which can cause serositis and fever, but SLE follows a more chronic, multisystem course (rash, joint pain, renal involvement) rather than the discrete, self-limited episodes seen in FMF.",
+      "C": "Diabetes is a risk factor for various infections and vascular complications, but it does not specifically explain recurrent, self-resolving fever and abdominal pain episodes.",
+      "D": "Recent travel to an endemic area is a key clue for infections like malaria or typhoid, but these usually present with continuous or progressive illness rather than the long-standing recurrent episodic pattern of FMF.",
+      "E": "History of recent surgery would raise suspicion for postoperative complications (abscess, adhesions, infection), but would not explain recurrent episodes over a long period."
+    }
+  },
+  {
+    "subject": "Rheumatology",
+    "topic": "Osteoarthritis",
+    "status": "Published",
+    "stem": "A 65-year-old female presents with bilateral knee pain, no morning stiffness, and a pain score of 6/10. The pain is relieved by rest and aggravated by movement.\n\nWhat is the next step in the management of this patient?",
+    "choices": [
+      {
+        "text": "Investigate further for RA (Rheumatoid Arthritis)"
+      },
+      {
+        "text": "Start acetaminophen every 6 hours as needed",
+        "correct": true
+      },
+      {
+        "text": "Prescribe strong analgesic (tramadol)"
+      },
+      {
+        "text": "Start corticosteroids"
+      },
+      {
+        "text": "Discharge home"
+      }
+    ],
+    "explanation": [
+      "The presentation of bilateral knee pain aggravated by movement and relieved by rest, in a patient over 50 with no morning stiffness, is highly characteristic of osteoarthritis (OA). Management of OA follows a stepwise approach, beginning with nonpharmacological measures (weight loss, exercise) and progressing to pharmacological therapy for pain control.",
+      "While NSAIDs (topical or oral) are often first-line pharmacological treatment, acetaminophen remains a suitable option, especially considering the WHO pain ladder and individual patient risk profiles. In this question, initiating a scheduled analgesic like acetaminophen is the most appropriate next step to manage the patient’s 6/10 pain before escalating to stronger agents."
+    ],
+    "whyNot": {
+      "A": "Investigating further for RA is unnecessary because the patient lacks RA hallmarks such as prolonged morning stiffness (typically >1 hour).",
+      "C": "Prescribing a strong analgesic (tramadol) is inappropriate at this stage; opioids should be reserved for short-term relief in patients who have failed or cannot tolerate NSAIDs and acetaminophen, due to dependence and adverse-effect risks.",
+      "D": "Starting corticosteroids is not the standard next step for routine OA; intra-articular glucocorticoid injections can give short-term relief of localized flares, but systemic corticosteroids are not indicated for osteoarthritis.",
+      "E": "Discharging home without a management plan or analgesia is inappropriate, as the patient is symptomatic with a significant 6/10 pain score requiring intervention."
+    }
+  }
+]
