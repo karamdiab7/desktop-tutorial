@@ -40,6 +40,13 @@
           <button onClick="{{ setSignup }}" style="{{ tabSignupStyle }}">Create account</button>
         </div>
 
+        <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fdecea;border-radius:10px;padding:11px 13px;margin-bottom:14px;font-size:13px;line-height:1.5;letter-spacing:-.15px;color:#b3251e">{{ errorText }}</div>
+        </sc-if>
+        <sc-if value="{{ hasInfo }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#eaf3ff;border-radius:10px;padding:11px 13px;margin-bottom:14px;font-size:13px;line-height:1.5;letter-spacing:-.15px;color:#0058b3">{{ infoText }}</div>
+        </sc-if>
+
         <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
           <div style="margin-bottom:16px">
             <label style="{{ labelStyle }}">I'm joining as</label>
@@ -56,19 +63,19 @@
           </div>
           <div style="margin-bottom:14px">
             <label style="{{ labelStyle }}">Full name</label>
-            <input class="fld" type="text" placeholder="Alex Morgan" style="{{ fieldStyle }}">
+            <input class="fld" type="text" placeholder="Alex Morgan" value="{{ name }}" onChange="{{ onName }}" style="{{ fieldStyle }}">
           </div>
         </sc-if>
 
         <div style="margin-bottom:14px">
           <label style="{{ labelStyle }}">Email</label>
-          <input class="fld" type="email" placeholder="you@university.edu" style="{{ fieldStyle }}">
+          <input class="fld" type="email" placeholder="you@university.edu" value="{{ email }}" onChange="{{ onEmail }}" style="{{ fieldStyle }}">
         </div>
 
         <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
           <div style="margin-bottom:14px">
             <label style="{{ labelStyle }}">{{ orgLabel }}</label>
-            <input class="fld" type="text" placeholder="{{ orgPlaceholder }}" style="{{ fieldStyle }}">
+            <input class="fld" type="text" placeholder="{{ orgPlaceholder }}" value="{{ org }}" onChange="{{ onOrg }}" style="{{ fieldStyle }}">
           </div>
         </sc-if>
 
@@ -79,11 +86,14 @@
               <a href="#" style="font-size:12px;letter-spacing:-.12px;color:#0066cc">Forgot?</a>
             </sc-if>
           </div>
-          <input class="fld" type="password" placeholder="••••••••" style="{{ fieldStyle }}">
+          <input class="fld" type="password" placeholder="••••••••" value="{{ password }}" onChange="{{ onPassword }}" style="{{ fieldStyle }}">
+          <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.4);margin-top:5px">At least 6 characters</div>
+          </sc-if>
         </div>
 
         <div style="margin-top:20px">
-          <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" size="lg" onClick="{{ goDashboard }}" style="{{ fullBtn }}" hint-size="100%,48px">{{ submitLabel }}</x-import>
+          <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" size="lg" onClick="{{ submit }}" disabled="{{ loading }}" style="{{ fullBtn }}" hint-size="100%,48px">{{ submitLabel }}</x-import>
         </div>
 
         <div style="display:flex;align-items:center;gap:12px;margin:20px 0">
@@ -92,8 +102,8 @@
           <span style="flex:1;height:1px;background:#e2e2e7"></span>
         </div>
 
-        <button onClick="{{ goDashboard }}" style="{{ ssoStyle }}"> Continue with Apple</button>
-        <button onClick="{{ goDashboard }}" style="{{ ssoStyle }}">G&nbsp;&nbsp;Continue with Google</button>
+        <button onClick="{{ ssoComingSoon }}" style="{{ ssoStyle }}"> Continue with Apple</button>
+        <button onClick="{{ ssoComingSoon }}" style="{{ ssoStyle }}">G&nbsp;&nbsp;Continue with Google</button>
       </x-import>
 
       <p style="text-align:center;margin:20px auto 0;font-size:12px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.42);max-width:320px">By continuing you agree to 777Uni's Terms of Service and Privacy Policy. A study tool — sample content shown.</p>
@@ -103,13 +113,75 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 860 } }">
+const SUPABASE_URL = 'https://ylvioepdnlzkmhnsvnxs.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlsdmlvZXBkbmx6a21obnN2bnhzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MjA2OTIsImV4cCI6MjA5OTE5NjY5Mn0.q8Bc1Dd-oQvX5ksawYM8qv4cjXR-AWJyGq8ESuAEOUc';
+
+async function sbFetch(path, options = {}) {
+  const res = await fetch(SUPABASE_URL + path, {
+    ...options,
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, ...(options.headers || {}) }
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error_description || data.msg || data.message || 'Something went wrong. Please try again.');
+  return data;
+}
+
 class Component extends DCLogic {
-  state = { mode: 'signin', role: 'student' };
+  state = { mode: 'signin', role: 'student', email: '', password: '', name: '', org: '', loading: false, error: '', info: '' };
 
   nav(label) {
     const map = { 'Question bank': 'Question Bank.dc.html', 'Dashboard': 'Dashboard.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
     const dest = map[label];
     if (dest) window.location.href = dest;
+  }
+
+  async completeSession(authData) {
+    const { access_token, refresh_token, user } = authData;
+    let role = 'student', name = '';
+    try {
+      const rows = await sbFetch('/rest/v1/profiles?id=eq.' + user.id + '&select=role,name', {
+        headers: { 'Authorization': 'Bearer ' + access_token }
+      });
+      if (rows && rows[0]) { role = rows[0].role; name = rows[0].name || ''; }
+    } catch (e) {}
+    try {
+      localStorage.setItem('sb-access-token', access_token);
+      localStorage.setItem('sb-refresh-token', refresh_token);
+      localStorage.setItem('sb-user-id', user.id);
+      localStorage.setItem('recall-signed-in', '1');
+      localStorage.setItem('recall-role', role);
+      localStorage.setItem('recall-profile', JSON.stringify({ name, email: user.email }));
+    } catch (e) {}
+    let ret = (role === 'creator' || role === 'creator-pending') ? 'Creator Studio.dc.html' : 'Dashboard.dc.html';
+    try { const r = localStorage.getItem('recall-return'); if (r) { ret = r; localStorage.removeItem('recall-return'); } } catch (e) {}
+    window.location.href = ret;
+  }
+
+  async submitAuth() {
+    const { mode, email, password, name, role } = this.state;
+    if (!email.trim() || !password) { this.setState({ error: 'Enter your email and password.', info: '' }); return; }
+    this.setState({ loading: true, error: '', info: '' });
+    try {
+      if (mode === 'signup') {
+        const data = await sbFetch('/auth/v1/signup', {
+          method: 'POST',
+          body: JSON.stringify({ email: email.trim(), password, data: { name: name.trim(), wants_role: role } })
+        });
+        if (!data.access_token) {
+          this.setState({ loading: false, mode: 'signin', info: 'Check your email to confirm your account, then sign in.' });
+          return;
+        }
+        await this.completeSession(data);
+      } else {
+        const data = await sbFetch('/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          body: JSON.stringify({ email: email.trim(), password })
+        });
+        await this.completeSession(data);
+      }
+    } catch (e) {
+      this.setState({ loading: false, error: e.message });
+    }
   }
 
   renderVals() {
@@ -138,26 +210,22 @@ class Component extends DCLogic {
       roleCreatorStyle: creator ? roleOn : roleOff,
       orgLabel: creator ? 'Institution or affiliation' : 'Medical school',
       orgPlaceholder: creator ? 'e.g. Faculty of Medicine, Cairo University' : "e.g. King's College London",
-      submitLabel: signup ? 'Create account' : 'Sign in',
+      submitLabel: this.state.loading ? (signup ? 'Creating account…' : 'Signing in…') : (signup ? 'Create account' : 'Sign in'),
       setSignin: () => this.setState({ mode: 'signin' }),
       setSignup: () => this.setState({ mode: 'signup' }),
       tabSigninStyle: signup ? tabIdle : tabActive,
       tabSignupStyle: signup ? tabActive : tabIdle,
       labelStyle, fieldStyle, ssoStyle,
       fullBtn: { width: '100%', textAlign: 'center', borderRadius: 'var(--radius-comfortable,11px)' },
-      goDashboard: () => {
-        const asCreator = signup && creator;
-        try {
-          localStorage.setItem('recall-signed-in', '1');
-          if (signup) localStorage.setItem('recall-role', creator ? 'creator' : 'student');
-        } catch (e) {}
-        // creators land in the studio; a returning creator keeps their role
-        let role = 'student';
-        try { role = localStorage.getItem('recall-role') || 'student'; } catch (e) {}
-        let ret = role === 'creator' ? 'Creator Studio.dc.html' : 'Dashboard.dc.html';
-        try { const r = localStorage.getItem('recall-return'); if (r) { ret = r; localStorage.removeItem('recall-return'); } } catch (e) {}
-        window.location.href = ret;
-      }
+      name: this.state.name, onName: (e) => this.setState({ name: e.target.value }),
+      email: this.state.email, onEmail: (e) => this.setState({ email: e.target.value }),
+      org: this.state.org, onOrg: (e) => this.setState({ org: e.target.value }),
+      password: this.state.password, onPassword: (e) => this.setState({ password: e.target.value }),
+      loading: this.state.loading,
+      hasError: !!this.state.error, errorText: this.state.error,
+      hasInfo: !!this.state.info, infoText: this.state.info,
+      submit: () => this.submitAuth(),
+      ssoComingSoon: () => this.setState({ error: '', info: 'Apple/Google sign-in is coming soon — please use email for now.' })
     };
   }
 }
