@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./supabase-client.js"></script>
 </head>
 <body>
 <x-dc>
@@ -83,12 +84,12 @@
           <div style="display:flex;align-items:baseline;justify-content:space-between">
             <label style="{{ labelStyle }}">Password</label>
             <sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}">
-              <a href="#" style="font-size:12px;letter-spacing:-.12px;color:#0066cc">Forgot?</a>
+              <a onClick="{{ forgot }}" style="font-size:12px;letter-spacing:-.12px;color:#0066cc;cursor:pointer">Forgot?</a>
             </sc-if>
           </div>
           <input class="fld" type="password" placeholder="••••••••" value="{{ password }}" onChange="{{ onPassword }}" style="{{ fieldStyle }}">
           <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
-            <div style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.4);margin-top:5px">At least 6 characters</div>
+            <div style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.4);margin-top:5px">At least 8 characters</div>
           </sc-if>
         </div>
 
@@ -113,19 +114,7 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 860 } }">
-const SUPABASE_URL = 'https://ylvioepdnlzkmhnsvnxs.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlsdmlvZXBkbmx6a21obnN2bnhzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MjA2OTIsImV4cCI6MjA5OTE5NjY5Mn0.q8Bc1Dd-oQvX5ksawYM8qv4cjXR-AWJyGq8ESuAEOUc';
-
-async function sbFetch(path, options = {}) {
-  const res = await fetch(SUPABASE_URL + path, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, ...(options.headers || {}) }
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error_description || data.msg || data.message || 'Something went wrong. Please try again.');
-  return data;
-}
-
+// Auth + session handled by window.RecallAuth (supabase-client.js, loaded in <head>).
 class Component extends DCLogic {
   state = { mode: 'signin', role: 'student', email: '', password: '', name: '', org: '', loading: false, error: '', info: '' };
 
@@ -136,18 +125,15 @@ class Component extends DCLogic {
   }
 
   async completeSession(authData) {
-    const { access_token, refresh_token, user } = authData;
+    RecallAuth.storeSession(authData);           // stores tokens + schedules auto-refresh
+    const user = authData.user || {};
     let role = 'student', name = '';
     try {
-      const rows = await sbFetch('/rest/v1/profiles?id=eq.' + user.id + '&select=role,name', {
-        headers: { 'Authorization': 'Bearer ' + access_token }
-      });
+      const res = await RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + user.id + '&select=role,name');
+      const rows = await res.json();
       if (rows && rows[0]) { role = rows[0].role; name = rows[0].name || ''; }
     } catch (e) {}
     try {
-      localStorage.setItem('sb-access-token', access_token);
-      localStorage.setItem('sb-refresh-token', refresh_token);
-      localStorage.setItem('sb-user-id', user.id);
       localStorage.setItem('recall-signed-in', '1');
       localStorage.setItem('recall-role', role);
       localStorage.setItem('recall-profile', JSON.stringify({ name, email: user.email }));
@@ -157,31 +143,41 @@ class Component extends DCLogic {
     window.location.href = ret;
   }
 
+  friendly(msg) {
+    if (/Invalid login/i.test(msg)) return 'Wrong email or password.';
+    if (/already registered/i.test(msg)) return 'That email already has an account — try signing in.';
+    return msg || 'Something went wrong. Please try again.';
+  }
+
   async submitAuth() {
     const { mode, email, password, name, role } = this.state;
     if (!email.trim() || !password) { this.setState({ error: 'Enter your email and password.', info: '' }); return; }
+    if (mode === 'signup' && password.length < 8) { this.setState({ error: 'Password must be at least 8 characters.', info: '' }); return; }
     this.setState({ loading: true, error: '', info: '' });
     try {
       if (mode === 'signup') {
-        const data = await sbFetch('/auth/v1/signup', {
-          method: 'POST',
-          body: JSON.stringify({ email: email.trim(), password, data: { name: name.trim(), wants_role: role } })
-        });
+        const data = await RecallAuth.signUp(email.trim(), password, { name: name.trim(), wants_role: role });
         if (!data.access_token) {
           this.setState({ loading: false, mode: 'signin', info: 'Check your email to confirm your account, then sign in.' });
           return;
         }
         await this.completeSession(data);
       } else {
-        const data = await sbFetch('/auth/v1/token?grant_type=password', {
-          method: 'POST',
-          body: JSON.stringify({ email: email.trim(), password })
-        });
+        const data = await RecallAuth.signInWithPassword(email.trim(), password);
         await this.completeSession(data);
       }
     } catch (e) {
-      this.setState({ loading: false, error: e.message });
+      this.setState({ loading: false, error: this.friendly(e.message) });
     }
+  }
+
+  async forgotPassword() {
+    const email = this.state.email.trim();
+    if (!email) { this.setState({ error: 'Enter your email above first, then tap “Forgot?”.', info: '' }); return; }
+    this.setState({ loading: true, error: '', info: '' });
+    // Always show the same message whether or not the email exists (don't leak accounts).
+    try { await RecallAuth.resetPasswordForEmail(email, window.location.origin + '/Auth.dc.html'); } catch (e) {}
+    this.setState({ loading: false, error: '', info: 'If an account exists for ' + email + ', a password-reset link is on its way.' });
   }
 
   renderVals() {
@@ -225,6 +221,7 @@ class Component extends DCLogic {
       hasError: !!this.state.error, errorText: this.state.error,
       hasInfo: !!this.state.info, infoText: this.state.info,
       submit: () => this.submitAuth(),
+      forgot: () => this.forgotPassword(),
       ssoComingSoon: () => this.setState({ error: '', info: 'Apple/Google sign-in is coming soon — please use email for now.' })
     };
   }

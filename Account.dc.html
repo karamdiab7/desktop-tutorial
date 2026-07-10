@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./supabase-client.js"></script>
 </head>
 <body>
 <x-dc>
@@ -160,7 +161,10 @@ class Component extends DCLogic {
     this.setState({ saved: true });
   }
   removeDevice(id) { this.setState(s => ({ removed: { ...s.removed, [id]: true } })); }
-  signOut() { window.location.href = 'Home.dc.html'; }
+  signOut() {
+    try { if (window.RecallAuth) RecallAuth.signOut(); } catch (e) {}
+    window.location.href = 'Home.dc.html';
+  }
 
   nav(label) {
     const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Account': 'Account.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
