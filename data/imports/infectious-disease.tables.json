@@ -1,0 +1,180 @@
+{
+  "1": {
+    "title": "Common tuberculosis (TB) medications and their associated side effects",
+    "headers": ["Medication", "Associated side effects"],
+    "rows": [
+      ["Isoniazid (INH)", "Vitamin B6 deficiency (peripheral neuropathy, sideroblastic anemia), hepatotoxicity, drug interactions (CYP450 inhibition), drug-induced lupus. INH overdose can lead to seizures (often refractory to benzodiazepines)."],
+      ["Rifampin (RIF)", "Minor hepatotoxicity, orange discoloration of body fluids (urine, sweat, tears), drug interactions (CYP450 induction)."],
+      ["Pyrazinamide (PZA)", "Hepatotoxicity, hyperuricemia."],
+      ["Ethambutol (EMB)", "Optic neuropathy (red-green color blindness or ↓ visual acuity, typically reversible)."],
+      ["Streptomycin (STM)", "Nephrotoxicity, neuromuscular blockade (absolute contraindication with myasthenia gravis), ototoxicity (especially with loop diuretics), teratogenicity."]
+    ]
+  },
+  "2": {
+    "title": "Conditions associated with eosinophilia ('PACCMAN')",
+    "headers": ["", "Condition"],
+    "rows": [
+      ["P", "Parasites"],
+      ["A", "Asthma"],
+      ["C", "Churg-Strauss Syndrome"],
+      ["C", "Chronic Adrenal Insufficiency"],
+      ["M", "Myeloproliferative Disorders"],
+      ["A", "Allergic Process"],
+      ["N", "Neoplasia (e.g., Hodgkin lymphoma)"]
+    ]
+  },
+  "3": {
+    "title": "Common diseases in HIV-positive adults",
+    "headers": ["CD4+ cell count", "Pathogen", "Presentation"],
+    "rows": [
+      ["< 500/mm³", "Candida albicans", "Oral thrush"],
+      ["", "EBV", "Oral hairy leukoplakia"],
+      ["", "HHV-8", "Kaposi sarcoma (localized)"],
+      ["", "HPV", "Squamous cell carcinoma (anus, cervix, oropharynx)"],
+      ["", "Mycobacterium tuberculosis", "Reactivation of latent TB"],
+      ["< 200/mm³", "Histoplasma capsulatum", "Fever, weight loss, fatigue, cough, dyspnea"],
+      ["", "HIV", "Dementia, nephropathy"],
+      ["", "JC virus (reactivation)", "Progressive multifocal leukoencephalopathy"],
+      ["", "HHV-8", "Kaposi sarcoma (disseminated)"],
+      ["", "Pneumocystis jirovecii", "Pneumocystis pneumonia"],
+      ["< 100/mm³", "Bartonella spp", "Bacillary angiomatosis"],
+      ["", "Candida albicans", "Esophagitis"],
+      ["", "CMV", "Colitis, Retinitis, Esophagitis, Pneumonitis"],
+      ["", "Cryptococcus neoformans", "Meningitis"],
+      ["", "Cryptosporidium spp", "Chronic diarrhea"],
+      ["", "EBV", "B-cell lymphoma"],
+      ["", "Mycobacterium avium-intracellulare", "Nonspecific symptoms (fever, night sweats)"],
+      ["", "Toxoplasma gondii", "Brain abscesses"]
+    ]
+  },
+  "4": {
+    "title": "Beta-lactams",
+    "headers": ["", ""],
+    "rows": [
+      ["Definition", "A group of antibiotics containing a beta-lactam ring in their molecular structure, including penicillins, carbapenems, monobactams, and cephalosporins."],
+      ["Mechanism of Action", "Inhibit cell wall synthesis by blocking peptidoglycan cross-linking."],
+      ["CNS Penetration", "Only occurs when meninges are inflamed. Exceptions: ceftriaxone and aztreonam always have good CNS penetration."],
+      ["Route of Elimination", "Primarily renal (via tubular secretion). Exceptions: Nafcillin — primarily biliary; anti-staphylococcal penicillins (e.g., oxacillin, dicloxacillin) and ceftriaxone — both renal and biliary."],
+      ["General Adverse Effects", "Jarisch-Herxheimer reaction (e.g., in treatment of syphilis); hypersensitivity reactions."]
+    ]
+  },
+  "5": {
+    "title": "Endotoxins vs. exotoxins",
+    "headers": ["Toxin type", "Characteristics", "Typical diseases"],
+    "rows": [
+      ["Endotoxins", "Component of the outer membrane of Gram-negative bacteria; released when bacteria lyse or die.", "Meningococcemia, Waterhouse-Friderichsen syndrome; septic shock due to Gram-negative rods; necrotizing enterocolitis."],
+      ["Exotoxins", "Secreted by bacteria into the surrounding environment; highly potent, heat-labile or stable toxins.", "Botulism; tetanus; diphtheria; cholera; gas gangrene; food poisoning."]
+    ]
+  },
+  "7": {
+    "title": "Exposure and associated infection or disease",
+    "headers": ["Exposure", "Infection or disease"],
+    "rows": [
+      ["Mosquito bite", "Malaria, dengue fever, Chikungunya, filariasis, tularaemia"],
+      ["Tsetse fly bite", "African trypanosomiasis"],
+      ["Tick bite", "Rickettsial infections including typhus, Lyme disease, tularaemia, Crimea-Congo haemorrhagic fever, Kyasanur forest disease, babesiosis, tick-borne encephalitis"],
+      ["Louse bite", "Typhus"],
+      ["Flea bite", "Plague"],
+      ["Sandfly bite", "Leishmaniasis, arbovirus infection"],
+      ["Redvibd bug", "Chagas' disease"],
+      ["Animal contact", "Q fever, brucellosis, anthrax, plague, tularaemia, viral haemorrhagic fevers, rabies"],
+      ["Fresh-water swimming", "Schistosomiasis, leptospirosis, Naegleria fowleri"],
+      ["Exposure to soil", "Inhalation: dimorphic fungi. Inhalation of inoculum: Burkholderia pseudomallei. Inoculation (most often when barefoot): hookworms, Strongyloides stercoralis"],
+      ["Raw or under-cooked fruit and vegetables", "Enteric bacterial infections, hepatitis A or E virus, Fasciola hepatica, Toxocara spp., Echinococcus granulosus (hydatid disease), Echinostoma histolytica"],
+      ["Under-cooked pork", "Taenia solium (cysticercosis)"],
+      ["Crustaceans or molluscs", "Paragonimiasis, gnathostomiasis, Angiostrongylus cantonensis, cholera"],
+      ["Unpasteurized dairy products", "Brucellosis, salmonellosis, abdominal tuberculosis, listeriosis"],
+      ["Untreated water", "Enteric bacterial infections, giardiasis, Cryptosporidium spp., Escherichia coli, hepatitis A or E virus"]
+    ]
+  },
+  "8": {
+    "title": "Allergic bronchopulmonary aspergillosis (ABPA)",
+    "headers": ["", ""],
+    "rows": [
+      ["Predisposing Conditions", "Asthma; cystic fibrosis."],
+      ["Chest Imaging", "Recurrent fleeting infiltrates; bronchiectasis."],
+      ["Obligatory Criteria (both must be present)", "Serum IgE levels against Aspergillus fumigatus ≥0.35 kU/L (preferred) or Aspergillus skin test positivity; total IgE concentration ≥500 international units/mL."],
+      ["Other Criteria (at least two must be present)", "Elevated serum Aspergillus IgG by immunoassay or lateral flow assay; radiographic pulmonary opacities consistent with ABPA; blood eosinophil count >500 cells/microL (may be historical)."]
+    ]
+  },
+  "9": {
+    "title": "Common tuberculosis (TB) medications and their associated side effects",
+    "headers": ["Medication", "Associated side effects"],
+    "rows": [
+      ["Isoniazid (INH)", "Vitamin B6 deficiency (peripheral neuropathy, sideroblastic anemia), hepatotoxicity, drug interactions (CYP450 inhibition), drug-induced lupus. INH overdose can lead to seizures (often refractory to benzodiazepines)."],
+      ["Rifampin (RIF)", "Minor hepatotoxicity, orange discoloration of body fluids (urine, sweat, tears), drug interactions (CYP450 induction)."],
+      ["Pyrazinamide (PZA)", "Hepatotoxicity, hyperuricemia."],
+      ["Ethambutol (EMB)", "Optic neuropathy (red-green color blindness or ↓ visual acuity, typically reversible)."],
+      ["Streptomycin (STM)", "Nephrotoxicity, neuromuscular blockade (absolute contraindication with myasthenia gravis), ototoxicity (especially with loop diuretics), teratogenicity."]
+    ]
+  },
+  "10": [
+    {
+      "title": "Different diagnostic tests for pulmonary tuberculosis",
+      "headers": ["Test", "Features"],
+      "rows": [
+        ["AFB smear microscopy", "Low cost & rapid (minutes to hours); low sensitivity due to high burden (>10,000/ml of organisms); cannot differentiate TB from non-TB mycobacteria."],
+        ["Nucleic acid amplification testing", "Higher cost & slightly less rapid (1-2 days); higher sensitivity (only ~10 bacilli/ml required for positive test); can differentiate TB from non-TB mycobacteria."],
+        ["Sputum culture", "Gold standard, quantitative & allows for drug sensitivity testing; slow: takes 3-8 weeks."]
+      ]
+    },
+    {
+      "title": "Latent vs. active tuberculosis",
+      "headers": ["Criteria", "Latent TB", "Active TB"],
+      "rows": [
+        ["Infectious", "No", "Yes"],
+        ["Clinical symptoms", "None", "Fevers/chills; weight loss; night sweats; dyspnea/cough"],
+        ["Imaging", "None/Granuloma", "Cavitary lesions; infiltrate; nodules"],
+        ["TST", "Positive", "Usually positive"],
+        ["IGRA", "Positive", "Usually positive"],
+        ["Smear", "Negative", "Positive or negative"],
+        ["Culture", "Negative", "Positive"]
+      ]
+    }
+  ],
+  "6": [
+    {
+      "title": "Indications for treatment of latent tuberculosis",
+      "headers": [""],
+      "rows": [
+        ["People living with HIV"],
+        ["Children under 5 years who are household or close contacts of a TB case"],
+        ["Those who require TNF blockers"],
+        ["Patients with silicosis"],
+        ["Transplant recipients"],
+        ["Hemodialysis patients"]
+      ]
+    },
+    {
+      "title": "Drug regimens for treatment of latent TB infection (LTBI)",
+      "headers": ["Regimen", "Drugs", "Duration", "Abbrev."],
+      "rows": [
+        ["Short regimens", "Isoniazid + Rifapentine (once weekly) ± Pyridoxine", "3 months", "3HP"],
+        ["", "Isoniazid + Rifampin (once daily) ± Pyridoxine", "3 months", "3HR"],
+        ["", "Rifampin (once daily)", "4 months", "4R"],
+        ["Long regimens", "Isoniazid (once daily) ± Pyridoxine", "6 months", "6H"],
+        ["", "Isoniazid (once daily) ± Pyridoxine", "9 months", "9H"]
+      ]
+    }
+  ],
+  "11": {
+    "title": "Contraindications of thrombolytic therapy",
+    "headers": ["Absolute contraindications", "Relative contraindications"],
+    "rows": [
+      ["Prior intracranial hemorrhage", "History of chronic, severe, poorly controlled hypertension"],
+      ["Known structural cerebral vascular lesion", "Severe uncontrolled hypertension on presentation (SBP >180 mmHg or DBP >110 mmHg)"],
+      ["Known malignant intracranial neoplasm", "History of ischemic stroke >3 months prior"],
+      ["Ischemic stroke within 3 months (excluding stroke within 3 hours)", "Traumatic or prolonged (>10 minutes) CPR or major surgery <3 weeks"],
+      ["Suspected aortic dissection (can cause new diastolic murmur)", "Recent (within 2 to 4 weeks) internal bleeding"],
+      ["Active bleeding or bleeding diathesis (excluding menses)", "Noncompressible vascular punctures"],
+      ["Significant closed-head trauma or facial trauma within 3 months", "Recent invasive procedure"],
+      ["", "For streptokinase/anistreplase — prior exposure (>5 days ago) or prior allergic reaction to these agents"],
+      ["", "Pregnancy"],
+      ["", "Active peptic ulcer"],
+      ["", "Pericarditis or pericardial fluid"],
+      ["", "Current use of anticoagulant (e.g., warfarin sodium) that has produced an elevated INR >1.7 or PT >15 seconds"],
+      ["", "Age >75 years"],
+      ["", "Diabetic retinopathy"]
+    ]
+  }
+}

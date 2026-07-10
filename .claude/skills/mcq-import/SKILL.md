@@ -38,13 +38,26 @@ The user hands over one or more MCQology question PDFs (the multi-page
 ## Pipeline
 
 1. **Extract** (produces admin-schema JSON + validation flags; saves figure
-   candidates):
-   ```bash
-   python .claude/skills/mcq-import/scripts/extract_mcq.py \
-     --subject "Internal Medicine" --topic "Rheumatology" \
-     --assets assets/imported --asset-prefix assets/imported \
-     --out /tmp/batch.admin.json  path/to/*.pdf
-   ```
+   candidates). Two entry points:
+   - **One PDF per question** → `extract_mcq.py`:
+     ```bash
+     python .claude/skills/mcq-import/scripts/extract_mcq.py \
+       --subject "Internal Medicine" --topic "Rheumatology" \
+       --assets assets/imported --asset-prefix assets/imported \
+       --out /tmp/batch.admin.json  path/to/*.pdf
+     ```
+   - **One combined PDF holding a whole session** (preferred — keeps the
+     automatic 1..N numbering and duplicate checks) → `split_extract.py`:
+     ```bash
+     python .claude/skills/mcq-import/scripts/split_extract.py \
+       --subject "Internal Medicine" --topic "Infectious Disease" \
+       --assets assets/imported --asset-prefix assets/imported \
+       --out /tmp/batch.admin.json  path/to/combined.pdf
+     ```
+     It slices on "Finish & review" pages, runs the same per-question extractor,
+     and reports numbering gaps/dupes, within-file duplicates, coverage, figures.
+     If a topic PDF exceeds the ~10 MB download cap, split it into 2–3 combined
+     chunks (e.g. Q1–15, Q16–30) — NOT one file per question.
    Work in **chunks of ~25** and report per chunk.
 
 2. **Validate / report** (gate — non-zero exit on any core failure or key conflict):
@@ -66,10 +79,25 @@ The user hands over one or more MCQology question PDFs (the multi-page
    silently drop — let the user confirm which to keep.
 
 4. **Human polish pass** (only for questions flagged with tables/figures):
-   - Convert a preserved comparison table into a `{type:"table", title, headers,
-     rows}` block in the question's `explanationBlocks`.
-   - Review each `_media.figure_candidates` image; attach the relevant ones as
-     `{type:"image", src, caption}` (the app renders image blocks from `src`).
+   - **Tables** — `find_tables()` is unreliable (misses real tables, mis-reads
+     bulleted why-wrong lists as tables), so transcribe by reading the page:
+     ```bash
+     # render tight crops of every detected table region
+     python .claude/skills/mcq-import/scripts/crop_tables.py combined.pdf \
+       --admin /tmp/batch.admin.json --out /tmp/tblshots
+     # ALSO scan page text for ALL-CAPS captions to catch tables the crop missed
+     ```
+     Read the crops, transcribe each real table into `tables.json`
+     (`{"<qnum>": {title, headers, rows}}`, or a list for a question with
+     several tables), then merge — this injects `{type:"table"}` blocks, strips
+     the flattened run-on table text, and clears false-positive table flags:
+     ```bash
+     python .claude/skills/mcq-import/scripts/merge_tables.py \
+       --admin /tmp/batch.admin.json --tables /tmp/tables.json
+     ```
+     Transcribe what is printed; never invent rows.
+   - **Figures** — review each `_media.figure_candidates` image; attach the
+     relevant ones as `{type:"image", src, caption}` (the app renders from `src`).
    - Flip the question's `status` to `"Published"` once it looks right.
    - Spot-check the correct letter against the PDF on a sample.
 
