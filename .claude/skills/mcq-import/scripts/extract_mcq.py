@@ -36,9 +36,9 @@ PROGRESS_RE = re.compile(r'^\d+\s*/\s*\d+$')
 DATESTAMP_RE = re.compile(r'^\d{1,2}/\d{1,2}/\d{2,4},?\s')
 URL_RE = re.compile(r'^https?://')
 INT_RE = re.compile(r'^-?\d+$')
-ANSWER_LINE_RE = re.compile(r'^\(?([A-F])\)?[\.\):]\s*(.*)$')
-WHYNOT_HDR_RE = re.compile(r'why\s+(the\s+)?other\s+options?\s+are\s+incorrect', re.I)
-WHYNOT_ITEM_RE = re.compile(r'^\(?([A-F])\)\s*(.*)$')
+ANSWER_LINE_RE = re.compile(r'^\(?([A-Fa-f])\)?[\.\):]\s*(.*)$')
+WHYNOT_HDR_RE = re.compile(r'why\s+(the\s+)?other\s+(options?|answers?|choices?)\s+are\s+incorrect', re.I)
+WHYNOT_ITEM_RE = re.compile(r'^\(?([A-Fa-f])[\.\)]\s+(.*)$')  # "A) ...", "(A) ...", or "A. ..."
 
 CHROME_EXACT = {
     "finish & review", "auto", "aa", "tutor", "explanation", "ask the tutor",
@@ -49,12 +49,17 @@ CHROME_EXACT = {
 CHROME_CONTAINS = ("majors bundle", "question session", "mcqology.com")
 
 
+DISCUSS_RE = re.compile(r'^discuss\s*\(\d+\)$', re.I)   # "Discuss (0)" comment-count button
+
+
 def is_chrome(line):
     s = line.strip()
     if not s:
         return True
     low = s.lower()
     if low in CHROME_EXACT or any(c in low for c in CHROME_CONTAINS):
+        return True
+    if DISCUSS_RE.match(s):
         return True
     if (PERCENT_RE.match(s) or TIMER_RE.match(s) or PROGRESS_RE.match(s)
             or DATESTAMP_RE.match(s) or URL_RE.match(s) or INT_RE.match(s)):
@@ -212,7 +217,7 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
         for k in range(correct_idx + 1, min(correct_idx + 4, len(lines))):
             m = ANSWER_LINE_RE.match(lines[k].strip())
             if m:
-                correct, answer_text, answer_line_idx = m.group(1), m.group(2).strip(), k
+                correct, answer_text, answer_line_idx = m.group(1).upper(), m.group(2).strip(), k
                 break
 
     # ---- explanation paragraphs (table text preserved, not fabricated) ----
@@ -235,16 +240,23 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
 
     # ---- why-not ----
     wrong_why, cur = {}, None
+    wrongnot_leftover = []
     if whynot_idx is not None:
         for l in lines[whynot_idx + 1:]:
             s = l.strip()
             if not s or is_chrome(s):
                 continue
             m = WHYNOT_ITEM_RE.match(s)
-            if m and m.group(1) in LETTERS:
-                cur = m.group(1); wrong_why[cur] = m.group(2).strip()
+            if m and m.group(1).upper() in LETTERS:
+                cur = m.group(1).upper(); wrong_why[cur] = m.group(2).strip()
             elif cur:
                 wrong_why[cur] = (wrong_why[cur] + " " + s).strip()
+            else:
+                # why-wrong written as unlabeled prose (no "A)"/"A." marker) — keep it
+                wrongnot_leftover.append(s)
+    if wrongnot_leftover:
+        # preserve as extra explanation text so nothing is lost (flagged for review)
+        paras.append("Why the other options are incorrect: " + " ".join(wrongnot_leftover))
 
     # ---- media detection (flag, don't fabricate) ----
     has_table, fig_cands = detect_media(doc, ca_page, " ".join(paras))
@@ -274,7 +286,7 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
         if low.startswith("correct answer") or low == "explanation" or WHYNOT_HDR_RE.search(s):
             continue
         m2 = ANSWER_LINE_RE.match(s)          # the echoed "X. <answer>" line — captured as the answer
-        if m2 and m2.group(1) == correct:
+        if m2 and m2.group(1).upper() == correct:
             continue
         ns = norm(s)
         if len(ns) < 3:
@@ -317,9 +329,20 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
             val["confidence"] = "review"
     missing = [L for L in choices if L != correct and not wrong_why.get(L)]
     if missing:
-        val["notes"].append("missing why-wrong: " + ",".join(missing))
-        if val["confidence"] == "high":
-            val["confidence"] = "review"
+        if whynot_idx is None:
+            # the source PDF simply has no "why the other options are incorrect"
+            # section for this question — nothing was lost, so don't flag it as
+            # a defect; note it so the admin knows it's absent by design.
+            val["notes"].append("no why-wrong section in source (all options)")
+        elif wrongnot_leftover:
+            # the section exists but is written as prose that names each option
+            # instead of "A)/B)" labels — the text was preserved in the
+            # explanation, so it's a formatting note, not lost content.
+            val["notes"].append("why-wrong present as prose (not per-option) — preserved in explanation")
+        else:
+            val["notes"].append("missing why-wrong: " + ",".join(missing))
+            if val["confidence"] == "high":
+                val["confidence"] = "review"
 
     # coverage: did anything from the PDF get left behind?
     if orphans:
