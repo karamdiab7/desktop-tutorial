@@ -528,7 +528,8 @@ class Component extends DCLogic {
     // If someone lands here with nothing selected, send them to Practice instead of showing a picker.
     if (!subj) { window.location.href = 'Practice.dc.html'; return; }
     this.loadQuestionsFor(subj);
-    this.setState({ subject: subj, program: prog, registered: courses, funnelOpen: false, signedIn, trialUsed, notes: this.loadNote(0) });
+    this.setState({ subject: subj, program: prog, registered: courses, funnelOpen: false, signedIn, trialUsed, notes: this.loadNote(0) },
+      () => this.loadProgress());   // resume any saved progress for this subject
     this._timer = setInterval(() => {
       this._sec++;
       if (this.timerRef.current) this.timerRef.current.textContent = this.fmt(this._sec);
@@ -537,6 +538,7 @@ class Component extends DCLogic {
       if (!this.state.submittedMap[i]) {
         this.setState(st => ({ times: { ...st.times, [i]: (st.times[i] || 0) + 1 } }));
       }
+      if (this._sec % 20 === 0) this.queueSave();   // periodic autosave (captures reading time)
     }, 1000);
     this.refreshIcons();
   }
@@ -551,8 +553,65 @@ class Component extends DCLogic {
 
   fmt(s) { const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); }
 
+  // ---------- continuous progress autosave / resume ----------
+  progressKey() { return 'qbank:' + (this.state.subject || ''); }
+  progressLocalKey() { return 'recall-progress:' + (this.state.subject || ''); }
+  progressQids() { return (this.QUESTIONS || []).map(q => q.qid); }
+  buildSnapshot() {
+    const s = this.state;
+    return { v: 1, qids: this.progressQids(), idx: s.idx, answers: s.answers,
+      submittedMap: s.submittedMap, flags: s.flags, times: s.times, mode: s.mode, when: Date.now() };
+  }
+  queueSave() {
+    if (!this.state.subject || !(this.QUESTIONS || []).length) return;
+    const snap = this.buildSnapshot();
+    try { localStorage.setItem(this.progressLocalKey(), JSON.stringify(snap)); } catch (e) {} // instant + offline
+    if (this._saveT) clearTimeout(this._saveT);
+    this._saveT = setTimeout(() => this.pushProgress(snap), 700); // debounced server write
+  }
+  pushProgress(snap) {
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const uid = RecallAuth.userId(); if (!uid) return;
+    RecallAuth.authedFetch('/rest/v1/session_progress', {
+      method: 'POST',
+      headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ user_id: uid, set_key: this.progressKey(), snapshot: snap })
+    }).catch(() => {});
+  }
+  clearProgress() {
+    try { localStorage.removeItem(this.progressLocalKey()); } catch (e) {}
+    if (window.RecallAuth && RecallAuth.isSignedIn()) {
+      RecallAuth.authedFetch('/rest/v1/session_progress?set_key=eq.' + encodeURIComponent(this.progressKey()), { method: 'DELETE' }).catch(() => {});
+    }
+  }
+  async loadProgress() {
+    let local = null;
+    try { local = JSON.parse(localStorage.getItem(this.progressLocalKey()) || 'null'); } catch (e) {}
+    let server = null;
+    if (window.RecallAuth && RecallAuth.isSignedIn()) {
+      try {
+        const res = await RecallAuth.authedFetch('/rest/v1/session_progress?set_key=eq.' + encodeURIComponent(this.progressKey()) + '&select=snapshot');
+        const rows = await res.json();
+        if (rows && rows[0]) server = rows[0].snapshot;
+      } catch (e) {}
+    }
+    let snap = (local && server) ? ((server.when || 0) >= (local.when || 0) ? server : local) : (server || local);
+    if (!snap) return;
+    // only restore if the question set is identical (same ids, same order)
+    const cur = this.progressQids();
+    const same = Array.isArray(snap.qids) && snap.qids.length === cur.length && snap.qids.every((id, i) => id === cur[i]);
+    if (!same) return;
+    const idx = Math.min(Math.max(0, snap.idx || 0), cur.length - 1);
+    this.setState({
+      idx, answers: snap.answers || {}, submittedMap: snap.submittedMap || {},
+      flags: snap.flags || {}, times: snap.times || {}, mode: snap.mode || this.state.mode,
+      selected: (snap.answers || {})[idx] || null, submitted: !!(snap.submittedMap || {})[idx],
+      notes: this.loadNote(idx)
+    });
+  }
+
   isLocked() { const s = this.state; return !!(s.subject && s.registered && s.registered.indexOf(s.subject) === -1); }
-  select(letter) { const i = this.state.idx; if (this.state.submittedMap[i]) return; this.setState(st => ({ selected: letter, answers: { ...st.answers, [i]: letter } })); }
+  select(letter) { const i = this.state.idx; if (this.state.submittedMap[i]) return; this.setState(st => ({ selected: letter, answers: { ...st.answers, [i]: letter } }), () => this.queueSave()); }
   submit() {
     const i = this.state.idx;
     if (!this.state.selected || this.state.submittedMap[i]) return;
@@ -563,7 +622,7 @@ class Component extends DCLogic {
       try { localStorage.setItem('recall-trial-used', String(used)); } catch (e) {}
       this.setState({ trialUsed: used });
     }
-    this.setState(st => ({ submitted: true, submittedMap: { ...st.submittedMap, [i]: true } }));
+    this.setState(st => ({ submitted: true, submittedMap: { ...st.submittedMap, [i]: true } }), () => this.queueSave());
   }
   goSignIn() { try { localStorage.setItem('recall-return', 'Question Bank.dc.html'); } catch (e) {} window.location.href = 'Auth.dc.html'; }
   finishSet() {
@@ -593,15 +652,16 @@ class Component extends DCLogic {
         topics: items.map(it => ({ topic: it.topic, status: it.status })) });
       localStorage.setItem('recall-set-history', JSON.stringify(hist.slice(-50)));
     } catch (e) {}
+    this.clearProgress();   // set is finished — drop the in-progress autosave
     window.location.href = 'Results.dc.html';
   }
   goTo(i) {
     if (i < 0 || i >= this.QUESTIONS.length) return;
-    this.setState(st => ({ idx: i, selected: st.answers[i] || null, submitted: !!st.submittedMap[i], notes: this.loadNote(i) }));
+    this.setState(st => ({ idx: i, selected: st.answers[i] || null, submitted: !!st.submittedMap[i], notes: this.loadNote(i) }), () => this.queueSave());
   }
   next() { this.goTo(this.state.idx + 1); }
   prev() { this.goTo(this.state.idx - 1); }
-  toggleFlag() { const i = this.state.idx; this.setState(st => ({ flags: { ...st.flags, [i]: !st.flags[i] } })); }
+  toggleFlag() { const i = this.state.idx; this.setState(st => ({ flags: { ...st.flags, [i]: !st.flags[i] } }), () => this.queueSave()); }
   toggleMode() { this.setState(s => ({ mode: s.mode === 'tutor' ? 'exam' : 'tutor' })); }
   toggleHighlighter() { this.setState(s => ({ highlighterOn: !s.highlighterOn })); }
   toggleNotes() { this.setState(s => ({ notesOpen: !s.notesOpen })); }
@@ -611,7 +671,8 @@ class Component extends DCLogic {
   onPickSubject(subject) {
     let prog = null; try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
     this.loadQuestionsFor(subject);
-    this.setState({ subject, program: prog, funnelOpen: false, idx: 0, selected: null, submitted: false, answers: {}, submittedMap: {}, times: {} });
+    this.setState({ subject, program: prog, funnelOpen: false, idx: 0, selected: null, submitted: false, answers: {}, submittedMap: {}, times: {}, flags: {} },
+      () => this.loadProgress());   // resume saved progress for the newly-picked subject
   }
 
   onStemMouseUp() {
