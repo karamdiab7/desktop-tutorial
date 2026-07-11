@@ -15,7 +15,7 @@ Usage:
 Pass every page of a session (page=1, page=2, …) and they're concatenated in
 order. The correct answer is taken verbatim from is_correct — never guessed.
 """
-import argparse, json, re, sys, os
+import argparse, json, re, sys, os, base64, hashlib
 import html as _html
 from html.parser import HTMLParser
 
@@ -138,7 +138,37 @@ def finalize_table(rows):
     return {"type": "table", "title": title, "headers": headers, "rows": body}
 
 
-def convert(q, subject, topic):
+DATAURI_RE = re.compile(r'^data:(image/[a-z0-9.+-]+);base64,(.*)$', re.I)
+EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/jpg": ".jpg",
+       "image/gif": ".gif", "image/webp": ".webp", "image/svg+xml": ".svg"}
+
+
+def save_embedded_images(exp, images, assets_dir, asset_prefix, missing):
+    """Resolve each image block: if the browser embedded its bytes (base64),
+    write a real file and point the block at the local asset; else flag it."""
+    if not images:
+        for b in exp:
+            if b["type"] == "image":
+                missing.append(b["src"])
+        return
+    for b in exp:
+        if b["type"] != "image":
+            continue
+        uri = images.get(b["src"])
+        m = DATAURI_RE.match(uri or "")
+        if not m:
+            missing.append(b["src"]); continue
+        raw = base64.b64decode(m.group(2))
+        ext = EXT.get(m.group(1).lower(), ".png")
+        name = hashlib.sha1(raw).hexdigest()[:16] + ext
+        if assets_dir:
+            os.makedirs(assets_dir, exist_ok=True)
+            with open(os.path.join(assets_dir, name), "wb") as f:
+                f.write(raw)
+        b["src"] = (asset_prefix.rstrip("/") + "/" + name) if asset_prefix else name
+
+
+def convert(q, subject, topic, images, assets_dir, asset_prefix, missing):
     opts = q.get("options", [])
     ordered = [{"letter": LETTERS[i], "text": html_to_text(o.get("text", ""))}
                for i, o in enumerate(opts)]
@@ -152,6 +182,7 @@ def convert(q, subject, topic):
     except Exception:
         pass
     exp = blocks.result() or [{"type": "text", "value": ""}]
+    save_embedded_images(exp, images, assets_dir, asset_prefix, missing)
     return {
         "id": "mcq-" + str(q.get("id")),
         "subject": subject, "topic": topic, "status": "Draft",
@@ -168,16 +199,20 @@ def main():
     ap.add_argument("--subject", required=True)
     ap.add_argument("--topic", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--assets", default="", help="dir to write decoded figure files")
+    ap.add_argument("--asset-prefix", default="", help="path prefix stored in image blocks")
     args = ap.parse_args()
 
-    data = []
-    total = None
+    data, images, total = [], {}, None
     for p in args.pages:
         j = json.load(open(p, encoding="utf-8"))
         data.extend(j.get("data", []))
+        images.update(j.get("images", {}) or {})
         total = (j.get("meta") or {}).get("total", total)
 
-    out = [convert(q, args.subject, args.topic) for q in data]
+    missing = []
+    out = [convert(q, args.subject, args.topic, images, args.assets, args.asset_prefix, missing)
+           for q in data]
     # de-dupe by source id, preserve order
     seen, uniq = set(), []
     for r in out:
@@ -190,8 +225,13 @@ def main():
     n_img = sum(1 for r in uniq for b in r["explanationBlocks"] if b["type"] == "image")
     no_correct = [r["_src_id"] for r in uniq if not r["correct"]]
     print(f"questions: {len(uniq)}" + (f" / {total} in session" if total else ""))
-    print(f"table blocks: {n_tab} | image blocks: {n_img}")
+    print(f"table blocks: {n_tab} | image blocks: {n_img} "
+          f"(figures embedded & saved: {n_img - len(missing)}, not embedded: {len(missing)})")
     print(f"missing correct answer: {no_correct if no_correct else 'none'}")
+    if missing:
+        print("figures NOT embedded (need the browser export to include them):")
+        for u in missing[:10]:
+            print("  -", u)
 
 
 if __name__ == "__main__":
