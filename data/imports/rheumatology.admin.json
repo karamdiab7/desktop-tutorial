@@ -36,7 +36,7 @@
       },
       {
         "type": "text",
-        "value": "  autoimmune diseases, with systemic lupus erythematosus (SLE) being the most common associated condition. Up to 40% of patients with SLE have antiphospholipid antibodies, and a significant proportion of these patients will eventually develop clinical manifestations of APS."
+        "value": "autoimmune diseases, with systemic lupus erythematosus (SLE) being the most common associated condition. Up to 40% of patients with SLE have antiphospholipid antibodies, and a significant proportion of these patients will eventually develop clinical manifestations of APS."
       }
     ],
     "wrongWhy": {
@@ -79,15 +79,43 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The patient’s development of fever, hematuria, proteinuria, and hypertension after being treated for what was thought to be rheumatoid arthritis strongly suggests a diagnosis of Systemic Lupus Erythematosus (SLE) with associated lupus nephritis. SLE frequently presents with a symmetrical polyarthritis of the small joints that can be indistinguishable from RA in its early stages. However, the emergence of nephritic syndrome (characterized by hematuria and hypertension) and constitutional symptoms like fever indicates multisystem involvement, which is a hallmark of SLE. While certain medications used to treat RA (such as TNF-alpha inhibitors or sulfasalazine) can trigger drug-induced lupus erythematosus (DILE), renal involvement and fever are much more characteristic of idiopathic SLE, as DILE typically spares the kidneys and the central nervous system."
+        "value": "The patient’s development of fever, hematuria, proteinuria, and hypertension after being treated for what was thought to be rheumatoid arthritis strongly suggests a diagnosis of Systemic Lupus Erythematosus (SLE) with associated lupus nephritis. SLE frequently presents with a symmetrical polyarthritis of the small joints that can be indistinguishable from RA in its early stages. However, the emergence of nephritic syndrome (characterized by hematuria and hypertension) and constitutional symptoms like fever indicates multisystem involvement, which is a hallmark of SLE. While certain medications used to treat RA (such as TNF-alpha inhibitors or sulfasalazine) can trigger drug-induced lupus erythematosus (DILE), renal involvement and fever are much more characteristic of idiopathic SLE, as DILE typically spares the kidneys and the central nervous system."
       },
       {
-        "type": "text",
-        "value": "CONDITION TYPICAL SYMPTOMS RENAL INVOLVEMENT SLE (Systemic Lupus Erythematosus) Fever, proteinuria, hematuria, hypertension, butterfly rash Lupus nephritis is common; can present with acute kidney dysfunction, proteinuria, and hypertension Reactive arthritis Joint pain, conjunctivitis, urethritis No significant renal involvement Rheumatoid arthritis Joint pain, swelling, morning stiffness Rare renal complications; may be related to long-standing disease or medications Pseudogout Acute joint pain and inflammation, usually in knees or wrists No renal involvement"
-      },
-      {
-        "type": "text",
-        "value": "  CONDITION TYPICAL SYMPTOMS RENAL INVOLVEMENT Gout Severe joint pain (commonly in the big toe) No significant renal involvement unless chronic urate nephropathy"
+        "type": "table",
+        "title": "Conditions, typical symptoms and renal involvement",
+        "headers": [
+          "Condition",
+          "Typical symptoms",
+          "Renal involvement"
+        ],
+        "rows": [
+          [
+            "SLE (Systemic Lupus Erythematosus)",
+            "Fever, proteinuria, hematuria, hypertension, butterfly rash",
+            "Lupus nephritis is common; can present with acute kidney dysfunction, proteinuria, and hypertension"
+          ],
+          [
+            "Reactive arthritis",
+            "Joint pain, conjunctivitis, urethritis",
+            "No significant renal involvement"
+          ],
+          [
+            "Rheumatoid arthritis",
+            "Joint pain, swelling, morning stiffness",
+            "Rare renal complications; may be related to long-standing disease or medications"
+          ],
+          [
+            "Pseudogout",
+            "Acute joint pain and inflammation, usually in knees or wrists",
+            "No renal involvement"
+          ],
+          [
+            "Gout",
+            "Severe joint pain (commonly in the big toe)",
+            "No significant renal involvement unless chronic urate nephropathy"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -133,12 +161,26 @@
         "value": "In the initial evaluation of suspected idiopathic inflammatory myopathies such as polymyositis (PM) or dermatomyositis (DM), the measurement of muscle enzymes is the most useful first-line diagnostic step. Creatinine kinase (CK) is typically elevated 2–100 times the normal value in patients with active disease, reflecting significant skeletal muscle damage and necrosis. While a muscle biopsy remains the gold standard for definitive diagnosis (showing cell-mediated inflammatory infiltrates involving CD8+ T cells in the endomysium for PM), elevated CK levels are highly sensitive and provide crucial biochemical evidence to support the clinical suspicion of an underlying inflammatory myopathy in a patient presenting with symmetric proximal muscle weakness. POLYMYOSITIS Clinical presentation - Symmetrical proximal muscle weakness - Increasing difficulty climbing stairs, getting up from a chair, carrying heavy objects"
       },
       {
-        "type": "text",
-        "value": "POLYMYOSITIS Pathologic features - Elevated muscle enzymes (CK, aldolase) - Autoantibodies (ANA, anti–Jo-1) - Biopsy: Endomysial mononuclear infiltrate, patchy necrosis Associated complications - Interstitial lung disease - Myocarditis"
-      },
-      {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "Polymyositis",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Clinical presentation",
+            "Symmetrical proximal muscle weakness; increasing difficulty climbing stairs, getting up from a chair, carrying heavy objects."
+          ],
+          [
+            "Pathologic features",
+            "Elevated muscle enzymes (CK, aldolase); autoantibodies (ANA, anti-Jo-1); biopsy: endomysial mononuclear infiltrate, patchy necrosis."
+          ],
+          [
+            "Associated complications",
+            "Interstitial lung disease; myocarditis."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -181,11 +223,41 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The patient’s presentation of recurrent fever and abdominal pain is highly suggestive of Familial Mediterranean Fever (FMF), a hereditary autoinflammatory disorder characterized by episodic, self-limiting attacks of fever and painful polyserositis (most commonly peritonitis causing abdominal pain). FMF is an autosomal recessive condition caused by mutations in the MEFV gene, meaning that a family history of a sibling (such as a brother) with a similar condition is the most significant diagnostic clue. This genetic link is particularly strong in populations from the eastern Mediterranean (e.g., individuals of Jordan, Syria, or Turkey descent), where the carrier frequency is high. Identifying this familial pattern allows the clinician to narrow the differential from general causes of fever and abdominal pain to a specific inherited fever syndrome, potentially preventing unnecessary procedures like appendectomies. FAMILIAL MEDITERRANEAN FEVER (FMF) Definition Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks. Onset - 90% have their first attack before age 20. - Each attack lasts 6–96 hours, sudden and acute. Genetics - Caused by mutations in MEFV gene on chromosome 16 (short arm). - Encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation."
+        "value": "The patient’s presentation of recurrent fever and abdominal pain is highly suggestive of Familial Mediterranean Fever (FMF), a hereditary autoinflammatory disorder characterized by episodic, self-limiting attacks of fever and painful polyserositis (most commonly peritonitis causing abdominal pain). FMF is an autosomal recessive condition caused by mutations in the MEFV gene, meaning that a family history of a sibling (such as a brother) with a similar condition is the most significant diagnostic clue. This genetic link is particularly strong in populations from the eastern Mediterranean (e.g., individuals of Jordan, Syria, or Turkey descent), where the carrier frequency is high. Identifying this familial pattern allows the clinician to narrow the differential from general causes of fever and abdominal pain to a specific inherited fever syndrome, potentially preventing unnecessary procedures like appendectomies."
       },
       {
-        "type": "text",
-        "value": "FAMILIAL MEDITERRANEAN FEVER (FMF) - 28 mutations identified; most common: M694V, V726A. - M694V linked to more severe disease and amyloidosis. Clinical Features - Abdominal pain: 95% (acute abdomen, peritonitis) - Monoarthritis: 75% (knees, ankles, wrists) - Pleuritis/Chest pain: 30% (usually unilateral) - Pericarditis: rare (1%) - Can occur with fever or as fever alone Diagnosis Clue Recurrent episodes of fever with serosal inflammation, especially with relevant ethnicity and positive genetic test. Treatment - Colchicine: aborts 60% of attacks, reduces severity/frequency in 20–30%, prevents amyloidosis \"most serious complication\" - Dose: 1–2 mg/day- NSAIDs may help during acute attacks"
+        "type": "table",
+        "title": "Familial Mediterranean Fever (FMF)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Definition",
+            "Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks."
+          ],
+          [
+            "Onset",
+            "90% have their first attack before age 20; each attack lasts 6-96 hours, sudden and acute."
+          ],
+          [
+            "Genetics",
+            "Caused by mutations in MEFV gene on chromosome 16 (short arm); encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation; 28 mutations identified, most common M694V, V726A; M694V linked to more severe disease and amyloidosis."
+          ],
+          [
+            "Clinical Features",
+            "Abdominal pain: 95% (acute abdomen, peritonitis); monoarthritis: 75% (knees, ankles, wrists); pleuritis/chest pain: 30% (usually unilateral); pericarditis: rare (1%); can occur with fever or as fever alone."
+          ],
+          [
+            "Diagnosis Clue",
+            "Recurrent episodes of fever with serosal inflammation, especially with relevant ethnicity and positive genetic test."
+          ],
+          [
+            "Treatment",
+            "Colchicine: aborts 60% of attacks, reduces severity/frequency in 20-30%, prevents amyloidosis (most serious complication); dose 1-2 mg/day; NSAIDs may help during acute attacks."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -228,15 +300,43 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The patient's clinical presentation of bilateral knee pain that is aggravated by movement and relieved by rest, occurring in an individual over 50 years of age with no morning stiffness, is highly characteristic of osteoarthritis (OA). Management of OA follows a stepwise approach, beginning with nonpharmacological measures (e.g., weight loss, exercise) and progressing to pharmacological therapy for pain control. While NSAIDs (topical or oral) are often considered the first-line pharmacological treatment, acetaminophen remains a suitable second-line or alternative option for patients, especially when considering the WHO pain ladder and individual patient risk profiles. In the context of this question, initiating a scheduled analgesic like acetaminophen is the most appropriate next step to manage the patient's 6/10 pain before escalating to stronger agents."
+        "value": "The patient's clinical presentation of bilateral knee pain that is aggravated by movement and relieved by rest, occurring in an individual over 50 years of age with no morning stiffness, is highly characteristic of osteoarthritis (OA). Management of OA follows a stepwise approach, beginning with nonpharmacological measures (e.g., weight loss, exercise) and progressing to pharmacological therapy for pain control. While NSAIDs (topical or oral) are often considered the first-line pharmacological treatment, acetaminophen remains a suitable second-line or alternative option for patients, especially when considering the WHO pain ladder and individual patient risk profiles. In the context of this question, initiating a scheduled analgesic like acetaminophen is the most appropriate next step to manage the patient's 6/10 pain before escalating to stronger agents."
       },
       {
-        "type": "text",
-        "value": "CATEGORY OSTEOARTHRITIS RHEUMATOID ARTHRITIS Pathogenesis Mechanical—wear and tear destroys articular cartilage (degenerative joint disorder) → inflammation with inadequate repair (mediated by chondrocytes). Autoimmune—inflammation induces formation of pannus (proliferative granulation tissue), which erodes articular cartilage and bone."
-      },
-      {
-        "type": "text",
-        "value": "CATEGORY OSTEOARTHRITIS RHEUMATOID ARTHRITIS Predisposing Factors Age, female, obesity, joint trauma. Female, HLA-DR4, HLA-DRB1, tobacco smoking. Rheumatoid factor (IgM antibody that targets IgG Fc region; in 80%), anti- cyclic citrullinated peptide antibody. Presentation Pain in weight-bearing joints after use (e.g., at the end of the day), improving with rest. Asymmetric joint involvement. Knee cartilage loss begins medially (“bowlegged”). No systemic symptoms. Pain, swelling, and morning stiffness lasting >1 hour, improving with use. Symmetric joint involvement. Systemic symptoms (fever, fatigue, weight loss). Extraarticular manifestations common. Joint Findings Osteophytes (bone spurs), joint space narrowing (asymmetric), subchondral sclerosis and cysts, loose bodies. Synovial fluid noninflammatory (WBC < 2000/mm³). Development of Heberden nodes (at DIP) and Bouchard nodes (at PIP), and 1st CMC; not MCP. Erosions, juxta-articular osteopenia, soft tissue swelling, subchondral cysts, joint space narrowing (symmetric). Deformities: cervical subluxation, ulnar finger deviation, swan neck, boutonniere. Involves MCP, PIP, wrist; not DIP or 1st CMC. Treatment Activity modification, acetaminophen, NSAIDs, intra-articular glucocorticoids. NSAIDs, glucocorticoids, disease-modifying agents (e.g., methotrexate, sulfasalazine), biologic agents (e.g., TNF-α inhibitors)."
+        "type": "table",
+        "title": "Osteoarthritis vs. rheumatoid arthritis",
+        "headers": [
+          "Category",
+          "Osteoarthritis",
+          "Rheumatoid arthritis"
+        ],
+        "rows": [
+          [
+            "Pathogenesis",
+            "Mechanical — wear and tear destroys articular cartilage (degenerative joint disorder) → inflammation with inadequate repair (mediated by chondrocytes).",
+            "Autoimmune — inflammation induces formation of pannus (proliferative granulation tissue), which erodes articular cartilage and bone."
+          ],
+          [
+            "Predisposing Factors",
+            "Age, female, obesity, joint trauma.",
+            "Female, HLA-DR4, HLA-DRB1, tobacco smoking. Rheumatoid factor (IgM antibody that targets IgG Fc region; in 80%), anti-cyclic citrullinated peptide antibody."
+          ],
+          [
+            "Presentation",
+            "Pain in weight-bearing joints after use (e.g., at the end of the day), improving with rest. Asymmetric joint involvement. Knee cartilage loss begins medially (\"bowlegged\"). No systemic symptoms.",
+            "Pain, swelling, and morning stiffness lasting >1 hour, improving with use. Symmetric joint involvement. Systemic symptoms (fever, fatigue, weight loss). Extraarticular manifestations common."
+          ],
+          [
+            "Joint Findings",
+            "Osteophytes (bone spurs), joint space narrowing (asymmetric), subchondral sclerosis and cysts, loose bodies. Synovial fluid noninflammatory (WBC < 2000/mm³). Development of Heberden nodes (at DIP) and Bouchard nodes (at PIP), and 1st CMC; not MCP.",
+            "Erosions, juxta-articular osteopenia, soft tissue swelling, subchondral cysts, joint space narrowing (symmetric). Deformities: cervical subluxation, ulnar finger deviation, swan neck, boutonniere. Involves MCP, PIP, wrist; not DIP or 1st CMC."
+          ],
+          [
+            "Treatment",
+            "Activity modification, acetaminophen, NSAIDs, intra-articular glucocorticoids.",
+            "NSAIDs, glucocorticoids, disease-modifying agents (e.g., methotrexate, sulfasalazine), biologic agents (e.g., TNF-α inhibitors)."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -279,11 +379,68 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The clinical presentation described is highly suggestive of systemic sclerosis (scleroderma), specifically the limited cutaneous subtype (formerly known as CREST syndrome). The presence of nasolabial fold thickening (skin tightening) and Raynaud's phenomenon are hallmark signs of this multisystem autoimmune disease. In these patients, progressive shortness of breath with a normal chest X-ray and normal blood pressure is a classic \"red flag\" for the development of pulmonary arterial hypertension (PAH), which is a leading cause of mortality in limited scleroderma. Unlike the diffuse form of the disease, which often leads to interstitial lung disease (visible as honeycombing or reticular opacities on X-ray), PAH affects the small pulmonary arteries directly, leading to increased pulmonary vascular resistance without necessarily showing parenchymal lung changes in the early to middle stages. FEATURE LIMITED CUTANEOUS SSC DIFFUSE CUTANEOUS SSC Skin involvement Distal limbs, face, neck; sparing of trunk Trunk, face, proximal and distal extremities Onset / progression Slow; systemic symptoms develop years after Raynaud phenomenon Rapid; systemic manifestations occur around onset of Raynaud phenomenon (weeks to months) Typical clinical subtype May present as CREST syndrome (Calcinosis, Raynaud, Esophageal dysmotility, Sclerodactyly, Telangiectasia) No specific pattern; early diffuse cutaneous fibrosis common Major organ involvement Pulmonary arterial hypertension (PAH), mild–moderate GI dysmotility Interstitial lung disease (ILD), scleroderma renal crisis, cardiac"
+        "value": "The clinical presentation described is highly suggestive of systemic sclerosis (scleroderma), specifically the limited cutaneous subtype (formerly known as CREST syndrome). The presence of nasolabial fold thickening (skin tightening) and Raynaud's phenomenon are hallmark signs of this multisystem autoimmune disease. In these patients, progressive shortness of breath with a normal chest X-ray and normal blood pressure is a classic \"red flag\" for the development of pulmonary arterial hypertension (PAH), which is a leading cause of mortality in limited scleroderma. Unlike the diffuse form of the disease, which often leads to interstitial lung disease (visible as honeycombing or reticular opacities on X-ray), PAH affects the small pulmonary arteries directly, leading to increased pulmonary vascular resistance without necessarily showing parenchymal lung changes in the early to middle stages."
       },
       {
-        "type": "text",
-        "value": "FEATURE LIMITED CUTANEOUS SSC DIFFUSE CUTANEOUS SSC fibrosis/myocarditis Renal disease risk Scleroderma renal crisis rare (1–2%) Scleroderma renal crisis common (10–15%) Pulmonary manifestations PAH predominant; can occur late ILD frequent and early; PAH may occur later Cardiac involvement Less common, generally mild Often present (fibrosis, myocarditis, arrhythmias, heart failure) Gastrointestinal Esophageal hypomotility, bloating, constipation (CREST features) More severe GI dysmotility Autoantibodies Anticentromere antibodies Anti-Scl-70 (anti-topoisomerase I) and anti-RNA polymerase III antibodies Prognosis Usually slower progression; better overall survival Worse prognosis due to renal, cardiac, and pulmonary complications"
+        "type": "table",
+        "title": "Limited vs. diffuse cutaneous systemic sclerosis (SSc)",
+        "headers": [
+          "Feature",
+          "Limited cutaneous SSc",
+          "Diffuse cutaneous SSc"
+        ],
+        "rows": [
+          [
+            "Skin involvement",
+            "Distal limbs, face, neck; sparing of trunk",
+            "Trunk, face, proximal and distal extremities"
+          ],
+          [
+            "Onset / progression",
+            "Slow; systemic symptoms develop years after Raynaud phenomenon",
+            "Rapid; systemic manifestations occur around onset of Raynaud phenomenon (weeks to months)"
+          ],
+          [
+            "Typical clinical subtype",
+            "May present as CREST syndrome (Calcinosis, Raynaud, Esophageal dysmotility, Sclerodactyly, Telangiectasia)",
+            "No specific pattern; early diffuse cutaneous fibrosis common"
+          ],
+          [
+            "Major organ involvement",
+            "Pulmonary arterial hypertension (PAH), mild-moderate GI dysmotility",
+            "Interstitial lung disease (ILD), scleroderma renal crisis, cardiac fibrosis/myocarditis"
+          ],
+          [
+            "Renal disease risk",
+            "Scleroderma renal crisis rare (1-2%)",
+            "Scleroderma renal crisis common (10-15%)"
+          ],
+          [
+            "Pulmonary manifestations",
+            "PAH predominant; can occur late",
+            "ILD frequent and early; PAH may occur later"
+          ],
+          [
+            "Cardiac involvement",
+            "Less common, generally mild",
+            "Often present (fibrosis, myocarditis, arrhythmias, heart failure)"
+          ],
+          [
+            "Gastrointestinal",
+            "Esophageal hypomotility, bloating, constipation (CREST features)",
+            "More severe GI dysmotility"
+          ],
+          [
+            "Autoantibodies",
+            "Anticentromere antibodies",
+            "Anti-Scl-70 (anti-topoisomerase I) and anti-RNA polymerase III antibodies"
+          ],
+          [
+            "Prognosis",
+            "Usually slower progression; better overall survival",
+            "Worse prognosis due to renal, cardiac, and pulmonary complications"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -373,15 +530,78 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The patient presents with clinical features of systemic lupus erythematosus (SLE) (e.g., malar rash, pleuritic chest pain) and nephrotic syndrome (e.g., nephrotic-range proteinuria, peri-orbital edema, ankle edema). Secondary membranous nephropathy (Class V lupus nephritis) is a common cause of nephrotic syndrome in SLE patients and is characterized by the diffuse thickening of the glomerular basement membrane on light microscopy due to granular subepithelial immune complex deposits (IgG and C3), which creates a classic \"spike and dome\" appearance on electron microscopy. While lupus nephritis typically involves consumption of C3 and C4 via the classical pathway, the presence of nephrotic-range proteinuria without significant hematuria or cellular casts specifically points toward a membranous pattern of injury rather than a proliferative one. LUPUS NEPHRITIS CLASSIFICATION CLASS TYPE HISTOPATHOLOGIC FINDINGS Class I Minimal mesangial Minimal disease on LM Class II Mesangial proliferative Mesangial proliferation on LM Class III Focal Focal glomerular disease (< 50% of glomeruli)"
+        "value": "The patient presents with clinical features of systemic lupus erythematosus (SLE) (e.g., malar rash, pleuritic chest pain) and nephrotic syndrome (e.g., nephrotic-range proteinuria, peri-orbital edema, ankle edema). Secondary membranous nephropathy (Class V lupus nephritis) is a common cause of nephrotic syndrome in SLE patients and is characterized by the diffuse thickening of the glomerular basement membrane on light microscopy due to granular subepithelial immune complex deposits (IgG and C3), which creates a classic \"spike and dome\" appearance on electron microscopy. While lupus nephritis typically involves consumption of C3 and C4 via the classical pathway, the presence of nephrotic-range proteinuria without significant hematuria or cellular casts specifically points toward a membranous pattern of injury rather than a proliferative one."
       },
       {
-        "type": "text",
-        "value": "LUPUS NEPHRITIS CLASSIFICATION CLASS TYPE HISTOPATHOLOGIC FINDINGS Class IV Diffuse Diffuse glomerular disease (≥ 50% of glomeruli); \"wire loop\" capillaries Class V Membranous \"Spike and dome\" appearance; subepithelial dense deposits Class VI Advanced sclerosing Global sclerosis (> 90% of glomeruli)"
+        "type": "table",
+        "title": "Lupus nephritis classification",
+        "headers": [
+          "Class",
+          "Type",
+          "Histopathologic findings"
+        ],
+        "rows": [
+          [
+            "Class I",
+            "Minimal mesangial",
+            "Minimal disease on LM"
+          ],
+          [
+            "Class II",
+            "Mesangial proliferative",
+            "Mesangial proliferation on LM"
+          ],
+          [
+            "Class III",
+            "Focal",
+            "Focal glomerular disease (< 50% of glomeruli)"
+          ],
+          [
+            "Class IV",
+            "Diffuse",
+            "Diffuse glomerular disease (≥ 50% of glomeruli); \"wire loop\" capillaries"
+          ],
+          [
+            "Class V",
+            "Membranous",
+            "\"Spike and dome\" appearance; subepithelial dense deposits"
+          ],
+          [
+            "Class VI",
+            "Advanced sclerosing",
+            "Global sclerosis (> 90% of glomeruli)"
+          ]
+        ]
       },
       {
-        "type": "text",
-        "value": "LOW COMPLEMENT LEVELS NORMAL COMPLEMENT LEVELS Post-infectious glomerulonephritis IgA nephropathy Lupus nephritis Anti-GBM disease Cryoglobulinemia Polyarteritis nodosa (PAN) Membranoproliferative glomerulonephritis (MPGN) Granulomatosis with polyangiitis (Wegener) — Henoch–Schönlein purpura (IgA vasculitis)"
+        "type": "table",
+        "title": "Glomerular disease by complement level",
+        "headers": [
+          "Low complement levels",
+          "Normal complement levels"
+        ],
+        "rows": [
+          [
+            "Post-infectious glomerulonephritis",
+            "IgA nephropathy"
+          ],
+          [
+            "Lupus nephritis",
+            "Anti-GBM disease"
+          ],
+          [
+            "Cryoglobulinemia",
+            "Polyarteritis nodosa (PAN)"
+          ],
+          [
+            "Membranoproliferative glomerulonephritis (MPGN)",
+            "Granulomatosis with polyangiitis (Wegener)"
+          ],
+          [
+            "",
+            "Henoch-Schönlein purpura (IgA vasculitis)"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -424,15 +644,25 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "In a patient with a known history of systemic lupus erythematosus (SLE), the new onset of hypertension is a major clinical red flag for the development of lupus nephritis, which affects up to 50% of patients. Lupus nephritis can manifest as nephritic syndrome, characterized by elevated blood pressure, hematuria, and edema due to glomerular inflammation and subsequent sodium retention. Therefore, the most critical initial investigations are those that evaluate renal function and assess for kidney damage, specifically a metabolic panel to check serum creatinine and BUN, and a urinalysis with microscopy to look for proteinuria, hematuria, or cellular casts (e.g., RBC casts). These studies serve as essential markers of organ damage and help determine if a kidney biopsy is indicated to classify the severity of the nephritis. SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) Clinical Symptoms - Constitutional: fever, fatigue, & weight loss - Symmetric, migratory arthritis - Skin: butterfly rash & photosensitivity - Serositis: pleurisy, pericarditis & peritonitis - Thromboembolic events (due to vasculitis & antiphospholipid antibodies) - Neurologic: cognitive dysfunction & seizures"
+        "value": "In a patient with a known history of systemic lupus erythematosus (SLE), the new onset of hypertension is a major clinical red flag for the development of lupus nephritis, which affects up to 50% of patients. Lupus nephritis can manifest as nephritic syndrome, characterized by elevated blood pressure, hematuria, and edema due to glomerular inflammation and subsequent sodium retention. Therefore, the most critical initial investigations are those that evaluate renal function and assess for kidney damage, specifically a metabolic panel to check serum creatinine and BUN, and a urinalysis with microscopy to look for proteinuria, hematuria, or cellular casts (e.g., RBC casts). These studies serve as essential markers of organ damage and help determine if a kidney biopsy is indicated to classify the severity of the nephritis."
       },
       {
-        "type": "text",
-        "value": "SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) Laboratory Findings - Hemolytic anemia, thrombocytopenia & leukopenia - Hypocomplementemia (C3 & C4) - Antibodies: - Antinuclear antibodies (sensitive) - Anti-dsDNA & anti-Smith (specific) - Renal involvement: proteinuria & elevated creatinine"
-      },
-      {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "Systemic lupus erythematosus (SLE)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Clinical Symptoms",
+            "Constitutional: fever, fatigue & weight loss; symmetric, migratory arthritis; skin: butterfly rash & photosensitivity; serositis: pleurisy, pericarditis & peritonitis; thromboembolic events (due to vasculitis & antiphospholipid antibodies); neurologic: cognitive dysfunction & seizures."
+          ],
+          [
+            "Laboratory Findings",
+            "Hemolytic anemia, thrombocytopenia & leukopenia; hypocomplementemia (C3 & C4); antibodies: antinuclear antibodies (sensitive), anti-dsDNA & anti-Smith (specific); renal involvement: proteinuria & elevated creatinine."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -475,19 +705,138 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The patient’s presentation of chronic fever, generalized body pains, and multilineage cytopenias (leukopenia and thrombocytopenia) in a young female is highly characteristic of systemic lupus erythematosus (SLE). The pathophysiology of SLE involves a type III hypersensitivity reaction, where immune complexes deposit in the microvasculature, and a type II hypersensitivity reaction, where autoantibodies directly target hematologic cells, leading to the observed cytopenias. According to the 2019 EULAR/ACR classification criteria, an ANA titer ≥ 1:80 is the mandatory entry criterion, and this patient already meets several clinical criteria, including fever (2 points), leukopenia (3 points), and thrombocytopenia (4 points). The elevated ESR (70 mm/hr) and low serum albumin further support active disease, likely reflecting chronic inflammation or lupus nephritis with proteinuria. The diagnosis is essentially one of multisystem involvement, and the absence of abnormal cells on blood film effectively rules out primary bone marrow disorders. CRITERIA DETAILS SCORE Entry Criterion ANA ≥ 1:80 (HEp-2) or equivalent (ever) - Classification Requirements ≥ 1 clinical criterion + total score ≥ 10 - Clinical Domains Constitutional Fever"
+        "value": "The patient’s presentation of chronic fever, generalized body pains, and multilineage cytopenias (leukopenia and thrombocytopenia) in a young female is highly characteristic of systemic lupus erythematosus (SLE). The pathophysiology of SLE involves a type III hypersensitivity reaction, where immune complexes deposit in the microvasculature, and a type II hypersensitivity reaction, where autoantibodies directly target hematologic cells, leading to the observed cytopenias. According to the 2019 EULAR/ACR classification criteria, an ANA titer ≥ 1:80 is the mandatory entry criterion, and this patient already meets several clinical criteria, including fever (2 points), leukopenia (3 points), and thrombocytopenia (4 points). The elevated ESR (70 mm/hr) and low serum albumin further support active disease, likely reflecting chronic inflammation or lupus nephritis with proteinuria. The diagnosis is essentially one of multisystem involvement, and the absence of abnormal cells on blood film effectively rules out primary bone marrow disorders."
       },
       {
-        "type": "text",
-        "value": "CRITERIA DETAILS SCORE Hematologic Leukopenia Thrombocytopenia Autoimmune hemolysis Neuropsychiatric Delirium Psychosis Seizure Mucocutaneous Nonscarring alopecia Oral ulcers Subacute/discoid lupus Acute cutaneous lupus (malar rash, bullous lupus, etc.) Serosal Pleural/pericardial effusion Acute pericarditis Musculoskeletal Joint involvement Renal Proteinuria >0.5 g/24h Biopsy Class II/V"
-      },
-      {
-        "type": "text",
-        "value": "CRITERIA DETAILS SCORE Biopsy Class III/IV Immunology Domains Antiphospholipid antibodies Anti-cardiolipin, anti-beta-2GP1, lupus anticoagulant Complement Low C3 or C4 Low C3 and C4 SLE-specific antibodies Anti-dsDNA or anti-Smith SLE Classification Total score ≥ 10 + ≥ 1 clinical criterion -"
-      },
-      {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "2019 EULAR/ACR classification criteria for SLE",
+        "headers": [
+          "Criteria",
+          "Details",
+          "Score"
+        ],
+        "rows": [
+          [
+            "Entry criterion",
+            "ANA ≥ 1:80 (HEp-2) or equivalent (ever)",
+            "—"
+          ],
+          [
+            "Classification requirements",
+            "≥ 1 clinical criterion + total score ≥ 10",
+            "—"
+          ],
+          [
+            "Constitutional",
+            "Fever",
+            "2"
+          ],
+          [
+            "Hematologic",
+            "Leukopenia",
+            "3"
+          ],
+          [
+            "Hematologic",
+            "Thrombocytopenia",
+            "4"
+          ],
+          [
+            "Hematologic",
+            "Autoimmune hemolysis",
+            "4"
+          ],
+          [
+            "Neuropsychiatric",
+            "Delirium",
+            "2"
+          ],
+          [
+            "Neuropsychiatric",
+            "Psychosis",
+            "3"
+          ],
+          [
+            "Neuropsychiatric",
+            "Seizure",
+            "5"
+          ],
+          [
+            "Mucocutaneous",
+            "Nonscarring alopecia",
+            "2"
+          ],
+          [
+            "Mucocutaneous",
+            "Oral ulcers",
+            "2"
+          ],
+          [
+            "Mucocutaneous",
+            "Subacute/discoid lupus",
+            "4"
+          ],
+          [
+            "Mucocutaneous",
+            "Acute cutaneous lupus (malar rash, bullous lupus, etc.)",
+            "6"
+          ],
+          [
+            "Serosal",
+            "Pleural/pericardial effusion",
+            "5"
+          ],
+          [
+            "Serosal",
+            "Acute pericarditis",
+            "6"
+          ],
+          [
+            "Musculoskeletal",
+            "Joint involvement",
+            "6"
+          ],
+          [
+            "Renal",
+            "Proteinuria >0.5 g/24h",
+            "4"
+          ],
+          [
+            "Renal",
+            "Biopsy Class II/V",
+            "8"
+          ],
+          [
+            "Renal",
+            "Biopsy Class III/IV",
+            "10"
+          ],
+          [
+            "Antiphospholipid antibodies",
+            "Anti-cardiolipin, anti-beta-2GP1, lupus anticoagulant",
+            "2"
+          ],
+          [
+            "Complement",
+            "Low C3 or C4",
+            "3"
+          ],
+          [
+            "Complement",
+            "Low C3 and C4",
+            "4"
+          ],
+          [
+            "SLE-specific antibodies",
+            "Anti-dsDNA or anti-Smith",
+            "6"
+          ],
+          [
+            "SLE classification",
+            "Total score ≥ 10 + ≥ 1 clinical criterion",
+            "—"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -530,19 +879,138 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "Systemic lupus erythematosus (SLE) is a multisystem autoimmune disease that classically presents in women of childbearing age with a wide range of clinical features, including the joint pain and facial rash (malar rash) seen in this patient. One of the hallmark findings in SLE is leukopenia (white blood cell count < 4,000/mm³), which occurs due to type II hypersensitivity reactions where autoantibodies target hematological cells, often leading to pancytopenia or isolated lymphopenia. Arthritis (Choice A) is one of the most common manifestations, typically presenting as a symmetrical polyarthritis of the small joints. Renal involvement, indicated by proteinuria and RBCs in urine (Choice C), is a major cause of morbidity and can manifest as nephritic or nephrotic syndrome (lupus nephritis). Hematologic criteria for diagnosis also include hemolytic anemia (Choice D) and thrombocytopenia, both of which contribute to the total additive score in the 2019 EULAR/ACR classification criteria. Furthermore, mucocutaneous manifestations such as a discoid rash and photosensitivity (Choice E) are highly suggestive of the disease and are weighted heavily in classification systems. The presence of daily fever, an elevated ESR, and a positive ANA (the mandatory entry criterion for classification) all support the diagnosis of SLE, while leukocytosis would instead suggest an acute infection, sepsis, or malignancy rather than an active lupus flare. CRITERIA DETAILS SCORE Entry Criterion ANA ≥ 1:80 (HEp-2) or equivalent (ever) - Classification Requirements ≥ 1 clinical criterion + total score ≥ 10 - Clinical Domains Constitutional Fever"
+        "value": "Systemic lupus erythematosus (SLE) is a multisystem autoimmune disease that classically presents in women of childbearing age with a wide range of clinical features, including the joint pain and facial rash (malar rash) seen in this patient. One of the hallmark findings in SLE is leukopenia (white blood cell count < 4,000/mm³), which occurs due to type II hypersensitivity reactions where autoantibodies target hematological cells, often leading to pancytopenia or isolated lymphopenia. Arthritis (Choice A) is one of the most common manifestations, typically presenting as a symmetrical polyarthritis of the small joints. Renal involvement, indicated by proteinuria and RBCs in urine (Choice C), is a major cause of morbidity and can manifest as nephritic or nephrotic syndrome (lupus nephritis). Hematologic criteria for diagnosis also include hemolytic anemia (Choice D) and thrombocytopenia, both of which contribute to the total additive score in the 2019 EULAR/ACR classification criteria. Furthermore, mucocutaneous manifestations such as a discoid rash and photosensitivity (Choice E) are highly suggestive of the disease and are weighted heavily in classification systems. The presence of daily fever, an elevated ESR, and a positive ANA (the mandatory entry criterion for classification) all support the diagnosis of SLE, while leukocytosis would instead suggest an acute infection, sepsis, or malignancy rather than an active lupus flare."
       },
       {
-        "type": "text",
-        "value": "CRITERIA DETAILS SCORE Hematologic Leukopenia Thrombocytopenia Autoimmune hemolysis Neuropsychiatric Delirium Psychosis Seizure Mucocutaneous Nonscarring alopecia Oral ulcers Subacute/discoid lupus Acute cutaneous lupus (malar rash, bullous lupus, photosensitive lupus rashetc.) Serosal Pleural/pericardial effusion Acute pericarditis Musculoskeletal Joint involvement"
-      },
-      {
-        "type": "text",
-        "value": "CRITERIA DETAILS SCORE Renal Proteinuria >0.5 g/24h Biopsy Class II/V Biopsy Class III/IV Immunology Domains Antiphospholipid antibodies Anti-cardiolipin, anti-beta-2GP1, lupus anticoagulant Complement Low C3 or C4 Low C3 and C4 SLE-specific antibodies Anti-dsDNA or anti-Smith SLE Classification Total score ≥ 10 + ≥ 1 clinical criterion -"
-      },
-      {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "2019 EULAR/ACR classification criteria for SLE",
+        "headers": [
+          "Criteria",
+          "Details",
+          "Score"
+        ],
+        "rows": [
+          [
+            "Entry criterion",
+            "ANA ≥ 1:80 (HEp-2) or equivalent (ever)",
+            "—"
+          ],
+          [
+            "Classification requirements",
+            "≥ 1 clinical criterion + total score ≥ 10",
+            "—"
+          ],
+          [
+            "Constitutional",
+            "Fever",
+            "2"
+          ],
+          [
+            "Hematologic",
+            "Leukopenia",
+            "3"
+          ],
+          [
+            "Hematologic",
+            "Thrombocytopenia",
+            "4"
+          ],
+          [
+            "Hematologic",
+            "Autoimmune hemolysis",
+            "4"
+          ],
+          [
+            "Neuropsychiatric",
+            "Delirium",
+            "2"
+          ],
+          [
+            "Neuropsychiatric",
+            "Psychosis",
+            "3"
+          ],
+          [
+            "Neuropsychiatric",
+            "Seizure",
+            "5"
+          ],
+          [
+            "Mucocutaneous",
+            "Nonscarring alopecia",
+            "2"
+          ],
+          [
+            "Mucocutaneous",
+            "Oral ulcers",
+            "2"
+          ],
+          [
+            "Mucocutaneous",
+            "Subacute/discoid lupus",
+            "4"
+          ],
+          [
+            "Mucocutaneous",
+            "Acute cutaneous lupus (malar rash, bullous lupus, etc.)",
+            "6"
+          ],
+          [
+            "Serosal",
+            "Pleural/pericardial effusion",
+            "5"
+          ],
+          [
+            "Serosal",
+            "Acute pericarditis",
+            "6"
+          ],
+          [
+            "Musculoskeletal",
+            "Joint involvement",
+            "6"
+          ],
+          [
+            "Renal",
+            "Proteinuria >0.5 g/24h",
+            "4"
+          ],
+          [
+            "Renal",
+            "Biopsy Class II/V",
+            "8"
+          ],
+          [
+            "Renal",
+            "Biopsy Class III/IV",
+            "10"
+          ],
+          [
+            "Antiphospholipid antibodies",
+            "Anti-cardiolipin, anti-beta-2GP1, lupus anticoagulant",
+            "2"
+          ],
+          [
+            "Complement",
+            "Low C3 or C4",
+            "3"
+          ],
+          [
+            "Complement",
+            "Low C3 and C4",
+            "4"
+          ],
+          [
+            "SLE-specific antibodies",
+            "Anti-dsDNA or anti-Smith",
+            "6"
+          ],
+          [
+            "SLE classification",
+            "Total score ≥ 10 + ≥ 1 clinical criterion",
+            "—"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -588,12 +1056,40 @@
         "value": "Dermatomyositis is an idiopathic inflammatory myopathy characterized by progressive symmetrical proximal muscle weakness and distinctive cutaneous features. The clinical finding of 3/5 strength in proximal muscles (such as the shoulder and pelvic girdles) with normal 5/5 strength in distal muscles is a hallmark of this condition. The diagnosis is further supported by an elevated creatine phosphokinase (CPK) level, which reflects skeletal muscle fiber damage and necrosis. Unlike polymyositis, which presents with similar muscle weakness, dermatomyositis is uniquely associated with specific skin findings like a heliotrope rash on the face and Gottron papules on the extensor surfaces of the hands. This disease is antibody-mediated, involving CD4+ T cells and complement-mediated destruction of the capillaries in the perimysium."
       },
       {
-        "type": "text",
-        "value": "DISORDER CLINICAL FEATURES CREATINE KINASE Glucocorticoid- induced myopathy Progressive proximal muscle weakness & atrophy without pain, lower extremity muscles more involved Normal"
-      },
-      {
-        "type": "text",
-        "value": "DISORDER CLINICAL FEATURES CREATINE KINASE Polymyalgia rheumatica Muscle pain & stiffness in shoulder, neck & pelvic girdle, worse in morning & with activity Normal Inflammatory myopathies Proximal muscle weakness, skin rash & inflammatory arthritis possibly present ↑ Statin-induced myopathy Proximal muscle pain & weakness usually within weeks to months after starting statin ↑ Hypothyroid myopathy Muscle pain, cramps & weakness involving the proximal muscles, delayed tendon reflexes & myoedema, features of hypothyroidism ↑"
+        "type": "table",
+        "title": "Myopathies — clinical features and creatine kinase",
+        "headers": [
+          "Disorder",
+          "Clinical features",
+          "Creatine kinase"
+        ],
+        "rows": [
+          [
+            "Glucocorticoid-induced myopathy",
+            "Progressive proximal muscle weakness & atrophy without pain, lower extremity muscles more involved",
+            "Normal"
+          ],
+          [
+            "Polymyalgia rheumatica",
+            "Muscle pain & stiffness in shoulder, neck & pelvic girdle, worse in morning & with activity",
+            "Normal"
+          ],
+          [
+            "Inflammatory myopathies",
+            "Proximal muscle weakness, skin rash & inflammatory arthritis possibly present",
+            "↑"
+          ],
+          [
+            "Statin-induced myopathy",
+            "Proximal muscle pain & weakness usually within weeks to months after starting statin",
+            "↑"
+          ],
+          [
+            "Hypothyroid myopathy",
+            "Muscle pain, cramps & weakness involving the proximal muscles, delayed tendon reflexes & myoedema, features of hypothyroidism",
+            "↑"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -636,15 +1132,41 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "Familial Mediterranean Fever (FMF) is a hereditary autoinflammatory disorder caused by an autosomal-recessive mutation in the MEFV gene, primarily affecting populations of eastern Mediterranean descent. The hallmark of the disease is the occurrence of recurrent, self- limiting attacks of inflammation followed by periods where the patient is completely asymptomatic. These attacks typically include recurrent fever (Choice D) lasting 1–3 days and painful polyserositis. Recurrent attacks of abdominal pain (Choice A) due to peritonitis are the most common symptom, occurring in up to 95% of patients. Many patients also experience recurrent attacks of knee arthritis (Choice B) or arthralgia (75%) and recurrent attacks of chest pain (Choice E) resulting from pleuritis or pericarditis. The fundamental clinical characteristic of FMF is the episodic nature of the inflammation; therefore, a persistent fever would suggest an alternative diagnosis such as a chronic infection, malignancy, or a different type of systemic vasculitis. FAMILIAL MEDITERRANEAN FEVER (FMF) Definition Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks. Onset - 90% have their first attack before age 20. - Each attack lasts 6–96 hours, sudden and acute. Genetics - Caused by mutations in MEFV gene on chromosome 16 (short arm). - Encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation. - 28 mutations identified; most common: M694V, V726A."
+        "value": "Familial Mediterranean Fever (FMF) is a hereditary autoinflammatory disorder caused by an autosomal-recessive mutation in the MEFV gene, primarily affecting populations of eastern Mediterranean descent. The hallmark of the disease is the occurrence of recurrent, self- limiting attacks of inflammation followed by periods where the patient is completely asymptomatic. These attacks typically include recurrent fever (Choice D) lasting 1–3 days and painful polyserositis. Recurrent attacks of abdominal pain (Choice A) due to peritonitis are the most common symptom, occurring in up to 95% of patients. Many patients also experience recurrent attacks of knee arthritis (Choice B) or arthralgia (75%) and recurrent attacks of chest pain (Choice E) resulting from pleuritis or pericarditis. The fundamental clinical characteristic of FMF is the episodic nature of the inflammation; therefore, a persistent fever would suggest an alternative diagnosis such as a chronic infection, malignancy, or a different type of systemic vasculitis."
       },
       {
-        "type": "text",
-        "value": "FAMILIAL MEDITERRANEAN FEVER (FMF) - M694V linked to more severe disease and amyloidosis. Clinical Features - Abdominal pain: 95% (acute abdomen, peritonitis) - Monoarthritis: 75% (knees, ankles, wrists) - Pleuritis/Chest pain: 30% (usually unilateral) - Pericarditis: rare (1%) - Can occur with fever or as fever alone Treatment - Colchicine: aborts 60% of attacks, reduces severity/frequency in 20–30%, prevents amyloidosis \"most serious complication\" - Dose: 1–2 mg/day- NSAIDs may help during acute attacks"
-      },
-      {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "Familial Mediterranean Fever (FMF)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Definition",
+            "Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks."
+          ],
+          [
+            "Onset",
+            "90% have their first attack before age 20; each attack lasts 6-96 hours, sudden and acute."
+          ],
+          [
+            "Genetics",
+            "Caused by mutations in MEFV gene on chromosome 16 (short arm); encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation; 28 mutations identified, most common M694V, V726A; M694V linked to more severe disease and amyloidosis."
+          ],
+          [
+            "Clinical Features",
+            "Abdominal pain: 95% (acute abdomen, peritonitis); monoarthritis: 75% (knees, ankles, wrists); pleuritis/chest pain: 30% (usually unilateral); pericarditis: rare (1%); can occur with fever or as fever alone."
+          ],
+          [
+            "Diagnosis Clue",
+            "Recurrent episodes of fever with serosal inflammation, especially with relevant ethnicity and positive genetic test."
+          ],
+          [
+            "Treatment",
+            "Colchicine: aborts 60% of attacks, reduces severity/frequency in 20-30%, prevents amyloidosis (most serious complication); dose 1-2 mg/day; NSAIDs may help during acute attacks."
+          ]
+        ]
       }
     ],
     "wrongWhy": {}
@@ -729,11 +1251,11 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The most appropriate next step for this patient is the measurement of serum uric acid levels to support a clinical diagnosis of gout. This patient has several classic risk factors for hyperuricemia and gouty arthritis, including advanced age, renal impairment (which decreases urate excretion), and the use of indapamide (a thiazide-like diuretic that increases renal urate reabsorption). While synovial fluid analysis for negatively birefringent, needle-shaped crystals remains the gold standard, the patient’s refusal of arthrocentesis necessitates the use of alternative diagnostic clues. An elevated serum uric acid level, especially if > 5.88 mg/dL, is a weighted criterion in clinical diagnostic rules for acute gout and, when combined with recurrent monoarthritis in a high-risk individual, strongly supports the diagnosis. GOUT Clinical Features - Usually involves first metatarsophalangeal joint or knee. - Swelling, erythema, and exquisite tenderness. - Symptoms develop rapidly over 24 hours. Triggers - ↓ GFR → ↓ Uric acid excretion (Renal failure, volume depletion). - Diuretics (Thiazides, loops) → ↓ Uric acid secretion → Gout attacks. - Alcohol → ↑ Lactic acid → ↑ Urate reabsorption. Diagnosis - Clinical Score (97% sensitivity; <4 rules out gout): 1. Male sex, 2. Previous arthritis attack, 3. Rapid onset (<1 day), 4. Joint redness, 5. First MTP joint, 6. HTN/CVD, 7."
+        "value": "The most appropriate next step for this patient is the measurement of serum uric acid levels to support a clinical diagnosis of gout. This patient has several classic risk factors for hyperuricemia and gouty arthritis, including advanced age, renal impairment (which decreases urate excretion), and the use of indapamide (a thiazide-like diuretic that increases renal urate reabsorption). While synovial fluid analysis for negatively birefringent, needle-shaped crystals remains the gold standard, the patient’s refusal of arthrocentesis necessitates the use of alternative diagnostic clues. An elevated serum uric acid level, especially if > 5.88 mg/dL, is a weighted criterion in clinical diagnostic rules for acute gout and, when combined with recurrent monoarthritis in a high-risk individual, strongly supports the diagnosis. GOUT Clinical Features - Usually involves first metatarsophalangeal joint or knee. - Swelling, erythema, and exquisite tenderness. - Symptoms develop rapidly over 24 hours. Triggers - ↓ GFR → ↓ Uric acid excretion (Renal failure, volume depletion). - Diuretics (Thiazides, loops) → ↓ Uric acid secretion → Gout attacks. - Alcohol → ↑ Lactic acid → ↑ Urate reabsorption. Diagnosis - Clinical Score (97% sensitivity; <4 rules out gout): 1. Male sex, 2. Previous arthritis attack, 3. Rapid onset (<1 day), 4. Joint redness, 5. First MTP joint, 6. HTN/CVD, 7."
       },
       {
         "type": "text",
-        "value": "GOUT High serum urate. - Labs: • Uric acid (normal/low in acute phase), CBC (↑WBC), ESR/CRP (↑). • Synovial fluid: Urate crystals (negatively birefringent), WBC 2,000–5,000/mm³, rule out infection. Management Acute Phase (Within 12–24 hrs, Continue 1–2 Days After Resolution): - Mild/Moderate: NSAIDs (oral), corticosteroids (oral/intra-articular), colchicine (oral, if <36 hrs since onset). - Severe: Combination therapy (NSAID + colchicine, oral steroid + colchicine, intra- articular steroid). Chronic Phase: - Urate-Lowering Therapy: Allopurinol (oral), febuxostat (oral), probenecid (oral). - Anti-Inflammatory Prophylaxis: NSAIDs (oral), colchicine (oral), prednisone (oral, if NSAIDs/colchicine contraindicated)."
+        "value": "GOUT High serum urate. - Labs: • Uric acid (normal/low in acute phase), CBC (↑WBC), ESR/CRP (↑). • Synovial fluid: Urate crystals (negatively birefringent), WBC 2,000–5,000/mm³, rule out infection. Management Acute Phase (Within 12–24 hrs, Continue 1–2 Days After Resolution): - Mild/Moderate: NSAIDs (oral), corticosteroids (oral/intra-articular), colchicine (oral, if <36 hrs since onset). - Severe: Combination therapy (NSAID + colchicine, oral steroid + colchicine, intra- articular steroid). Chronic Phase: - Urate-Lowering Therapy: Allopurinol (oral), febuxostat (oral), probenecid (oral). - Anti-Inflammatory Prophylaxis: NSAIDs (oral), colchicine (oral), prednisone (oral, if NSAIDs/colchicine contraindicated)."
       }
     ],
     "wrongWhy": {
@@ -776,27 +1298,96 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The presence of a facial rash, specifically a malar rash (or \"butterfly rash\") that spares the nasolabial folds, is a hallmark finding that strongly points toward systemic lupus erythematosus (SLE) over rheumatoid arthritis (RA). While rheumatoid factor (RF) is a classic marker for RA, it is not pathognomonic and can be found in up to 30% of patients with SLE, as well as in other autoimmune diseases and infectious conditions. SLE is a multisystem autoimmune disease that classically affects women of childbearing age and often presents with symmetrical polyarthritis and fever, which can mimic RA in its early stages. Identifying mucocutaneous manifestations like a malar rash, photosensitivity, or discoid lesions allows the clinician to differentiate between these two conditions and prompts further serological testing for ANA and SLE-specific antibodies like anti-dsDNA or anti-Smith. SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) Clinical Symptoms - Constitutional: Fever, fatigue, weight loss - Symmetric, migratory arthritis - Skin: Butterfly rash & photosensitivity - Serositis: Pleurisy, pericarditis & peritonitis - Thromboembolic events (due to vasculitis & antiphospholipid antibodies) - Neurologic: Cognitive dysfunction & seizures"
+        "value": "The presence of a facial rash, specifically a malar rash (or \"butterfly rash\") that spares the nasolabial folds, is a hallmark finding that strongly points toward systemic lupus erythematosus (SLE) over rheumatoid arthritis (RA). While rheumatoid factor (RF) is a classic marker for RA, it is not pathognomonic and can be found in up to 30% of patients with SLE, as well as in other autoimmune diseases and infectious conditions. SLE is a multisystem autoimmune disease that classically affects women of childbearing age and often presents with symmetrical polyarthritis and fever, which can mimic RA in its early stages. Identifying mucocutaneous manifestations like a malar rash, photosensitivity, or discoid lesions allows the clinician to differentiate between these two conditions and prompts further serological testing for ANA and SLE-specific antibodies like anti-dsDNA or anti-Smith."
       },
       {
-        "type": "text",
-        "value": "SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) Laboratory Findings - Hemolytic anemia, thrombocytopenia & leukopenia - Hypocomplementemia (C3 & C4) - Antibodies: - Antinuclear antibodies (sensitive) - Anti-dsDNA & anti-Smith (specific) - Renal involvement: Proteinuria & elevated creatinine"
+        "type": "table",
+        "title": "Systemic lupus erythematosus (SLE)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Clinical Symptoms",
+            "Constitutional: fever, fatigue, weight loss; symmetric, migratory arthritis; skin: butterfly rash & photosensitivity; serositis: pleurisy, pericarditis & peritonitis; thromboembolic events (due to vasculitis & antiphospholipid antibodies); neurologic: cognitive dysfunction & seizures."
+          ],
+          [
+            "Laboratory Findings",
+            "Hemolytic anemia, thrombocytopenia & leukopenia; hypocomplementemia (C3 & C4); antibodies: antinuclear antibodies (sensitive), anti-dsDNA & anti-Smith (specific); renal involvement: proteinuria & elevated creatinine."
+          ]
+        ]
       },
       {
-        "type": "text",
-        "value": "FEATURE SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) RHEUMATOID ARTHRITIS (RA) Onset & demographics Mostly affects women of childbearing age Peak onset 40–60 years; ♀ > ♂ Articular pattern Symmetrical polyarthritis (MCP, PIP, carpal, knee); non-erosive; reversible Symmetrical polyarthritis (MCP, PIP, wrist, MTP); erosive and deforming Joint deformities Rare; non-deforming Common; swan neck, boutonniere, ulnar deviation"
-      },
-      {
-        "type": "text",
-        "value": "FEATURE SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) RHEUMATOID ARTHRITIS (RA) Morning stiffness Mild (< 30 min), improves with movement Prominent (> 30 min), improves with movement Skin Malar rash, discoid rash, photosensitivity, oral ulcers, alopecia Rheumatoid nodules, vasculitic rash, Raynaud phenomenon Systemic involvement Multisystem (renal, hematologic, cardiac, pulmonary, neurologic) Extra-articular (lung fibrosis, pericarditis, vasculitis, eye disease, anemia) Renal involvement Common; lupus nephritis (proteinuria, hematuria) Rare Neurologic involvement Seizures, psychosis, neuropathy Peripheral neuropathy (vasculitis or compression e.g., carpal tunnel) Serositis Common (pleuritis, pericarditis) Possible (pleural or pericardial effusions) Laboratory markers ANA (sensitive), anti-dsDNA & anti-Sm (specific), ↓ complement (C3, C4), cytopenias RF (sensitive), anti-CCP (specific), ↑ ESR/CRP, anemia of chronic disease Radiographic findings Non-erosive arthritis Erosive changes and joint space narrowing Pathophysiology Type III hypersensitivity (immune complex deposition) Chronic autoimmune synovitis with pannus formation"
-      },
-      {
-        "type": "text",
-        "value": "FEATURE SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) RHEUMATOID ARTHRITIS (RA) Mainstay of treatment Hydroxychloroquine; glucocorticoids + immunosuppressants (azathioprine, mycophenolate, cyclophosphamide) Methotrexate first-line; DMARDs, biologics (TNF inhibitors, rituximab) Acute symptom control NSAIDs or short-term glucocorticoids NSAIDs or short-term glucocorticoids Prognosis Chronic relapsing–remitting; organ damage if uncontrolled Chronic progressive; disability & ↑ cardiovascular risk Vaccination & monitoring Avoid live vaccines during immunosuppression; eye monitoring (hydroxychloroquine) Screen TB, HBV, HCV before biologics; monitor CBC & LFTs"
-      },
-      {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "SLE vs. rheumatoid arthritis (RA)",
+        "headers": [
+          "Feature",
+          "Systemic lupus erythematosus (SLE)",
+          "Rheumatoid arthritis (RA)"
+        ],
+        "rows": [
+          [
+            "Onset & demographics",
+            "Mostly affects women of childbearing age",
+            "Peak onset 40-60 years; ♀ > ♂"
+          ],
+          [
+            "Articular pattern",
+            "Symmetrical polyarthritis (MCP, PIP, carpal, knee); non-erosive; reversible",
+            "Symmetrical polyarthritis (MCP, PIP, wrist, MTP); erosive and deforming"
+          ],
+          [
+            "Joint deformities",
+            "Rare; non-deforming",
+            "Common; swan neck, boutonniere, ulnar deviation"
+          ],
+          [
+            "Morning stiffness",
+            "Mild (< 30 min), improves with movement",
+            "Prominent (> 30 min), improves with movement"
+          ],
+          [
+            "Skin",
+            "Malar rash, discoid rash, photosensitivity, oral ulcers, alopecia",
+            "Rheumatoid nodules, vasculitic rash, Raynaud phenomenon"
+          ],
+          [
+            "Systemic involvement",
+            "Multisystem (renal, hematologic, cardiac, pulmonary, neurologic)",
+            "Extra-articular (lung fibrosis, pericarditis, vasculitis, eye disease, anemia)"
+          ],
+          [
+            "Renal involvement",
+            "Common; lupus nephritis (proteinuria, hematuria)",
+            "Rare"
+          ],
+          [
+            "Neurologic involvement",
+            "Seizures, psychosis, neuropathy",
+            "Peripheral neuropathy (vasculitis or compression e.g., carpal tunnel)"
+          ],
+          [
+            "Serositis",
+            "Common (pleuritis, pericarditis)",
+            "Possible (pleural or pericardial effusions)"
+          ],
+          [
+            "Laboratory markers",
+            "ANA (sensitive), anti-dsDNA & anti-Sm (specific), ↓ complement (C3, C4), cytopenias",
+            "RF (sensitive), anti-CCP (specific), ↑ ESR/CRP, anemia of chronic disease"
+          ],
+          [
+            "Radiographic findings",
+            "Non-erosive arthritis",
+            "Erosive changes and joint space narrowing"
+          ],
+          [
+            "Pathophysiology",
+            "Type III hypersensitivity (immune complex deposition)",
+            "Chronic autoimmune synovitis with pannus formation"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -839,15 +1430,94 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "Rheumatoid arthritis is a chronic systemic autoimmune disease that characteristically affects the proximal interphalangeal (PIP) and metacarpophalangeal (MCP) joints but characteristically spares the distal interphalangeal (DIP) joints (Choice E). This lack of DIP involvement is a key clinical differentiator from other forms of arthritis. For example, osteoarthritis frequently involves the DIP joints (Choice D), where it is associated with the formation of Heberden nodes. Psoriatic arthritis is also a well-known cause of DIP joint inflammation (Choice C), often presenting with a \"pencil-in-cup\" deformity on imaging and associated nail changes. Although gout typically presents as an acute monoarthritis of the first MTP joint, it can occasionally manifest as polyarticular disease affecting the DIP joints (Choice B), especially in patients with tophaceous disease. Similarly, pseudo gout (calcium pyrophosphate deposition disease) can involve the DIP joints (Choice A), though it more commonly targets the knees and wrists. Therefore, while DIP involvement is a hallmark or possible finding in the other choices, its presence effectively rules out rheumatoid arthritis as the primary diagnosis. RHEUMATOID ARTHRITIS Clinical Presentation Pain, swelling & morning stiffness in multiple joints Small joints (PIP, MCP, MTP); spares DIP joints Systemic symptoms (fever, weight loss, anemia) Cervical spine involvement: subluxation, cord compression Laboratory/Imaging Studies Positive rheumatoid factor & anti-CCP antibodies"
+        "value": "Rheumatoid arthritis is a chronic systemic autoimmune disease that characteristically affects the proximal interphalangeal (PIP) and metacarpophalangeal (MCP) joints but characteristically spares the distal interphalangeal (DIP) joints (Choice E). This lack of DIP involvement is a key clinical differentiator from other forms of arthritis. For example, osteoarthritis frequently involves the DIP joints (Choice D), where it is associated with the formation of Heberden nodes. Psoriatic arthritis is also a well-known cause of DIP joint inflammation (Choice C), often presenting with a \"pencil-in-cup\" deformity on imaging and associated nail changes. Although gout typically presents as an acute monoarthritis of the first MTP joint, it can occasionally manifest as polyarticular disease affecting the DIP joints (Choice B), especially in patients with tophaceous disease. Similarly, pseudo gout (calcium pyrophosphate deposition disease) can involve the DIP joints (Choice A), though it more commonly targets the knees and wrists. Therefore, while DIP involvement is a hallmark or possible finding in the other choices, its presence effectively rules out rheumatoid arthritis as the primary diagnosis."
       },
       {
-        "type": "text",
-        "value": "RHEUMATOID ARTHRITIS C-reactive protein & ESR correlate with disease activity X-ray: soft tissue swelling, joint space narrowing, bony erosions"
+        "type": "table",
+        "title": "Rheumatoid arthritis",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Clinical Presentation",
+            "Pain, swelling & morning stiffness in multiple joints; small joints (PIP, MCP, MTP), spares DIP joints; systemic symptoms (fever, weight loss, anemia); cervical spine involvement: subluxation, cord compression."
+          ],
+          [
+            "Laboratory/Imaging Studies",
+            "Positive rheumatoid factor & anti-CCP antibodies; C-reactive protein & ESR correlate with disease activity; X-ray: soft tissue swelling, joint space narrowing, bony erosions."
+          ]
+        ]
       },
       {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "Differentiation among various forms of arthritis",
+        "headers": [
+          "Variable",
+          "Psoriatic arthritis",
+          "Rheumatoid arthritis",
+          "Gout",
+          "Osteoarthritis"
+        ],
+        "rows": [
+          [
+            "Joint distribution at onset",
+            "Asymmetric",
+            "Symmetric",
+            "Asymmetric",
+            "Asymmetric"
+          ],
+          [
+            "No. of affected joints",
+            "Oligoarticular",
+            "Polyarticular",
+            "Monoarticular or oligoarticular",
+            "Monoarticular or oligoarticular"
+          ],
+          [
+            "Sites of hands or feet involved",
+            "Distal",
+            "Proximal",
+            "Distal",
+            "Distal"
+          ],
+          [
+            "Areas involved",
+            "All joints of a digit",
+            "Same joint across digits",
+            "Usually monoarticular",
+            "Same joints across digits"
+          ],
+          [
+            "Tenderness (kg on a dolorimeter)",
+            "7",
+            "4",
+            "NA",
+            "NA"
+          ],
+          [
+            "Purplish discoloration",
+            "Yes",
+            "No",
+            "Yes",
+            "No"
+          ],
+          [
+            "Spinal involvement",
+            "Common",
+            "Uncommon",
+            "Absent",
+            "Noninflammatory"
+          ],
+          [
+            "Sacroiliitis",
+            "Common",
+            "Absent",
+            "Absent",
+            "Absent"
+          ]
+        ]
       }
     ],
     "wrongWhy": {}
@@ -885,15 +1555,33 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The patient’s presentation of chronic inflammatory back pain in a young adult male is highly characteristic of ankylosing spondylitis (AS). Inflammatory back pain is distinguished from mechanical causes by an insidious onset, duration of ≥ 3 months, and symptoms that are worse in the morning or at rest but improve with exercise or physical activity. AS is a seronegative spondyloarthropathy primarily affecting the axial skeleton and sacroiliac joints. Its pathophysiology involves chronic enthesitis leading to the vertical formation of syndesmophytes and eventual spinal fusion (e.g., bamboo spine). The high prevalence of HLA-B27 positivity (over 90% of patients) further supports the diagnosis in this epidemiological group. SPONDYLOARTHROPATHY (SPA) Definition A group of diseases with clinical, radiologic, and immunogenetic features: - Ankylosing spondylitis (AS) - Reactive arthritis (ReA) - Psoriatic arthritis (PsA) - Arthritis associated with inflammatory bowel disease (IBD) - Juvenile onset spondyloarthritis"
+        "value": "The patient’s presentation of chronic inflammatory back pain in a young adult male is highly characteristic of ankylosing spondylitis (AS). Inflammatory back pain is distinguished from mechanical causes by an insidious onset, duration of ≥ 3 months, and symptoms that are worse in the morning or at rest but with exercise or physical activity. AS is a seronegative spondyloarthropathy primarily affecting the axial skeleton and sacroiliac joints. Its pathophysiology involves chronic enthesitis leading to the vertical formation of syndesmophytes and eventual spinal fusion (e.g., bamboo spine). The high prevalence of HLA-B27 positivity (over 90% of patients) further supports the diagnosis in this epidemiological group."
       },
       {
-        "type": "text",
-        "value": "SPONDYLOARTHROPATHY (SPA) - Undifferentiated spondyloarthropathy (USpA) Pathogenesis - Altered gut biome/defective mucosal barrier - ↑ production of IL-17, TNF-α & prostaglandins - ↑ risk with HLA-B27 Clinical Manifestations Articular: - Inflammatory back pain: Onset <45 yrs, insidious, AM stiffness >30 min, improves with activity, night/rest pain - SI joint tenderness, ↓ spinal mobility, extraspinal arthritis (hips, shoulders, knees) - Enthesitis, dactylitis, alternating gluteal pain Extraarticular: - Eye: Anterior uveitis (unilateral, 25%) - Systemic: Fatigue, fever, weight loss - Pulmonary: Restrictive lung disease (spine immobility, fibrosis) - GI/GU: IBD (5–10%), prostatitis"
-      },
-      {
-        "type": "text",
-        "value": "SPONDYLOARTHROPATHY (SPA) - Cardiac: Aortic regurg (diastolic murmur), AV block Laboratory/Imaging - Elevated ESR & CRP - Sacroiliitis: Bone erosions, subchondral sclerosis, eventual bony fusion (ankylosis) - Bridging syndesmophytes: Ossification at vertebral body margins (bamboo spine)"
+        "type": "table",
+        "title": "Spondyloarthropathy (SpA)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Definition",
+            "A group of diseases with clinical, radiologic, and immunogenetic features: ankylosing spondylitis (AS); reactive arthritis (ReA); psoriatic arthritis (PsA); arthritis associated with inflammatory bowel disease (IBD); juvenile onset spondyloarthritis; undifferentiated spondyloarthropathy (USpA)."
+          ],
+          [
+            "Pathogenesis",
+            "Altered gut biome/defective mucosal barrier; ↑ production of IL-17, TNF-α & prostaglandins; ↑ risk with HLA-B27."
+          ],
+          [
+            "Clinical Manifestations",
+            "Articular: inflammatory back pain (onset <45 yrs, insidious, AM stiffness >30 min, improves with activity, night/rest pain); SI joint tenderness, ↓ spinal mobility, extraspinal arthritis (hips, shoulders, knees); enthesitis, dactylitis, alternating gluteal pain. Extraarticular: eye — anterior uveitis (unilateral, 25%); systemic — fatigue, fever, weight loss; pulmonary — restrictive lung disease (spine immobility, fibrosis); GI/GU — IBD (5-10%), prostatitis; cardiac — aortic regurgitation (diastolic murmur), AV block."
+          ],
+          [
+            "Laboratory/Imaging",
+            "Elevated ESR & CRP; sacroiliitis: bone erosions, subchondral sclerosis, eventual bony fusion (ankylosis); bridging syndesmophytes: ossification at vertebral body margins (bamboo spine)."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -936,11 +1624,41 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "AA amyloidosis (secondary amyloidosis) is the most serious and life-threatening complication of untreated Familial Mediterranean Fever (FMF). FMF is a hereditary autoinflammatory disease characterized by recurrent, self-limiting episodes of fever and painful polyserositis (e.g., peritonitis, pleuritis, pericarditis). These chronic, recurrent inflammatory attacks lead to the sustained production of serum amyloid- associated protein (SAA), an acute-phase reactant. In untreated patients, the SAA protein undergoes misfolding and deposits as AA amyloid fibrils in various organs, most critically the kidneys. This can result in nephrotic syndrome and eventual end-stage renal disease (ESRD), which is the leading cause of mortality in this patient population. Daily treatment with colchicine is essential to suppress these inflammatory attacks and prevent the development of this irreversible organ damage. FAMILIAL MEDITERRANEAN FEVER (FMF) Definition Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks. Onset - 90% have their first attack before age 20. - Each attack lasts 6–96 hours, sudden and acute."
+        "value": "AA amyloidosis (secondary amyloidosis) is the most serious and life-threatening complication of untreated Familial Mediterranean Fever (FMF). FMF is a hereditary autoinflammatory disease characterized by recurrent, self-limiting episodes of fever and painful polyserositis (e.g., peritonitis, pleuritis, pericarditis). These chronic, recurrent inflammatory attacks lead to the sustained production of serum amyloid- associated protein (SAA), an acute-phase reactant. In untreated patients, the SAA protein undergoes misfolding and deposits as AA amyloid fibrils in various organs, most critically the kidneys. This can result in nephrotic syndrome and eventual end-stage renal disease (ESRD), which is the leading cause of mortality in this patient population. Daily treatment with colchicine is essential to suppress these inflammatory attacks and prevent the development of this irreversible organ damage."
       },
       {
-        "type": "text",
-        "value": "FAMILIAL MEDITERRANEAN FEVER (FMF) Genetics - Caused by mutations in MEFV gene on chromosome 16 (short arm). - Encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation. - 28 mutations identified; most common: M694V, V726A. - M694V linked to more severe disease and amyloidosis. Clinical Features - Abdominal pain: 95% (acute abdomen, peritonitis) - Monoarthritis: 75% (knees, ankles, wrists) - Pleuritis/Chest pain: 30% (usually unilateral) - Pericarditis: rare (1%) - Can occur with fever or as fever alone Diagnosis Clue Recurrent episodes of fever with serosal inflammation, especially with relevant ethnicity and positive genetic test. Treatment - Colchicine: aborts 60% of attacks, reduces severity/frequency in 20–30%, prevents amyloidosis \"most serious complication\" - Dose: 1–2 mg/day- NSAIDs may help during acute attacks"
+        "type": "table",
+        "title": "Familial Mediterranean Fever (FMF)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Definition",
+            "Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks."
+          ],
+          [
+            "Onset",
+            "90% have their first attack before age 20; each attack lasts 6-96 hours, sudden and acute."
+          ],
+          [
+            "Genetics",
+            "Caused by mutations in MEFV gene on chromosome 16 (short arm); encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation; 28 mutations identified, most common M694V, V726A; M694V linked to more severe disease and amyloidosis."
+          ],
+          [
+            "Clinical Features",
+            "Abdominal pain: 95% (acute abdomen, peritonitis); monoarthritis: 75% (knees, ankles, wrists); pleuritis/chest pain: 30% (usually unilateral); pericarditis: rare (1%); can occur with fever or as fever alone."
+          ],
+          [
+            "Diagnosis Clue",
+            "Recurrent episodes of fever with serosal inflammation, especially with relevant ethnicity and positive genetic test."
+          ],
+          [
+            "Treatment",
+            "Colchicine: aborts 60% of attacks, reduces severity/frequency in 20-30%, prevents amyloidosis (most serious complication); dose 1-2 mg/day; NSAIDs may help during acute attacks."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -1030,7 +1748,33 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "Anti-Smith (anti-Sm) antibodies are directed against nonhistone nuclear proteins and are considered the most specific markers for Systemic Lupus Erythematosus. While they are only present in about 20–30% of patients with SLE, their presence is highly indicative of the disease. Another highly specific antibody is anti-dsDNA, which, unlike anti-Smith, also correlates with disease activity and the development of lupus nephritis. Both are included in the immunological criteria for diagnosing SLE under the EULAR/ACR classification. TEST SPECIFICITY SENSITIVITY Anti- Smith 98.6% (most specific) Anti- dsDNA ANA 97.8% (most sensitive)"
+        "value": "Anti-Smith (anti-Sm) antibodies are directed against nonhistone nuclear proteins and are considered the most specific markers for Systemic Lupus Erythematosus. While they are only present in about 20–30% of patients with SLE, their presence is highly indicative of the disease. Another highly specific antibody is anti-dsDNA, which, unlike anti-Smith, also correlates with disease activity and the development of lupus nephritis. Both are included in the immunological criteria for diagnosing SLE under the EULAR/ACR classification."
+      },
+      {
+        "type": "table",
+        "title": "SLE autoantibody test performance",
+        "headers": [
+          "Test",
+          "Specificity",
+          "Sensitivity"
+        ],
+        "rows": [
+          [
+            "Anti-Smith",
+            "98.6% (most specific)",
+            "39.7%"
+          ],
+          [
+            "Anti-dsDNA",
+            "96%",
+            "70%"
+          ],
+          [
+            "ANA",
+            "74.7%",
+            "97.8% (most sensitive)"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -1072,15 +1816,25 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "While both rheumatoid arthritis and Systemic Lupus Erythematosus can present with fever, joint pain, and a positive rheumatoid factor, the presence of kidney injury and proteinuria is highly suggestive of SLE and specifically lupus nephritis. Lupus nephritis is one of the most severe manifestations of SLE, occurring in up to 50% of patients and characterized by subendothelial immune complex deposition leading to proteinuria, hematuria, hypertension, and elevated serum creatinine. In contrast, rheumatoid arthritis primarily involves the synovium of joints and does not typically cause primary renal disease or significant proteinuria unless as a complication of therapy or secondary amyloidosis. Identifying renal involvement via urinalysis or kidney biopsy is critical for distinguishing SLE from other connective tissue diseases and for determining the appropriate immunosuppressive management. SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) Clinical Symptoms - Constitutional: Fever, fatigue, weight loss - Symmetric, migratory arthritis - Skin: Butterfly rash & photosensitivity - Serositis: Pleurisy, pericarditis & peritonitis - Thromboembolic events (due to vasculitis & antiphospholipid antibodies) - Neurologic: Cognitive dysfunction & seizures"
+        "value": "While both rheumatoid arthritis and Systemic Lupus Erythematosus can present with fever, joint pain, and a positive rheumatoid factor, the presence of kidney injury and proteinuria is highly suggestive of SLE and specifically lupus nephritis. Lupus nephritis is one of the most severe manifestations of SLE, occurring in up to 50% of patients and characterized by subendothelial immune complex deposition leading to proteinuria, hematuria, hypertension, and elevated serum creatinine. In contrast, rheumatoid arthritis primarily involves the synovium of joints and does not typically cause primary renal disease or significant proteinuria unless as a complication of therapy or secondary amyloidosis. Identifying renal involvement via urinalysis or kidney biopsy is critical for distinguishing SLE from other connective tissue diseases and for determining the appropriate immunosuppressive management."
       },
       {
-        "type": "text",
-        "value": "SYSTEMIC LUPUS ERYTHEMATOSUS (SLE) Laboratory Findings - Hemolytic anemia, thrombocytopenia & leukopenia - Hypocomplementemia (C3 & C4) - Antibodies: - Antinuclear antibodies (sensitive) - Anti-dsDNA & anti-Smith (specific) - Renal involvement: Proteinuria & elevated creatinine"
-      },
-      {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "Systemic lupus erythematosus (SLE)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Clinical Symptoms",
+            "Constitutional: fever, fatigue & weight loss; symmetric, migratory arthritis; skin: butterfly rash & photosensitivity; serositis: pleurisy, pericarditis & peritonitis; thromboembolic events (due to vasculitis & antiphospholipid antibodies); neurologic: cognitive dysfunction & seizures."
+          ],
+          [
+            "Laboratory Findings",
+            "Hemolytic anemia, thrombocytopenia & leukopenia; hypocomplementemia (C3 & C4); antibodies: antinuclear antibodies (sensitive), anti-dsDNA & anti-Smith (specific); renal involvement: proteinuria & elevated creatinine."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -1127,7 +1881,7 @@
       },
       {
         "type": "text",
-        "value": " "
+        "value": ""
       }
     ],
     "wrongWhy": {
@@ -1170,11 +1924,41 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "Colchicine is the primary treatment for Familial Mediterranean Fever (FMF), an autosomal recessive autoinflammatory disorder caused by a mutation in the MEFV gene. The medication is used not only to reduce the frequency and severity of acute fever and serositis attacks but, most importantly, to prevent the development of AA amyloidosis. AA amyloidosis involves the extracellular deposition of serum amyloid A protein (an acute-phase reactant) in various organs, with the kidneys being the most commonly affected site. Over time, this deposition leads to nephrotic syndrome and eventual progressive renal failure. By inhibiting granulocyte function and reducing systemic inflammation, colchicine effectively halts the progression toward end-stage renal disease in patients with FMF. FAMILIAL MEDITERRANEAN FEVER (FMF) Definition Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks. Onset - 90% have their first attack before age 20. - Each attack lasts 6–96 hours, sudden and acute. Genetics - Caused by mutations in MEFV gene on chromosome 16 (short arm). - Encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation."
+        "value": "Colchicine is the primary treatment for Familial Mediterranean Fever (FMF), an autosomal recessive autoinflammatory disorder caused by a mutation in the MEFV gene. The medication is used not only to reduce the frequency and severity of acute fever and serositis attacks but, most importantly, to prevent the development of AA amyloidosis. AA amyloidosis involves the extracellular deposition of serum amyloid A protein (an acute-phase reactant) in various organs, with the kidneys being the most commonly affected site. Over time, this deposition leads to nephrotic syndrome and eventual progressive renal failure. By inhibiting granulocyte function and reducing systemic inflammation, colchicine effectively halts the progression toward end-stage renal disease in patients with"
       },
       {
-        "type": "text",
-        "value": "FAMILIAL MEDITERRANEAN FEVER (FMF) - 28 mutations identified; most common: M694V, V726A. - M694V linked to more severe disease and amyloidosis. Clinical Features - Abdominal pain: 95% (acute abdomen, peritonitis) - Monoarthritis: 75% (knees, ankles, wrists) - Pleuritis/Chest pain: 30% (usually unilateral) - Pericarditis: rare (1%) - Can occur with fever or as fever alone Treatment - Colchicine: aborts 60% of attacks, reduces severity/frequency in 20–30%, prevents amyloidosis \"most serious complication\" - Dose: 1–2 mg/day- NSAIDs may help during acute attacks"
+        "type": "table",
+        "title": "Familial Mediterranean Fever (FMF)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Definition",
+            "Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks."
+          ],
+          [
+            "Onset",
+            "90% have their first attack before age 20; each attack lasts 6-96 hours, sudden and acute."
+          ],
+          [
+            "Genetics",
+            "Caused by mutations in MEFV gene on chromosome 16 (short arm); encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation; 28 mutations identified, most common M694V, V726A; M694V linked to more severe disease and amyloidosis."
+          ],
+          [
+            "Clinical Features",
+            "Abdominal pain: 95% (acute abdomen, peritonitis); monoarthritis: 75% (knees, ankles, wrists); pleuritis/chest pain: 30% (usually unilateral); pericarditis: rare (1%); can occur with fever or as fever alone."
+          ],
+          [
+            "Diagnosis Clue",
+            "Recurrent episodes of fever with serosal inflammation, especially with relevant ethnicity and positive genetic test."
+          ],
+          [
+            "Treatment",
+            "Colchicine: aborts 60% of attacks, reduces severity/frequency in 20-30%, prevents amyloidosis (most serious complication); dose 1-2 mg/day; NSAIDs may help during acute attacks."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -1217,19 +2001,37 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The patient's clinical presentation of inflammatory back pain (worse with rest, improves with activity) in a young male suggests a seronegative spondyloarthropathy. While Ankylosing Spondylitis is the most common cause of isolated axial involvement, Psoriatic arthritis (PsA) frequently involves the spine and sacroiliac joints (axial disease) in addition to peripheral joints. The diagnosis of PsA is strongly supported by the presence of psoriatic skin lesions (silver-scaled plaques) and nail involvement (pitting), which occurs in 80–90% of patients with PsA. Like other spondyloarthropathies, PsA is associated with the HLA-B27 marker and presents with a negative rheumatoid factor, distinguishing it from other inflammatory conditions. SPONDYLOARTHROPATHY (SPA) Definition A group of diseases with clinical, radiologic, and immunogenetic features: - Ankylosing spondylitis (AS) - Reactive arthritis (ReA) - Psoriatic arthritis (PsA) - Arthritis associated with inflammatory bowel disease (IBD)"
+        "value": "The patient's clinical presentation of inflammatory back pain (worse with rest, improves with activity) in a young male suggests a seronegative spondyloarthropathy. While Ankylosing Spondylitis is the most common cause of isolated axial involvement, Psoriatic arthritis (PsA) frequently involves the spine and sacroiliac joints (axial disease) in addition to peripheral joints. The diagnosis of PsA is strongly supported by the presence of psoriatic skin lesions (silver-scaled plaques) and nail involvement (pitting), which occurs in 80–90% of patients with PsA. Like other spondyloarthropathies, PsA is associated with the HLA-B27 marker and presents with a negative rheumatoid factor, distinguishing it from other inflammatory conditions."
       },
       {
         "type": "text",
-        "value": "SPONDYLOARTHROPATHY (SPA) - Juvenile onset spondyloarthritis - Undifferentiated spondyloarthropathy (USpA) Pathogenesis - Altered gut biome/defective mucosal barrier - ↑ production of IL-17, TNF-α & prostaglandins - ↑ risk with HLA-B27 Clinical Manifestations Articular: - Inflammatory back pain: Onset <45 yrs, insidious, AM stiffness >30 min, improves with activity, night/rest pain - SI joint tenderness, ↓ spinal mobility, extraspinal arthritis (hips, shoulders, knees) - Enthesitis, dactylitis, alternating gluteal pain Extraarticular: - Eye: Anterior uveitis (unilateral, 25%) - Systemic: Fatigue, fever, weight loss - Pulmonary: Restrictive lung disease (spine immobility, fibrosis) - GI/GU: IBD (5–10%), prostatitis"
+        "value": "Why the other options are incorrect:"
       },
       {
-        "type": "text",
-        "value": "SPONDYLOARTHROPATHY (SPA) - Cardiac: Aortic regurg (diastolic murmur), AV block Laboratory/Imaging - Elevated ESR & CRP - Sacroiliitis: Bone erosions, subchondral sclerosis, eventual bony fusion (ankylosis) - Bridging syndesmophytes: Ossification at vertebral body margins (bamboo spine)"
-      },
-      {
-        "type": "text",
-        "value": "Why the other options are incorrect:  "
+        "type": "table",
+        "title": "Spondyloarthropathy (SpA)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Definition",
+            "A group of diseases with clinical, radiologic, and immunogenetic features: ankylosing spondylitis (AS); reactive arthritis (ReA); psoriatic arthritis (PsA); arthritis associated with inflammatory bowel disease (IBD); juvenile onset spondyloarthritis; undifferentiated spondyloarthropathy (USpA)."
+          ],
+          [
+            "Pathogenesis",
+            "Altered gut biome/defective mucosal barrier; ↑ production of IL-17, TNF-α & prostaglandins; ↑ risk with HLA-B27."
+          ],
+          [
+            "Clinical Manifestations",
+            "Articular: inflammatory back pain (onset <45 yrs, insidious, AM stiffness >30 min, improves with activity, night/rest pain); SI joint tenderness, ↓ spinal mobility, extraspinal arthritis (hips, shoulders, knees); enthesitis, dactylitis, alternating gluteal pain. Extraarticular: eye — anterior uveitis (unilateral, 25%); systemic — fatigue, fever, weight loss; pulmonary — restrictive lung disease (spine immobility, fibrosis); GI/GU — IBD (5-10%), prostatitis; cardiac — aortic regurgitation (diastolic murmur), AV block."
+          ],
+          [
+            "Laboratory/Imaging",
+            "Elevated ESR & CRP; sacroiliitis: bone erosions, subchondral sclerosis, eventual bony fusion (ankylosis); bridging syndesmophytes: ossification at vertebral body margins (bamboo spine)."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -1314,11 +2116,37 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The clinical picture of a middle-aged female with symmetrical polyarthritis involving the small joints of the hands and larger joints like the knees for a chronic duration (6 months) is highly characteristic of Rheumatoid arthritis (RA). The absence of a skin rash makes psoriatic arthritis or systemic lupus erythematosus less likely, although SLE can present with a similar symmetrical arthritis. The presence of significantly elevated inflammatory markers (ESR of 65 mm/h and positive CRP) reflects the systemic inflammatory nature of RA. Diagnosis is primarily clinical but is typically supported by positive serology for rheumatoid factor (RF) and anti-cyclic citrullinated peptide (anti-CCP) antibodies. RHEUMATOID ARTHRITIS (RA) \"DIAGNOSIS CRITERIA\" Joint Involvement 1 large joint (0), 2–10 large joints (1), 1–3 small joints (2), 4–10 small joints (3), >10 joints (5) Serology Negative RF or low anti-CCP (0), Low positive RF or anti-CCP (2), High positive RF or anti-CCP (3) Acute Phase Reactants Normal CRP or ESR (0), Abnormal CRP or ESR (1) Duration <6 weeks (0), ≥6 weeks (1) RA Classification Score ≥6 classifies as RA"
+        "value": "The clinical picture of a middle-aged female with symmetrical polyarthritis involving the small joints of the hands and larger joints like the knees for a chronic duration (6 months) is highly characteristic of Rheumatoid arthritis (RA). The absence of a skin rash makes psoriatic arthritis or systemic lupus erythematosus less likely, although SLE can present with a similar symmetrical arthritis. The presence of significantly elevated inflammatory markers (ESR of 65 mm/h and positive CRP) reflects the systemic inflammatory nature of RA. Diagnosis is primarily clinical but is typically supported by positive serology for rheumatoid factor (RF) and anti-cyclic citrullinated peptide (anti-CCP) antibodies."
       },
       {
-        "type": "text",
-        "value": " "
+        "type": "table",
+        "title": "Rheumatoid arthritis (RA) diagnosis criteria",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Joint Involvement",
+            "1 large joint (0), 2-10 large joints (1), 1-3 small joints (2), 4-10 small joints (3), >10 joints (5)"
+          ],
+          [
+            "Serology",
+            "Negative RF or low anti-CCP (0), low positive RF or anti-CCP (2), high positive RF or anti-CCP (3)"
+          ],
+          [
+            "Acute Phase Reactants",
+            "Normal CRP or ESR (0), abnormal CRP or ESR (1)"
+          ],
+          [
+            "Duration",
+            "<6 weeks (0), ≥6 weeks (1)"
+          ],
+          [
+            "RA Classification",
+            "Score ≥6 classifies as RA"
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -1361,19 +2189,49 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "In a patient from an endemic region like Jordan presenting with the clinical triad of fever, lower back pain, and sacroiliitis on imaging, Brucellosis must be ruled out as a primary infectious cause. While ankylosing spondylitis also causes sacroiliitis, the presence of fever strongly points toward an infectious etiology or zoonosis. Diagnosing this early is critical because treating it as a primary autoimmune condition with immunosuppressants would be dangerous; therefore, serological testing (such as the Standard Agglutination Test) or blood cultures are the most appropriate first steps to confirm the presence of Brucella species. BRUCELLOSIS Etiology • Caused by Brucella spp. (small, facultative intracellular, aerobic, gram-negative coccobacilli) • Main species: B. melitensis, B. abortus, B. suis, B. canis • B. melitensis = most common worldwide Epidemiology • Zoonotic transmission: – Contact with infected animals"
+        "value": "In a patient from an endemic region like Jordan presenting with the clinical triad of fever, lower back pain, and sacroiliitis on imaging, Brucellosis must be ruled out as a primary infectious cause. While ankylosing spondylitis also causes sacroiliitis, the presence of fever strongly points toward an infectious etiology or zoonosis. Diagnosing this early is critical because treating it as a primary autoimmune condition with immunosuppressants would be dangerous; therefore, serological testing (such as the Standard Agglutination Test) or blood cultures are the most appropriate first steps to confirm the presence of Brucella species. BRUCELLOSIS Etiology • Caused by Brucella spp. (small, facultative intracellular, aerobic, gram-negative coccobacilli) • Main species: B. melitensis, B. abortus, B. suis, B. canis • B. melitensis = most common worldwide Epidemiology • Zoonotic transmission: – Contact with infected animals"
       },
       {
-        "type": "text",
-        "value": "BRUCELLOSIS – Inhalation of aerosols – Unpasteurized dairy / undercooked meat • High-risk groups: farmers, veterinarians, hunters, slaughterhouse & lab workers • Endemic in: Middle East, Africa, Asia, Latin America Clinical Features • Incubation: 2–4 weeks (up to 6 months) • Early: flu-like illness – Undulating fever – Night sweats – Lymphadenopathy – Hepatosplenomegaly • Chronic/localized: – Osteomyelitis, spondylitis – Epididymo-orchitis – Endocarditis • Pregnancy: miscarriage, preterm birth Diagnosis • Confirm with:"
-      },
-      {
-        "type": "text",
-        "value": "BRUCELLOSIS – Culture (blood or bone marrow) – Serology (≥4-fold rise or ≥1:160 titer) • Bone marrow culture = most sensitive • Other tests: ELISA, PCR • Labs: cytopenias, mild ↑ liver enzymes • ⚠️ Notify lab (biohazard risk) Treatment (Uncomplicated) • Doxycycline 6 weeks + – Streptomycin 2–3 weeks (most effective) OR – Gentamicin 1–2 weeks • Alternative: doxycycline + rifampin 6 weeks Treatment (Complicated) • Multidrug (≥3 drugs for ≥4–6 months): – Doxycycline + rifampin + aminoglycoside • Adjust for:   – Neurobrucellosis   – Endocarditis   – Spondylitis Special Groups • Children: – ≥8 years: doxycycline – <8 years: TMP-SMX + rifampin or aminoglycoside (≥6 weeks)"
-      },
-      {
-        "type": "text",
-        "value": "BRUCELLOSIS • Pregnancy: – Avoid doxycycline – Use alternatives with specialist advice Prevention • No human vaccine • Avoid: – Unpasteurized dairy – Undercooked meat • Use protective gear with animals/carcasses • Notify lab if suspected • Post-exposure prophylaxis: doxycycline + rifampin"
+        "type": "table",
+        "title": "Brucellosis",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Etiology",
+            "Caused by Brucella spp. (small, facultative intracellular, aerobic, gram-negative coccobacilli); main species: B. melitensis, B. abortus, B. suis, B. canis; B. melitensis = most common worldwide."
+          ],
+          [
+            "Epidemiology",
+            "Zoonotic transmission: contact with infected animals, inhalation of aerosols, unpasteurized dairy / undercooked meat. High-risk groups: farmers, veterinarians, hunters, slaughterhouse & lab workers. Endemic in: Middle East, Africa, Asia, Latin America."
+          ],
+          [
+            "Clinical Features",
+            "Incubation: 2-4 weeks (up to 6 months). Early: flu-like illness — undulating fever, night sweats, lymphadenopathy, hepatosplenomegaly. Chronic/localized: osteomyelitis, spondylitis, epididymo-orchitis, endocarditis. Pregnancy: miscarriage, preterm birth."
+          ],
+          [
+            "Diagnosis",
+            "Confirm with: culture (blood or bone marrow), serology (≥4-fold rise or ≥1:160 titer). Bone marrow culture = most sensitive. Other tests: ELISA, PCR. Labs: cytopenias, mild ↑ liver enzymes. Notify lab (biohazard risk)."
+          ],
+          [
+            "Treatment (uncomplicated)",
+            "Doxycycline 6 weeks + streptomycin 2-3 weeks (most effective) OR gentamicin 1-2 weeks. Alternative: doxycycline + rifampin 6 weeks."
+          ],
+          [
+            "Treatment (complicated)",
+            "Multidrug (≥3 drugs for ≥4-6 months): doxycycline + rifampin + aminoglycoside. Adjust for: neurobrucellosis, endocarditis, spondylitis."
+          ],
+          [
+            "Special groups",
+            "Children: ≥8 years — doxycycline; <8 years — TMP-SMX + rifampin or aminoglycoside (≥6 weeks). Pregnancy: avoid doxycycline; use alternatives with specialist advice."
+          ],
+          [
+            "Prevention",
+            "No human vaccine. Avoid unpasteurized dairy and undercooked meat. Use protective gear with animals/carcasses. Notify lab if suspected. Post-exposure prophylaxis: doxycycline + rifampin."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -1416,11 +2274,29 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "Scleroderma renal crisis (SRC) is a life-threatening complication of systemic sclerosis characterized by the sudden onset of malignant hypertension and oliguric acute kidney injury. The underlying pathophysiology involves severe renal overproduction of renin due to vasculopathy and intimal proliferation of the interlobular arteries, leading to profound activation of the renin-angiotensin-aldosterone system (RAAS). Angiotensin-converting enzyme inhibitors (ACEIs) such as captopril are the first-line treatment because they directly counteract this RAAS activation, helping to control blood pressure and stabilize renal function. Immediate initiation of high-dose ACEI therapy is essential to improve survival and reduce the need for permanent renal replacement therapy. SCLERODERMA RENAL CRISIS (SRC) Incidence 10-15% of individuals with diffuse SSc, 1-2% of individuals with limited SSc Clinical Features - Oliguric acute kidney injury - Proteinuria - Hematuria - Hypertension (with or without symptoms of hypertensive emergency) - Microangiopathic hemolytic anemia (MAHA)"
+        "value": "Scleroderma renal crisis (SRC) is a life-threatening complication of systemic sclerosis characterized by the sudden onset of malignant hypertension and oliguric acute kidney injury. The underlying pathophysiology involves severe renal overproduction of renin due to vasculopathy and intimal proliferation of the interlobular arteries, leading to profound activation of the renin-angiotensin-aldosterone system (RAAS). Angiotensin-converting enzyme inhibitors (ACEIs) such as captopril are the first-line treatment because they directly counteract this RAAS activation, helping to control blood pressure and stabilize renal function. Immediate initiation of high-dose ACEI therapy is essential to survival and reduce the need for permanent renal replacement therapy."
       },
       {
-        "type": "text",
-        "value": "  SCLERODERMA RENAL CRISIS (SRC) - Thrombocytopenia Treatment ACE inhibitors"
+        "type": "table",
+        "title": "Scleroderma renal crisis (SRC)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Incidence",
+            "10-15% of individuals with diffuse SSc, 1-2% of individuals with limited SSc."
+          ],
+          [
+            "Clinical Features",
+            "Oliguric acute kidney injury; proteinuria; hematuria; hypertension (with or without symptoms of hypertensive emergency); microangiopathic hemolytic anemia (MAHA); thrombocytopenia."
+          ],
+          [
+            "Treatment",
+            "ACE inhibitors."
+          ]
+        ]
       }
     ],
     "wrongWhy": {
@@ -1467,7 +2343,7 @@
       },
       {
         "type": "text",
-        "value": " "
+        "value": ""
       }
     ],
     "wrongWhy": {
@@ -1510,15 +2386,15 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "Gout is the most common cause of inflammatory monoarthritis in elderly males and is characterized by a chronic course with acute attacks (flares) of severe articular inflammation. It typically presents as a recurrent monoarthritis or asymmetrical oligoarthritis, frequently affecting the first MTP joint (podagra), knees, and ankles. Risk factors include heavy drinking and the use of medications that increase uric acid levels, such as thiazide diuretics. During an acute flare, the joint appears swollen, erythematous, and warm, and diagnosis is confirmed by the presence of negatively birefringent needle-shaped monosodium urate crystals in the synovial fluid. GOUT Clinical Features - Usually involves first metatarsophalangeal joint or knee. - Swelling, erythema, and exquisite tenderness. - Symptoms develop rapidly over 24 hours. Triggers - ↓ GFR → ↓ Uric acid excretion (Renal failure, volume depletion). - Diuretics (Thiazides, loops) → ↓ Uric acid secretion → Gout attacks."
+        "value": "Gout is the most common cause of inflammatory monoarthritis in elderly males and is characterized by a chronic course with acute attacks (flares) of severe articular inflammation. It typically presents as a recurrent monoarthritis or asymmetrical oligoarthritis, frequently affecting the first MTP joint (podagra), knees, and ankles. Risk factors include heavy drinking and the use of medications that increase uric acid levels, such as thiazide diuretics. During an acute flare, the joint appears swollen, erythematous, and warm, and diagnosis is confirmed by the presence of negatively birefringent needle-shaped monosodium urate crystals in the synovial fluid. GOUT Clinical Features - Usually involves first metatarsophalangeal joint or knee. - Swelling, erythema, and exquisite tenderness. - Symptoms develop rapidly over 24 hours. Triggers - ↓ GFR → ↓ Uric acid excretion (Renal failure, volume depletion). - Diuretics (Thiazides, loops) → ↓ Uric acid secretion → Gout attacks."
       },
       {
         "type": "text",
-        "value": "GOUT - Alcohol → ↑ Lactic acid → ↑ Urate reabsorption. Diagnosis - Clinical Score (97% sensitivity; <4 rules out gout): 1. Male sex, 2. Previous arthritis attack, 3. Rapid onset (<1 day), 4. Joint redness, 5. First MTP joint, 6. HTN/CVD, 7. High serum urate. - Labs: • Uric acid (normal/low in acute phase), CBC (↑WBC), ESR/CRP (↑). • Synovial fluid: Urate crystals (negatively birefringent), WBC 2,000–5,000/mm³, rule out infection. Management Acute Phase (Within 12–24 hrs, Continue 1–2 Days After Resolution): - Mild/Moderate: NSAIDs (oral), corticosteroids (oral/intra-articular), colchicine (oral, if <36 hrs since onset). - Severe: Combination therapy (NSAID + colchicine, oral steroid + colchicine, intra- articular steroid). Chronic Phase: - Urate-Lowering Therapy: Allopurinol (oral), febuxostat (oral), probenecid (oral). - Anti-Inflammatory Prophylaxis: NSAIDs (oral), colchicine (oral), prednisone (oral, if NSAIDs/colchicine contraindicated)."
+        "value": "GOUT - Alcohol → ↑ Lactic acid → ↑ Urate reabsorption. Diagnosis - Clinical Score (97% sensitivity; <4 rules out gout): 1. Male sex, 2. Previous arthritis attack, 3. Rapid onset (<1 day), 4. Joint redness, 5. First MTP joint, 6. HTN/CVD, 7. High serum urate. - Labs: • Uric acid (normal/low in acute phase), CBC (↑WBC), ESR/CRP (↑). • Synovial fluid: Urate crystals (negatively birefringent), WBC 2,000–5,000/mm³, rule out infection. Management Acute Phase (Within 12–24 hrs, Continue 1–2 Days After Resolution): - Mild/Moderate: NSAIDs (oral), corticosteroids (oral/intra-articular), colchicine (oral, if <36 hrs since onset). - Severe: Combination therapy (NSAID + colchicine, oral steroid + colchicine, intra- articular steroid). Chronic Phase: - Urate-Lowering Therapy: Allopurinol (oral), febuxostat (oral), probenecid (oral). - Anti-Inflammatory Prophylaxis: NSAIDs (oral), colchicine (oral), prednisone (oral, if NSAIDs/colchicine contraindicated)."
       },
       {
         "type": "text",
-        "value": " "
+        "value": ""
       }
     ],
     "wrongWhy": {
@@ -1575,7 +2451,7 @@
     "id": "mcq-rheumatology-033",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Published",
+    "status": "Draft",
     "stem": "A 55-year-old male with a history of hypertension treated with hydrochlorothiazide presents with a sudden onset of severe pain, swelling, and erythema of the first metatarsophalangeal (MTP) joint that reached peak intensity within 12 hours. On aspiration of the joint, synovial fluid analysis reveals needle-shaped crystals with strong negative birefringence under polarized light. Which of the following is the most appropriate initial management for this patient's acute presentation?",
     "choices": [
       {
@@ -1652,7 +2528,7 @@
       },
       {
         "type": "text",
-        "value": " "
+        "value": ""
       }
     ],
     "wrongWhy": {
@@ -1695,11 +2571,48 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "Gouty arthritis is an inflammatory crystal arthropathy characterized by the deposition of monosodium urate crystals within joints, often presenting as podagra at the metatarsophalangeal joint. To manage an acute gout flare, NSAIDs such as Meloxicam (Choice A) or Diclofenac sodium (Choice C) are utilized as first-line therapy to provide rapid analgesia by reducing prostaglandin synthesis. Colchicine (Choice B) is an additional effective treatment that functions by inhibiting microtubule polymerization, which prevents neutrophil chemotaxis and activation. For patients with contraindications to NSAIDs or Colchicine, Glucocorticoids like Prednisolone (Choice D) are administered to suppress the immune response and resolve the inflammation. In contrast, Allopurinol is a xanthine oxidase inhibitor reserved for chronic urate-lowering therapy; it should not be initiated during an acute attack because it can mobilize urate crystals, potentially prolonging or worsening the flare. Common triggers for these episodes include alcohol consumption, purine-rich foods, and dehydration. ASPECT ACUTE GOUT (FLARE MANAGEMENT) CHRONIC GOUT (INTERCRITICAL MANAGEMENT) Primary goal Rapid pain and inflammation relief; restore function Prevent flares, dissolve urate crystals, prevent joint/renal damage Timing Start within 24 hours of symptom onset Begin ≥1 week after flare control with prophylaxis when stable First-line drugs NSAIDs, colchicine, or glucocorticoids (oral, parenteral, intra-articular) Xanthine oxidase inhibitors (XOIs): allopurinol (preferred) or febuxostat Second-line / adjuncts IL-1 inhibitors (e.g., canakinumab) or ACTH if first-line contraindicated Uricosurics (probenecid) or uricase (pegloticase) if XOIs fail/intolerant"
+        "value": "Gouty arthritis is an inflammatory crystal arthropathy characterized by the deposition of monosodium urate crystals within joints, often presenting as podagra at the metatarsophalangeal joint. To manage an acute gout flare, NSAIDs such as Meloxicam (Choice A) or Diclofenac sodium (Choice C) are utilized as first-line therapy to provide rapid analgesia by reducing prostaglandin synthesis. Colchicine (Choice B) is an additional effective treatment that functions by inhibiting microtubule polymerization, which prevents neutrophil chemotaxis and activation. For patients with contraindications to NSAIDs or Colchicine, Glucocorticoids like Prednisolone (Choice D) are administered to suppress the immune response and resolve the inflammation. In contrast, Allopurinol is a xanthine oxidase inhibitor reserved for chronic urate-lowering therapy; it should not be initiated during an acute attack because it can mobilize urate crystals, potentially prolonging or worsening the flare. Common triggers for these episodes include alcohol consumption, purine-rich foods, and dehydration."
       },
       {
-        "type": "text",
-        "value": "  ASPECT ACUTE GOUT (FLARE MANAGEMENT) CHRONIC GOUT (INTERCRITICAL MANAGEMENT) Medication cautions NSAIDs: avoid in renal failure or peptic ulcerColchicine: avoid in severe CKD; risk of myotoxicityGlucocorticoids: short taper; avoid NSAID combination (GI risk) Allopurinol: avoid if HLA-B*5801 positive; monitor liver/kidneyFebuxostat: avoid in cardiovascular diseaseProbenecid: avoid in nephrolithiasis or CKD ≥ stage 3Pegloticase: contraindicated in G6PD deficiency Lifestyle Reduce purine & alcohol intake, weight loss, identify triggers Long-term: avoid thiazides, limit fructose, manage comorbidities, ensure adherence"
+        "type": "table",
+        "title": "Acute vs. chronic gout management",
+        "headers": [
+          "Aspect",
+          "Acute gout (flare management)",
+          "Chronic gout (intercritical management)"
+        ],
+        "rows": [
+          [
+            "Primary goal",
+            "Rapid pain and inflammation relief; restore function",
+            "Prevent flares, dissolve urate crystals, prevent joint/renal damage"
+          ],
+          [
+            "Timing",
+            "Start within 24 hours of symptom onset",
+            "Begin ≥1 week after flare control with prophylaxis when stable"
+          ],
+          [
+            "First-line drugs",
+            "NSAIDs, colchicine, or glucocorticoids (oral, parenteral, intra-articular)",
+            "Xanthine oxidase inhibitors (XOIs): allopurinol (preferred) or febuxostat"
+          ],
+          [
+            "Second-line / adjuncts",
+            "IL-1 inhibitors (e.g., canakinumab) or ACTH if first-line contraindicated",
+            "Uricosurics (probenecid) or uricase (pegloticase) if XOIs fail/intolerant"
+          ],
+          [
+            "Medication cautions",
+            "NSAIDs: avoid in renal failure or peptic ulcer. Colchicine: avoid in severe CKD, risk of myotoxicity. Glucocorticoids: short taper, avoid NSAID combination (GI risk).",
+            "Allopurinol: avoid if HLA-B*5801 positive, monitor liver/kidney. Febuxostat: avoid in cardiovascular disease. Probenecid: avoid in nephrolithiasis or CKD ≥ stage 3. Pegloticase: contraindicated in G6PD deficiency."
+          ],
+          [
+            "Lifestyle",
+            "Reduce purine & alcohol intake, weight loss, identify triggers",
+            "Long-term: avoid thiazides, limit fructose, manage comorbidities, ensure adherence"
+          ]
+        ]
       }
     ],
     "wrongWhy": {}
@@ -1870,7 +2783,7 @@
       },
       {
         "type": "text",
-        "value": " "
+        "value": ""
       }
     ],
     "wrongWhy": {}
@@ -2041,7 +2954,7 @@
       },
       {
         "type": "text",
-        "value": " "
+        "value": ""
       }
     ],
     "wrongWhy": {
@@ -2088,7 +3001,7 @@
       },
       {
         "type": "text",
-        "value": " "
+        "value": ""
       }
     ],
     "wrongWhy": {}
@@ -2250,11 +3163,11 @@
     "explanationBlocks": [
       {
         "type": "text",
-        "value": "The duration of morning stiffness is a classic clinical parameter used to differentiate inflammatory arthropathies like rheumatoid arthritis from degenerative conditions like osteoarthritis. In rheumatoid arthritis, the underlying chronic synovial inflammation leads to a significant accumulation of inflammatory cytokines and fluid within the joint space during prolonged rest, resulting in severe morning stiffness that characteristically lasts greater than one hour and improves with physical movement and activity. Conversely, the stiffness associated with osteoarthritis is due to mechanical wear and tear of the articular cartilage, which typically resolves rapidly within thirty minutes of waking and worsens with prolonged weight-bearing or joint activity. Feature Rheumatoid Arthritis (RA) Osteoarthritis (OA) Type of Disease Autoimmune disease. The immune system mistakenly attacks the joint lining (synovium). Degenerative disease. Wear-and-tear leads to the breakdown of joint cartilage over time. Joints Affected Symmetrical (affects the same joint on both sides of the body, e.g., both wrists). Asymmetrical (often affects one specific joint or side more than the other). Common Locations Small joints first (fingers, wrists, toes) before moving to larger joints. Weight-bearing joints (knees, hips, spine) and the fingers/thumbs. Morning Stiffness Severe, lasting longer than 30 minutes (often hours). Mild, usually clearing up within 30 minutes of waking or moving. Rest vs. Movement Stiffness and pain improve with movement and activity. Pain worsens with activity and improves with rest."
+        "value": "The duration of morning stiffness is a classic clinical parameter used to differentiate inflammatory arthropathies like rheumatoid arthritis from degenerative conditions like osteoarthritis. In rheumatoid arthritis, the underlying chronic synovial inflammation leads to a significant accumulation of inflammatory cytokines and fluid within the joint space during prolonged rest, resulting in severe morning stiffness that characteristically lasts greater than one hour and improves with physical movement and activity. Conversely, the stiffness associated with osteoarthritis is due to mechanical wear and tear of the articular cartilage, which typically resolves rapidly within thirty minutes of waking and worsens with prolonged weight-bearing or joint activity. Feature Rheumatoid Arthritis (RA) Osteoarthritis (OA) Type of Disease Autoimmune disease. The immune system mistakenly attacks the joint lining (synovium). Degenerative disease. Wear-and-tear leads to the breakdown of joint cartilage over time. Joints Affected Symmetrical (affects the same joint on both sides of the body, e.g., both wrists). Asymmetrical (often affects one specific joint or side more than the other). Common Locations Small joints first (fingers, wrists, toes) before moving to larger joints. Weight-bearing joints (knees, hips, spine) and the fingers/thumbs. Morning Stiffness Severe, lasting longer than 30 minutes (often hours). Mild, usually clearing up within 30 minutes of waking or moving. Rest vs. Movement Stiffness and pain with movement and activity. Pain worsens with activity and improves with rest."
       },
       {
         "type": "text",
-        "value": "  Feature Rheumatoid Arthritis (RA) Osteoarthritis (OA) Systemic Symptoms Yes. Can cause fatigue, low-grade fever, weight loss, and affect organs. No. It is strictly localized to the affected joints. Age of Onset Can begin at any age, typically developing between 30 and 50 years old. Usually develops later in life, typically appearing after age 50. Joint Appearance Joints often feel warm, spongy, boggy, and swollen. Joints may feel hard and bony due to bone spurs (osteophytes)."
+        "value": "Feature Rheumatoid Arthritis (RA) Osteoarthritis (OA) Systemic Symptoms Yes. Can cause fatigue, low-grade fever, weight loss, and affect organs. No. It is strictly localized to the affected joints. Age of Onset Can begin at any age, typically developing between 30 and 50 years old. Usually develops later in life, typically appearing after age 50. Joint Appearance Joints often feel warm, spongy, boggy, and swollen. Joints may feel hard and bony due to bone spurs (osteophytes)."
       }
     ],
     "wrongWhy": {
@@ -2301,7 +3214,7 @@
       },
       {
         "type": "text",
-        "value": "Why the other options are incorrect:  "
+        "value": "Why the other options are incorrect:"
       }
     ],
     "wrongWhy": {
@@ -2434,7 +3347,7 @@
       },
       {
         "type": "text",
-        "value": "  Initial treatment • Intravenous antibiotics • Joint irrigation & drainage (eg, arthroscopy, open arthrotomy)"
+        "value": "Initial treatment • Intravenous antibiotics • Joint irrigation & drainage (eg, arthroscopy, open arthrotomy)"
       }
     ],
     "wrongWhy": {

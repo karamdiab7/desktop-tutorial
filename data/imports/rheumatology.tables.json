@@ -109,6 +109,134 @@
       ["SLE classification", "Total score ≥ 10 + ≥ 1 clinical criterion", "—"]
     ]
   },
+  "12": {
+    "title": "Myopathies — clinical features and creatine kinase",
+    "headers": ["Disorder", "Clinical features", "Creatine kinase"],
+    "rows": [
+      ["Glucocorticoid-induced myopathy", "Progressive proximal muscle weakness & atrophy without pain, lower extremity muscles more involved", "Normal"],
+      ["Polymyalgia rheumatica", "Muscle pain & stiffness in shoulder, neck & pelvic girdle, worse in morning & with activity", "Normal"],
+      ["Inflammatory myopathies", "Proximal muscle weakness, skin rash & inflammatory arthritis possibly present", "↑"],
+      ["Statin-induced myopathy", "Proximal muscle pain & weakness usually within weeks to months after starting statin", "↑"],
+      ["Hypothyroid myopathy", "Muscle pain, cramps & weakness involving the proximal muscles, delayed tendon reflexes & myoedema, features of hypothyroidism", "↑"]
+    ]
+  },
+  "16": [
+    {
+      "title": "Systemic lupus erythematosus (SLE)",
+      "headers": ["", ""],
+      "rows": [
+        ["Clinical Symptoms", "Constitutional: fever, fatigue, weight loss; symmetric, migratory arthritis; skin: butterfly rash & photosensitivity; serositis: pleurisy, pericarditis & peritonitis; thromboembolic events (due to vasculitis & antiphospholipid antibodies); neurologic: cognitive dysfunction & seizures."],
+        ["Laboratory Findings", "Hemolytic anemia, thrombocytopenia & leukopenia; hypocomplementemia (C3 & C4); antibodies: antinuclear antibodies (sensitive), anti-dsDNA & anti-Smith (specific); renal involvement: proteinuria & elevated creatinine."]
+      ]
+    },
+    {
+      "title": "SLE vs. rheumatoid arthritis (RA)",
+      "headers": ["Feature", "Systemic lupus erythematosus (SLE)", "Rheumatoid arthritis (RA)"],
+      "rows": [
+        ["Onset & demographics", "Mostly affects women of childbearing age", "Peak onset 40-60 years; ♀ > ♂"],
+        ["Articular pattern", "Symmetrical polyarthritis (MCP, PIP, carpal, knee); non-erosive; reversible", "Symmetrical polyarthritis (MCP, PIP, wrist, MTP); erosive and deforming"],
+        ["Joint deformities", "Rare; non-deforming", "Common; swan neck, boutonniere, ulnar deviation"],
+        ["Morning stiffness", "Mild (< 30 min), improves with movement", "Prominent (> 30 min), improves with movement"],
+        ["Skin", "Malar rash, discoid rash, photosensitivity, oral ulcers, alopecia", "Rheumatoid nodules, vasculitic rash, Raynaud phenomenon"],
+        ["Systemic involvement", "Multisystem (renal, hematologic, cardiac, pulmonary, neurologic)", "Extra-articular (lung fibrosis, pericarditis, vasculitis, eye disease, anemia)"],
+        ["Renal involvement", "Common; lupus nephritis (proteinuria, hematuria)", "Rare"],
+        ["Neurologic involvement", "Seizures, psychosis, neuropathy", "Peripheral neuropathy (vasculitis or compression e.g., carpal tunnel)"],
+        ["Serositis", "Common (pleuritis, pericarditis)", "Possible (pleural or pericardial effusions)"],
+        ["Laboratory markers", "ANA (sensitive), anti-dsDNA & anti-Sm (specific), ↓ complement (C3, C4), cytopenias", "RF (sensitive), anti-CCP (specific), ↑ ESR/CRP, anemia of chronic disease"],
+        ["Radiographic findings", "Non-erosive arthritis", "Erosive changes and joint space narrowing"],
+        ["Pathophysiology", "Type III hypersensitivity (immune complex deposition)", "Chronic autoimmune synovitis with pannus formation"]
+      ]
+    }
+  ],
+  "17": [
+    {
+      "title": "Rheumatoid arthritis",
+      "headers": ["", ""],
+      "rows": [
+        ["Clinical Presentation", "Pain, swelling & morning stiffness in multiple joints; small joints (PIP, MCP, MTP), spares DIP joints; systemic symptoms (fever, weight loss, anemia); cervical spine involvement: subluxation, cord compression."],
+        ["Laboratory/Imaging Studies", "Positive rheumatoid factor & anti-CCP antibodies; C-reactive protein & ESR correlate with disease activity; X-ray: soft tissue swelling, joint space narrowing, bony erosions."]
+      ]
+    },
+    {
+      "title": "Differentiation among various forms of arthritis",
+      "headers": ["Variable", "Psoriatic arthritis", "Rheumatoid arthritis", "Gout", "Osteoarthritis"],
+      "rows": [
+        ["Joint distribution at onset", "Asymmetric", "Symmetric", "Asymmetric", "Asymmetric"],
+        ["No. of affected joints", "Oligoarticular", "Polyarticular", "Monoarticular or oligoarticular", "Monoarticular or oligoarticular"],
+        ["Sites of hands or feet involved", "Distal", "Proximal", "Distal", "Distal"],
+        ["Areas involved", "All joints of a digit", "Same joint across digits", "Usually monoarticular", "Same joints across digits"],
+        ["Tenderness (kg on a dolorimeter)", "7", "4", "NA", "NA"],
+        ["Purplish discoloration", "Yes", "No", "Yes", "No"],
+        ["Spinal involvement", "Common", "Uncommon", "Absent", "Noninflammatory"],
+        ["Sacroiliitis", "Common", "Absent", "Absent", "Absent"]
+      ]
+    }
+  ],
+  "18": {
+    "title": "Spondyloarthropathy (SpA)",
+    "headers": ["", ""],
+    "rows": [
+      ["Definition", "A group of diseases with clinical, radiologic, and immunogenetic features: ankylosing spondylitis (AS); reactive arthritis (ReA); psoriatic arthritis (PsA); arthritis associated with inflammatory bowel disease (IBD); juvenile onset spondyloarthritis; undifferentiated spondyloarthropathy (USpA)."],
+      ["Pathogenesis", "Altered gut biome/defective mucosal barrier; ↑ production of IL-17, TNF-α & prostaglandins; ↑ risk with HLA-B27."],
+      ["Clinical Manifestations", "Articular: inflammatory back pain (onset <45 yrs, insidious, AM stiffness >30 min, improves with activity, night/rest pain); SI joint tenderness, ↓ spinal mobility, extraspinal arthritis (hips, shoulders, knees); enthesitis, dactylitis, alternating gluteal pain. Extraarticular: eye — anterior uveitis (unilateral, 25%); systemic — fatigue, fever, weight loss; pulmonary — restrictive lung disease (spine immobility, fibrosis); GI/GU — IBD (5-10%), prostatitis; cardiac — aortic regurgitation (diastolic murmur), AV block."],
+      ["Laboratory/Imaging", "Elevated ESR & CRP; sacroiliitis: bone erosions, subchondral sclerosis, eventual bony fusion (ankylosis); bridging syndesmophytes: ossification at vertebral body margins (bamboo spine)."]
+    ]
+  },
+  "21": {
+    "title": "SLE autoantibody test performance",
+    "headers": ["Test", "Specificity", "Sensitivity"],
+    "rows": [
+      ["Anti-Smith", "98.6% (most specific)", "39.7%"],
+      ["Anti-dsDNA", "96%", "70%"],
+      ["ANA", "74.7%", "97.8% (most sensitive)"]
+    ]
+  },
+  "35": {
+    "title": "Acute vs. chronic gout management",
+    "headers": ["Aspect", "Acute gout (flare management)", "Chronic gout (intercritical management)"],
+    "rows": [
+      ["Primary goal", "Rapid pain and inflammation relief; restore function", "Prevent flares, dissolve urate crystals, prevent joint/renal damage"],
+      ["Timing", "Start within 24 hours of symptom onset", "Begin ≥1 week after flare control with prophylaxis when stable"],
+      ["First-line drugs", "NSAIDs, colchicine, or glucocorticoids (oral, parenteral, intra-articular)", "Xanthine oxidase inhibitors (XOIs): allopurinol (preferred) or febuxostat"],
+      ["Second-line / adjuncts", "IL-1 inhibitors (e.g., canakinumab) or ACTH if first-line contraindicated", "Uricosurics (probenecid) or uricase (pegloticase) if XOIs fail/intolerant"],
+      ["Medication cautions", "NSAIDs: avoid in renal failure or peptic ulcer. Colchicine: avoid in severe CKD, risk of myotoxicity. Glucocorticoids: short taper, avoid NSAID combination (GI risk).", "Allopurinol: avoid if HLA-B*5801 positive, monitor liver/kidney. Febuxostat: avoid in cardiovascular disease. Probenecid: avoid in nephrolithiasis or CKD ≥ stage 3. Pegloticase: contraindicated in G6PD deficiency."],
+      ["Lifestyle", "Reduce purine & alcohol intake, weight loss, identify triggers", "Long-term: avoid thiazides, limit fructose, manage comorbidities, ensure adherence"]
+    ]
+  },
+  "28": {
+    "title": "Brucellosis",
+    "headers": ["", ""],
+    "rows": [
+      ["Etiology", "Caused by Brucella spp. (small, facultative intracellular, aerobic, gram-negative coccobacilli); main species: B. melitensis, B. abortus, B. suis, B. canis; B. melitensis = most common worldwide."],
+      ["Epidemiology", "Zoonotic transmission: contact with infected animals, inhalation of aerosols, unpasteurized dairy / undercooked meat. High-risk groups: farmers, veterinarians, hunters, slaughterhouse & lab workers. Endemic in: Middle East, Africa, Asia, Latin America."],
+      ["Clinical Features", "Incubation: 2-4 weeks (up to 6 months). Early: flu-like illness — undulating fever, night sweats, lymphadenopathy, hepatosplenomegaly. Chronic/localized: osteomyelitis, spondylitis, epididymo-orchitis, endocarditis. Pregnancy: miscarriage, preterm birth."],
+      ["Diagnosis", "Confirm with: culture (blood or bone marrow), serology (≥4-fold rise or ≥1:160 titer). Bone marrow culture = most sensitive. Other tests: ELISA, PCR. Labs: cytopenias, mild ↑ liver enzymes. Notify lab (biohazard risk)."],
+      ["Treatment (uncomplicated)", "Doxycycline 6 weeks + streptomycin 2-3 weeks (most effective) OR gentamicin 1-2 weeks. Alternative: doxycycline + rifampin 6 weeks."],
+      ["Treatment (complicated)", "Multidrug (≥3 drugs for ≥4-6 months): doxycycline + rifampin + aminoglycoside. Adjust for: neurobrucellosis, endocarditis, spondylitis."],
+      ["Special groups", "Children: ≥8 years — doxycycline; <8 years — TMP-SMX + rifampin or aminoglycoside (≥6 weeks). Pregnancy: avoid doxycycline; use alternatives with specialist advice."],
+      ["Prevention", "No human vaccine. Avoid unpasteurized dairy and undercooked meat. Use protective gear with animals/carcasses. Notify lab if suspected. Post-exposure prophylaxis: doxycycline + rifampin."]
+    ]
+  },
+  "27": {
+    "title": "Rheumatoid arthritis (RA) diagnosis criteria",
+    "headers": ["", ""],
+    "rows": [
+      ["Joint Involvement", "1 large joint (0), 2-10 large joints (1), 1-3 small joints (2), 4-10 small joints (3), >10 joints (5)"],
+      ["Serology", "Negative RF or low anti-CCP (0), low positive RF or anti-CCP (2), high positive RF or anti-CCP (3)"],
+      ["Acute Phase Reactants", "Normal CRP or ESR (0), abnormal CRP or ESR (1)"],
+      ["Duration", "<6 weeks (0), ≥6 weeks (1)"],
+      ["RA Classification", "Score ≥6 classifies as RA"]
+    ]
+  },
+  "29": {
+    "title": "Scleroderma renal crisis (SRC)",
+    "headers": ["", ""],
+    "rows": [
+      ["Incidence", "10-15% of individuals with diffuse SSc, 1-2% of individuals with limited SSc."],
+      ["Clinical Features", "Oliguric acute kidney injury; proteinuria; hematuria; hypertension (with or without symptoms of hypertensive emergency); microangiopathic hemolytic anemia (MAHA); thrombocytopenia."],
+      ["Treatment", "ACE inhibitors."]
+    ]
+  },
   "_fmf": {
     "title": "Familial Mediterranean Fever (FMF)",
     "headers": ["", ""],
