@@ -213,12 +213,19 @@ def main():
     missing = []
     out = [convert(q, args.subject, args.topic, images, args.assets, args.asset_prefix, missing)
            for q in data]
-    # de-dupe by source id, preserve order
-    seen, uniq = set(), []
+    # de-dupe by source id, preserve first-seen order, but when the same
+    # question appears in multiple files (e.g. exported before vs after the
+    # student answered it), prefer whichever copy actually has a correct
+    # answer over a blank one -- never silently keep an unanswered duplicate
+    # when an answered one exists.
+    by_id, order = {}, []
     for r in out:
-        if r["_src_id"] in seen:
-            continue
-        seen.add(r["_src_id"]); uniq.append(r)
+        sid = r["_src_id"]
+        if sid not in by_id:
+            by_id[sid] = r; order.append(sid)
+        elif not by_id[sid]["correct"] and r["correct"]:
+            by_id[sid] = r
+    uniq = [by_id[sid] for sid in order]
 
     json.dump(uniq, open(args.out, "w"), ensure_ascii=False, indent=2)
     n_tab = sum(1 for r in uniq for b in r["explanationBlocks"] if b["type"] == "table")
