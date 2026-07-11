@@ -168,6 +168,41 @@ def save_embedded_images(exp, images, assets_dir, asset_prefix, missing):
         b["src"] = (asset_prefix.rstrip("/") + "/" + name) if asset_prefix else name
 
 
+CORRECT_HDR_RE = re.compile(r'correct\s+answer', re.I)
+LETTER_TEXT_RE = re.compile(r'([A-Fa-f])\)\s*([^\n]*)')
+
+
+def match_score(a, b):
+    aw, bw = set(re.findall(r'[a-z0-9]+', a.lower())), set(re.findall(r'[a-z0-9]+', b.lower()))
+    if not aw or not bw:
+        return 0.0
+    return len(aw & bw) / len(aw | bw)
+
+
+def fallback_correct_from_explanation(explanation_html, ordered):
+    """When no option carries is_correct (site hadn't tracked/reset it), fall
+    back to the explanation's own explicit 'Correct Answer: X) ...' statement
+    -- the site's stated answer, not a guess -- and cross-check the quoted
+    text actually matches that option before trusting it."""
+    if not explanation_html or not ordered:
+        return ""
+    m = CORRECT_HDR_RE.search(explanation_html)
+    if not m:
+        return ""
+    window = html_to_text(explanation_html[m.end():m.end() + 400])
+    lm = LETTER_TEXT_RE.search(window)
+    if not lm:
+        return ""
+    letter = lm.group(1).upper()
+    quoted = lm.group(2).strip()
+    opt = next((o for o in ordered if o["letter"] == letter), None)
+    if not opt:
+        return ""
+    if quoted and match_score(quoted, opt["text"]) < 0.3:
+        return ""  # stated letter's text doesn't match that option -- don't trust it
+    return letter
+
+
 def convert(q, subject, topic, images, assets_dir, asset_prefix, missing):
     opts = q.get("options", [])
     ordered = [{"letter": LETTERS[i], "text": html_to_text(o.get("text", ""))}
@@ -176,6 +211,8 @@ def convert(q, subject, topic, images, assets_dir, asset_prefix, missing):
     for i, o in enumerate(opts):
         if o.get("is_correct"):
             correct = LETTERS[i]; break
+    if not correct:
+        correct = fallback_correct_from_explanation(q.get("explanation", ""), ordered)
     blocks = ExplParser()
     try:
         blocks.feed(q.get("explanation", "") or "")

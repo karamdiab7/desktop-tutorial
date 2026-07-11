@@ -5917,7 +5917,7 @@
         "text": "Chest radiograph"
       }
     ],
-    "correct": "",
+    "correct": "B",
     "image": "",
     "explanationBlocks": [
       {
@@ -5986,7 +5986,7 @@
         "text": "Left lung collapse"
       }
     ],
-    "correct": "",
+    "correct": "D",
     "image": "",
     "explanationBlocks": [
       {
