@@ -1,0 +1,124 @@
+{
+  "2": {
+    "title": "Conditions, typical symptoms and renal involvement",
+    "headers": ["Condition", "Typical symptoms", "Renal involvement"],
+    "rows": [
+      ["SLE (Systemic Lupus Erythematosus)", "Fever, proteinuria, hematuria, hypertension, butterfly rash", "Lupus nephritis is common; can present with acute kidney dysfunction, proteinuria, and hypertension"],
+      ["Reactive arthritis", "Joint pain, conjunctivitis, urethritis", "No significant renal involvement"],
+      ["Rheumatoid arthritis", "Joint pain, swelling, morning stiffness", "Rare renal complications; may be related to long-standing disease or medications"],
+      ["Pseudogout", "Acute joint pain and inflammation, usually in knees or wrists", "No renal involvement"],
+      ["Gout", "Severe joint pain (commonly in the big toe)", "No significant renal involvement unless chronic urate nephropathy"]
+    ]
+  },
+  "3": {
+    "title": "Polymyositis",
+    "headers": ["", ""],
+    "rows": [
+      ["Clinical presentation", "Symmetrical proximal muscle weakness; increasing difficulty climbing stairs, getting up from a chair, carrying heavy objects."],
+      ["Pathologic features", "Elevated muscle enzymes (CK, aldolase); autoantibodies (ANA, anti-Jo-1); biopsy: endomysial mononuclear infiltrate, patchy necrosis."],
+      ["Associated complications", "Interstitial lung disease; myocarditis."]
+    ]
+  },
+  "5": {
+    "title": "Osteoarthritis vs. rheumatoid arthritis",
+    "headers": ["Category", "Osteoarthritis", "Rheumatoid arthritis"],
+    "rows": [
+      ["Pathogenesis", "Mechanical — wear and tear destroys articular cartilage (degenerative joint disorder) → inflammation with inadequate repair (mediated by chondrocytes).", "Autoimmune — inflammation induces formation of pannus (proliferative granulation tissue), which erodes articular cartilage and bone."],
+      ["Predisposing Factors", "Age, female, obesity, joint trauma.", "Female, HLA-DR4, HLA-DRB1, tobacco smoking. Rheumatoid factor (IgM antibody that targets IgG Fc region; in 80%), anti-cyclic citrullinated peptide antibody."],
+      ["Presentation", "Pain in weight-bearing joints after use (e.g., at the end of the day), improving with rest. Asymmetric joint involvement. Knee cartilage loss begins medially (\"bowlegged\"). No systemic symptoms.", "Pain, swelling, and morning stiffness lasting >1 hour, improving with use. Symmetric joint involvement. Systemic symptoms (fever, fatigue, weight loss). Extraarticular manifestations common."],
+      ["Joint Findings", "Osteophytes (bone spurs), joint space narrowing (asymmetric), subchondral sclerosis and cysts, loose bodies. Synovial fluid noninflammatory (WBC < 2000/mm³). Development of Heberden nodes (at DIP) and Bouchard nodes (at PIP), and 1st CMC; not MCP.", "Erosions, juxta-articular osteopenia, soft tissue swelling, subchondral cysts, joint space narrowing (symmetric). Deformities: cervical subluxation, ulnar finger deviation, swan neck, boutonniere. Involves MCP, PIP, wrist; not DIP or 1st CMC."],
+      ["Treatment", "Activity modification, acetaminophen, NSAIDs, intra-articular glucocorticoids.", "NSAIDs, glucocorticoids, disease-modifying agents (e.g., methotrexate, sulfasalazine), biologic agents (e.g., TNF-α inhibitors)."]
+    ]
+  },
+  "6": {
+    "title": "Limited vs. diffuse cutaneous systemic sclerosis (SSc)",
+    "headers": ["Feature", "Limited cutaneous SSc", "Diffuse cutaneous SSc"],
+    "rows": [
+      ["Skin involvement", "Distal limbs, face, neck; sparing of trunk", "Trunk, face, proximal and distal extremities"],
+      ["Onset / progression", "Slow; systemic symptoms develop years after Raynaud phenomenon", "Rapid; systemic manifestations occur around onset of Raynaud phenomenon (weeks to months)"],
+      ["Typical clinical subtype", "May present as CREST syndrome (Calcinosis, Raynaud, Esophageal dysmotility, Sclerodactyly, Telangiectasia)", "No specific pattern; early diffuse cutaneous fibrosis common"],
+      ["Major organ involvement", "Pulmonary arterial hypertension (PAH), mild-moderate GI dysmotility", "Interstitial lung disease (ILD), scleroderma renal crisis, cardiac fibrosis/myocarditis"],
+      ["Renal disease risk", "Scleroderma renal crisis rare (1-2%)", "Scleroderma renal crisis common (10-15%)"],
+      ["Pulmonary manifestations", "PAH predominant; can occur late", "ILD frequent and early; PAH may occur later"],
+      ["Cardiac involvement", "Less common, generally mild", "Often present (fibrosis, myocarditis, arrhythmias, heart failure)"],
+      ["Gastrointestinal", "Esophageal hypomotility, bloating, constipation (CREST features)", "More severe GI dysmotility"],
+      ["Autoantibodies", "Anticentromere antibodies", "Anti-Scl-70 (anti-topoisomerase I) and anti-RNA polymerase III antibodies"],
+      ["Prognosis", "Usually slower progression; better overall survival", "Worse prognosis due to renal, cardiac, and pulmonary complications"]
+    ]
+  },
+  "8": [
+    {
+      "title": "Lupus nephritis classification",
+      "headers": ["Class", "Type", "Histopathologic findings"],
+      "rows": [
+        ["Class I", "Minimal mesangial", "Minimal disease on LM"],
+        ["Class II", "Mesangial proliferative", "Mesangial proliferation on LM"],
+        ["Class III", "Focal", "Focal glomerular disease (< 50% of glomeruli)"],
+        ["Class IV", "Diffuse", "Diffuse glomerular disease (≥ 50% of glomeruli); \"wire loop\" capillaries"],
+        ["Class V", "Membranous", "\"Spike and dome\" appearance; subepithelial dense deposits"],
+        ["Class VI", "Advanced sclerosing", "Global sclerosis (> 90% of glomeruli)"]
+      ]
+    },
+    {
+      "title": "Glomerular disease by complement level",
+      "headers": ["Low complement levels", "Normal complement levels"],
+      "rows": [
+        ["Post-infectious glomerulonephritis", "IgA nephropathy"],
+        ["Lupus nephritis", "Anti-GBM disease"],
+        ["Cryoglobulinemia", "Polyarteritis nodosa (PAN)"],
+        ["Membranoproliferative glomerulonephritis (MPGN)", "Granulomatosis with polyangiitis (Wegener)"],
+        ["", "Henoch-Schönlein purpura (IgA vasculitis)"]
+      ]
+    }
+  ],
+  "9": {
+    "title": "Systemic lupus erythematosus (SLE)",
+    "headers": ["", ""],
+    "rows": [
+      ["Clinical Symptoms", "Constitutional: fever, fatigue & weight loss; symmetric, migratory arthritis; skin: butterfly rash & photosensitivity; serositis: pleurisy, pericarditis & peritonitis; thromboembolic events (due to vasculitis & antiphospholipid antibodies); neurologic: cognitive dysfunction & seizures."],
+      ["Laboratory Findings", "Hemolytic anemia, thrombocytopenia & leukopenia; hypocomplementemia (C3 & C4); antibodies: antinuclear antibodies (sensitive), anti-dsDNA & anti-Smith (specific); renal involvement: proteinuria & elevated creatinine."]
+    ]
+  },
+  "10": {
+    "title": "2019 EULAR/ACR classification criteria for SLE",
+    "headers": ["Criteria", "Details", "Score"],
+    "rows": [
+      ["Entry criterion", "ANA ≥ 1:80 (HEp-2) or equivalent (ever)", "—"],
+      ["Classification requirements", "≥ 1 clinical criterion + total score ≥ 10", "—"],
+      ["Constitutional", "Fever", "2"],
+      ["Hematologic", "Leukopenia", "3"],
+      ["Hematologic", "Thrombocytopenia", "4"],
+      ["Hematologic", "Autoimmune hemolysis", "4"],
+      ["Neuropsychiatric", "Delirium", "2"],
+      ["Neuropsychiatric", "Psychosis", "3"],
+      ["Neuropsychiatric", "Seizure", "5"],
+      ["Mucocutaneous", "Nonscarring alopecia", "2"],
+      ["Mucocutaneous", "Oral ulcers", "2"],
+      ["Mucocutaneous", "Subacute/discoid lupus", "4"],
+      ["Mucocutaneous", "Acute cutaneous lupus (malar rash, bullous lupus, etc.)", "6"],
+      ["Serosal", "Pleural/pericardial effusion", "5"],
+      ["Serosal", "Acute pericarditis", "6"],
+      ["Musculoskeletal", "Joint involvement", "6"],
+      ["Renal", "Proteinuria >0.5 g/24h", "4"],
+      ["Renal", "Biopsy Class II/V", "8"],
+      ["Renal", "Biopsy Class III/IV", "10"],
+      ["Antiphospholipid antibodies", "Anti-cardiolipin, anti-beta-2GP1, lupus anticoagulant", "2"],
+      ["Complement", "Low C3 or C4", "3"],
+      ["Complement", "Low C3 and C4", "4"],
+      ["SLE-specific antibodies", "Anti-dsDNA or anti-Smith", "6"],
+      ["SLE classification", "Total score ≥ 10 + ≥ 1 clinical criterion", "—"]
+    ]
+  },
+  "_fmf": {
+    "title": "Familial Mediterranean Fever (FMF)",
+    "headers": ["", ""],
+    "rows": [
+      ["Definition", "Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks."],
+      ["Onset", "90% have their first attack before age 20; each attack lasts 6-96 hours, sudden and acute."],
+      ["Genetics", "Caused by mutations in MEFV gene on chromosome 16 (short arm); encodes pyrin/marenostrin protein (in neutrophils/monocytes), regulates inflammation; 28 mutations identified, most common M694V, V726A; M694V linked to more severe disease and amyloidosis."],
+      ["Clinical Features", "Abdominal pain: 95% (acute abdomen, peritonitis); monoarthritis: 75% (knees, ankles, wrists); pleuritis/chest pain: 30% (usually unilateral); pericarditis: rare (1%); can occur with fever or as fever alone."],
+      ["Diagnosis Clue", "Recurrent episodes of fever with serosal inflammation, especially with relevant ethnicity and positive genetic test."],
+      ["Treatment", "Colchicine: aborts 60% of attacks, reduces severity/frequency in 20-30%, prevents amyloidosis (most serious complication); dose 1-2 mg/day; NSAIDs may help during acute attacks."]
+    ]
+  }
+}
