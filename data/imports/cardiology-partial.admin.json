@@ -1,0 +1,1667 @@
+[
+  {
+    "id": "mcq-51916",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "The foam-cell is a lipid-laden cell derived from:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Smooth muscle cell"
+      },
+      {
+        "letter": "B",
+        "text": "Endothelial cell"
+      },
+      {
+        "letter": "C",
+        "text": "Macrophage"
+      },
+      {
+        "letter": "D",
+        "text": "Polymorphonuclear leukocyte"
+      },
+      {
+        "letter": "E",
+        "text": "Lymphocyte"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Macrophage"
+      },
+      {
+        "type": "text",
+        "value": "Foam cells are characteristic cellular components of atherosclerotic plaques and arise from tissue macrophages (or circulating monocytes that differentiate into macrophages). These cells take up oxidized low-density lipoprotein (oxLDL) particles via scavenger receptors (SR-A and LOX-1), leading to accumulation of cholesteryl esters in cytoplasmic lipid droplets. This gives the cells their characteristic foamy, vacuolated appearance on histology. Foam cell formation represents a critical early step in atherosclerotic plaque development and contributes to the lipid core of advanced lesions. The transformation of macrophages into foam cells is driven by inflammatory signals and oxidative stress in the arterial wall."
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Smooth muscle cell can undergo transformation in atherosclerotic plaques and may accumulate some lipid, but the predominant foam cells in early lesions (fatty streaks) and atherosclerotic plaques are derived from macrophages, not smooth muscle."
+      },
+      {
+        "type": "text",
+        "value": "B) Endothelial cell dysfunction is central to atherogenesis, but endothelial cells do not typically transform into foam cells; they participate in leukocyte recruitment and express adhesion molecules."
+      },
+      {
+        "type": "text",
+        "value": "D) Polymorphonuclear leukocyte (neutrophil) may infiltrate atherosclerotic plaques but are not the primary source of foam cells; monocyte-derived macrophages are."
+      },
+      {
+        "type": "text",
+        "value": "E) Lymphocyte plays important immunomodulatory roles in atherosclerosis but does not differentiate into foam cells."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51916,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-51917",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "Which of the following would be most appropriate for a patient with hypertension who has had a myocardial infarction?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Hydrochlorothiazide"
+      },
+      {
+        "letter": "B",
+        "text": "Doxazocin"
+      },
+      {
+        "letter": "C",
+        "text": "Metoprolol"
+      },
+      {
+        "letter": "D",
+        "text": "Nifedipine"
+      },
+      {
+        "letter": "E",
+        "text": "Furosemide"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Metoprolol"
+      },
+      {
+        "type": "text",
+        "value": "Metoprolol, a cardioselective beta-blocker, is the most appropriate antihypertensive agent for a patient with prior myocardial infarction. Beta-blockers have demonstrated proven mortality benefit in post-MI patients through multiple cardioprotective mechanisms: they reduce myocardial oxygen demand, decrease heart rate and contractility, suppress arrhythmias, and favorably remodel the left ventricle. Metoprolol specifically is a beta-1 selective agent suitable for patients without contraindications such as severe bradycardia, hypotension, or peripheral vascular disease. Current guidelines recommend beta-blockers as first-line therapy in post-MI patients with hypertension, particularly those with reduced ejection fraction or prior infarction."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/e912e3496381fbb7.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Hydrochlorothiazide is a thiazide diuretic with some mortality benefit in hypertension but lacks the specific cardioprotective advantages of beta-blockers in post-MI patients. It may also worsen glucose metabolism and lipid profiles."
+      },
+      {
+        "type": "text",
+        "value": "B) Doxazosin is an alpha-1 blocker used for hypertension and benign prostatic hyperplasia; it does not provide the cardioprotective benefits of beta-blockers and may increase risk of heart failure exacerbation."
+      },
+      {
+        "type": "text",
+        "value": "D) Nifedipine is a dihydropyridine calcium channel blocker that can lower blood pressure but lacks proven mortality benefit post-MI; immediate-release formulations may precipitate reflex tachycardia."
+      },
+      {
+        "type": "text",
+        "value": "E) Furosemide is a loop diuretic reserved for volume overload and pulmonary edema; it is not an appropriate antihypertensive choice for hypertension management post-MI without acute decompensation."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51917,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-51918",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "The antihypertensive agent of choice for a patient with Diabetes mellitus is:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Methyldopa"
+      },
+      {
+        "letter": "B",
+        "text": "Enalapril"
+      },
+      {
+        "letter": "C",
+        "text": "Amlodipine"
+      },
+      {
+        "letter": "D",
+        "text": "Atenolol"
+      },
+      {
+        "letter": "E",
+        "text": "Indapamide"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "B) Enalapril"
+      },
+      {
+        "type": "text",
+        "value": "Enalapril, an angiotensin-converting enzyme (ACE) inhibitor, is the preferred first-line antihypertensive in hypertensive patients with diabetes mellitus. ACE inhibitors provide multiple benefits specific to diabetic patients: they reduce proteinuria and slow progression of diabetic nephropathy through selective efferent arteriolar vasodilation, improve insulin sensitivity, reduce left ventricular hypertrophy, and lower cardiovascular and renal mortality in diabetic patients. These agents are recommended by all major guidelines (ADA, ESC, ESH) as first-line therapy for hypertension in diabetes, regardless of the presence of albuminuria. Other ACE inhibitors (lisinopril, ramipril) or angiotensin receptor blockers (losartan, valsartan) provide similar benefits."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/e912e3496381fbb7.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Methyldopa is a central-acting alpha-2 agonist historically used in hypertension but is not preferred in diabetes and is typically reserved for specific situations (pregnancy); it lacks renoprotective benefits."
+      },
+      {
+        "type": "text",
+        "value": "C) Amlodipine is a dihydropyridine calcium channel blocker with antihypertensive efficacy but does not provide the renoprotective benefits of ACE inhibitors; it may cause reflex tachycardia and peripheral edema."
+      },
+      {
+        "type": "text",
+        "value": "D) Atenolol is a non-selective beta-blocker that can mask hypoglycemic symptoms, worsen glucose control, and is considered less favorable in diabetes; cardioselective agents like metoprolol are preferable if beta-blockers are needed."
+      },
+      {
+        "type": "text",
+        "value": "E) Indapamide is a thiazide-like diuretic that can worsen glucose metabolism and lipid profiles; it lacks the renoprotective and metabolic benefits of ACE inhibitors in diabetic patients."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51918,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-51919",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "All of the followings are associated with better survival in patients with heart failure EXCEPT:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "ACE inhibitors"
+      },
+      {
+        "letter": "B",
+        "text": "Spironolactone therapy"
+      },
+      {
+        "letter": "C",
+        "text": "Implantable ICD (Cardioverter-Defibrillator)"
+      },
+      {
+        "letter": "D",
+        "text": "Body mass index"
+      },
+      {
+        "letter": "E",
+        "text": "Elevated levels of serum atrial natriuretic peptides"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "E) Elevated levels of serum atrial natriuretic peptides"
+      },
+      {
+        "type": "text",
+        "value": "Heart failure management includes therapies that improve survival such as ACE inhibitors which reduce afterload and ventricular remodeling (Choice A), spironolactone therapy which antagonizes aldosterone and decreases mortality in advanced cases (Choice B), and implantable ICDs that prevent sudden cardiac death from arrhythmias (Choice C), additionally a higher body mass index has been associated with the “obesity paradox” where overweight patients sometimes show better survival (Choice D), whereas elevated levels of serum atrial natriuretic peptides reflect increased cardiac wall stress and are markers of worse prognosis rather than improved survival (Choice E), and these peptides like BNP and ANP are commonly used clinically to assess severity and progression of heart failure"
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/49b73202603b63df.png",
+        "caption": ""
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51919,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-51920",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "The basis for use of Beta-adrenergic blockers in congestive heart failure (CHF) is:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "They exert antiischaemic effect on the heart"
+      },
+      {
+        "letter": "B",
+        "text": "They counteract deleterious effect of sympathetic overactivity on the myocardium"
+      },
+      {
+        "letter": "C",
+        "text": "They prevent fibroblast migration into myocardium"
+      },
+      {
+        "letter": "D",
+        "text": "They prevent cardiac arrhythmias"
+      },
+      {
+        "letter": "E",
+        "text": "They exert positive inotropic effect in CHF"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "B) They counteract deleterious effect of sympathetic overactivity on the myocardium"
+      },
+      {
+        "type": "text",
+        "value": "Beta-adrenergic blockers have become foundational therapy in heart failure with reduced ejection fraction, despite their initial negative inotropic effects. The therapeutic mechanism is counteracting chronic sympathetic nervous system (SNS) overactivity, which occurs as a maladaptive compensatory response in failing hearts. Prolonged beta-adrenergic stimulation causes myocardial remodeling, fibrosis, apoptosis, and progressive dysfunction. Beta-blockers attenuate these deleterious effects through reduced heart rate, decreased myocardial oxygen demand, improved diastolic filling, and prevention of beta-adrenergic-mediated myocyte death. Evidence-based agents (metoprolol succinate, bisoprolol, carvedilol) have demonstrated improved ejection fraction, reduced hospitalizations, and improved survival. This neurohormonal antagonism is the primary basis for beta-blocker benefit, not their immediate inotropic effects."
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Antiischaemic effect is beneficial in heart failure with concurrent coronary disease but is not the primary mechanism of beta-blocker benefit in CHF."
+      },
+      {
+        "type": "text",
+        "value": "C) Prevention of fibroblast migration is not a recognized mechanism of beta-blockers, though they may indirectly reduce fibrosis through sympathetic antagonism."
+      },
+      {
+        "type": "text",
+        "value": "D) Prevention of cardiac arrhythmias is an important secondary benefit but not the primary basis for their use in systolic heart failure."
+      },
+      {
+        "type": "text",
+        "value": "E) Positive inotropic effect is actually contrary to beta-blocker action; these agents reduce contractility acutely, which is why careful titration is necessary, though long-term use paradoxically improves cardiac function through prevention of remodeling."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51920,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-51921",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "Which of the following is classical feature of cardiac syncope:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Warning symptoms"
+      },
+      {
+        "letter": "B",
+        "text": "Precipitated by sudden turning of the head"
+      },
+      {
+        "letter": "C",
+        "text": "Gradual onset"
+      },
+      {
+        "letter": "D",
+        "text": "Rapid recovery"
+      },
+      {
+        "letter": "E",
+        "text": "Residual neurological deficit"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "D) Rapid recovery"
+      },
+      {
+        "type": "text",
+        "value": "Cardiac syncope (syncope from arrhythmias, structural heart disease, or sudden pump failure) characteristically presents with rapid, complete recovery without post-ictal confusion or residual neurological deficits. The loss of consciousness is sudden due to abrupt cessation of cerebral perfusion from cardiac dysfunction. Once normal cardiac output resumes (either spontaneously after arrhythmia termination or after brief asystole), cerebral perfusion is restored and consciousness returns immediately within seconds to a few minutes. This contrasts sharply with vasovagal syncope or seizures, where recovery is more gradual or associated with post-ictal states. The rapid return to baseline mental status without confusion or focal neurological findings is an important clinical clue suggesting cardiac etiology rather than neurogenic or epileptic syncope."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/c6118af92aecaedf.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Warning symptoms are typical of vasovagal syncope (prodrome of lightheadedness, nausea, warmth), not cardiac syncope, which often occurs without warning and may be preceded only by palpitations or chest discomfort."
+      },
+      {
+        "type": "text",
+        "value": "B) Precipitated by sudden turning of the head describes carotid sinus hypersensitivity, a vasovagal/neurogenic mechanism, not typical cardiac syncope."
+      },
+      {
+        "type": "text",
+        "value": "C) Gradual onset is characteristic of vasovagal syncope with progressive prodromal symptoms; cardiac syncope typically has sudden onset without warning."
+      },
+      {
+        "type": "text",
+        "value": "E) Residual neurological deficit would suggest seizure disorder or stroke, not cardiac syncope, which leaves no post-event neurological sequelae."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51921,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-51923",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "Which of the following agents are NOT shown to improve survival in heart failure with reduced ejection fraction (HFrEF)?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Carvedilol and metoprolol succinate"
+      },
+      {
+        "letter": "B",
+        "text": "Spironolactone"
+      },
+      {
+        "letter": "C",
+        "text": "Implantable cardioverter defibrillator (ICD)"
+      },
+      {
+        "letter": "D",
+        "text": "Furosemide"
+      },
+      {
+        "letter": "E",
+        "text": "Angiotensin-converting-enzyme inhibitor (ACEI)"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "D) Furosemide"
+      },
+      {
+        "type": "text",
+        "value": "Furosemide, a loop diuretic, does not improve survival in heart failure with reduced ejection fraction, despite its widespread use. Furosemide is a symptomatic agent that provides relief of congestion, dyspnea, and volume overload through potent inhibition of sodium reabsorption in the thick ascending limb of the loop of Henle. However, diuretics do not modify disease progression, prevent remodeling, or reduce mortality. They are essential for managing acute decompensation and fluid retention but lack mortality benefit. In contrast, beta-blockers like carvedilol and metoprolol succinate reduce mortality through sympathetic antagonism and prevention of remodeling. Spironolactone, an aldosterone antagonist, reduces mortality through neurohormonal modulation. ICDs prevent sudden cardiac death from arrhythmias and improve survival in high-risk patients. ACE inhibitors reduce afterload, prevent remodeling, and improve survival. Furosemide is therefore a cornerstone of symptom management but not mortality reduction."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/80a35689d4124192.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Carvedilol and metoprolol succinate are beta-blockers with proven Class I evidence of mortality reduction in HFrEF through multiple mechanisms including sympathetic antagonism, anti-remodeling effects, and arrhythmia suppression."
+      },
+      {
+        "type": "text",
+        "value": "B) Spironolactone is an aldosterone antagonist with demonstrated mortality benefit in moderate-to-severe HFrEF (RALES trial); it reduces sudden cardiac death and overall mortality through anti-fibrotic and neurohormonal effects."
+      },
+      {
+        "type": "text",
+        "value": "C) Implantable cardioverter defibrillator (ICD) improves survival in HFrEF patients with LVEF ≤35% by preventing sudden cardiac death from ventricular arrhythmias; it is associated with significant mortality reduction (Class I recommendation)."
+      },
+      {
+        "type": "text",
+        "value": "E) Angiotensin-converting-enzyme inhibitor (ACEI) reduces mortality and hospitalizations in HFrEF through afterload reduction, prevention of LV remodeling, and neurohormonal antagonism (Class I evidence)."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51923,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-51924",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A 36-year-old woman presents with intermittent palpitation, which she had for several months. She also notes dyspnea on exertion and occasional orthopnea. Examination demonstrates an HR of 100 bpm and BP of 110/60 mmHg. Her lungs are clear but her JVP is elevated at 8 mmHg, she has a loud S2 and a low-pitched diastolic murmur at the cardiac apex. An additional sound is heard shortly after S2.\n\nWhat is the cause of her murmur?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Aortic stenosis"
+      },
+      {
+        "letter": "B",
+        "text": "Mitral valve prolapse"
+      },
+      {
+        "letter": "C",
+        "text": "Pulmonary stenosis"
+      },
+      {
+        "letter": "D",
+        "text": "Mitral stenosis"
+      },
+      {
+        "letter": "E",
+        "text": "Aortic regurgitation"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "D) Mitral stenosis"
+      },
+      {
+        "type": "text",
+        "value": "The clinical presentation is classic for mitral stenosis. The key diagnostic features include the low-pitched diastolic murmur at the cardiac apex (the mitral area), which represents turbulent flow across a narrowed mitral valve during ventricular filling. The additional sound heard shortly after S2 is the opening snap, which occurs when the stiffened mitral leaflets abruptly open during early diastole—this opening snap is pathognomonic for mitral stenosis and occurs earlier in diastole than an S3 gallop. The patient presents with symptoms of chronic left atrial hypertension and pulmonary congestion: dyspnea on exertion, orthopnea, and palpitations (often atrial fibrillation from atrial dilation). Elevated JVP (8 mmHg) indicates right heart involvement from pulmonary hypertension secondary to mitral stenosis. The loud S2 reflects pulmonary hypertension with forceful closure of the pulmonary valve. This presentation is most consistent with mitral stenosis, likely from rheumatic heart disease given the geographic and clinical context."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/b5562b42cdf41d8f.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Aortic stenosis presents with a systolic crescendo-decrescendo murmur at the right upper sternal border, not a diastolic murmur at the apex; it is characterized by a delayed carotid upstroke and soft S2."
+      },
+      {
+        "type": "text",
+        "value": "B) Mitral valve prolapse presents with a mid-to-late systolic click followed by a late systolic murmur, not a diastolic murmur; it is associated with a midsystolic click on examination."
+      },
+      {
+        "type": "text",
+        "value": "C) Pulmonary stenosis presents with a systolic ejection murmur at the left upper sternal border (pulmonary area), not a diastolic murmur at the apex."
+      },
+      {
+        "type": "text",
+        "value": "E) Aortic regurgitation presents with a high-pitched, blowing diastolic murmur at the left sternal border or right upper sternal border, best heard with the patient leaning forward; it is not associated with an opening snap or mitral-area murmur."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51924,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-51926",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A 70-year-old man with complaints of dyspnea and pounding sensation in his neck, on physical examination his BP is 190/55 mmHg and his pulse 88 bpm. The cardiac apical impulse is hyperdynamic and laterally displaced. On auscultation S1 is soft and a high-pitched decrescendo diastolic murmur is heard in the third left intercostal space. His lungs are clear.\n\nWhat is the most likely etiology of his symptoms?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Mitral regurgitation"
+      },
+      {
+        "letter": "B",
+        "text": "Pulmonary regurgitation"
+      },
+      {
+        "letter": "C",
+        "text": "Aortic stenosis"
+      },
+      {
+        "letter": "D",
+        "text": "Mitral stenosis"
+      },
+      {
+        "letter": "E",
+        "text": "Aortic regurgitation"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "E) Aortic regurgitation"
+      },
+      {
+        "type": "text",
+        "value": "This patient presents with classic features of severe aortic regurgitation (AR). The distinctive hemodynamic finding is widened pulse pressure (BP 190/55 mmHg; pulse pressure = 135 mmHg), which results from large stroke volume from ventricular filling with regurgitant blood. The pounding sensation in the neck reflects a large, bounding pulse (water-hammer pulse) from rapid runoff of blood into the aorta during diastole and rapid pressure drop. The high-pitched, blowing diastolic murmur in the third left intercostal space (left sternal border) is the classic murmur of aortic regurgitation, reflecting backflow of blood from the aorta into the left ventricle during diastole. The soft S1 and hyperdynamic, laterally displaced apical impulse indicate severe left ventricular volume overload and eccentric hypertrophy from chronic regurgitation. The clear lungs indicate compensation without acute pulmonary edema, suggesting chronic severe AR with gradual ventricular adaptation."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/200e681e2bf0cd4d.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Mitral regurgitation produces a holosystolic (pansystolic) murmur at the apex, not a diastolic murmur; it does not cause a wide pulse pressure or bounding pulse."
+      },
+      {
+        "type": "text",
+        "value": "B) Pulmonary regurgitation is rare and produces a diastolic murmur at the left sternal border or pulmonary area, but is not associated with the systemic findings of wide pulse pressure and bounding carotid pulses."
+      },
+      {
+        "type": "text",
+        "value": "C) Aortic stenosis produces a systolic crescendo-decrescendo murmur at the right upper sternal border, not a diastolic murmur; it causes a narrow pulse pressure (reduced pulse pressure), not widened."
+      },
+      {
+        "type": "text",
+        "value": "D) Mitral stenosis produces a low-pitched diastolic murmur at the apex with an opening snap, not a high-pitched decrescendo murmur at the left sternal border; it does not cause wide pulse pressure."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 51926,
+    "_year": "2021"
+  },
+  {
+    "id": "mcq-52504",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A 65-year-old male presented complaining of retrosternal chest pain of 4 months duration precipitated by walking uphill, lasting 5 minutes, relieved with rest. Clinical examination was normal, and electrocardiogram was normal sinus rhythm.\n\nThe most likely diagnosis is:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Chronic pericarditis"
+      },
+      {
+        "letter": "B",
+        "text": "Musculoskeletal"
+      },
+      {
+        "letter": "C",
+        "text": "Unstable angina"
+      },
+      {
+        "letter": "D",
+        "text": "Stable angina pectoris"
+      },
+      {
+        "letter": "E",
+        "text": "Reflux esophagitis"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "D) Stable angina pectoris"
+      },
+      {
+        "type": "text",
+        "value": "This clinical presentation is classic for stable angina pectoris, characterized by predictable chest discomfort triggered by exertion (walking uphill), lasting minutes, and relieved by rest or nitroglycerin. The patient has a 4-month history of reproducible symptoms indicating a chronic, stable pattern of myocardial ischemia that occurs with consistent levels of physical activity. The normal resting electrocardiogram does not exclude stable angina, as baseline ECG may be normal between anginal episodes. The retrosternal location, exertional nature, and brief duration are all hallmark features of stable angina, which reflects fixed coronary artery stenosis that causes demand ischemia during increased cardiac workload."
+      },
+      {
+        "type": "table",
+        "title": "Coronary Artery Disease",
+        "headers": [
+          "Feature",
+          "Stable Angina (Chronic IHD)",
+          "Unstable Angina (UA)",
+          "NSTEMI",
+          "STEMI"
+        ],
+        "rows": [
+          [
+            "Pathophysiology",
+            "Fixed atherosclerotic narrowing",
+            "Plaque rupture + partial thrombosis",
+            "Plaque rupture + partial occlusion",
+            "Complete coronary occlusion"
+          ],
+          [
+            "Blood Flow",
+            "Adequate at rest",
+            "Reduced unpredictably",
+            "Reduced",
+            "Severely blocked"
+          ],
+          [
+            "Trigger",
+            "Exertion, stress",
+            "Rest or minimal exertion",
+            "Often at rest",
+            "At rest, sudden"
+          ],
+          [
+            "Pain Pattern",
+            "Predictable, exertional",
+            "New, worsening, unpredictable",
+            "Similar to UA but more severe",
+            "Severe, prolonged"
+          ],
+          [
+            "Pain Duration",
+            "2–5 min",
+            ">10–20 min",
+            ">20–30 min",
+            ">30 min"
+          ],
+          [
+            "Relief",
+            "Rest / nitrates",
+            "Poor response to rest",
+            "Poor response",
+            "No relief without intervention"
+          ],
+          [
+            "Troponin",
+            "❌ Normal",
+            "❌ Normal",
+            "✅ Elevated",
+            "✅ Elevated"
+          ],
+          [
+            "ECG Changes",
+            "Normal or mild ST depression",
+            "Normal or ST depression",
+            "ST depression / T inversion",
+            "ST elevation"
+          ],
+          [
+            "Myocardial Damage",
+            "❌ None",
+            "❌ None",
+            "✅ Myocardial necrosis",
+            "✅ Full thickness infarction"
+          ],
+          [
+            "Mortality Risk",
+            "Low",
+            "Moderate–High",
+            "High",
+            "Very high (medical emergency)"
+          ],
+          [
+            "Urgency",
+            "Chronic management",
+            "Emergency",
+            "Emergency",
+            "🚨 Immediate reperfusion needed"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Chronic pericarditis - Pericarditis typically causes pleuritic chest pain that worsens with deep breathing and lying flat, relieved by sitting forward, and may be accompanied by pericardial friction rub. It is not typically exertional and the pain lasts longer than described here."
+      },
+      {
+        "type": "text",
+        "value": "B) Musculoskeletal - While musculoskeletal pain can be retrosternal, it is typically reproducible with palpation or specific movements, not specifically triggered by exertion like walking uphill, and not relieved by rest alone in the same pattern."
+      },
+      {
+        "type": "text",
+        "value": "C) Unstable angina - Unstable angina presents with new-onset angina, increasing frequency/severity of angina, or angina at rest, indicating acute coronary syndrome. This patient's 4-month stable pattern with predictable exertional triggers argues against unstable disease."
+      },
+      {
+        "type": "text",
+        "value": "E) Reflux esophagitis - Esophageal reflux causes epigastric or lower chest burning pain that is triggered by meals, supine position, or spicy foods, not by exertion, and typically responds to antacids rather than rest alone."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 52504,
+    "_year": "2020"
+  },
+  {
+    "id": "mcq-52554",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "All the following are causes of sinus tachycardia. EXCEPT:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Cardiac failure"
+      },
+      {
+        "letter": "B",
+        "text": "Anemia"
+      },
+      {
+        "letter": "C",
+        "text": "Pregnancy"
+      },
+      {
+        "letter": "D",
+        "text": "Fever"
+      },
+      {
+        "letter": "E",
+        "text": "Hypothyroidism"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "E) Hypothyroidism"
+      },
+      {
+        "type": "text",
+        "value": "Sinus tachycardia is a rhythm characterized by a heart rate greater than 100 beats per minute, representing a physiological response to various stressors that increase the demand for cardiac output. Conditions such as Cardiac failure (Choice A) trigger a compensatory tachycardia to maintain systemic perfusion as stroke volume declines. Similarly, Anemia (Choice B) leads to increased heart rates to compensate for the reduced oxygen-carrying capacity of the blood. Pregnancy (Choice C) is a well-known physiological state associated with increased blood volume and heart rate to support the metabolic needs of the fetus. Furthermore, Fever (Choice D) is a classic cause of tachycardia, as every degree Celsius of temperature elevation typically increases the heart rate by approximately 10 beats per minute due to increased metabolic rate and sympathetic nervous system activation. In contrast, Hypothyroidism (Choice E) is a metabolic state characterized by a global slowing of bodily processes and a reduction in catecholamine sensitivity, which typically results in sinus bradycardia rather than tachycardia."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 52554,
+    "_year": "2020"
+  },
+  {
+    "id": "mcq-53166",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "An elderly patient with a known history of atrial fibrillation presents to the emergency department with sudden chest pain and palpitations. On examination, he is hypotensive with a blood pressure of 85/60 mmHg.\n\nWhat is the most appropriate next step?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Intravenous adenosine push"
+      },
+      {
+        "letter": "B",
+        "text": "Intravenous amiodarone infusion"
+      },
+      {
+        "letter": "C",
+        "text": "Permanent pacemaker implantation"
+      },
+      {
+        "letter": "D",
+        "text": "Intravenous beta blocker administration"
+      },
+      {
+        "letter": "E",
+        "text": "Synchronized direct current cardioversion"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "E) Synchronized direct current cardioversion"
+      },
+      {
+        "type": "text",
+        "value": "The clinical presentation describes a patient with an acute tachydysrhythmia, specifically atrial fibrillation, who exhibits signs of hemodynamic instability as evidenced by systemic hypotension, sudden chest pain, and palpitations. In accordance with advanced cardiac life support guidelines, any patient presenting with a tachyarrhythmia associated with serious signs or symptoms of hypoperfusion requires immediate synchronized direct current cardioversion rather than chemical therapy. The synchronization of the electrical shock to the R wave of the electrocardiogram QRS complex is vital during this procedure to avoid delivering electrical energy during the vulnerable T wave, thereby preventing the induction of ventricular fibrillation while rapidly restoring sinus rhythm and improving cardiac output."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/8ba985247cf12dbc.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Intravenous adenosine push is a transient AV nodal blocking agent used primarily for the termination of stable paroxysmal supraventricular tachycardia or as a diagnostic aid in regular narrow-complex tachycardias, and it has no therapeutic role in stabilizing acute, unstable atrial fibrillation."
+      },
+      {
+        "type": "text",
+        "value": "B) Intravenous amiodarone infusion is a class three antiarrhythmic drug that can be utilized for pharmacological cardioversion or rate control in stable patients, but relying on chemical conversion in an unstable patient with structural heart disease is dangerous due to its delayed onset of action."
+      },
+      {
+        "type": "text",
+        "value": "C) Permanent pacemaker implantation is an invasive surgical procedure indicated for the long-term management of symptomatic bradyarrhythmias, high-grade atrioventricular blocks, or sick sinus syndrome, making it completely irrelevant for the acute management of an unstable tachyarrhythmia."
+      },
+      {
+        "type": "text",
+        "value": "D) Intravenous beta blocker administration is a standard therapy for rapid rate control in stable patients with tachyarrhythmias, but giving it to a patient who is already hypotensive is contraindicated because its negative inotropic and chronotropic effects will further depress myocardial contractility and exacerbate cardiogenic shock."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53166,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53169",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "An elderly patient presents to the emergency department with chest pain at rest. ECG shows transient ST-segment elevation, but the ST elevation resolves after the pain improves. Cardiac troponin is normal.\n\n What is the most likely diagnosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Unstable angina pectoris"
+      },
+      {
+        "letter": "B",
+        "text": "Stable angina pectoris"
+      },
+      {
+        "letter": "C",
+        "text": "Acute ST-elevation myocardial infarction"
+      },
+      {
+        "letter": "D",
+        "text": "Prinzmetal angina"
+      },
+      {
+        "letter": "E",
+        "text": "Non-ST-elevation myocardial infarction"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "D) Prinzmetal angina"
+      },
+      {
+        "type": "text",
+        "value": "The clinical presentation of transient chest pain occurring at rest, accompanied by temporary ST-segment elevation that completely resolves as the pain subsides, combined with normal cardiac troponin levels, is the classic hallmark of Prinzmetal angina, also known as vasospastic angina. This condition is caused by hyperreactivity of vascular smooth muscle leading to focal, severe coronary artery vasospasm, which causes transient transmural myocardial ischemia. Because the spasm is temporary and relaxes before irreversible myocardial necrosis occurs, serum biomarkers of cardiac injury like troponin remain within normal limits, and the ischemic ECG changes revert completely back to baseline once coronary blood flow is restored."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/22ce47e16f039863.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Unstable angina pectoris is characterized by ischemic chest pain that occurs at rest or with minimal exertion due to non-occlusive thrombus formation on a disrupted atherosclerotic plaque, but it characteristically presents with ST-segment depression or T-wave inversions on ECG rather than transient ST-segment elevation."
+      },
+      {
+        "type": "text",
+        "value": "B) Stable angina pectoris is caused by a fixed atherosclerotic narrowing of a coronary artery, meaning the chest pain is predictably triggered by physical exertion or emotional stress and relieved by rest, and it is not associated with ST-segment elevation at rest."
+      },
+      {
+        "type": "text",
+        "value": "C) Acute ST-elevation myocardial infarction involves a persistent, acute thrombotic occlusion of a coronary artery leading to transmural myocardial necrosis, which would result in prolonged chest pain, unremitting ST-segment elevation on ECG, and a characteristic rise and fall of cardiac troponin."
+      },
+      {
+        "type": "text",
+        "value": "E) Non-ST-elevation myocardial infarction is caused by a subtotal coronary artery occlusion that leads to subendocardial myocardial necrosis, which presents clinically with an elevation in serum cardiac troponin and is typically associated with persistent ST-segment depressions or T-wave inversions rather than ST elevations."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53169,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53194",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "Which of the following conditions carries the highest risk for developing infective endocarditis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Mitral valve prolapse"
+      },
+      {
+        "letter": "B",
+        "text": "Prosthetic heart valve"
+      },
+      {
+        "letter": "C",
+        "text": "Rheumatic heart disease with valvular involvement"
+      },
+      {
+        "letter": "D",
+        "text": "Mitral regurgitation"
+      },
+      {
+        "letter": "E",
+        "text": "Isolated atrial septal defect"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "B) Prosthetic heart valve"
+      },
+      {
+        "type": "text",
+        "value": "The risk stratification for infective endocarditis categorizes cardiac conditions based on the likelihood of developing severe endothelial damage and subsequent bacterial colonization; a prosthetic heart valve (whether mechanical or bioprosthetic) represents a high-risk foreign material that disrupts laminar blood flow, promotes platelet-fibrin deposition, and provides an ideal surface for bacterial adherence, placing these patients in the highest risk category for endothelial infection and requiring mandatory antibiotic prophylaxis before certain invasive dental procedures."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/2a6be083899bcaef.jpg",
+        "caption": "Clinical features of infective endocarditis"
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Mitral valve prolapse is an exceedingly common structural cardiac anomaly that creates turbulent blood flow, but it is considered a low-to-moderate risk condition for developing endocarditis unless it is accompanied by severe leaflet thickening or significant valvular regurgitation."
+      },
+      {
+        "type": "text",
+        "value": "C) Rheumatic heart disease with valvular involvement results from chronic immune-mediated damage following a streptococcal infection and carries a moderate risk for endocarditis, but the absolute risk of bacterial colonization remains lower than that of an artificial prosthetic valve."
+      },
+      {
+        "type": "text",
+        "value": "D) Mitral regurgitation causes chronic turbulent jet streams that injure the atrial endothelium, predisposing the area to bacterial attachment, but it is classified as a moderate risk lesion and does not match the exceptionally high risk profile seen with prosthetic cardiac hardware."
+      },
+      {
+        "type": "text",
+        "value": "E) Isolated atrial septal defect involves a low-pressure shunt with minimal high-velocity turbulence across the interatrial septum, making it a low-risk structural anomaly that rarely becomes complicated by infective endocarditis."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53194,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53197",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "Electrical alternans on ECG is most commonly associated with which of the following conditions?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ventricular tachycardia"
+      },
+      {
+        "letter": "B",
+        "text": "Acute inferior myocardial infarction"
+      },
+      {
+        "letter": "C",
+        "text": "Atrial fibrillation"
+      },
+      {
+        "letter": "D",
+        "text": "Pericardial effusion"
+      },
+      {
+        "letter": "E",
+        "text": "Hyperkalemia"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "D) Pericardial effusion"
+      },
+      {
+        "type": "text",
+        "value": "The presence of electrical alternans on an electrocardiogram is a classic diagnostic sign that occurs due to the physical swinging of the heart back and forth within a large volume of fluid during the cardiac cycle; this mechanical motion within a pericardial effusion or cardiac tamponade alters the position of the cardiac axis relative to the ECG leads with every single heartbeat, resulting in a characteristic beat-to-beat variation in the amplitude or axis of the QRS complexes."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/66dc4cc5aea0b314.jpg",
+        "caption": "imageTitle"
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Ventricular tachycardia is a dangerous tachyarrhythmia characterized by wide, bizarre, and uniform QRS complexes resulting from an ectopic ventricular focus, but it does not present with the mechanical beat-to-beat alternating amplitude seen with electrical alternans."
+      },
+      {
+        "type": "text",
+        "value": "B) Acute inferior myocardial infarction characteristically presents on an ECG with localized ST-segment elevations in the inferior leads (II, III, and aVF) due to acute transmural ischemia, rather than a cyclical variation in QRS voltage."
+      },
+      {
+        "type": "text",
+        "value": "C) Atrial fibrillation is characterized by a completely irregular rhythm with an irregularly irregular R-R interval and the total absence of distinct P waves, but the QRS amplitude itself remains uniform rather than alternating in height."
+      },
+      {
+        "type": "text",
+        "value": "E) Hyperkalemia alters the cardiac conduction system by producing diffuse ECG changes such as symmetrically peaked T waves, prolonged PR intervals, flattening of P waves, and a widening of the QRS complex into a sine-wave pattern, but it does not cause electrical alternans."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53197,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53199",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "An elderly patient presents with exertional dyspnea and dizziness. On examination, there is a slow-rising pulse and a harsh ejection systolic murmur heard best at the right upper sternal border, radiating to the carotids.\n\nWhat is the most likely diagnosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Mitral regurgitation"
+      },
+      {
+        "letter": "B",
+        "text": "Tricuspid regurgitation"
+      },
+      {
+        "letter": "C",
+        "text": "Mitral stenosis"
+      },
+      {
+        "letter": "D",
+        "text": "Aortic regurgitation"
+      },
+      {
+        "letter": "E",
+        "text": "Aortic stenosis"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "E) Aortic stenosis"
+      },
+      {
+        "type": "text",
+        "value": "The combination of exertional dyspnea and dizziness in an elderly individual points directly toward severe aortic stenosis, a degenerative calcific disease of the aortic valve that creates a mechanical obstruction to left ventricular outflow. The classic physical examination findings include a slow-rising pulse (pulsus parvus et tardus) due to delayed ventricular emptying and a characteristic harsh ejection systolic murmur that peaks in mid-to-late systole, is loudest at the right upper sternal border, and characteristically radiates to the carotid arteries."
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Mitral regurgitation produces a high-pitched holosystolic murmur that is heard best at the cardiac apex and characteristically radiates to the left axilla, rather than a systolic ejection murmur at the base radiating to the neck."
+      },
+      {
+        "type": "text",
+        "value": "B) Tricuspid regurgitation causes a holosystolic murmur best heard at the left lower sternal border that characteristically intensifies during inspiration (Carvallo's sign) due to increased venous return to the right side of the heart."
+      },
+      {
+        "type": "text",
+        "value": "C) Mitral stenosis presents as a low-pitched mid-diastolic rumbling murmur preceded by an opening snap that is loudest at the apex with the patient in the left lateral decubitus position, which does not match this patient's systolic murmur."
+      },
+      {
+        "type": "text",
+        "value": "D) Aortic regurgitation is characterized by a high-pitched, blowing early diastolic decrescendo murmur heard best along the left sternal border, accompanied by hyperdynamic peripheral findings like a bounding water-hammer pulse rather than a slow-rising pulse."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53199,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53200",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A 22-year-old athlete suddenly collapses during exercise. He has a positive family history of sudden cardiac death. On examination, a systolic murmur may be heard, which becomes louder with standing.\n\n What is the most likely diagnosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Hypertrophic obstructive cardiomyopathy"
+      },
+      {
+        "letter": "B",
+        "text": "Dilated cardiomyopathy"
+      },
+      {
+        "letter": "C",
+        "text": "Aortic stenosis"
+      },
+      {
+        "letter": "D",
+        "text": "Arrhythmogenic right ventricular cardiomyopathy"
+      },
+      {
+        "letter": "E",
+        "text": "Vasovagal syncope"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "A) Hypertrophic obstructive cardiomyopathy"
+      },
+      {
+        "type": "text",
+        "value": "The sudden collapse of a young athlete during strenuous exercise combined with a family history of sudden cardiac death is a classic presentation of hypertrophic obstructive cardiomyopathy (HOCM), an autosomal dominant genetic disorder characterized by asymmetric hypertrophy of the interventricular septum. This structural abnormality leads to a dynamic left ventricular outflow tract (LVOT) obstruction that worsens when left ventricular volume is reduced; consequently, physical maneuvers that decrease preload or venous return, such as standing or the Valsalva maneuver, reduce the ventricular chamber size and cause the characteristic systolic ejection murmur to become significantly louder."
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "B) Dilated cardiomyopathy is characterized by ventricular dilation and impaired systolic function leading to signs of congestive heart failure, and while it can cause functional mitral regurgitation, its murmur does not characteristically increase in intensity upon standing."
+      },
+      {
+        "type": "text",
+        "value": "C) Aortic stenosis produces a harsh systolic ejection murmur heard best at the right upper sternal border, but unlike HOCM, this murmur decreases in intensity with standing because the reduced venous return lessens the volume of blood ejecting across the fixed, stenotic valve."
+      },
+      {
+        "type": "text",
+        "value": "D) Arrhythmogenic right ventricular cardiomyopathy is another important inherited cause of sudden cardiac death in young athletes due to fibrofatty replacement of the right ventricular myocardium, but it typically presents with ventricular arrhythmias and right heart failure rather than a dynamic systolic murmur that increases with standing."
+      },
+      {
+        "type": "text",
+        "value": "E) Vasovagal syncope is a common, benign cause of fainting triggered by emotional stress or prolonged standing due to a transient neurocardiogenic drop in blood pressure and heart rate, but it is not typically induced by strenuous exercise and is not associated with a dynamic cardiac murmur or family history of sudden death."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53200,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53223",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A patient with a history of chronic atrial fibrillation presents with acute chest pain and is diagnosed with myocardial infarction. The initial ECG shows an absent P wave. After stabilization, a repeat ECG shows delta waves in leads V1–V6.\n\nWhat is the most likely diagnosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Persistent atrial fibrillation"
+      },
+      {
+        "letter": "B",
+        "text": "Ventricular tachycardia"
+      },
+      {
+        "letter": "C",
+        "text": "Wolff–Parkinson–White syndrome"
+      },
+      {
+        "letter": "D",
+        "text": "First-degree AV block"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Wolff–Parkinson–White syndrome"
+      },
+      {
+        "type": "text",
+        "value": "The definitive diagnostic clue in this scenario is the appearance of delta waves on the repeat ECG, which is the pathognomonic hallmark of Wolff–Parkinson–White (WPW) syndrome. WPW syndrome is a congenital cardiac pre-excitation condition characterized by the presence of an abnormal accessory electrical conduction pathway—known as the bundle of Kent—that bypasses the rate-limiting atrioventricular (AV) node."
+      },
+      {
+        "type": "text",
+        "value": "When the patient is in normal sinus rhythm, electrical impulses travel down this accessory pathway faster than through the AV node, leading to early, premature depolarization of the ventricular myocardium. On an ECG, this ventricular pre-excitation manifests classic features:"
+      },
+      {
+        "type": "text",
+        "value": "A shortened PR interval (less than 120 ms)."
+      },
+      {
+        "type": "text",
+        "value": "A slurred, slowly rising upstroke at the start of the QRS complex, known as a delta wave."
+      },
+      {
+        "type": "text",
+        "value": "A widened QRS complex (greater than 120 ms)."
+      },
+      {
+        "type": "text",
+        "value": "Furthermore, patients with WPW syndrome have a well-documented, significantly increased susceptibility to developing atrial tachyarrhythmias, particularly atrial fibrillation (AFib). When AFib occurs in a WPW patient, the rapid atrial impulses can bypass the protective, rate-limiting AV node and travel directly down the accessory pathway to the ventricles at dangerously high rates, which can compromise cardiac output, cause acute myocardial ischemia/infarction due to supply-demand mismatch, and potentially degenerate into ventricular fibrillation. The initial ECG lacked P waves simply because the patient was actively in atrial fibrillation at presentation."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/3c6e376c7c194044.jpg",
+        "caption": "Wolff-Parkinson-White (WPW) Syndrome - Cardiology | UWorld Medical Library"
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Persistent atrial fibrillation is incorrect because while it explains the initial absence of P waves, it does not account for the appearance of classic delta waves once the patient's rhythm stabilized back into sinus rhythm."
+      },
+      {
+        "type": "text",
+        "value": "B) Ventricular tachycardia is incorrect because VT is a life-threatening, rapid regular rhythm originating from the ventricles characterized by extreme monomorphic or polymorphic widened QRS complexes, which does not match a stabilized rhythm displaying distinct delta waves."
+      },
+      {
+        "type": "text",
+        "value": "D) First-degree AV block is incorrect because it is characterized by a delayed conduction through the AV node resulting in a prolonged PR interval (greater than 200 ms) with a constant 1:1 relationship between P waves and QRS complexes, completely opposite to the shortened PR interval and slurred upstroke seen in WPW."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53223,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53224",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A patient with a known history of atrial fibrillation presents with sudden-onset pallor, pain, and pulselessness in the left leg.\n\nWhat is the most common source of embolism?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Left atrial appendages"
+      },
+      {
+        "letter": "B",
+        "text": "Mitral valve leaflets"
+      },
+      {
+        "letter": "C",
+        "text": "Aortic arch"
+      },
+      {
+        "letter": "D",
+        "text": "Left ventricle"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "A) Left atrial appendages"
+      },
+      {
+        "type": "text",
+        "value": "In a patient with a history of atrial fibrillation (AFib) presenting with signs of an acute arterial occlusion (the classic \"6 Ps\" of acute limb ischemia: pain, pallor, pulselessness, paresthesia, paralysis, and poikilothermia), the most common source of the systemic thromboembolism is the left atrial appendage (LAA)."
+      },
+      {
+        "type": "text",
+        "value": "During atrial fibrillation, the normal, coordinated electrical signaling of the atria is replaced by rapid, disorganized chaotic quivering. This results in a complete loss of effective atrial contraction (atrial kick), leading to mechanical stasis of blood within the atria. Because the left atrial appendage is a small, blind, pouch-like extension off the main body of the left atrium with a highly trabeculated internal surface, it provides an ideal environment for stagnant blood to pool and form a thrombus. When a portion of this thrombus dislodges, it enters the left ventricle, travels through the aorta, and is propelled into the systemic arterial circulation, frequently lodging at arterial bifurcations (such as the femoral artery bifurcation) to cause catastrophic ischemia."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/6f6cb41dbf81f61c.jpg",
+        "caption": "Left Atrial Appendage Closure"
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "B) Mitral valve leaflets is incorrect because thromboemboli originating directly from the valve leaflets are typically seen in the context of infective or non-bacterial thrombotic endocarditis (vegetations), rather than the stasis-induced clot formation characteristic of AFib."
+      },
+      {
+        "type": "text",
+        "value": "C) Aortic arch is incorrect because while ulcerated atherosclerotic plaques within the aortic arch can break off and cause atheroembolism (blue toe syndrome) or stroke, it is not the primary source of thromboembolism driven by a clinical history of atrial fibrillation."
+      },
+      {
+        "type": "text",
+        "value": "D) Left ventricle is incorrect because thrombi in the left ventricle typically form in the setting of localized myocardial stasis, such as following a severe anterior myocardial infarction with subsequent ventricular aneurysm formation, or in the context of severe dilated cardiomyopathy, rather than primary atrial tachyarrhythmias."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53224,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53249",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A patient presents with acute chest pain. ECG shows ST-segment elevation in leads II, III, and aVF. He is hypotensive on examination.\n\nWhat is the most appropriate initial management?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Intravenous fluids"
+      },
+      {
+        "letter": "B",
+        "text": "Beta-blocker"
+      },
+      {
+        "letter": "C",
+        "text": "Morphine"
+      },
+      {
+        "letter": "D",
+        "text": "Aspirin"
+      },
+      {
+        "letter": "E",
+        "text": "Nitroglycerin"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "A) Intravenous fluids"
+      },
+      {
+        "type": "text",
+        "value": "The patient is presenting with an acute inferior wall myocardial infarction, as evidenced by ST-segment elevation in leads II, III, and aVF, which frequently involves the right ventricle. Right ventricular infarctions lead to hypotension due to profound preload sensitivity, making the maintenance of adequate right ventricular filling pressure critical. The most appropriate initial step in stabilizing this hemodynamically unstable patient is the aggressive administration of intravenous fluids to restore preload and improve cardiac output."
+      },
+      {
+        "type": "table",
+        "title": "",
+        "headers": [
+          "Category",
+          "Left Ventricular MI",
+          "Right Ventricular MI"
+        ],
+        "rows": [
+          [
+            "Clinical Features",
+            "- Pulmonary edema - S3 & S4",
+            "- Clear lungs & JVD - Marked hypotension"
+          ],
+          [
+            "ECG Findings",
+            "- Ischemic changes in anterior, lateral, or inferior leads",
+            "- Inferior ischemic changes - ST-segment elevation in V4R - Bradyarrhythmias"
+          ],
+          [
+            "Hemodynamic Findings",
+            "- ↑ LV & RV preload - ↑ SVR",
+            "- ↑ RV preload, ↓ LV preload - ↑ SVR"
+          ],
+          [
+            "Management",
+            "- Fluid restriction - Preload & afterload reduction - Reperfusion therapy",
+            "- Fluid resuscitation - Avoid preload reduction - Reperfusion therapy"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "B) Beta-blocker therapy should be avoided in acutely hypotensive patients because reducing heart rate and myocardial contractility will further drop cardiac output and worsen cardiogenic shock."
+      },
+      {
+        "type": "text",
+        "value": "C) Morphine is a potent analgesic that can induce venodilation and decrease preload, which can severely exacerbate hypotension in a preload-dependent right ventricular infarction."
+      },
+      {
+        "type": "text",
+        "value": "D) Aspirin is a critical antiplatelet therapy that should be administered to all patients with suspected acute coronary syndrome, but it does not acutely correct hemodynamic instability or hypotension."
+      },
+      {
+        "type": "text",
+        "value": "E) Nitroglycerin is a powerful venodilator that decreases preload, making it strictly contraindicated in right ventricular infarctions as it can precipitate catastrophic cardiovascular collapse."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53249,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53252",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A 25-year-old patient presents with sudden onset palpitations and dizziness. ECG shows a regular narrow-complex tachycardia with a heart rate of 180 bpm. The patient is hemodynamically stable.\n\nWhat is the most appropriate initial treatment?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Intravenous Atropine"
+      },
+      {
+        "letter": "B",
+        "text": "Amiodarone"
+      },
+      {
+        "letter": "C",
+        "text": "Synchronized electrical cardioversion"
+      },
+      {
+        "letter": "D",
+        "text": "Adenosine"
+      },
+      {
+        "letter": "E",
+        "text": "Digoxin"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "D) Adenosine"
+      },
+      {
+        "type": "text",
+        "value": "The clinical presentation and ECG findings describe a classic case of paroxysmal supraventricular tachycardia (PSVT), which is characterized by a regular, narrow QRS complex tachycardia. Because the patient is hemodynamically stable, the first-line medical intervention involves slowing conduction through the atrioventricular (AV) node to terminate the re-entrant circuit. While vagal maneuvers are typically attempted first, adenosine is the drug of choice for immediate pharmacological cardioversion due to its rapid onset and transient, potent AV-nodal blocking effects."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/9ce601bc230be4f3.jpg",
+        "caption": "Supraventricular Tachycardia - Cardiology | UWorld Medical Library"
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/135db568ce96a4fb.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Intravenous Atropine is an anticholinergic medication used to treat symptomatic bradycardia and AV nodal blocks by increasing the heart rate, meaning it is strictly contraindicated in tachycardic states."
+      },
+      {
+        "type": "text",
+        "value": "B) Amiodarone is an antiarrhythmic agent primarily utilized for the management of stable ventricular tachycardia or certain atrial tachyarrhythmias like atrial fibrillation, rather than serving as the first-line agent for acute, narrow-complex supraventricular tachycardia."
+      },
+      {
+        "type": "text",
+        "value": "C) Synchronized electrical cardioversion is the definitive treatment for tachyarrhythmias accompanied by hemodynamic instability, such as altered mental status, severe hypotension, or signs of shock, which are absent in this stable patient."
+      },
+      {
+        "type": "text",
+        "value": "E) Digoxin is a cardiac glycoside that can slow AV nodal conduction but has a very slow onset of action, making it entirely unsuitable for the rapid termination of acute paroxysmal supraventricular tachycardia."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53252,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53260",
+    "subject": "Internal Medicine",
+    "topic": "Cardiology",
+    "status": "Draft",
+    "stem": "A patient has wide pulse pressure and a diastolic murmur best heard at the left sternal border. What is the most likely diagnosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Mitral stenosis"
+      },
+      {
+        "letter": "B",
+        "text": "Aortic stenosis"
+      },
+      {
+        "letter": "C",
+        "text": "Mitral regurgitation"
+      },
+      {
+        "letter": "D",
+        "text": "Tricuspid regurgitation"
+      },
+      {
+        "letter": "E",
+        "text": "Aortic regurgitation"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "E) Aortic regurgitation"
+      },
+      {
+        "type": "text",
+        "value": "The clinical presentation of a wide pulse pressure along with an early diastolic murmur best heard at the left sternal border is a classic signature of Aortic regurgitation. In this valvular condition, blood flows backward from the aorta into the left ventricle during diastole, which simultaneously decreases diastolic blood pressure and increases left ventricular stroke volume, thereby widening the gap between systolic and diastolic pressure."
+      },
+      {
+        "type": "image",
+        "src": "assets/imported/cardiology/5f6fb788c54aaa44.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Mitral stenosis is characterized by a low-pitched, mid-diastolic rumbling murmur with an opening snap that is best heard at the cardiac apex, not the left sternal border, and it does not typically cause a wide pulse pressure."
+      },
+      {
+        "type": "text",
+        "value": "B) Aortic stenosis produces a harsh crescendo-decrescendo systolic murmur best heard at the right second intercostal space that radiates to the carotids, and it characteristically presents with a narrow, rather than wide, pulse pressure."
+      },
+      {
+        "type": "text",
+        "value": "C) Mitral regurgitation manifests as a holosystolic, blowing murmur best heard at the apex that typically radiates to the left axilla, occurring during ventricular contraction rather than during diastole."
+      },
+      {
+        "type": "text",
+        "value": "D) Tricuspid regurgitation presents as a holosystolic murmur heard at the lower left sternal border that characteristically increases in intensity with inspiration (Carvallo's sign), which does not match the diastolic timing or pulse pressure findings seen here."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53260,
+    "_year": "2026"
+  }
+]

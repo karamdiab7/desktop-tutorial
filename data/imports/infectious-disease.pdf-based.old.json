@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "mcq-infectious-disease-001",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 30-year-old woman diagnosed with tuberculosis (TB) presents to the clinic with a positive pregnancy test, despite consistently taking combined oral contraceptive pills (OCP) for birth control. She has been undergoing treatment for TB and has been on multiple TB medications. The physician is concerned about the interaction between the tuberculosis medication and the effectiveness of her OCP. Which of the following TB drugs is most likely responsible for reducing the effectiveness of her contraceptive pills?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Rifampin"
+      },
+      {
+        "letter": "B",
+        "text": "Isoniazid"
+      },
+      {
+        "letter": "C",
+        "text": "Ethambutol"
+      },
+      {
+        "letter": "D",
+        "text": "Streptomycin"
+      },
+      {
+        "letter": "E",
+        "text": "Pyrazinamide"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Rifampin is the most likely culprit in this case. Rifampin is a potent inducer of cytochrome P450 enzymes, particularly the CYP3A4 enzyme, which plays a key role in the metabolism of many drugs, including oral contraceptives. By increasing the metabolism of oral contraceptives, rifampin reduces their effectiveness, leading to an increased risk of unintended pregnancy. Women taking rifampin should be advised to use additional forms of contraception, such as condoms, to prevent pregnancy."
+      },
+      {
+        "type": "table",
+        "title": "Common tuberculosis (TB) medications and their associated side effects",
+        "headers": [
+          "Medication",
+          "Associated side effects"
+        ],
+        "rows": [
+          [
+            "Isoniazid (INH)",
+            "Vitamin B6 deficiency (peripheral neuropathy, sideroblastic anemia), hepatotoxicity, drug interactions (CYP450 inhibition), drug-induced lupus. INH overdose can lead to seizures (often refractory to benzodiazepines)."
+          ],
+          [
+            "Rifampin (RIF)",
+            "Minor hepatotoxicity, orange discoloration of body fluids (urine, sweat, tears), drug interactions (CYP450 induction)."
+          ],
+          [
+            "Pyrazinamide (PZA)",
+            "Hepatotoxicity, hyperuricemia."
+          ],
+          [
+            "Ethambutol (EMB)",
+            "Optic neuropathy (red-green color blindness or ↓ visual acuity, typically reversible)."
+          ],
+          [
+            "Streptomycin (STM)",
+            "Nephrotoxicity, neuromuscular blockade (absolute contraindication with myasthenia gravis), ototoxicity (especially with loop diuretics), teratogenicity."
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "Isoniazid: Does not affect the metabolism of oral contraceptives and thus does not reduce their effectiveness.",
+      "C": "Ethambutol: Works on the bacterial cell wall but does not interfere with hormonal contraception.",
+      "D": "Streptomycin: Does not interfere with the metabolism of oral contraceptives.",
+      "E": "Pyrazinamide: No effect on oral contraceptive effectiveness."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-002",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "Which of the following conditions is least likely to cause peripheral blood eosinophilia?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Giardiasis"
+      },
+      {
+        "letter": "B",
+        "text": "Lymphomas"
+      },
+      {
+        "letter": "C",
+        "text": "Parasitic infections"
+      },
+      {
+        "letter": "D",
+        "text": "HIV infection"
+      },
+      {
+        "letter": "E",
+        "text": "Sarcoidosis"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "❌ Least likely. It's a protozoal infection, and protozoa rarely cause eosinophilia (unlike helminths)."
+      },
+      {
+        "type": "table",
+        "title": "Conditions associated with eosinophilia ('PACCMAN')",
+        "headers": [
+          "",
+          "Condition"
+        ],
+        "rows": [
+          [
+            "P",
+            "Parasites"
+          ],
+          [
+            "A",
+            "Asthma"
+          ],
+          [
+            "C",
+            "Churg-Strauss Syndrome"
+          ],
+          [
+            "C",
+            "Chronic Adrenal Insufficiency"
+          ],
+          [
+            "M",
+            "Myeloproliferative Disorders"
+          ],
+          [
+            "A",
+            "Allergic Process"
+          ],
+          [
+            "N",
+            "Neoplasia (e.g., Hodgkin lymphoma)"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "Lymphomas → ✅ Can cause eosinophilia, especially Hodgkin lymphoma.",
+      "C": "Parasitic infections → ✅ Common cause, particularly helminths.",
+      "D": "HIV infection → ✅ Can have mild eosinophilia, especially in advanced disease or co-infections.  ",
+      "E": "Sarcoidosis → ✅ Can be associated with mild eosinophilia."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-003",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 28-year-old male with a known history of HIV infection presents with weight loss, and fatigue. He has not been on antiretroviral therapy. Which of the following is NOT considered an AIDS-defining illness?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Oral candidiasis"
+      },
+      {
+        "letter": "B",
+        "text": "Kaposi sarcoma"
+      },
+      {
+        "letter": "C",
+        "text": "CNS lymphoma"
+      },
+      {
+        "letter": "D",
+        "text": "Esophageal candidiasis"
+      },
+      {
+        "letter": "E",
+        "text": "PCP (Pneumocystis jirovecii pneumonia)"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Oral candidiasis, while common in HIV-positive patients, is not considered an AIDS-defining illness. The definition of AIDS is marked by a CD4 count of less than 200 cells/mm³ or the presence of specific opportunistic infections or malignancies, such as Kaposi sarcoma, CNS lymphoma, esophageal candidiasis, and"
+      },
+      {
+        "type": "table",
+        "title": "Common diseases in HIV-positive adults",
+        "headers": [
+          "CD4+ cell count",
+          "Pathogen",
+          "Presentation"
+        ],
+        "rows": [
+          [
+            "< 500/mm³",
+            "Candida albicans",
+            "Oral thrush"
+          ],
+          [
+            "",
+            "EBV",
+            "Oral hairy leukoplakia"
+          ],
+          [
+            "",
+            "HHV-8",
+            "Kaposi sarcoma (localized)"
+          ],
+          [
+            "",
+            "HPV",
+            "Squamous cell carcinoma (anus, cervix, oropharynx)"
+          ],
+          [
+            "",
+            "Mycobacterium tuberculosis",
+            "Reactivation of latent TB"
+          ],
+          [
+            "< 200/mm³",
+            "Histoplasma capsulatum",
+            "Fever, weight loss, fatigue, cough, dyspnea"
+          ],
+          [
+            "",
+            "HIV",
+            "Dementia, nephropathy"
+          ],
+          [
+            "",
+            "JC virus (reactivation)",
+            "Progressive multifocal leukoencephalopathy"
+          ],
+          [
+            "",
+            "HHV-8",
+            "Kaposi sarcoma (disseminated)"
+          ],
+          [
+            "",
+            "Pneumocystis jirovecii",
+            "Pneumocystis pneumonia"
+          ],
+          [
+            "< 100/mm³",
+            "Bartonella spp",
+            "Bacillary angiomatosis"
+          ],
+          [
+            "",
+            "Candida albicans",
+            "Esophagitis"
+          ],
+          [
+            "",
+            "CMV",
+            "Colitis, Retinitis, Esophagitis, Pneumonitis"
+          ],
+          [
+            "",
+            "Cryptococcus neoformans",
+            "Meningitis"
+          ],
+          [
+            "",
+            "Cryptosporidium spp",
+            "Chronic diarrhea"
+          ],
+          [
+            "",
+            "EBV",
+            "B-cell lymphoma"
+          ],
+          [
+            "",
+            "Mycobacterium avium-intracellulare",
+            "Nonspecific symptoms (fever, night sweats)"
+          ],
+          [
+            "",
+            "Toxoplasma gondii",
+            "Brain abscesses"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "Kaposi sarcoma: This is a classic AIDS-defining cancer.",
+      "C": "CNS lymphoma: This is an AIDS-defining malignancy.",
+      "D": "Esophageal candidiasis: This is an AIDS-defining illness and often signifies severe immunosuppression.",
+      "E": "PCP: Pneumocystis pneumonia is a major AIDS-defining illness."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-004",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "Which of the following statements about beta-lactam antibiotics is incorrect?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Do not need re-adjustment in renal failure"
+      },
+      {
+        "letter": "B",
+        "text": "Effective against many Gram-positive bacteria"
+      },
+      {
+        "letter": "C",
+        "text": "Inhibit cell wall synthesis"
+      },
+      {
+        "letter": "D",
+        "text": "Includes penicillins and cephalosporins"
+      },
+      {
+        "letter": "E",
+        "text": "Can cause allergic reactions"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": ""
+      },
+      {
+        "type": "table",
+        "title": "Beta-lactams",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Definition",
+            "A group of antibiotics containing a beta-lactam ring in their molecular structure, including penicillins, carbapenems, monobactams, and cephalosporins."
+          ],
+          [
+            "Mechanism of Action",
+            "Inhibit cell wall synthesis by blocking peptidoglycan cross-linking."
+          ],
+          [
+            "CNS Penetration",
+            "Only occurs when meninges are inflamed. Exceptions: ceftriaxone and aztreonam always have good CNS penetration."
+          ],
+          [
+            "Route of Elimination",
+            "Primarily renal (via tubular secretion). Exceptions: Nafcillin — primarily biliary; anti-staphylococcal penicillins (e.g., oxacillin, dicloxacillin) and ceftriaxone — both renal and biliary."
+          ],
+          [
+            "General Adverse Effects",
+            "Jarisch-Herxheimer reaction (e.g., in treatment of syphilis); hypersensitivity reactions."
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "Effective against many Gram-positive bacteria: Beta-lactam antibiotics are commonly used to treat infections caused by Gram- positive bacteria.",
+      "C": "Inhibit cell wall synthesis: The primary mechanism of action of beta-lactam antibiotics is the inhibition of cell wall synthesis.",
+      "D": "Includes penicillins and cephalosporins: Both penicillins and cephalosporins are beta-lactam antibiotics.",
+      "E": "Can cause allergic reactions: Allergic reactions, including anaphylaxis, can occur in patients who are allergic to beta-lactam antibiotics."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-005",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 55-year-old male presents with severe abdominal cramps and diarrhea. Which of the following is not caused by exotoxins?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ulcerative colitis"
+      },
+      {
+        "letter": "B",
+        "text": "Pseudomembranous colitis"
+      },
+      {
+        "letter": "C",
+        "text": "Hemolytic uremic syndrome (HUS)"
+      },
+      {
+        "letter": "D",
+        "text": "Diphtheria"
+      },
+      {
+        "letter": "E",
+        "text": "Cholera"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Ulcerative colitis is an inflammatory bowel disease (IBD) caused by an abnormal immune response, not exotoxins. The other conditions, such as pseudomembranous colitis, HUS, TSS, and scarlet fever, are caused by bacterial exotoxins that act on tissues and cause damage."
+      },
+      {
+        "type": "table",
+        "title": "Endotoxins vs. exotoxins",
+        "headers": [
+          "Toxin type",
+          "Characteristics",
+          "Typical diseases"
+        ],
+        "rows": [
+          [
+            "Endotoxins",
+            "Component of the outer membrane of Gram-negative bacteria; released when bacteria lyse or die.",
+            "Meningococcemia, Waterhouse-Friderichsen syndrome; septic shock due to Gram-negative rods; necrotizing enterocolitis."
+          ],
+          [
+            "Exotoxins",
+            "Secreted by bacteria into the surrounding environment; highly potent, heat-labile or stable toxins.",
+            "Botulism; tetanus; diphtheria; cholera; gas gangrene; food poisoning."
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "Pseudomembranous colitis: Caused by Clostridium difficile producing toxins that damage the colon.",
+      "C": "Hemolytic uremic syndrome (HUS): Caused by toxins produced by Shiga-toxin-producing E. coli (STEC), which cause endothelial damage and hemolysis.",
+      "D": "Diphtheria: Caused by Corynebacterium diphtheriae exotoxin, which inhibits protein synthesis in cells, leading to a thick pseudomembrane in the throat, sore throat, and systemic toxicity.",
+      "E": "Cholera: Caused by Vibrio cholerae exotoxin, which activates adenylate cyclase, leading to an increase in cyclic AMP and excessive secretion of water and electrolytes, resulting in severe diarrhea."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-006",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "Case about patient with latent TB (Asymptomatic with positive PDD induration 18 mm and normal CXR) what to do?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Start Isoniazid for 9 months"
+      },
+      {
+        "letter": "B",
+        "text": "Start Rifampin for 6 months"
+      },
+      {
+        "letter": "C",
+        "text": "Start a combination of Rifampin and Isoniazid"
+      },
+      {
+        "letter": "D",
+        "text": "Observe without treatment"
+      },
+      {
+        "letter": "E",
+        "text": "Refer for further investigations"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "In a patient with latent tuberculosis (as indicated by the positive PPD and normal chest X-ray), Isoniazid for 9 months is the standard treatment to prevent progression to active tuberculosis. Latent TB does not require combination therapy with rifampin unless the patient is also HIV-positive or has other risk factors."
+      },
+      {
+        "type": "table",
+        "title": "Indications for treatment of latent tuberculosis",
+        "headers": [
+          ""
+        ],
+        "rows": [
+          [
+            "People living with HIV"
+          ],
+          [
+            "Children under 5 years who are household or close contacts of a TB case"
+          ],
+          [
+            "Those who require TNF blockers"
+          ],
+          [
+            "Patients with silicosis"
+          ],
+          [
+            "Transplant recipients"
+          ],
+          [
+            "Hemodialysis patients"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Drug regimens for treatment of latent TB infection (LTBI)",
+        "headers": [
+          "Regimen",
+          "Drugs",
+          "Duration",
+          "Abbrev."
+        ],
+        "rows": [
+          [
+            "Short regimens",
+            "Isoniazid + Rifapentine (once weekly) ± Pyridoxine",
+            "3 months",
+            "3HP"
+          ],
+          [
+            "",
+            "Isoniazid + Rifampin (once daily) ± Pyridoxine",
+            "3 months",
+            "3HR"
+          ],
+          [
+            "",
+            "Rifampin (once daily)",
+            "4 months",
+            "4R"
+          ],
+          [
+            "Long regimens",
+            "Isoniazid (once daily) ± Pyridoxine",
+            "6 months",
+            "6H"
+          ],
+          [
+            "",
+            "Isoniazid (once daily) ± Pyridoxine",
+            "9 months",
+            "9H"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "Start Rifampin for 6 months: Rifampin is typically used for active TB or as part of a regimen for those with drug-resistant TB, but it is not used as monotherapy for latent TB.",
+      "C": "Start a combination of Rifampin and Isoniazid: Combination therapy is not necessary for latent TB unless the patient is at high risk (e.g., HIV-positive).",
+      "D": "Observe without treatment: Latent TB should always be treated to prevent progression to active TB.",
+      "E": "Refer for further investigations: Further investigations are not needed in a patient with latent TB and normal imaging."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-007",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "Which of the following infections is transmitted person-to-person rather than through soil contact?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Tetanus"
+      },
+      {
+        "letter": "B",
+        "text": "Mycetoma"
+      },
+      {
+        "letter": "C",
+        "text": "Scabies"
+      },
+      {
+        "letter": "D",
+        "text": "Hookworm"
+      },
+      {
+        "letter": "E",
+        "text": "Buruli ulcer"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Scabies is a contagious parasitic skin infection caused by the Sarcoptes scabiei mite. It is transmitted via person-to-person contact, typically through close physical contact. In contrast, tetanus, mycetoma, hookworm, and Buruli ulcer are primarily associated with soil or environmental exposure, not human-to-human transmission."
+      },
+      {
+        "type": "table",
+        "title": "Exposure and associated infection or disease",
+        "headers": [
+          "Exposure",
+          "Infection or disease"
+        ],
+        "rows": [
+          [
+            "Mosquito bite",
+            "Malaria, dengue fever, Chikungunya, filariasis, tularaemia"
+          ],
+          [
+            "Tsetse fly bite",
+            "African trypanosomiasis"
+          ],
+          [
+            "Tick bite",
+            "Rickettsial infections including typhus, Lyme disease, tularaemia, Crimea-Congo haemorrhagic fever, Kyasanur forest disease, babesiosis, tick-borne encephalitis"
+          ],
+          [
+            "Louse bite",
+            "Typhus"
+          ],
+          [
+            "Flea bite",
+            "Plague"
+          ],
+          [
+            "Sandfly bite",
+            "Leishmaniasis, arbovirus infection"
+          ],
+          [
+            "Redvibd bug",
+            "Chagas' disease"
+          ],
+          [
+            "Animal contact",
+            "Q fever, brucellosis, anthrax, plague, tularaemia, viral haemorrhagic fevers, rabies"
+          ],
+          [
+            "Fresh-water swimming",
+            "Schistosomiasis, leptospirosis, Naegleria fowleri"
+          ],
+          [
+            "Exposure to soil",
+            "Inhalation: dimorphic fungi. Inhalation of inoculum: Burkholderia pseudomallei. Inoculation (most often when barefoot): hookworms, Strongyloides stercoralis"
+          ],
+          [
+            "Raw or under-cooked fruit and vegetables",
+            "Enteric bacterial infections, hepatitis A or E virus, Fasciola hepatica, Toxocara spp., Echinococcus granulosus (hydatid disease), Echinostoma histolytica"
+          ],
+          [
+            "Under-cooked pork",
+            "Taenia solium (cysticercosis)"
+          ],
+          [
+            "Crustaceans or molluscs",
+            "Paragonimiasis, gnathostomiasis, Angiostrongylus cantonensis, cholera"
+          ],
+          [
+            "Unpasteurized dairy products",
+            "Brucellosis, salmonellosis, abdominal tuberculosis, listeriosis"
+          ],
+          [
+            "Untreated water",
+            "Enteric bacterial infections, giardiasis, Cryptosporidium spp., Escherichia coli, hepatitis A or E virus"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "A": "Tetanus: Caused by Clostridium tetani, transmitted through contaminated soil entering the body via a wound.",
+      "B": "Mycetoma: A fungal or bacterial infection contracted through soil or plant material.",
+      "D": "Hookworm: Transmitted through soil containing hookworm larvae, typically via skin contact with contaminated ground.",
+      "E": "Buruli ulcer: Caused by Mycobacterium ulcerans, a soil-borne infection often contracted through water or soil."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-008",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 32-year-old man presents with refractory uncontrolled asthma and recurrent pneumonia. Despite treatment, his symptoms continue to persist, and the healthcare team is considering the diagnosis of Allergic Bronchopulmonary Aspergillosis (ABPA). ABPA is a condition that occurs in individuals with asthma or cystic fibrosis and is triggered by an allergic response to the fungus Aspergillus. Which of the following is most suggestive of Allergic Bronchopulmonary Aspergillosis (ABPA)?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Elevated IgG and IgE antibodies to Aspergillus"
+      },
+      {
+        "letter": "B",
+        "text": "An underlying immunodeficiency with hypogammaglobulinemia"
+      },
+      {
+        "letter": "C",
+        "text": "Elevated total IgG with antibodies to Aspergillus"
+      },
+      {
+        "letter": "D",
+        "text": "Presence of hyphae in sputum specimens with low total serum IgE"
+      },
+      {
+        "letter": "E",
+        "text": "Leukocytosis with lymphocyte predominance"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Allergic Bronchopulmonary Aspergillosis (ABPA) is a condition where the immune system mounts an allergic response to the fungus Aspergillus, leading to inflammation and damage in the lungs. Elevated levels of both IgG and IgE antibodies to Aspergillus are key diagnostic markers of ABPA. These antibodies reflect both immediate hypersensitivity (IgE-mediated) and delayed-type hypersensitivity (IgG-mediated) responses to Aspergillus antigens."
+      },
+      {
+        "type": "table",
+        "title": "Allergic bronchopulmonary aspergillosis (ABPA)",
+        "headers": [
+          "",
+          ""
+        ],
+        "rows": [
+          [
+            "Predisposing Conditions",
+            "Asthma; cystic fibrosis."
+          ],
+          [
+            "Chest Imaging",
+            "Recurrent fleeting infiltrates; bronchiectasis."
+          ],
+          [
+            "Obligatory Criteria (both must be present)",
+            "Serum IgE levels against Aspergillus fumigatus ≥0.35 kU/L (preferred) or Aspergillus skin test positivity; total IgE concentration ≥500 international units/mL."
+          ],
+          [
+            "Other Criteria (at least two must be present)",
+            "Elevated serum Aspergillus IgG by immunoassay or lateral flow assay; radiographic pulmonary opacities consistent with ABPA; blood eosinophil count >500 cells/microL (may be historical)."
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "An underlying immunodeficiency with hypogammaglobulinemia: ABPA is an allergic reaction, and there is no associated immunodeficiency. This would not be the most likely scenario for ABPA.",
+      "C": "Elevated total IgG with antibodies to Aspergillus: While IgG elevation is seen in ABPA, it must be elevated alongside IgE levels for the diagnosis. Elevated IgG alone is not sufficient.",
+      "D": "Presence of hyphae in sputum specimens with low total serum IgE: This scenario is more consistent with Aspergillus colonization or infection, but low IgE contradicts the expected finding of elevated IgE in ABPA.",
+      "E": "Leukocytosis with lymphocyte predominance: This suggests viral infection or chronic inflammation and is not characteristic of ABPA, where eosinophilia is typically seen due to the allergic response."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-009",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "Which of the following anti-TB drugs is incorrectly matched with its side effect?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Rifampicin and hematuria"
+      },
+      {
+        "letter": "B",
+        "text": "Streptomycin and vertigo"
+      },
+      {
+        "letter": "C",
+        "text": "Pyrazinamide and hepatitis"
+      },
+      {
+        "letter": "D",
+        "text": "Isoniazid and peripheral neuropathy"
+      },
+      {
+        "letter": "E",
+        "text": "Ethambutol and optic neuropathy"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Rifampicin is known to cause red-colored urine, not hematuria. The red-orange discoloration of urine is a well-known side effect of rifampicin, and it is harmless. Hematuria (presence of blood in the urine) is not a typical side effect of rifampicin."
+      },
+      {
+        "type": "table",
+        "title": "Common tuberculosis (TB) medications and their associated side effects",
+        "headers": [
+          "Medication",
+          "Associated side effects"
+        ],
+        "rows": [
+          [
+            "Isoniazid (INH)",
+            "Vitamin B6 deficiency (peripheral neuropathy, sideroblastic anemia), hepatotoxicity, drug interactions (CYP450 inhibition), drug-induced lupus. INH overdose can lead to seizures (often refractory to benzodiazepines)."
+          ],
+          [
+            "Rifampin (RIF)",
+            "Minor hepatotoxicity, orange discoloration of body fluids (urine, sweat, tears), drug interactions (CYP450 induction)."
+          ],
+          [
+            "Pyrazinamide (PZA)",
+            "Hepatotoxicity, hyperuricemia."
+          ],
+          [
+            "Ethambutol (EMB)",
+            "Optic neuropathy (red-green color blindness or ↓ visual acuity, typically reversible)."
+          ],
+          [
+            "Streptomycin (STM)",
+            "Nephrotoxicity, neuromuscular blockade (absolute contraindication with myasthenia gravis), ototoxicity (especially with loop diuretics), teratogenicity."
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "Streptomycin and vertigo Streptomycin is an aminoglycoside that can cause ototoxicity, leading to vertigo, tinnitus, and hearing loss. These side effects are due to   the drug’s effect on the inner ear structures, which is well-documented.",
+      "C": "Pyrazinamide and hepatitis Pyrazinamide can cause hepatitis or liver toxicity in some individuals, leading to elevated liver enzymes and symptoms of jaundice. It is important to monitor liver function during therapy with this drug.",
+      "D": "Isoniazid and peripheral neuropathy Isoniazid is associated with peripheral neuropathy, especially in patients who are malnourished or vitamin B6 (pyridoxine) deficient. Peripheral neuropathy presents as tingling or numbness in the hands or feet. To prevent this, pyridoxine supplementation is often given alongside isoniazid.",
+      "E": "Ethambutol and optic neuropathy Ethambutol can cause optic neuropathy, leading to symptoms such as blurred vision, red-green color blindness, or vision loss. It is important to monitor visual acuity during treatment with this drug."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-010",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A patient is presenting with weight loss, cough, and fever, symptoms commonly associated with tuberculosis (TB). What test is most appropriate to confirm the diagnosis of TB?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Interferon gamma assay"
+      },
+      {
+        "letter": "B",
+        "text": "Tuberculin skin test"
+      },
+      {
+        "letter": "C",
+        "text": "Positive nucleic acid detection in sputum sample"
+      },
+      {
+        "letter": "D",
+        "text": "Cavitation in chest X-ray"
+      },
+      {
+        "letter": "E",
+        "text": "Sputum smear microscopy"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "The positive nucleic acid detection in sputum sample (through molecular tests such as GeneXpert MTB/RIF) is a standard diagnostic test for active tuberculosis (TB). This test detects Mycobacterium tuberculosis DNA in sputum samples and can also identify resistance to rifampicin, an important first-line TB drug. It is highly sensitive and provides rapid results, making it the most reliable method to confirm active"
+      },
+      {
+        "type": "table",
+        "title": "Different diagnostic tests for pulmonary tuberculosis",
+        "headers": [
+          "Test",
+          "Features"
+        ],
+        "rows": [
+          [
+            "AFB smear microscopy",
+            "Low cost & rapid (minutes to hours); low sensitivity due to high burden (>10,000/ml of organisms); cannot differentiate TB from non-TB mycobacteria."
+          ],
+          [
+            "Nucleic acid amplification testing",
+            "Higher cost & slightly less rapid (1-2 days); higher sensitivity (only ~10 bacilli/ml required for positive test); can differentiate TB from non-TB mycobacteria."
+          ],
+          [
+            "Sputum culture",
+            "Gold standard, quantitative & allows for drug sensitivity testing; slow: takes 3-8 weeks."
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "title": "Latent vs. active tuberculosis",
+        "headers": [
+          "Criteria",
+          "Latent TB",
+          "Active TB"
+        ],
+        "rows": [
+          [
+            "Infectious",
+            "No",
+            "Yes"
+          ],
+          [
+            "Clinical symptoms",
+            "None",
+            "Fevers/chills; weight loss; night sweats; dyspnea/cough"
+          ],
+          [
+            "Imaging",
+            "None/Granuloma",
+            "Cavitary lesions; infiltrate; nodules"
+          ],
+          [
+            "TST",
+            "Positive",
+            "Usually positive"
+          ],
+          [
+            "IGRA",
+            "Positive",
+            "Usually positive"
+          ],
+          [
+            "Smear",
+            "Negative",
+            "Positive or negative"
+          ],
+          [
+            "Culture",
+            "Negative",
+            "Positive"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "A": "Interferon gamma assay: This test detects latent TB but cannot confirm active TB.",
+      "B": "Tuberculin skin test: The TST indicates exposure, but it does not distinguish between latent and active infection.",
+      "D": "Cavitation in chest X-ray: While cavitation is a sign of active TB, it is not a definitive diagnostic test and must be confirmed with sputum analysis.  ",
+      "E": "Sputum smear microscopy: While smear microscopy is widely used, it is less sensitive than nucleic acid detection and cannot identify drug resistance. Nucleic acid detection is the preferred test for rapid confirmation of active TB."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-011",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 65-year-old female with a history of atrial fibrillation and hypertension presents to the emergency department with a sudden onset of slurred speech and right-sided weakness that began 2 hours ago. Her blood pressure is 170/95 mmHg, and a non-contrast CT scan of the head has ruled out intracranial hemorrhage. The clinical team is evaluating her eligibility for thrombolytic therapy. Which of the following is NOT a contraindication for administering alteplase (tPA) in this patient with acute ischemic stroke?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Active gastrointestinal bleeding"
+      },
+      {
+        "letter": "B",
+        "text": "Recent intracranial surgery"
+      },
+      {
+        "letter": "C",
+        "text": "Menstrual bleeding"
+      },
+      {
+        "letter": "D",
+        "text": "History of hemorrhagic stroke"
+      },
+      {
+        "letter": "E",
+        "text": "Uncontrolled hypertension (>185/110 mmHg)"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "The administration of alteplase (tPA) is a critical, time-sensitive intervention for acute ischemic stroke, but it requires strict adherence to safety protocols to prevent life-threatening hemorrhage. Active gastrointestinal bleeding (Choice A) is a major absolute contraindication because thrombolytic therapy inhibits clot formation, potentially leading to uncontrollable internal bleeding. Similarly, recent intracranial surgery (Choice B) within the past 3 months or a history of hemorrhagic stroke (Choice D) at any point in the patient's life significantly increases the risk of intracranial hemorrhage due to weakened vascular integrity or prior vessel rupture. Uncontrolled hypertension (Choice E), specifically a systolic blood pressure > 185 mmHg or diastolic > 110 mmHg, is another vital contraindication as high intraluminal pressure combined with fibrinolysis predisposes the patient to hemorrhagic transformation of the infarct. In contrast, menstrual bleeding is considered a relative contraindication or even a non-contraindication in many clinical guidelines, as it does not typically lead to life-threatening exsanguination and should not delay the reperfusion of ischemic brain tissue. Extra information to consider includes the treatment window, which is generally within 3 to 4.5 hours of the onset of symptoms, and the requirement for a CT scan to rule out hemorrhage before alteplase is started."
+      },
+      {
+        "type": "table",
+        "title": "Contraindications of thrombolytic therapy",
+        "headers": [
+          "Absolute contraindications",
+          "Relative contraindications"
+        ],
+        "rows": [
+          [
+            "Prior intracranial hemorrhage",
+            "History of chronic, severe, poorly controlled hypertension"
+          ],
+          [
+            "Known structural cerebral vascular lesion",
+            "Severe uncontrolled hypertension on presentation (SBP >180 mmHg or DBP >110 mmHg)"
+          ],
+          [
+            "Known malignant intracranial neoplasm",
+            "History of ischemic stroke >3 months prior"
+          ],
+          [
+            "Ischemic stroke within 3 months (excluding stroke within 3 hours)",
+            "Traumatic or prolonged (>10 minutes) CPR or major surgery <3 weeks"
+          ],
+          [
+            "Suspected aortic dissection (can cause new diastolic murmur)",
+            "Recent (within 2 to 4 weeks) internal bleeding"
+          ],
+          [
+            "Active bleeding or bleeding diathesis (excluding menses)",
+            "Noncompressible vascular punctures"
+          ],
+          [
+            "Significant closed-head trauma or facial trauma within 3 months",
+            "Recent invasive procedure"
+          ],
+          [
+            "",
+            "For streptokinase/anistreplase — prior exposure (>5 days ago) or prior allergic reaction to these agents"
+          ],
+          [
+            "",
+            "Pregnancy"
+          ],
+          [
+            "",
+            "Active peptic ulcer"
+          ],
+          [
+            "",
+            "Pericarditis or pericardial fluid"
+          ],
+          [
+            "",
+            "Current use of anticoagulant (e.g., warfarin sodium) that has produced an elevated INR >1.7 or PT >15 seconds"
+          ],
+          [
+            "",
+            "Age >75 years"
+          ],
+          [
+            "",
+            "Diabetic retinopathy"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {}
+  },
+  {
+    "id": "mcq-infectious-disease-012",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 52-year-old female is being evaluated for a lung transplant due to end-stage interstitial lung disease. As part of her pre-transplant workup, she must be screened for latent tuberculosis infection (LTBI) to prevent reactivation following the initiation of immunosuppressive therapy. Which of the following statements is TRUE regarding the screening and diagnosis of latent tuberculosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Presence of a BCG scar excludes the possibility of latent TB"
+      },
+      {
+        "letter": "B",
+        "text": "A negative chest CT scan effectively excludes latent TB"
+      },
+      {
+        "letter": "C",
+        "text": "A negative interferon-gamma release assay (IGRA) and normal chest imaging help exclude latent TB"
+      },
+      {
+        "letter": "D",
+        "text": "Latent TB is only diagnosed when constitutional symptoms are present"
+      },
+      {
+        "letter": "E",
+        "text": "Latent TB always manifests with active lesions on a chest X-ray"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Latent tuberculosis infection (LTBI) is a clinical state characterized by a persistent immune response to Mycobacterium tuberculosis antigens in an individual who lacks clinical symptoms or radiographic evidence of active disease. Because the bacilli are dormant, the diagnosis relies on immunological screening using either the interferon-gamma release assay (IGRA) or the purified protein derivative (PPD) tuberculin skin test (TST). A negative IGRA result indicates that a TB infection is highly unlikely, and normal chest imaging is required to confirm the absence of active pulmonary tuberculosis. In patients who are candidates for organ transplantation, identifying and treating LTBI is a critical component of preventive medicine, as the necessary post-transplant immunosuppression significantly increases the risk of mycobacterial reactivation and disseminated disease."
+      },
+      {
+        "type": "text",
+        "value": ""
+      }
+    ],
+    "wrongWhy": {
+      "A": "Presence of a BCG scar indicates a history of Bacillus Calmette–Guérin vaccination, which does not provide lifelong protection against tuberculosis and can lead to false positive results on a PPD skin test, but it never excludes the possibility of a current latent infection.",
+      "B": "Negative chest CT scan is a classic finding in latent tuberculosis, as the disease is by definition clinically silent and lacks the parenchymal destruction, cavitation, or consolidation seen in active tuberculosis; thus, imaging alone cannot rule out the presence of dormant mycobacteria.",
+      "D": "Latent TB is only diagnosed when constitutional symptoms are present is fundamentally incorrect because LTBI is defined by the absence of symptoms such as fever, weight loss, and cough, and the appearance of such features would instead prompt an evaluation for active postprimary tuberculosis.",
+      "E": "Latent TB always manifests with active lesions on a chest X-ray is false as active lesions are characteristic of primary or reactivation tuberculosis, whereas latent disease typically presents with a normal chest X-ray or, occasionally, a calcified Ghon complex representing a healed primary infection."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-013",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 45-year-old male with a history of heavy smoking and excessive alcohol use presents with a three-month history of a chronic productive cough, hemoptysis, and a 20-lb unintentional weight loss. He also reports low-grade fevers and drenching night sweats. On examination, he appears cachectic and has dullness to percussion over the right upper lung field. A sputum smear is positive for acid-fast bacilli. What is the most likely diagnosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Coccidioidomycosis"
+      },
+      {
+        "letter": "B",
+        "text": "Tuberculosis"
+      },
+      {
+        "letter": "C",
+        "text": "Lung cancer"
+      },
+      {
+        "letter": "D",
+        "text": "Sarcoidosis"
+      },
+      {
+        "letter": "E",
+        "text": "Histoplasmosis"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Pulmonary tuberculosis is a chronic infectious disease caused by Mycobacterium tuberculosis, typically presenting with constitutional symptoms such as fever, night sweats, and weight loss, alongside respiratory features like a productive cough and hemoptysis. The presence of acid-fast bacilli (AFB) on sputum smear microscopy is a classic diagnostic finding, as the mycobacterial cell wall contains mycolic acids that retain the carbol-fuchsin stain even after washing with acid-alcohol. In adults, postprimary (reactivation) tuberculosis most commonly affects the apical and posterior segments of the upper lobes, where high oxygen tension favors the growth of the obligate aerobe. While sputum smear provides a rapid presumptive diagnosis, nucleic acid amplification testing (NAAT) and mycobacterial culture (the gold standard) are required to confirm the species and determine drug susceptibility to guide multidrug therapy."
+      },
+      {
+        "type": "text",
+        "value": "Why the other options are incorrect: Coccidioidomycosis is a fungal infection endemic to the Southwestern United States that can cause chronic pneumonia and cavitation, but the causative arthroconidia and spherules are not acid-fast bacilli. Lung cancer is a major differential for chronic cough, weight loss, and hemoptysis, and while it often co-exists with TB or is mimicked by it on imaging, it would not yield acid-fast bacilli on a microbiological smear. Sarcoidosis is a multisystem granulomatous disease that can present with cough and hilar lymphadenopathy, but it is characterized by noncaseating granulomas and would be culture-negative for mycobacteria. Histoplasmosis is a fungal infection endemic to the Ohio and Mississippi River valleys that can cause chronic pulmonary disease, but it is diagnosed by identifying small yeast cells within macrophages rather than acid-fast bacilli."
+      }
+    ],
+    "wrongWhy": {}
+  },
+  {
+    "id": "mcq-infectious-disease-014",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A patient with a known spinal cord malignancy presents with severe lower back pain and inability to move his legs. What is the most likely diagnosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Gout"
+      },
+      {
+        "letter": "B",
+        "text": "Spinal cord compression"
+      },
+      {
+        "letter": "C",
+        "text": "Cauda equina syndrome"
+      },
+      {
+        "letter": "D",
+        "text": "Disc herniation"
+      },
+      {
+        "letter": "E",
+        "text": "Lumbar strain"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "In a patient with a known malignancy, the sudden onset of lower back pain followed by motor deficits like the inability to move the legs is a medical emergency that strongly points to Malignant Spinal Cord Compression (MSCC). This condition occurs when a tumor (either primary or metastatic) invades the epidural space, leading to direct mechanical pressure on the spinal cord and compromising vascular supply, which can result in permanent paralysis if not treated urgently with high-dose corticosteroids, radiation therapy, or surgical decompression. While Cauda equina syndrome presents with similar symptoms, it specifically involves the nerve roots below the level of the conus medullaris (L1-L2), whereas Spinal cord compression is a broader and more frequent diagnosis in the context of known spinal malignancies affecting the thoracic or upper lumbar regions."
+      }
+    ],
+    "wrongWhy": {
+      "A": "Gout is an inflammatory arthritis caused by monosodium urate crystals that typically affects peripheral joints like the first metatarsophalangeal joint; it does not cause spinal malignancy-related paralysis.",
+      "C": "Cauda equina syndrome involves compression of the bundle of nerve roots at the lower end of the spinal canal, often causing saddle anesthesia and bowel/bladder dysfunction; while it is a type of compression, the term Spinal cord compression is more inclusive of the actual cord involvement seen in many oncological emergencies.",
+      "D": "Disc herniation occurs when the nucleus pulposus protrudes through the annulus fibrosus, which can cause radiculopathy or sciatica, but in a patient with a known spinal malignancy, an oncological etiology for acute paralysis is far more likely.",
+      "E": "Lumbar strain is a musculoskeletal injury involving the muscles or tendons of the lower back; it typically presents with localized pain and spasm but never causes neurological deficits such as the inability to move the legs.  "
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-015",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 65-year-old man has been started on standard 4-drug therapy for pulmonary tuberculosis, including rifampicin. He has multiple comorbidities and taking a number of other medications. Select the drug which is most likely to have a clinically significant interaction with rifampicin.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ibuprofen"
+      },
+      {
+        "letter": "B",
+        "text": "Lansoprazole"
+      },
+      {
+        "letter": "C",
+        "text": "Warfarin"
+      },
+      {
+        "letter": "D",
+        "text": "Hydrochlorothiazide"
+      },
+      {
+        "letter": "E",
+        "text": "Tiotropium"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Rifampicin is a potent inducer of hepatic cytochrome P450 enzymes, particularly CYP3A4 and CYP2C9, leading to dramatically increased metabolism and reduced plasma concentrations of drugs that are substrates for these enzymes. Warfarin, which is metabolized primarily by CYP2C9, undergoes significantly increased clearance in the presence of rifampicin, resulting in decreased anticoagulant effect and subtherapeutic INR levels. Patients on concurrent warfarin and rifampicin require careful INR monitoring and dose escalation of warfarin (often 50–100% increase) to maintain therapeutic anticoagulation. This is a clinically significant interaction with high risk of thromboembolic complications if INR falls below therapeutic range due to reduced warfarin effect. Other warfarin interactions with rifampicin include increased risk of bleeding if doses are not adjusted after TB therapy completion."
+      }
+    ],
+    "wrongWhy": {
+      "A": "Ibuprofen is an NSAID with minimal hepatic metabolism through CYP450; while NSAIDs can independently increase bleeding risk and interfere with antiplatelet therapy, rifampicin does not significantly induce ibuprofen metabolism.",
+      "B": "Lansoprazole is a proton pump inhibitor metabolized through CYP3A4, which is induced by rifampicin; however, this interaction is clinically less significant than warfarin interactions and generally does not require dose adjustment.",
+      "D": "Hydrochlorothiazide is a thiazide diuretic with minimal hepatic metabolism; rifampicin does not clinically alter its pharmacokinetics or efficacy.",
+      "E": "Tiotropium is a long-acting anticholinergic bronchodilator with minimal hepatic metabolism; it is not significantly affected by CYP450 induction from rifampicin.  "
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-016",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "Which of the following statements about latent tuberculosis is TRUE?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Treatment requires the use of 4 anti-TB drugs"
+      },
+      {
+        "letter": "B",
+        "text": "Diagnosis is made by interferon gamma release assay (QuantiFERON)"
+      },
+      {
+        "letter": "C",
+        "text": "Patients with latent tuberculosis can transmit the disease to others"
+      },
+      {
+        "letter": "D",
+        "text": "Chest X-ray shows cavitation in upper lobes"
+      },
+      {
+        "letter": "E",
+        "text": "Cough is the usual presenting symptom"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Latent tuberculosis infection (LTBI) occurs when an individual has been exposed to and infected with Mycobacterium tuberculosis, but the bacteria remain dormant and the person is asymptomatic without any clinical or radiographic evidence of active disease. Diagnosis of LTBI relies on immunologic testing rather than clinical symptoms or imaging, as the person has no symptoms and no radiographic abnormalities. The QuantiFERON-Gold In-Tube (QFT) and tuberculin skin test (TST) are the standard diagnostic tests that detect cell- mediated immune response to mycobacterial antigens, indicating TB infection (either latent or active). QuantiFERON measures interferon-gamma production by T cells when exposed to TB antigens, providing a specific and sensitive measure of TB infection status."
+      },
+      {
+        "type": "text",
+        "value": "Why the other options are incorrect:"
+      }
+    ],
+    "wrongWhy": {
+      "A": "Treatment requires the use of 4 anti-TB drugs - Active tuberculosis requires multi-drug therapy (typically isoniazid, rifampin, pyrazinamide, and ethambutol for 2 months, followed by isoniazid and rifampin for 4 months). Latent TB requires preventive therapy with isoniazid alone for 9 months (or alternative regimens), not 4-drug therapy.",
+      "C": "Patients with latent tuberculosis can transmit the disease to others - Latent TB is NOT contagious because the bacteria are dormant and not actively multiplying in the lungs; transmission only occurs with active pulmonary or laryngeal TB when organisms are expelled through respiratory secretions.",
+      "D": "Chest X-ray shows cavitation in upper lobes - Chest X-ray in latent TB is typically normal because there is no active disease; cavitation in upper lobes is a feature of active TB, not latent infection.",
+      "E": "Cough is the usual presenting symptom - Latent TB is asymptomatic by definition; cough is a symptom of active TB disease, not latent infection."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-017",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "All of the following are TRUE statements about H1N1 influenza infection EXCEPT:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Can cause myositis, myocarditis, or neurological complications"
+      },
+      {
+        "letter": "B",
+        "text": "Treatment can be with neuraminidase inhibitor"
+      },
+      {
+        "letter": "C",
+        "text": "Pneumonia is complicated by bacterial superinfection"
+      },
+      {
+        "letter": "D",
+        "text": "Prevention is dependent on seasonal vaccination"
+      },
+      {
+        "letter": "E",
+        "text": "Incubation period is long from 1 to 3 weeks"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "H1N1 influenza virus is a respiratory pathogen with multiple serious manifestations and effective preventive and therapeutic options. The virus can cause myositis (muscle inflammation), myocarditis (cardiac inflammation), and neurological complications including encephalitis and Guillain-Barré syndrome (Choice A). Neuraminidase inhibitors like oseltamivir (Tamiflu) inhibit viral release from infected cells and are effective antiviral therapy when given early in infection, reducing symptom duration and complications (Choice B). Secondary bacterial pneumonia (commonly caused by Streptococcus pneumoniae, Staphylococcus aureus, or Haemophilus influenzae) is a major complication of influenza, increasing mortality risk and requiring antibiotic therapy (Choice C). Seasonal influenza vaccination is the primary prevention strategy, updated annually to match circulating strains, and is the most effective way to prevent infection (Choice D). However, the incubation period of H1N1 is relatively short, typically 1-4 days (average 2 days), not 1-3 weeks. A long incubation period of 1-3 weeks is characteristic of conditions like tuberculosis, brucellosis, or Q fever, but influenza has rapid onset following exposure and infection."
+      }
+    ],
+    "wrongWhy": {}
+  },
+  {
+    "id": "mcq-infectious-disease-018",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "What is the best test to diagnose latent tuberculosis in a patient who received the BCG vaccine?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Purified protein derivative skin test"
+      },
+      {
+        "letter": "B",
+        "text": "Interferon-gamma release assay"
+      },
+      {
+        "letter": "C",
+        "text": "Polymerase chain reaction of sputum"
+      },
+      {
+        "letter": "D",
+        "text": "Acid-fast bacilli smear of sputum"
+      },
+      {
+        "letter": "E",
+        "text": "Chest radiograph demonstrating apical scarring"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "The diagnosis of latent tuberculosis infection in an individual who has previously received the Bacillus Calmette-Guérin vaccine is best accomplished using an interferon-gamma release assay. Unlike the traditional skin test, these blood tests measure the in vitro T-cell release of interferon-gamma in response to highly specific antigens, namely ESAT-6 and CFP-10, which are encoded within the region of difference 1 of the Mycobacterium tuberculosis genome. Because these specific antigenic targets are entirely absent from all Bacillus Calmette-Guérin vaccine strains and the vast majority of non-tuberculous mycobacteria, the test completely avoids cross-reactivity, thereby eliminating the risk of false-positive results caused by prior immunization."
+      }
+    ],
+    "wrongWhy": {
+      "A": "Purified protein derivative skin test relies on a crude mixture of antigens shared between human tuberculosis, environmental mycobacteria, and the vaccine strain, which frequently causes a false-positive reaction in vaccinated individuals due to cross-reactive   delayed-type hypersensitivity.",
+      "C": "Polymerase chain reaction of sputum is a highly sensitive molecular technique used exclusively to detect active mycobacterial DNA in clinical specimens, making it completely useless for diagnosing latent tuberculosis, where the bacteria remain dormant and contained within granulomas without shedding into the airways.",
+      "D": "Acid-fast bacilli smear of sputum is a microscopic evaluation utilized to identify the physical presence of mycobacteria in symptomatic patients with active pulmonary disease, meaning it has no utility in latent infection, where the patient is asymptomatic and sputum specimens contain zero active bacilli.",
+      "E": "Chest radiograph demonstrating apical scarring is an imaging modality that can support a clinical suspicion of past exposure or active pulmonary disease, but it lacks the pathophysiological specificity to confirm a latent cellular immune response or differentiate tuberculosis from other causes of granulomatous lung injury."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-019",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A woman who recently became pregnant. Which of the following is the best screening test to exclude HBV infection in this pregnant woman?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Anti-HBs"
+      },
+      {
+        "letter": "B",
+        "text": "Anti-HBe"
+      },
+      {
+        "letter": "C",
+        "text": "HBsAg"
+      },
+      {
+        "letter": "D",
+        "text": "HBcAg"
+      },
+      {
+        "letter": "E",
+        "text": "HBeAg"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Routine prenatal screening for hepatitis B virus (HBV) infection is standard medical practice for all pregnant women at their first prenatal visit to prevent mother-to-child vertical transmission, and the presence of hepatitis B surface antigen (HBsAg) in the serum is the principal diagnostic marker that indicates an active acute or chronic infection. Detecting this antigen allows for timely intervention with post-exposure prophylaxis for the newborn, including the HBV vaccine and hepatitis B immune globulin (HBIG) within twelve hours of birth, significantly reducing the transmission risk."
+      }
+    ],
+    "wrongWhy": {
+      "A": "Anti-HBs represents the surface antibody that indicates immunity to the virus through either successful vaccination or a resolved natural infection, but its presence cannot be used to screen for or exclude an active infection.  ",
+      "B": "Anti-HBe is the antibody directed against the e-antigen, which typically appears during the convalescent phase or indicates lower viral replication in chronic carriers, making it useless as an initial screening marker.",
+      "D": "HBcAg is the core antigen that remains sequestered inside the hepatocyte shell and is not secreted into the systemic circulation, meaning it cannot be detected by standard commercial serological blood tests.",
+      "E": "HBeAg is a soluble protein that serves as an indicator of active viral replication and high infectivity, but it is only tested after a patient has already been confirmed positive via an HBsAg screen."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-020",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "All of the following infections are transmitted by the fecal–oral route, except:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Shigellosis"
+      },
+      {
+        "letter": "B",
+        "text": "Salmonella"
+      },
+      {
+        "letter": "C",
+        "text": "Brucellosis"
+      },
+      {
+        "letter": "D",
+        "text": "Amoebic dysentery"
+      },
+      {
+        "letter": "E",
+        "text": "Hepatitis A virus"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Gastrointestinal pathogens and certain systemic infections are predominantly spread via the ingestion of contaminated food or water, with shigellosis (Choice A) presenting as a highly contagious bacterial illness requiring a very low infectious dose for transmission. Similarly, salmonella (Choice B) infections typically result from consuming undercooked poultry or food cross-contaminated with animal feces, while amoebic dysentery (Choice D) is caused by the protozoan Entamoeba histolytica through the ingestion of sturdy cysts shed in human stool. Viral etiologies like hepatitis A virus (Choice E) are also classic examples of pathogens spread globally via person-to-person contact or contaminated water systems following poor sanitary conditions. Conversely, brucellosis is a zoonotic bacterial disease primarily transmitted to humans through the consumption of unpasteurized dairy products, such as raw milk or cheese, or via direct occupational contact with infected livestock tissues, rather than spreading through human fecal contamination."
+      }
+    ],
+    "wrongWhy": {}
+  },
+  {
+    "id": "mcq-infectious-disease-021",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "Which of the following statements is false regarding viral hepatitis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "HBV infection in children is more likely to progress to chronic infection than in adults"
+      },
+      {
+        "letter": "B",
+        "text": "The chronicity rate of HBV infection is higher than that of HCV infection"
+      },
+      {
+        "letter": "C",
+        "text": "Acute HAV infection is more likely to be symptomatic in adults than in children"
+      },
+      {
+        "letter": "D",
+        "text": "Acute HEV infection is more symptomatic and severe in pregnant women"
+      },
+      {
+        "letter": "E",
+        "text": "HBV infection can present with a serum sickness–like syndrome"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Viral hepatitis encompasses systemic infections that primarily target the liver, exhibiting distinct epidemiological patterns where acute HAV infection (Choice C) is characteristically asymptomatic or mild in young children but frequently causes jaundice and severe symptoms in adults. Progression to chronic infection varies greatly by age for HBV infection (Choice A), with over 90% of infected newborns developing chronic hepatitis compared to fewer than 5% of healthy adults. Extrahepatic manifestations are also common, and HBV infection (Choice E) can present early on with an immune complex-mediated serum sickness–like syndrome characterized by fever, rash, and polyarthritis. Additionally, while acute HEV infection (Choice D) is typically self-limiting, it is notoriously dangerous, highly symptomatic, and associated with high mortality rates due to fulminant hepatic failure in pregnant women. Conversely, the chronicity rate of hepatitis C virus (HCV) is significantly higher than that of hepatitis B virus (HBV) in adults, as approximately 75% to 85% of individuals infected with HCV will develop chronic, lifelong infection, whereas the vast majority of immunocompetent adults clear an acute HBV infection spontaneously."
+      }
+    ],
+    "wrongWhy": {}
+  },
+  {
+    "id": "mcq-infectious-disease-022",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 28-year-old healthy man presents to the clinic for a pre-travel consultation. He is planning a 1-month trip to India, departing in exactly two weeks. He notes that he will be living locally and eating regional street food in a highly endemic area, so he is highly motivated to take whatever vaccines are necessary to protect himself. He has no history of prior vaccination against Hepatitis A and has no significant past medical history. Which of the following is the most appropriate pre-travel prophylaxis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "No intervention is required"
+      },
+      {
+        "letter": "B",
+        "text": "Administer hepatitis A vaccine after returning from travel"
+      },
+      {
+        "letter": "C",
+        "text": "Administer two doses of hepatitis A vaccine before travel"
+      },
+      {
+        "letter": "D",
+        "text": "Administer hepatitis A vaccine together with immune globulin"
+      },
+      {
+        "letter": "E",
+        "text": "Administer a single dose of hepatitis A vaccine"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Administer a single dose of hepatitis A vaccine is the standard and most appropriate recommendation for healthy individuals aged 1 to 40 years who are traveling to endemic areas. For this patient, a single dose of the vaccine administered at any time prior to departure, even exactly two weeks before travel, provides robust protective antibody levels and excellent pre-travel prophylaxis against Hepatitis A."
+      }
+    ],
+    "wrongWhy": {
+      "A": "No intervention is required is unsafe because traveling to a highly endemic area and consuming local street food poses a high risk of fecal-oral transmission of the virus.",
+      "B": "Administer hepatitis A vaccine after returning from travel provides absolutely no protection during the high-risk travel period when the patient is actively exposed to the virus.",
+      "C": "Administer two doses of hepatitis A vaccine before travel is logistically impossible because the standard two-dose series requires a minimum interval of 6 months between the first and second dose.  ",
+      "D": "Administer hepatitis A vaccine together with immune globulin is unnecessary because dual prophylaxis is reserved for older adults, immunocompromised individuals, or those with chronic liver disease who are traveling in less than two weeks."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-023",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A patient with ulcerative colitis is being evaluated for treatment with systemic corticosteroids. Which of the following conditions represents an absolute contraindication to corticosteroid therapy in this patient?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Pregnancy"
+      },
+      {
+        "letter": "B",
+        "text": "Osteoporosis"
+      },
+      {
+        "letter": "C",
+        "text": "Diabetes mellitus"
+      },
+      {
+        "letter": "D",
+        "text": "Hypertension"
+      },
+      {
+        "letter": "E",
+        "text": "Active CMV infection"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "An Active CMV infection represents an absolute contraindication to starting systemic corticosteroid therapy in a patient with ulcerative colitis. Corticosteroids are potent immunosuppressive agents that inhibit the immune system's ability to contain viral replication, which can lead to life-threatening systemic dissemination of the cytomegalovirus, severe colitis perforation, or toxic megacolon."
+      }
+    ],
+    "wrongWhy": {
+      "A": "Pregnancy is a relative contraindication rather than an absolute one; while corticosteroids cross the placenta and carry minor risks, they are frequently used during active flares of ulcerative colitis when the benefits of controlling severe maternal inflammation outweigh the fetal risks.",
+      "B": "Osteoporosis is a well-known side effect and relative contraindication of chronic steroid use because corticosteroids decrease bone formation and calcium absorption, but it does not absolutely preclude short-term, life-saving systemic corticosteroid therapy for acute flares.",
+      "C": "Diabetes mellitus is a relative contraindication because corticosteroids stimulate gluconeogenesis and induce peripheral insulin resistance, leading to significant hyperglycemia that requires close blood glucose monitoring and adjustment of diabetic therapy, but it does not completely bar their use.",
+      "D": "Hypertension is a relative contraindication as corticosteroids promote fluid and sodium retention, which can transiently elevate blood pressure, requiring careful monitoring and optimization of antihypertensive medications during the course of treatment.  "
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-024",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A patient is started on anti-tuberculosis treatment containing isoniazid. Vitamin B6 pyridoxine supplementation is routinely indicated in all of the following patients, except:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Young adult"
+      },
+      {
+        "letter": "B",
+        "text": "Chronic alcoholic patient"
+      },
+      {
+        "letter": "C",
+        "text": "Pregnant woman"
+      },
+      {
+        "letter": "D",
+        "text": "Patient with renal failure"
+      },
+      {
+        "letter": "E",
+        "text": "Patient with diabetes mellitus"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "A Young adult who is otherwise healthy and has no predisposing medical conditions or nutritional deficiencies possesses a very low risk of developing neurotoxicity from isoniazid therapy, and therefore does not routinely require prophylactic Vitamin B6 pyridoxine supplementation. Isoniazid competitively inhibits the enzyme pyridoxine phosphokinase, preventing the conversion of pyridoxine to its active form, which can lead to severe peripheral neuropathy. Co-administration of pyridoxine is strictly indicated in a chronic alcoholic patient (Choice B) because chronic alcohol consumption impairs vitamin absorption and storage, creating a baseline nutritional deficiency that dramatically compounds the risk of isoniazid-induced nerve damage. Supplementation is also required for a pregnant woman (Choice C) to prevent gestational nutritional depletion and protect the developing fetus from potential neurotoxic effects. Patients presenting with comorbid renal failure (Choice D) require routine supplementation due to altered drug clearance, metabolic derangements, and an increased susceptibility to uremic and drug-induced peripheral neuropathies. Finally, a patient with diabetes mellitus (Choice E) must always receive pyridoxine because they already possess a high baseline risk for developing metabolic distal symmetrical polyneuropathy, making their peripheral nerves exceptionally vulnerable to drug toxicity."
+      }
+    ],
+    "wrongWhy": {}
+  },
+  {
+    "id": "mcq-infectious-disease-025",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "A 32-year-old man with a history of intravenous drug abuse presents with fever, fatigue, a new heart murmur, and tender nodules on his fingers. What is the most appropriate next step in management?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Blood culture"
+      },
+      {
+        "letter": "B",
+        "text": "Initiate empiric intravenous broad-spectrum antibiotics"
+      },
+      {
+        "letter": "C",
+        "text": "Perform a transthoracic echocardiogram"
+      },
+      {
+        "letter": "D",
+        "text": "Discharge with oral antibiotics and schedule outpatient cardiology follow-up"
+      },
+      {
+        "letter": "E",
+        "text": "Complete blood count (CBC) only"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "The clinical triad of fever, a new heart murmur, and Osler nodes (tender nodules on the fingers) in an intravenous drug user strongly indicates infective endocarditis. To ensure accurate diagnostic yield and targeted antimicrobial therapy, obtaining at least two to three sets of blood cultures from different venipuncture sites is the absolute most critical initial step and must be performed before administering any medications."
+      }
+    ],
+    "wrongWhy": {
+      "B": "Initiate empiric intravenous broad-spectrum antibiotics is crucial but must only be done after drawing the blood cultures to prevent sterilizing the blood samples, which would make identifying the specific causative pathogen impossible.",
+      "C": "Perform a transthoracic echocardiogram is a necessary diagnostic tool used to visualize valvular vegetations, but it is performed concurrently or immediately after obtaining blood cultures and does not take priority over culturing the blood.  ",
+      "D": "Discharge with oral antibiotics and schedule outpatient cardiology follow-up is entirely inappropriate and dangerous because infective endocarditis is a life-threatening infection requiring inpatient stabilization and prolonged intravenous antibiotic therapy.",
+      "E": "Complete blood count (CBC) only is a non-specific laboratory test that can show leukocytosis or anemia, but it provides no definitive diagnostic or microbiological data required to manage infective endocarditis."
+    }
+  },
+  {
+    "id": "mcq-infectious-disease-026",
+    "subject": "Internal Medicine",
+    "topic": "Infectious Disease",
+    "status": "Draft",
+    "stem": "Which of the following is not a cause of bloody diarrhea?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Shigella"
+      },
+      {
+        "letter": "B",
+        "text": "Campylobacter"
+      },
+      {
+        "letter": "C",
+        "text": "Entamoeba histolytica"
+      },
+      {
+        "letter": "D",
+        "text": "Cholera"
+      },
+      {
+        "letter": "E",
+        "text": "ETEC"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Infectious diarrhea can be broadly categorized into invasive types that damage the intestinal mucosa and non-invasive secretory types that disrupt fluid absorption without tissue destruction (Choice D). Organisms such as Shigella (Choice A), Campylobacter (Choice B), and the parasite Entamoeba histolytica (Choice C) directly invade the colonic epithelium or produce cytotoxins, causing mucosal ulceration, inflammation, and classic dysentery characterized by blood and mucus in the stool. In contrast, Vibrio cholerae and enterotoxigenic Escherichia coli (Choice E) produce potent enterotoxins that stimulate adenylate cyclase, leading to massive, watery secretory diarrhea without causing structural cell death or hemorrhage. Extra information: Vibrio cholerae produces a classic \"rice-water stool\" due to the high volume of fluid and mucus flakes, and management focuses primarily on rapid, aggressive oral or intravenous rehydration therapy rather than empiric antimicrobial administration."
+      },
+      {
+        "type": "text",
+        "value": ""
+      }
+    ],
+    "wrongWhy": {}
+  }
+]
