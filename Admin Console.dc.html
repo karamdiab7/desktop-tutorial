@@ -62,9 +62,9 @@
   <sc-if value="{{ gated }}" hint-placeholder-val="{{ false }}">
     <div class="wrap" style="padding:90px 22px;text-align:center;max-width:560px">
       <div style="width:52px;height:52px;border-radius:14px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 18px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"></rect><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path></svg></div>
-      <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">Admin access only.</h1>
-      <p style="margin:10px 0 22px;font-size:15px;line-height:1.5;letter-spacing:-.2px;color:rgba(0,0,0,.55)">This console manages the question database, pricing, lectures, and accounts. It is restricted to the platform owner.</p>
-      <button onClick="{{ demoSignIn }}" style="height:44px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Sign in as owner (demo)</button>
+      <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">{{ gateTitle }}</h1>
+      <p style="margin:10px 0 22px;font-size:15px;line-height:1.5;letter-spacing:-.2px;color:rgba(0,0,0,.55)">{{ gateMsg }}</p>
+      <sc-if value="{{ gateShowBtn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ gateAction }}" style="height:44px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">{{ gateBtnLabel }}</button></sc-if>
     </div>
   </sc-if>
 
@@ -528,7 +528,7 @@ class Component extends DCLogic {
   qFileRef = React.createRef();
   expFileRef = React.createRef();
   state = {
-    role: 'guest', tab: 'overview',
+    role: 'guest', signedIn: false, checkingRole: true, tab: 'overview',
     questions: [], subjects: [], topics: [], loadingQ: false, loadError: '',
     pricing: [], lectures: [], accounts: [],
     subjectFilter: 'All', topicFilter: null, search: '', sort: 'recent', fHasImage: false, fMissingExp: false,
@@ -638,23 +638,44 @@ class Component extends DCLogic {
   ];
 
   componentDidMount() {
-    let role = 'guest', pricing = null, lectures = null, accounts = null, bundle = null;
+    let pricing = null, lectures = null, accounts = null, bundle = null;
     try {
-      role = localStorage.getItem('recall-role') || 'guest';
       pricing = JSON.parse(localStorage.getItem('recall-admin-pricing') || 'null');
       lectures = JSON.parse(localStorage.getItem('recall-admin-lectures') || 'null');
       accounts = JSON.parse(localStorage.getItem('recall-admin-accounts') || 'null');
       bundle = localStorage.getItem('recall-admin-bundle');
     } catch (e) {}
     this.setState({
-      role,
       pricing: pricing && pricing.length ? pricing : this.SEED_PRICING.slice(),
       lectures: lectures && lectures.length ? lectures : this.SEED_LECTURES.slice(),
       accounts: accounts && accounts.length ? accounts : this.SEED_ACCOUNTS.slice(),
       bundle: bundle != null ? bundle : '20'
     });
-    if (role === 'admin') this.loadAdminData();
+    this.resolveRole();
   }
+
+  // Authoritative admin check: read the signed-in user's role straight from
+  // public.profiles (RLS lets a user read their own row). The old code trusted
+  // localStorage['recall-role'], which anyone could set to 'admin' to reveal the
+  // console shell. The DB (RLS + admin_list_questions) always blocked the actual
+  // data for a non-admin, but the UI shouldn't pretend either — so we verify the
+  // role server-side and only then unlock the console.
+  resolveRole() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ role: 'guest', signedIn: false, checkingRole: false }); return; }
+    const uid = RecallAuth.userId();
+    RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=role')
+      .then(r => r.json())
+      .then((rows) => {
+        const role = (Array.isArray(rows) && rows[0] && rows[0].role) || 'guest';
+        try { localStorage.setItem('recall-role', role); } catch (e) {}
+        this.setState({ role, signedIn: true, checkingRole: false });
+        if (role === 'admin') this.loadAdminData();
+      })
+      .catch(() => { this.setState({ role: 'guest', signedIn: true, checkingRole: false }); });
+  }
+  goSignIn() { window.location.href = 'Auth.dc.html'; }
+  goDashboard() { window.location.href = 'Dashboard.dc.html'; }
 
   // Questions live in Supabase now — the SEED_Q constant below is only a
   // last-resort placeholder if the live fetch hasn't completed yet or fails
@@ -706,7 +727,6 @@ class Component extends DCLogic {
   readFile(file) { return new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(file); }); }
 
   persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-  demoSignIn() { try { localStorage.setItem('recall-role', 'admin'); } catch (e) {} this.setState({ role: 'admin' }); this.loadAdminData(); }
 
   subjectNames() {
     const fromDb = (this.state.subjects || []).map(s => s.name);
@@ -1141,7 +1161,16 @@ class Component extends DCLogic {
     const editLec = s.lecEditIndex != null;
 
     return {
-      isAdmin, gated: !isAdmin, demoSignIn: () => this.demoSignIn(),
+      isAdmin, gated: !isAdmin,
+      gateTitle: s.checkingRole ? 'Checking access…' : 'Admin access only.',
+      gateMsg: s.checkingRole
+        ? 'Verifying your account role.'
+        : (s.signedIn
+            ? "You're signed in, but this account doesn't have admin rights. The console is restricted to the platform owner."
+            : 'This console manages the question database, pricing, lectures, and accounts. Sign in with the owner account to continue.'),
+      gateShowBtn: !s.checkingRole,
+      gateBtnLabel: s.signedIn ? 'Back to dashboard' : 'Sign in',
+      gateAction: s.signedIn ? () => this.goDashboard() : () => this.goSignIn(),
       tabs, tabOverview: s.tab === 'overview', tabQuestions: s.tab === 'questions', tabPricing: s.tab === 'pricing', tabLectures: s.tab === 'lectures', tabAccounts: s.tab === 'accounts',
 
       // overview
