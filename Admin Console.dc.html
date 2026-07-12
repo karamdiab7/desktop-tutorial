@@ -444,12 +444,26 @@
                 <input value="{{ b.caption }}" onChange="{{ b.onCaption }}" class="fld" style="height:34px" placeholder="Caption (optional) — shown under the image">
               </sc-if>
               <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
-                <sc-if value="{{ b.hasTableTitle }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:600;color:rgba(0,0,0,.6);margin-bottom:6px">{{ b.tableTitle }}</div></sc-if>
-                <div style="overflow-x:auto;background:#fff;border-radius:8px;border:1px solid rgba(0,0,0,.08)"><table style="width:100%;border-collapse:collapse;font-size:12.5px">
-                  <sc-if value="{{ b.hasTableHeader }}" hint-placeholder-val="{{ false }}"><tr><sc-for list="{{ b.tableHeaders }}" as="h" hint-placeholder-count="3"><th style="text-align:left;padding:5px 7px;border-bottom:2px solid rgba(0,0,0,.15);background:#fafafc;font-weight:600">{{ h }}</th></sc-for></tr></sc-if>
-                  <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:5px 7px;border-bottom:1px solid rgba(0,0,0,.06);vertical-align:top">{{ c }}</td></sc-for></tr></sc-for>
-                </table></div>
-                <div style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.4);margin-top:6px">Table content is read-only here — reorder or remove the block, edit cell text at the source.</div>
+                <input value="{{ b.tableTitleVal }}" onChange="{{ b.onTableTitle }}" class="fld" style="margin-bottom:8px" placeholder="Table title (optional)">
+                <div style="overflow-x:auto;background:#fff;border-radius:8px;border:1px solid rgba(0,0,0,.08);padding:6px">
+                  <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+                    <sc-if value="{{ b.hasTableHeaderRow }}" hint-placeholder-val="{{ false }}">
+                      <tr><sc-for list="{{ b.tableEditHeaders }}" as="h" hint-placeholder-count="3"><th style="padding:3px"><input value="{{ h.value }}" onChange="{{ h.onChange }}" class="fld" style="height:30px;font-weight:600;background:#fafafc"></th></sc-for></tr>
+                    </sc-if>
+                    <sc-for list="{{ b.tableEditRows }}" as="r" hint-placeholder-count="3">
+                      <tr>
+                        <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:3px"><input value="{{ c.value }}" onChange="{{ c.onChange }}" class="fld" style="height:30px"></td></sc-for>
+                        <td style="width:30px;text-align:center;padding:3px"><button onClick="{{ r.onRemoveRow }}" title="Remove row" style="width:24px;height:24px;border-radius:6px;border:none;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;font-size:11px">✕</button></td>
+                      </tr>
+                    </sc-for>
+                  </table>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                  <button onClick="{{ b.onAddTableRow }}" style="height:30px;padding:0 12px;border-radius:980px;border:1px dashed rgba(0,0,0,.2);background:#fff;color:#0071e3;font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer">+ Row</button>
+                  <button onClick="{{ b.onAddTableCol }}" style="height:30px;padding:0 12px;border-radius:980px;border:1px dashed rgba(0,0,0,.2);background:#fff;color:#0071e3;font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer">+ Column</button>
+                  <sc-if value="{{ b.canRemoveTableCol }}" hint-placeholder-val="{{ false }}"><button onClick="{{ b.onRemoveTableCol }}" style="height:30px;padding:0 12px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#d70015;font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer">− Last column</button></sc-if>
+                  <button onClick="{{ b.onToggleTableHeader }}" style="height:30px;padding:0 12px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:12.5px;font-weight:500;font-family:inherit;cursor:pointer">{{ b.toggleHeaderLabel }}</button>
+                </div>
               </sc-if>
             </div>
           </sc-for>
@@ -457,6 +471,7 @@
         <div style="display:flex;gap:8px;margin-bottom:18px">
           <button onClick="{{ addText }}" style="height:36px;padding:0 14px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:13px;font-weight:500;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add paragraph</button>
           <button onClick="{{ openExpFiles }}" style="height:36px;padding:0 14px;border-radius:980px;border:1px dashed rgba(0,113,227,.4);background:#eaf3ff;color:#0071e3;font-size:13px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add image(s)</button>
+          <button onClick="{{ addTable }}" style="height:36px;padding:0 14px;border-radius:980px;border:1px dashed rgba(120,86,255,.4);background:#f2eeff;color:#7856ff;font-size:13px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add table</button>
         </div>
 
         <!-- Why each wrong option is wrong (after the explanation) -->
@@ -550,7 +565,10 @@ class Component extends DCLogic {
   // can no longer be silently dropped by one path and kept by another.
   blockKeep(b) {
     if (b.type === 'image') return !!b.src;
-    if (b.type === 'table') return !!(b.rows && b.rows.length);
+    if (b.type === 'table') {
+      const headers = b.headers || [], rows = b.rows || [];
+      return headers.some(h => h && String(h).trim()) || rows.some(r => (r || []).some(c => c && String(c).trim()));
+    }
     return !!(b.value && b.value.trim());
   }
   blockView(b) {
@@ -746,6 +764,51 @@ class Component extends DCLogic {
 
   pushBlock(b) { this.setState(s => ({ draftQ: { ...s.draftQ, explanationBlocks: [...(s.draftQ.explanationBlocks || []), b] } })); }
   addText() { this.pushBlock({ type: 'text', value: '' }); }
+  addTable() { this.pushBlock({ type: 'table', title: '', headers: ['', ''], rows: [['', '']] }); }
+
+  // ---- Table block editing ----
+  // Cells are plain strings (not the {text} wrapper used elsewhere) to match
+  // the shape the importer/DB already store, so no conversion happens on save.
+  patchTableBlock(i, patch) {
+    this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); b[i] = { ...b[i], ...patch }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
+  }
+  tableColCount(b) { return Math.max((b.headers || []).length, ...(b.rows || []).map(r => r.length), 1); }
+  setTableTitle(i, v) { this.patchTableBlock(i, { title: v }); }
+  setTableHeaderCell(i, col, v) {
+    this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const headers = (b[i].headers || []).slice(); headers[col] = v; b[i] = { ...b[i], headers }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
+  }
+  setTableCell(i, row, col, v) {
+    this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const rows = (b[i].rows || []).map(r => r.slice()); rows[row][col] = v; b[i] = { ...b[i], rows }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
+  }
+  toggleTableHeader(i) {
+    this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const cols = this.tableColCount(b[i]); const hasHeader = (b[i].headers || []).length > 0; b[i] = { ...b[i], headers: hasHeader ? [] : Array(cols).fill('') }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
+  }
+  addTableRow(i) {
+    this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const cols = this.tableColCount(b[i]); const rows = (b[i].rows || []).concat([Array(cols).fill('')]); b[i] = { ...b[i], rows }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
+  }
+  removeTableRow(i, row) {
+    this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const rows = (b[i].rows || []).slice(); rows.splice(row, 1); b[i] = { ...b[i], rows }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
+  }
+  addTableCol(i) {
+    this.setState(s => {
+      const b = s.draftQ.explanationBlocks.slice();
+      const hasHeader = (b[i].headers || []).length > 0;
+      const headers = hasHeader ? (b[i].headers || []).concat(['']) : [];
+      const rows = (b[i].rows || []).map(r => r.concat(['']));
+      b[i] = { ...b[i], headers, rows };
+      return { draftQ: { ...s.draftQ, explanationBlocks: b } };
+    });
+  }
+  removeTableCol(i) {
+    this.setState(s => {
+      const b = s.draftQ.explanationBlocks.slice();
+      if (this.tableColCount(b[i]) <= 1) return null;
+      const headers = (b[i].headers || []).slice(); if (headers.length) headers.pop();
+      const rows = (b[i].rows || []).map(r => { const rr = r.slice(); if (rr.length) rr.pop(); return rr; });
+      b[i] = { ...b[i], headers, rows };
+      return { draftQ: { ...s.draftQ, explanationBlocks: b } };
+    });
+  }
   openExpFiles() { if (this.expFileRef.current) this.expFileRef.current.click(); }
   onExpFiles(e) { const files = [...(e.target.files || [])]; files.forEach(f => this.readFile(f).then(src => this.pushBlock({ type: 'image', src, caption: '' }))); e.target.value = ''; }
   onDropExp(e) { e.preventDefault(); const files = [...(e.dataTransfer.files || [])].filter(x => x.type.indexOf('image/') === 0); files.forEach(f => this.readFile(f).then(src => this.pushBlock({ type: 'image', src, caption: '' }))); }
@@ -1116,18 +1179,33 @@ class Component extends DCLogic {
       dImage: d.image, dHasImage: !!(d.image && d.image.length), dNoImage: !(d.image && d.image.length),
       openQFile: () => this.openQFile(), onQFile: (e) => this.onQFile(e), removeQImage: () => this.removeQImage(),
       onDropQ: (e) => this.onDropQ(e), onDragOver: (e) => this.onDragOver(e),
-      blocks: (d.explanationBlocks || []).map((b, i) => ({
-        ...this.blockView(b),
-        tag: b.type === 'image' ? 'Image' : (b.type === 'table' ? 'Table' : 'Paragraph'),
-        tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase',
-          color: b.type === 'image' ? '#0071e3' : (b.type === 'table' ? '#7856ff' : 'rgba(0,0,0,.45)'),
-          background: b.type === 'image' ? '#eaf3ff' : (b.type === 'table' ? '#f2eeff' : '#f0f0f4'), padding: '2px 8px', borderRadius: '980px' },
-        ctrlStyle: { width: '28px', height: '28px', borderRadius: '7px', border: 'none', background: '#f0f0f4', color: 'rgba(0,0,0,.6)', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px' },
-        delStyle: { width: '28px', height: '28px', borderRadius: '7px', border: 'none', background: '#fdecec', color: '#d70015', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12px' },
-        onText: (e) => this.setBlockText(i, e.target.value), onCaption: (e) => this.setBlockCaption(i, e.target.value),
-        moveUp: () => this.moveBlock(i, -1), moveDown: () => this.moveBlock(i, 1), remove: () => this.removeBlock(i)
-      })),
-      addText: () => this.addText(), openExpFiles: () => this.openExpFiles(), onExpFiles: (e) => this.onExpFiles(e), onDropExp: (e) => this.onDropExp(e),
+      blocks: (d.explanationBlocks || []).map((b, i) => {
+        const hasHeader = b.type === 'table' && (b.headers || []).length > 0;
+        const colCount = b.type === 'table' ? this.tableColCount(b) : 0;
+        return {
+          ...this.blockView(b),
+          tag: b.type === 'image' ? 'Image' : (b.type === 'table' ? 'Table' : 'Paragraph'),
+          tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase',
+            color: b.type === 'image' ? '#0071e3' : (b.type === 'table' ? '#7856ff' : 'rgba(0,0,0,.45)'),
+            background: b.type === 'image' ? '#eaf3ff' : (b.type === 'table' ? '#f2eeff' : '#f0f0f4'), padding: '2px 8px', borderRadius: '980px' },
+          ctrlStyle: { width: '28px', height: '28px', borderRadius: '7px', border: 'none', background: '#f0f0f4', color: 'rgba(0,0,0,.6)', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px' },
+          delStyle: { width: '28px', height: '28px', borderRadius: '7px', border: 'none', background: '#fdecec', color: '#d70015', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12px' },
+          onText: (e) => this.setBlockText(i, e.target.value), onCaption: (e) => this.setBlockCaption(i, e.target.value),
+          moveUp: () => this.moveBlock(i, -1), moveDown: () => this.moveBlock(i, 1), remove: () => this.removeBlock(i),
+          // editable table fields
+          tableTitleVal: b.title || '', onTableTitle: (e) => this.setTableTitle(i, e.target.value),
+          hasTableHeaderRow: hasHeader,
+          toggleHeaderLabel: hasHeader ? 'Remove header row' : 'Add header row', onToggleTableHeader: () => this.toggleTableHeader(i),
+          tableEditHeaders: (b.headers || []).map((h, ci) => ({ value: h, onChange: (e) => this.setTableHeaderCell(i, ci, e.target.value) })),
+          tableEditRows: (b.rows || []).map((r, ri) => ({
+            cells: r.map((c, ci) => ({ value: c, onChange: (e) => this.setTableCell(i, ri, ci, e.target.value) })),
+            onRemoveRow: () => this.removeTableRow(i, ri)
+          })),
+          onAddTableRow: () => this.addTableRow(i), onAddTableCol: () => this.addTableCol(i),
+          canRemoveTableCol: colCount > 1, onRemoveTableCol: () => this.removeTableCol(i)
+        };
+      }),
+      addText: () => this.addText(), addTable: () => this.addTable(), openExpFiles: () => this.openExpFiles(), onExpFiles: (e) => this.onExpFiles(e), onDropExp: (e) => this.onDropExp(e),
       wrongRows, hasWrongRows: wrongRows.length > 0,
       qStatusOptions,
       pvStem: d.stem || '(no stem yet)', pvImage: d.image, pvHasImage: !!(d.image && d.image.length),
