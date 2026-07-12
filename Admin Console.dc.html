@@ -237,7 +237,10 @@
         </div>
         <sc-for list="{{ pricing }}" as="p" hint-placeholder-count="4">
           <div class="prirow" style="padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.05)">
-            <span style="font-size:14px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+            <span style="min-width:0">
+              <sc-if value="{{ p.isNew }}" hint-placeholder-val="{{ false }}"><input value="{{ p.name }}" onChange="{{ p.onName }}" class="fld" style="height:36px" placeholder="New subject name"></sc-if>
+              <sc-if value="{{ p.notNew }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span></sc-if>
+            </span>
             <input value="{{ p.monthly }}" onChange="{{ p.onMonthly }}" inputmode="decimal" class="fld" style="height:36px">
             <input value="{{ p.weekly }}" onChange="{{ p.onWeekly }}" inputmode="decimal" class="fld prihide" style="height:36px">
             <button class="prihide" onClick="{{ p.toggleActive }}" style="{{ p.activeStyle }}">{{ p.activeLabel }}</button>
@@ -394,7 +397,10 @@
           </div>
         </div>
 
-        <div style="margin-bottom:14px"><div class="lbl">Publish status</div><div style="display:flex;gap:6px"><sc-for list="{{ qStatusOptions }}" as="st" hint-placeholder-count="2"><button onClick="{{ st.onClick }}" style="{{ st.style }}">{{ st.label }}</button></sc-for></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+          <div><div class="lbl">Publish status</div><div style="display:flex;gap:6px"><sc-for list="{{ qStatusOptions }}" as="st" hint-placeholder-count="2"><button onClick="{{ st.onClick }}" style="{{ st.style }}">{{ st.label }}</button></sc-for></div></div>
+          <div><div class="lbl">Difficulty</div><div style="display:flex;gap:6px"><sc-for list="{{ difficultyOptions }}" as="df" hint-placeholder-count="4"><button onClick="{{ df.onClick }}" style="{{ df.style }}">{{ df.label }}</button></sc-for></div></div>
+        </div>
 
         <div style="margin-bottom:14px"><div class="lbl">Question stem</div><textarea value="{{ dStem }}" onChange="{{ onDStem }}" rows="3" style="width:100%;border-radius:10px;border:1px solid rgba(0,0,0,.14);padding:10px 12px;font-size:14px;letter-spacing:-.15px;resize:vertical;line-height:1.5"></textarea></div>
 
@@ -521,6 +527,30 @@
     </div>
   </sc-if>
 
+  <!-- CONFIRM DIALOG -->
+  <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeConfirm }}" style="position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px 20px">
+      <div onClick="{{ stop }}" style="width:100%;max-width:420px;background:#fff;border-radius:16px;padding:24px;box-shadow:rgba(0,0,0,.3) 0 30px 80px">
+        <h2 style="margin:0 0 8px;font-size:19px;font-weight:600;letter-spacing:-.3px">{{ confirmTitle }}</h2>
+        <p style="margin:0 0 20px;font-size:14px;line-height:1.55;letter-spacing:-.15px;color:rgba(0,0,0,.6)">{{ confirmBody }}</p>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 20px;border-radius:980px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Cancel</button>
+          <button onClick="{{ runConfirm }}" style="{{ confirmBtnStyle }}">{{ confirmLabel }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- TOAST -->
+  <sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex;justify-content:center;padding:0 20px 26px;pointer-events:none">
+      <div onClick="{{ dismissToast }}" style="{{ toastStyle }}">
+        <span style="font-size:15px;line-height:1">{{ toastIcon }}</span>
+        <span>{{ toastMsg }}</span>
+      </div>
+    </div>
+  </sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1120, &quot;height&quot;: 940 } }">
@@ -533,9 +563,9 @@ class Component extends DCLogic {
     pricing: [], lectures: [], accounts: [],
     subjectFilter: 'All', topicFilter: null, search: '', sort: 'recent', fHasImage: false, fMissingExp: false,
     selectedIds: {}, bulkMoveVal: '',
-    qEditorOpen: false, qEditIndex: null, draftQ: null, qErrorMsg: '', qSaving: false, previewOn: false,
+    qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', qErrorMsg: '', qSaving: false, previewOn: false,
     lecEditorOpen: false, lecEditIndex: null, draftLec: null,
-    pricingSaved: false
+    pricingSaved: false, toast: null, confirm: null
   };
 
   LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -686,19 +716,53 @@ class Component extends DCLogic {
   loadAdminData() {
     this.setState({ loadingQ: true, loadError: '' });
     Promise.all([
-      RecallAuth.authedFetch('/rest/v1/subjects?select=id,name&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subjects?select=id,name,price_cents_monthly,price_cents_weekly,active&order=name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/topics?select=id,subject_id,name&order=name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/rpc/admin_list_questions', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json())
     ]).then(([subjects, topics, questions]) => {
+      const subs = Array.isArray(subjects) ? subjects : [];
       this.setState({
-        subjects: Array.isArray(subjects) ? subjects : [],
+        subjects: subs,
         topics: Array.isArray(topics) ? topics : [],
         questions: Array.isArray(questions) && questions.length ? questions : (this.state.questions.length ? this.state.questions : this.SEED_Q.map((q, i) => ({ ...q, updated: Date.now() - i * 3600000 }))),
+        pricing: subs.length ? subs.map(sx => ({ id: sx.id, name: sx.name, monthly: (sx.price_cents_monthly / 100).toString(), weekly: (sx.price_cents_weekly / 100).toString(), active: !!sx.active, _new: false })) : this.state.pricing,
         loadingQ: false
       });
     }).catch(() => {
       this.setState({ loadingQ: false, loadError: 'Could not load the live question bank. Check your connection and admin session.' });
     });
+    this.loadLectures();
+    this.loadAccounts();
+  }
+
+  // Lectures live in public.lectures. DB status enum is lowercase
+  // (draft/in_review/published); the UI uses Title Case, so we map both ways.
+  LEC_DB2UI = { draft: 'Draft', in_review: 'In review', published: 'Published' };
+  LEC_UI2DB = { 'Draft': 'draft', 'In review': 'in_review', 'Published': 'published' };
+  secToClock(s) { if (!s && s !== 0) return ''; const m = Math.floor(s / 60), r = s % 60; return m + ':' + String(r).padStart(2, '0'); }
+  clockToSec(v) { const p = String(v || '').split(':').map(x => parseInt(x, 10)); if (p.length === 2 && !isNaN(p[0]) && !isNaN(p[1])) return p[0] * 60 + p[1]; const n = parseInt(v, 10); return isNaN(n) ? null : n; }
+  loadLectures() {
+    RecallAuth.authedFetch('/rest/v1/lectures?select=id,subject_id,title,topic,duration_sec,video_id,status&order=created_at.desc').then(r => r.json()).then((rows) => {
+      if (!Array.isArray(rows)) return;
+      const nameById = {}; (this.state.subjects || []).forEach(sx => nameById[sx.id] = sx.name);
+      this.setState({ lectures: rows.map(l => ({ id: l.id, subject_id: l.subject_id, subject: nameById[l.subject_id] || '', title: l.title || '', topic: l.topic || '', dur: this.secToClock(l.duration_sec), url: l.video_id || '', status: this.LEC_DB2UI[l.status] || 'Draft' })) });
+    }).catch(() => {});
+  }
+  loadAccounts() {
+    // Try with the suspended column (migration 0013). If it hasn't been applied
+    // yet PostgREST 400s on the unknown column, so fall back to the safe columns
+    // and treat everyone as active until the migration lands.
+    const full = '/rest/v1/profiles?select=id,name,email,role,year,suspended&order=created_at.desc';
+    const safe = '/rest/v1/profiles?select=id,name,email,role,year&order=created_at.desc';
+    RecallAuth.authedFetch(full).then(r => r.ok ? r.json() : RecallAuth.authedFetch(safe).then(r2 => r2.json()))
+      .then((rows) => { if (Array.isArray(rows)) this.setState({ accounts: rows.map(p => this.acctFromProfile(p)) }); })
+      .catch(() => {});
+  }
+  acctFromProfile(p) {
+    const ROLE_UI = { student: 'Student', creator: 'Creator', 'creator-pending': 'Pending', admin: 'Admin', guest: 'Guest' };
+    const roleUi = ROLE_UI[p.role] || 'Student';
+    const meta = [roleUi === 'Pending' ? 'Creator applicant' : roleUi, p.email || '', p.year ? ('Year ' + p.year) : ''].filter(Boolean).join(' · ');
+    return { id: p.id, name: p.name || p.email || 'Unnamed', meta, role: roleUi, dbRole: p.role, active: !p.suspended };
   }
 
   normalizeQ(q) {
@@ -711,6 +775,7 @@ class Component extends DCLogic {
       choices: Array.isArray(q.choices) && q.choices.length ? q.choices : [{ letter: 'A', text: '' }, { letter: 'B', text: '' }],
       correct: q.correct || 'A',
       image: q.image || '',
+      difficulty: q.difficulty || '',
       explanationBlocks: this.blocksFrom(q),
       wrongWhy: q.wrongWhy || {},
       updated: q.updated || Date.now()
@@ -728,6 +793,22 @@ class Component extends DCLogic {
 
   persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 
+  // ---- Toasts (transient success/error feedback) ----
+  showToast(message, kind) {
+    const id = Date.now() + Math.random();
+    this.setState({ toast: { id, message, kind: kind || 'success' } });
+    if (this._toastT) clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => {
+      this.setState(s => (s.toast && s.toast.id === id ? { toast: null } : null));
+    }, kind === 'error' ? 4200 : 2400);
+  }
+  dismissToast() { this.setState({ toast: null }); }
+
+  // ---- Confirm dialog (guards destructive actions) ----
+  askConfirm(opts) { this.setState({ confirm: { title: opts.title, body: opts.body, confirmLabel: opts.confirmLabel || 'Confirm', danger: opts.danger !== false, onYes: opts.onYes } }); }
+  closeConfirm() { this.setState({ confirm: null }); }
+  runConfirm() { const c = this.state.confirm; this.setState({ confirm: null }); if (c && c.onYes) c.onYes(); }
+
   subjectNames() {
     const fromDb = (this.state.subjects || []).map(s => s.name);
     if (fromDb.length) return fromDb;
@@ -737,28 +818,40 @@ class Component extends DCLogic {
   }
 
   // ---- Question editor ----
+  // draftSnapshot is a JSON copy of the draft as opened; comparing against it on
+  // close tells us whether there are unsaved edits worth warning about.
+  snapshot(d) { return JSON.stringify(d); }
   openNewQ() {
     const subj = this.state.subjectFilter !== 'All' ? this.state.subjectFilter : (this.subjectNames()[0] || 'Cardiovascular System');
-    this.setState({ qEditorOpen: true, qEditIndex: null, qErrorMsg: '', previewOn: false,
-      draftQ: { id: '', subject: subj, topic: this.firstTopic(subj), _addingTopic: false, status: 'Published', stem: '', choices: [{ letter: 'A', text: '' }, { letter: 'B', text: '' }, { letter: 'C', text: '' }, { letter: 'D', text: '' }], correct: 'A', image: '', explanationBlocks: [{ type: 'text', value: '' }], wrongWhy: {} } });
+    const draftQ = { id: '', subject: subj, topic: this.firstTopic(subj), _addingTopic: false, status: 'Published', stem: '', choices: [{ letter: 'A', text: '' }, { letter: 'B', text: '' }, { letter: 'C', text: '' }, { letter: 'D', text: '' }], correct: 'A', image: '', difficulty: '', explanationBlocks: [{ type: 'text', value: '' }], wrongWhy: {} };
+    this.setState({ qEditorOpen: true, qEditIndex: null, qErrorMsg: '', previewOn: false, draftQ, draftSnapshot: this.snapshot(draftQ) });
   }
-  editQ(i) { this.setState({ qEditorOpen: true, qEditIndex: i, qErrorMsg: '', previewOn: false, draftQ: JSON.parse(JSON.stringify(this.normalizeQ(this.state.questions[i]))) }); }
+  editQ(i) { const draftQ = JSON.parse(JSON.stringify(this.normalizeQ(this.state.questions[i]))); this.setState({ qEditorOpen: true, qEditIndex: i, qErrorMsg: '', previewOn: false, draftQ, draftSnapshot: this.snapshot(draftQ) }); }
   duplicateQ(i) {
     const src = this.normalizeQ(this.state.questions[i]);
     const id = this.newId();
     const row = {
       id, subject: src.subject, topic: src.topic, status: 'Draft', stem: src.stem + ' (copy)',
-      choices: src.choices, correct: src.correct, image: src.image || '',
+      choices: src.choices, correct: src.correct, image: src.image || '', difficulty: src.difficulty || null,
       explanation_blocks: src.explanationBlocks, wrong_why: src.wrongWhy,
       subject_id: this.subjectIdByName(src.subject), topic_id: this.topicIdByName(src.subject, src.topic)
     };
     RecallAuth.authedFetch('/rest/v1/questions', { method: 'POST', body: JSON.stringify(row) }).then((r) => {
-      if (!r.ok) return;
-      const clean = { id, subject: row.subject, topic: row.topic, status: row.status, stem: row.stem, choices: row.choices, correct: row.correct, image: row.image, explanationBlocks: row.explanation_blocks, wrongWhy: row.wrong_why, updated: Date.now() };
+      if (!r.ok) { this.showToast('Could not duplicate the question.', 'error'); return; }
+      const clean = { id, subject: row.subject, topic: row.topic, status: row.status, stem: row.stem, choices: row.choices, correct: row.correct, image: row.image, difficulty: src.difficulty || '', explanationBlocks: row.explanation_blocks, wrongWhy: row.wrong_why, updated: Date.now() };
       this.setState(s => ({ questions: [clean, ...s.questions] }));
-    });
+      this.showToast('Question duplicated as a draft.');
+    }).catch(() => this.showToast('Could not duplicate the question.', 'error'));
   }
-  closeQ() { this.setState({ qEditorOpen: false, qEditIndex: null, draftQ: null, previewOn: false }); }
+  // Warn before throwing away unsaved edits.
+  closeQ() {
+    const s = this.state;
+    if (s.draftQ && s.draftSnapshot && this.snapshot(s.draftQ) !== s.draftSnapshot) {
+      this.askConfirm({ title: 'Discard changes?', body: 'You have unsaved edits to this question. Closing now will lose them.', confirmLabel: 'Discard', onYes: () => this.setState({ qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', previewOn: false, qErrorMsg: '' }) });
+      return;
+    }
+    this.setState({ qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', previewOn: false, qErrorMsg: '' });
+  }
   togglePreview() { this.setState(s => ({ previewOn: !s.previewOn })); }
   patchQ(patch) { this.setState(s => ({ draftQ: { ...s.draftQ, ...patch } })); }
   setChoiceText(i, text) { this.setState(s => { const c = s.draftQ.choices.slice(); c[i] = { ...c[i], text }; return { draftQ: { ...s.draftQ, choices: c } }; }); }
@@ -876,7 +969,7 @@ class Component extends DCLogic {
     this.ensureTopicId(subjectId, topicName).then((topicId) => {
       const row = {
         id, subject: d.subject, topic: topicName, status: d.status, stem: d.stem,
-        choices: filled, correct: d.correct, image: d.image || '',
+        choices: filled, correct: d.correct, image: d.image || '', difficulty: (d.difficulty || null),
         explanation_blocks: blocks, wrong_why: wrongWhy,
         subject_id: subjectId, topic_id: topicId
       };
@@ -888,21 +981,36 @@ class Component extends DCLogic {
     }).then((row) => {
       const clean = {
         id: row.id, subject: row.subject, topic: row.topic, status: row.status, stem: row.stem,
-        choices: row.choices, correct: row.correct, image: row.image,
+        choices: row.choices, correct: row.correct, image: row.image, difficulty: row.difficulty || '',
         explanationBlocks: row.explanation_blocks, wrongWhy: row.wrong_why, updated: Date.now()
       };
       const qs = s.questions.slice();
       if (isEdit) qs[s.qEditIndex] = clean; else qs.unshift(clean);
-      this.setState({ questions: qs, qEditorOpen: false, qEditIndex: null, draftQ: null, qErrorMsg: '', previewOn: false, qSaving: false });
+      this.setState({ questions: qs, qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', qErrorMsg: '', previewOn: false, qSaving: false });
+      this.showToast(isEdit ? 'Question saved.' : 'Question added to the bank.');
     }).catch((e) => {
       this.setState({ qSaving: false, qErrorMsg: e.message || 'Could not save — try again.' });
+      this.showToast('Save failed — nothing was changed.', 'error');
     });
   }
   deleteQ(i) {
-    const id = this.state.questions[i].id;
-    const qs = this.state.questions.slice(); qs.splice(i, 1);
-    this.setState({ questions: qs });
-    RecallAuth.authedFetch('/rest/v1/questions?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => {});
+    const q = this.state.questions[i];
+    this.askConfirm({
+      title: 'Delete this question?',
+      body: 'This permanently removes it from the live question bank. This can’t be undone.',
+      confirmLabel: 'Delete question',
+      onYes: () => {
+        const qs = this.state.questions.slice(); qs.splice(i, 1);
+        this.setState({ questions: qs });
+        RecallAuth.authedFetch('/rest/v1/questions?id=eq.' + encodeURIComponent(q.id), { method: 'DELETE' })
+          .then((r) => {
+            if (r.ok) { this.showToast('Question deleted.'); return; }
+            this.setState(st => ({ questions: [...st.questions.slice(0, i), q, ...st.questions.slice(i)] }));
+            this.showToast('Delete failed — question restored.', 'error');
+          })
+          .catch(() => { this.setState(st => ({ questions: [...st.questions.slice(0, i), q, ...st.questions.slice(i)] })); this.showToast('Delete failed — question restored.', 'error'); });
+      }
+    });
   }
 
   // ---- Bulk ----
@@ -920,17 +1028,30 @@ class Component extends DCLogic {
     const sel = this.state.selectedIds;
     const ids = Object.keys(sel).filter(k => sel[k]);
     if (!ids.length) return;
-    const qs = this.state.questions.map(q => sel[q.id] ? { ...q, status: st, updated: Date.now() } : q);
+    const prev = this.state.questions;
+    const qs = prev.map(q => sel[q.id] ? { ...q, status: st, updated: Date.now() } : q);
     this.setState({ questions: qs, selectedIds: {} });
-    RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'PATCH', body: JSON.stringify({ status: st }) }).catch(() => {});
+    RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'PATCH', body: JSON.stringify({ status: st }) })
+      .then((r) => { if (r.ok) this.showToast(ids.length + ' question' + (ids.length > 1 ? 's' : '') + ' set to ' + st + '.'); else { this.setState({ questions: prev }); this.showToast('Update failed — reverted.', 'error'); } })
+      .catch(() => { this.setState({ questions: prev }); this.showToast('Update failed — reverted.', 'error'); });
   }
   bulkDelete() {
     const sel = this.state.selectedIds;
     const ids = Object.keys(sel).filter(k => sel[k]);
     if (!ids.length) return;
-    const qs = this.state.questions.filter(q => !sel[q.id]);
-    this.setState({ questions: qs, selectedIds: {} });
-    RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'DELETE' }).catch(() => {});
+    this.askConfirm({
+      title: 'Delete ' + ids.length + ' question' + (ids.length > 1 ? 's' : '') + '?',
+      body: 'This permanently removes the selected questions from the live bank. This can’t be undone.',
+      confirmLabel: 'Delete ' + ids.length,
+      onYes: () => {
+        const prev = this.state.questions;
+        const qs = prev.filter(q => !sel[q.id]);
+        this.setState({ questions: qs, selectedIds: {} });
+        RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'DELETE' })
+          .then((r) => { if (r.ok) this.showToast(ids.length + ' question' + (ids.length > 1 ? 's' : '') + ' deleted.'); else { this.setState({ questions: prev }); this.showToast('Delete failed — nothing removed.', 'error'); } })
+          .catch(() => { this.setState({ questions: prev }); this.showToast('Delete failed — nothing removed.', 'error'); });
+      }
+    });
   }
   bulkMove(value) {
     if (!value) return;
@@ -940,39 +1061,124 @@ class Component extends DCLogic {
     if (!ids.length) return;
     const subjectId = this.subjectIdByName(subject);
     const topicId = this.topicIdByName(subject, topic);
-    const qs = this.state.questions.map(q => sel[q.id] ? { ...q, subject, topic, updated: Date.now() } : q);
+    const prev = this.state.questions;
+    const qs = prev.map(q => sel[q.id] ? { ...q, subject, topic, updated: Date.now() } : q);
     this.setState({ questions: qs, selectedIds: {}, bulkMoveVal: '' });
-    RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'PATCH', body: JSON.stringify({ subject, topic, subject_id: subjectId, topic_id: topicId }) }).catch(() => {});
+    RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'PATCH', body: JSON.stringify({ subject, topic, subject_id: subjectId, topic_id: topicId }) })
+      .then((r) => { if (r.ok) this.showToast('Moved ' + ids.length + ' to ' + subject + ' · ' + topic + '.'); else { this.setState({ questions: prev }); this.showToast('Move failed — reverted.', 'error'); } })
+      .catch(() => { this.setState({ questions: prev }); this.showToast('Move failed — reverted.', 'error'); });
   }
 
-  // ---- Pricing ----
+  // ---- Pricing (backed by public.subjects) ----
+  // Rows carry an `id` (subjects.id) once persisted; `_new` rows have no id yet
+  // and are INSERTed on save. Prices are edited in dollars, stored as cents.
   setPrice(i, field, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], [field]: val.replace(/[^0-9.]/g, '') }; return { pricing: p, pricingSaved: false }; }); }
+  setSubjectName(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], name: val }; return { pricing: p, pricingSaved: false }; }); }
   toggleActive(i) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], active: !p[i].active }; return { pricing: p, pricingSaved: false }; }); }
-  removeSubject(i) { const p = this.state.pricing.slice(); p.splice(i, 1); this.setState({ pricing: p, pricingSaved: false }); }
-  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { name: 'New subject', monthly: '12', weekly: '5', active: false }], pricingSaved: false })); }
-  savePricing() { this.persist('recall-admin-pricing', this.state.pricing); this.persist('recall-admin-bundle', this.state.bundle || '20'); this.setState({ pricingSaved: true }); }
+  removeSubject(i) {
+    const row = this.state.pricing[i];
+    const doRemove = () => { const p = this.state.pricing.slice(); p.splice(i, 1); this.setState({ pricing: p, pricingSaved: false }); };
+    if (row._new || !row.id) { doRemove(); return; }
+    const qCount = (this.state.questions || []).filter(q => q.subject === row.name).length;
+    this.askConfirm({
+      title: 'Remove “' + row.name + '”?',
+      body: qCount ? ('This subject has ' + qCount + ' question' + (qCount > 1 ? 's' : '') + '. Removing it unlinks them and deletes its topics. This can’t be undone.') : 'This removes the subject and its topics. This can’t be undone.',
+      confirmLabel: 'Remove subject',
+      onYes: () => {
+        RecallAuth.authedFetch('/rest/v1/subjects?id=eq.' + encodeURIComponent(row.id), { method: 'DELETE' })
+          .then((r) => { if (r.ok) { doRemove(); this.setState(st => ({ subjects: st.subjects.filter(x => x.id !== row.id) })); this.showToast('Subject removed.'); } else this.showToast('Could not remove subject.', 'error'); })
+          .catch(() => this.showToast('Could not remove subject.', 'error'));
+      }
+    });
+  }
+  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { id: null, name: '', monthly: '12', weekly: '5', active: false, _new: true }], pricingSaved: false })); }
+  dollarsToCents(v) { const n = parseFloat(v); return isNaN(n) ? 0 : Math.round(n * 100); }
+  savePricing() {
+    this.persist('recall-admin-bundle', this.state.bundle || '20');
+    const rows = this.state.pricing;
+    const bad = rows.find(p => p._new && !(p.name || '').trim());
+    if (bad) { this.showToast('Give every new subject a name before saving.', 'error'); return; }
+    const jobs = rows.map((p) => {
+      const body = { price_cents_monthly: this.dollarsToCents(p.monthly), price_cents_weekly: this.dollarsToCents(p.weekly), active: !!p.active };
+      if (p._new) {
+        return RecallAuth.authedFetch('/rest/v1/subjects', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ ...body, name: p.name.trim() }) })
+          .then(r => r.ok ? r.json() : Promise.reject()).then(rowsBack => { const nr = Array.isArray(rowsBack) ? rowsBack[0] : rowsBack; return { ...p, id: nr.id, _new: false }; });
+      }
+      return RecallAuth.authedFetch('/rest/v1/subjects?id=eq.' + encodeURIComponent(p.id), { method: 'PATCH', body: JSON.stringify(body) })
+        .then(r => r.ok ? p : Promise.reject());
+    });
+    Promise.all(jobs).then((saved) => {
+      // refresh subjects list so new subjects appear in the question editor too
+      const subs = saved.map(p => ({ id: p.id, name: p.name, price_cents_monthly: this.dollarsToCents(p.monthly), price_cents_weekly: this.dollarsToCents(p.weekly), active: !!p.active }));
+      this.setState({ pricing: saved, subjects: subs, pricingSaved: true });
+      this.showToast('Pricing saved.');
+    }).catch(() => this.showToast('Some prices failed to save — check your connection.', 'error'));
+  }
   setBundle(v) { this.setState({ bundle: v.replace(/[^0-9]/g, ''), pricingSaved: false }); }
 
-  // ---- Lectures ----
-  openNewLec() { this.setState({ lecEditorOpen: true, lecEditIndex: null, draftLec: { id: '', title: '', subject: this.subjectNames()[0] || 'Cardiovascular System', topic: '', dur: '', url: '', status: 'Draft' } }); }
+  // ---- Lectures (backed by public.lectures) ----
+  openNewLec() { this.setState({ lecEditorOpen: true, lecEditIndex: null, draftLec: { id: '', title: '', subject: this.subjectNames()[0] || '', topic: '', dur: '', url: '', status: 'Draft' } }); }
   editLec(i) { this.setState({ lecEditorOpen: true, lecEditIndex: i, draftLec: { ...this.state.lectures[i] } }); }
   closeLec() { this.setState({ lecEditorOpen: false, lecEditIndex: null, draftLec: null }); }
   patchLec(patch) { this.setState(s => ({ draftLec: { ...s.draftLec, ...patch } })); }
   saveLec() {
     const s = this.state, d = s.draftLec;
-    if (!d.title.trim()) { this.closeLec(); return; }
-    const ls = s.lectures.slice();
-    if (s.lecEditIndex != null) ls[s.lecEditIndex] = d;
-    else { d.id = 'L' + Date.now(); ls.unshift(d); }
-    this.persist('recall-admin-lectures', ls);
-    this.setState({ lectures: ls, lecEditorOpen: false, lecEditIndex: null, draftLec: null });
+    if (!d.title.trim()) { this.showToast('Give the lecture a title.', 'error'); return; }
+    const isEdit = s.lecEditIndex != null;
+    const subjectId = this.subjectIdByName(d.subject);
+    const body = {
+      title: d.title.trim(), subject_id: subjectId, topic: d.topic || null,
+      duration_sec: this.clockToSec(d.dur), video_id: d.url || null,
+      status: this.LEC_UI2DB[d.status] || 'draft'
+    };
+    if (!isEdit && RecallAuth.userId()) body.creator_id = RecallAuth.userId();
+    const url = isEdit ? ('/rest/v1/lectures?id=eq.' + encodeURIComponent(d.id)) : '/rest/v1/lectures';
+    RecallAuth.authedFetch(url, { method: isEdit ? 'PATCH' : 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(body) })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then((rowsBack) => {
+        const nr = Array.isArray(rowsBack) ? rowsBack[0] : rowsBack;
+        const view = { id: (nr && nr.id) || d.id, subject_id: subjectId, subject: d.subject, title: body.title, topic: d.topic || '', dur: this.secToClock(body.duration_sec), url: d.url || '', status: d.status };
+        const ls = s.lectures.slice();
+        if (isEdit) ls[s.lecEditIndex] = view; else ls.unshift(view);
+        this.setState({ lectures: ls, lecEditorOpen: false, lecEditIndex: null, draftLec: null });
+        this.showToast(isEdit ? 'Lecture saved.' : 'Lecture added.');
+      })
+      .catch(() => this.showToast('Could not save the lecture.', 'error'));
   }
-  deleteLec(i) { const ls = this.state.lectures.slice(); ls.splice(i, 1); this.persist('recall-admin-lectures', ls); this.setState({ lectures: ls }); }
+  deleteLec(i) {
+    const l = this.state.lectures[i];
+    this.askConfirm({
+      title: 'Delete this lecture?',
+      body: '“' + (l.title || 'Untitled') + '” will be removed. This can’t be undone.',
+      confirmLabel: 'Delete lecture',
+      onYes: () => {
+        const ls = this.state.lectures.slice(); ls.splice(i, 1);
+        this.setState({ lectures: ls });
+        RecallAuth.authedFetch('/rest/v1/lectures?id=eq.' + encodeURIComponent(l.id), { method: 'DELETE' })
+          .then((r) => { if (r.ok) this.showToast('Lecture deleted.'); else { this.setState(st => ({ lectures: [...st.lectures.slice(0, i), l, ...st.lectures.slice(i)] })); this.showToast('Delete failed — restored.', 'error'); } })
+          .catch(() => { this.setState(st => ({ lectures: [...st.lectures.slice(0, i), l, ...st.lectures.slice(i)] })); this.showToast('Delete failed — restored.', 'error'); });
+      }
+    });
+  }
 
+  // ---- Accounts (backed by public.profiles) ----
+  // "Approve" promotes a creator-pending applicant to creator (a role change,
+  // allowed for admins by guard_profile_role). Suspend/Restore toggles the
+  // profiles.suspended flag (migration 0013).
   toggleAccount(i) {
-    const as = this.state.accounts.slice(); const a = { ...as[i] };
-    if (a.role === 'Pending') { a.role = 'Creator'; a.active = true; } else a.active = !a.active;
-    as[i] = a; this.persist('recall-admin-accounts', as); this.setState({ accounts: as });
+    const a = this.state.accounts[i];
+    if (!a.id) { this.showToast('This is demo data — no real account to update.', 'error'); return; }
+    const patch = {}, prev = { ...a }, next = { ...a };
+    if (a.role === 'Pending') { patch.role = 'creator'; next.role = 'Creator'; next.dbRole = 'creator'; next.active = true; }
+    else { patch.suspended = a.active; next.active = !a.active; }
+    const as = this.state.accounts.slice(); as[i] = next; this.setState({ accounts: as });
+    RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: JSON.stringify(patch) })
+      .then((r) => {
+        if (r.ok) { this.showToast(a.role === 'Pending' ? 'Creator approved.' : (next.active ? 'Account restored.' : 'Account suspended.')); return; }
+        const rb = this.state.accounts.slice(); rb[i] = prev; this.setState({ accounts: rb });
+        this.showToast(patch.suspended !== undefined ? 'Update failed (is the suspended column migrated?).' : 'Update failed — reverted.', 'error');
+      })
+      .catch(() => { const rb = this.state.accounts.slice(); rb[i] = prev; this.setState({ accounts: rb }); this.showToast('Update failed — reverted.', 'error'); });
   }
 
   timeAgo(ts) {
@@ -1250,12 +1456,17 @@ class Component extends DCLogic {
       addingTopic: !!d._addingTopic,
       dTopicNew: d.topic, onDTopicNew: (e) => this.patchQ({ topic: e.target.value }),
       dStem: d.stem, onDStem: (e) => this.patchQ({ stem: e.target.value }),
+      difficultyOptions: ['', 'Easy', 'Medium', 'Hard'].map(v => ({
+        label: v || 'Unset', onClick: () => this.patchQ({ difficulty: v }),
+        style: { flex: 1, height: '34px', borderRadius: '980px', border: v === (d.difficulty || '') ? 'none' : '1px solid rgba(0,0,0,.16)', background: v === (d.difficulty || '') ? '#1d1d1f' : '#fff', color: v === (d.difficulty || '') ? '#fff' : '#1d1d1f', fontSize: '12.5px', fontWeight: v === (d.difficulty || '') ? '600' : '400', letterSpacing: '-.12px', fontFamily: 'inherit', cursor: 'pointer' }
+      })),
       choiceRows, addChoice: () => this.addChoice(), canAddChoice: (d.choices || []).length < 6,
       qError: !!s.qErrorMsg, qErrorMsg: s.qErrorMsg,
 
       // pricing
       pricing: s.pricing.map((p, i) => ({
-        name: p.name, monthly: p.monthly, weekly: p.weekly,
+        name: p.name, monthly: p.monthly, weekly: p.weekly, isNew: !!p._new, notNew: !p._new,
+        onName: (e) => this.setSubjectName(i, e.target.value),
         onMonthly: (e) => this.setPrice(i, 'monthly', e.target.value),
         onWeekly: (e) => this.setPrice(i, 'weekly', e.target.value),
         toggleActive: () => this.toggleActive(i), remove: () => this.removeSubject(i),
@@ -1278,6 +1489,26 @@ class Component extends DCLogic {
       statusOptions,
 
       accounts,
+
+      // toast
+      toastOpen: !!s.toast, toastMsg: s.toast ? s.toast.message : '',
+      toastStyle: {
+        display: 'flex', alignItems: 'center', gap: '10px', pointerEvents: 'auto',
+        background: s.toast && s.toast.kind === 'error' ? '#d70015' : '#1d1d1f', color: '#fff',
+        padding: '12px 16px', borderRadius: '12px', boxShadow: 'rgba(0,0,0,.3) 0 12px 34px',
+        fontSize: '13.5px', fontWeight: '500', letterSpacing: '-.15px', maxWidth: '92vw'
+      },
+      toastIcon: s.toast && s.toast.kind === 'error' ? '⚠︎' : '✓',
+      dismissToast: () => this.dismissToast(),
+
+      // confirm dialog
+      confirmOpen: !!s.confirm,
+      confirmTitle: s.confirm ? s.confirm.title : '',
+      confirmBody: s.confirm ? s.confirm.body : '',
+      confirmLabel: s.confirm ? s.confirm.confirmLabel : 'Confirm',
+      confirmBtnStyle: { height: '42px', padding: '0 20px', borderRadius: '980px', border: 'none', background: (s.confirm && s.confirm.danger) ? '#d70015' : '#0071e3', color: '#fff', fontSize: '15px', fontWeight: '500', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: 'pointer' },
+      runConfirm: () => this.runConfirm(), closeConfirm: () => this.closeConfirm(),
+
       stop: (e) => e.stopPropagation()
     };
   }
