@@ -143,6 +143,7 @@
         <div>
           <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">Question database</h1>
           <p style="margin:6px 0 0;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ qCountLabel }}</p>
+          <sc-if value="{{ hasLoadError }}" hint-placeholder-val="{{ false }}"><p style="margin:4px 0 0;font-size:13px;letter-spacing:-.12px;color:#d70015">{{ loadErrorMsg }}</p></sc-if>
         </div>
         <div style="display:flex;gap:10px">
           <a href="Question Import.dc.html" style="height:40px;padding:0 17px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:14px;font-weight:500;letter-spacing:-.15px;display:inline-flex;align-items:center">Bulk import</a>
@@ -359,6 +360,15 @@
               <sc-for list="{{ pvBlocks }}" as="b" hint-placeholder-count="2">
                 <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 12px;font-size:14px;line-height:1.6;letter-spacing:-.15px;color:rgba(0,0,0,.8)">{{ b.value }}</p></sc-if>
                 <sc-if value="{{ b.isImage }}" hint-placeholder-val="{{ false }}"><figure style="margin:0 0 12px"><img src="{{ b.src }}" alt="" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block"><figcaption style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:5px">{{ b.caption }}</figcaption></figure></sc-if>
+                <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin:0 0 12px">
+                    <sc-if value="{{ b.hasTableTitle }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:600;color:rgba(0,0,0,.6);margin-bottom:6px">{{ b.tableTitle }}</div></sc-if>
+                    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
+                      <sc-if value="{{ b.hasTableHeader }}" hint-placeholder-val="{{ false }}"><tr><sc-for list="{{ b.tableHeaders }}" as="h" hint-placeholder-count="3"><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(0,0,0,.15);background:#f5f5f7;font-weight:600">{{ h }}</th></sc-for></tr></sc-if>
+                      <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top">{{ c }}</td></sc-for></tr></sc-for>
+                    </table></div>
+                  </div>
+                </sc-if>
               </sc-for>
               <sc-if value="{{ pvHasWrong }}" hint-placeholder-val="{{ false }}">
                 <div style="margin-top:6px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)">
@@ -433,6 +443,14 @@
                 <img src="{{ b.src }}" alt="" style="max-width:100%;max-height:170px;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block;margin-bottom:8px">
                 <input value="{{ b.caption }}" onChange="{{ b.onCaption }}" class="fld" style="height:34px" placeholder="Caption (optional) — shown under the image">
               </sc-if>
+              <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{ b.hasTableTitle }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:600;color:rgba(0,0,0,.6);margin-bottom:6px">{{ b.tableTitle }}</div></sc-if>
+                <div style="overflow-x:auto;background:#fff;border-radius:8px;border:1px solid rgba(0,0,0,.08)"><table style="width:100%;border-collapse:collapse;font-size:12.5px">
+                  <sc-if value="{{ b.hasTableHeader }}" hint-placeholder-val="{{ false }}"><tr><sc-for list="{{ b.tableHeaders }}" as="h" hint-placeholder-count="3"><th style="text-align:left;padding:5px 7px;border-bottom:2px solid rgba(0,0,0,.15);background:#fafafc;font-weight:600">{{ h }}</th></sc-for></tr></sc-if>
+                  <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:5px 7px;border-bottom:1px solid rgba(0,0,0,.06);vertical-align:top">{{ c }}</td></sc-for></tr></sc-for>
+                </table></div>
+                <div style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.4);margin-top:6px">Table content is read-only here — reorder or remove the block, edit cell text at the source.</div>
+              </sc-if>
             </div>
           </sc-for>
         </div>
@@ -496,30 +514,56 @@ class Component extends DCLogic {
   expFileRef = React.createRef();
   state = {
     role: 'guest', tab: 'overview',
-    questions: [], pricing: [], lectures: [], accounts: [],
+    questions: [], subjects: [], topics: [], loadingQ: false, loadError: '',
+    pricing: [], lectures: [], accounts: [],
     subjectFilter: 'All', topicFilter: null, search: '', sort: 'recent', fHasImage: false, fMissingExp: false,
     selectedIds: {}, bulkMoveVal: '',
-    qEditorOpen: false, qEditIndex: null, draftQ: null, qErrorMsg: '', previewOn: false,
+    qEditorOpen: false, qEditIndex: null, draftQ: null, qErrorMsg: '', qSaving: false, previewOn: false,
     lecEditorOpen: false, lecEditIndex: null, draftLec: null,
     pricingSaved: false
   };
 
   LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-  TOPICS = {
-    'Cardiovascular System': ['Cardiac anatomy', 'Cardiac physiology', 'ECG interpretation', 'Ischaemic heart disease', 'Heart failure', 'Valvular disease', 'Arrhythmias', 'Antihypertensives'],
-    'Respiratory System': ['Lung mechanics', 'Obstructive disease', 'Restrictive disease', 'Infection', 'Gas exchange'],
-    'Internal Medicine': ['Endocrine', 'Renal', 'Gastrointestinal', 'Rheumatology', 'Haematology'],
-    'Surgery': ['General surgery', 'Trauma', 'Perioperative care', 'Vascular'],
-    'Neurology': ['Stroke', 'Epilepsy', 'Neuromuscular', 'Headache', 'Movement disorders']
-  };
-
+  // Subjects/topics come from the live Supabase catalogue (state.subjects / state.topics),
+  // loaded in loadAdminData(). Topics are created on the fly (see ensureTopicId) whenever
+  // an admin types a new one in the question editor, so this list grows with real data —
+  // no more curated/hardcoded topic lists per subject.
   topicsForSubject(subject) {
-    const curated = this.TOPICS[subject] || [];
+    const sid = this.subjectIdByName(subject);
+    const fromDb = sid ? (this.state.topics || []).filter(t => t.subject_id === sid).map(t => t.name) : [];
     const fromQ = (this.state.questions || []).filter(q => q.subject === subject).map(q => q.topic).filter(Boolean);
-    return Array.from(new Set([...curated, ...fromQ]));
+    return Array.from(new Set([...fromDb, ...fromQ]));
   }
   firstTopic(subject) { const t = this.topicsForSubject(subject); return t[0] || ''; }
+  subjectIdByName(name) { const row = (this.state.subjects || []).find(s => s.name === name); return row ? row.id : null; }
+  topicIdByName(subjectName, topicName) {
+    const sid = this.subjectIdByName(subjectName);
+    const row = (this.state.topics || []).find(t => t.subject_id === sid && t.name === topicName);
+    return row ? row.id : null;
+  }
+  newId() { return 'q-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10))); }
+
+  // A block "counts" (survives save) if it has real content — text, an attached
+  // image, or at least one table row. This is the single source of truth used
+  // both by saveQ()'s filter and by the preview/edit renderers, so table blocks
+  // can no longer be silently dropped by one path and kept by another.
+  blockKeep(b) {
+    if (b.type === 'image') return !!b.src;
+    if (b.type === 'table') return !!(b.rows && b.rows.length);
+    return !!(b.value && b.value.trim());
+  }
+  blockView(b) {
+    const headers = Array.isArray(b.headers) ? b.headers : [];
+    const rows = Array.isArray(b.rows) ? b.rows : [];
+    return {
+      isText: b.type === 'text', isImage: b.type === 'image', isTable: b.type === 'table',
+      value: b.value || '', src: b.src || '', caption: b.caption || '',
+      tableTitle: b.title || '', hasTableTitle: !!(b.title && String(b.title).trim()),
+      hasTableHeader: headers.some(h => h && String(h).trim()),
+      tableHeaders: headers, tableBodyRows: rows.map(r => ({ cells: r }))
+    };
+  }
 
   SEED_Q = [
     { id: '11427', subject: 'Cardiovascular System', topic: 'Ischaemic heart disease', status: 'Published',
@@ -576,24 +620,45 @@ class Component extends DCLogic {
   ];
 
   componentDidMount() {
-    let role = 'guest', questions = null, pricing = null, lectures = null, accounts = null, bundle = null;
+    let role = 'guest', pricing = null, lectures = null, accounts = null, bundle = null;
     try {
       role = localStorage.getItem('recall-role') || 'guest';
-      questions = JSON.parse(localStorage.getItem('recall-admin-questions') || 'null');
       pricing = JSON.parse(localStorage.getItem('recall-admin-pricing') || 'null');
       lectures = JSON.parse(localStorage.getItem('recall-admin-lectures') || 'null');
       accounts = JSON.parse(localStorage.getItem('recall-admin-accounts') || 'null');
       bundle = localStorage.getItem('recall-admin-bundle');
     } catch (e) {}
-    let seeded = this.SEED_Q.map((q, i) => ({ ...q, updated: Date.now() - i * 3600000 }));
-    if (Array.isArray(questions)) questions = questions.map(q => this.normalizeQ(q));
     this.setState({
       role,
-      questions: questions && questions.length ? questions : seeded,
       pricing: pricing && pricing.length ? pricing : this.SEED_PRICING.slice(),
       lectures: lectures && lectures.length ? lectures : this.SEED_LECTURES.slice(),
       accounts: accounts && accounts.length ? accounts : this.SEED_ACCOUNTS.slice(),
       bundle: bundle != null ? bundle : '20'
+    });
+    if (role === 'admin') this.loadAdminData();
+  }
+
+  // Questions live in Supabase now — the SEED_Q constant below is only a
+  // last-resort placeholder if the live fetch hasn't completed yet or fails
+  // (e.g. no admin session). explanationBlocks/correct/wrongWhy are behind a
+  // column-level SELECT lockdown for direct REST reads (anti-cheat, see
+  // migration 0009), so we read the catalogue through the admin_list_questions
+  // SECURITY DEFINER RPC (migration 0012) instead of selecting the table directly.
+  loadAdminData() {
+    this.setState({ loadingQ: true, loadError: '' });
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/subjects?select=id,name&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/topics?select=id,subject_id,name&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/rpc/admin_list_questions', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json())
+    ]).then(([subjects, topics, questions]) => {
+      this.setState({
+        subjects: Array.isArray(subjects) ? subjects : [],
+        topics: Array.isArray(topics) ? topics : [],
+        questions: Array.isArray(questions) && questions.length ? questions : (this.state.questions.length ? this.state.questions : this.SEED_Q.map((q, i) => ({ ...q, updated: Date.now() - i * 3600000 }))),
+        loadingQ: false
+      });
+    }).catch(() => {
+      this.setState({ loadingQ: false, loadError: 'Could not load the live question bank. Check your connection and admin session.' });
     });
   }
 
@@ -623,10 +688,11 @@ class Component extends DCLogic {
   readFile(file) { return new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(file); }); }
 
   persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-  saveQuestions(qs) { this.persist('recall-admin-questions', qs); }
-  demoSignIn() { try { localStorage.setItem('recall-role', 'admin'); } catch (e) {} this.setState({ role: 'admin' }); }
+  demoSignIn() { try { localStorage.setItem('recall-role', 'admin'); } catch (e) {} this.setState({ role: 'admin' }); this.loadAdminData(); }
 
   subjectNames() {
+    const fromDb = (this.state.subjects || []).map(s => s.name);
+    if (fromDb.length) return fromDb;
     const fromPricing = (this.state.pricing || []).map(p => p.name);
     const fromQ = (this.state.questions || []).map(q => q.subject);
     return Array.from(new Set([...fromPricing, ...fromQ]));
@@ -641,11 +707,18 @@ class Component extends DCLogic {
   editQ(i) { this.setState({ qEditorOpen: true, qEditIndex: i, qErrorMsg: '', previewOn: false, draftQ: JSON.parse(JSON.stringify(this.normalizeQ(this.state.questions[i]))) }); }
   duplicateQ(i) {
     const src = this.normalizeQ(this.state.questions[i]);
-    const qs = this.state.questions.slice();
-    const maxId = qs.reduce((m, q) => Math.max(m, parseInt(q.id, 10) || 0), 11400);
-    const copy = JSON.parse(JSON.stringify(src));
-    copy.id = String(maxId + 1); copy.stem = src.stem + ' (copy)'; copy.status = 'Draft'; copy.updated = Date.now();
-    qs.unshift(copy); this.saveQuestions(qs); this.setState({ questions: qs });
+    const id = this.newId();
+    const row = {
+      id, subject: src.subject, topic: src.topic, status: 'Draft', stem: src.stem + ' (copy)',
+      choices: src.choices, correct: src.correct, image: src.image || '',
+      explanation_blocks: src.explanationBlocks, wrong_why: src.wrongWhy,
+      subject_id: this.subjectIdByName(src.subject), topic_id: this.topicIdByName(src.subject, src.topic)
+    };
+    RecallAuth.authedFetch('/rest/v1/questions', { method: 'POST', body: JSON.stringify(row) }).then((r) => {
+      if (!r.ok) return;
+      const clean = { id, subject: row.subject, topic: row.topic, status: row.status, stem: row.stem, choices: row.choices, correct: row.correct, image: row.image, explanationBlocks: row.explanation_blocks, wrongWhy: row.wrong_why, updated: Date.now() };
+      this.setState(s => ({ questions: [clean, ...s.questions] }));
+    });
   }
   closeQ() { this.setState({ qEditorOpen: false, qEditIndex: null, draftQ: null, previewOn: false }); }
   togglePreview() { this.setState(s => ({ previewOn: !s.previewOn })); }
@@ -681,25 +754,73 @@ class Component extends DCLogic {
   moveBlock(i, dir) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const j = i + dir; if (j < 0 || j >= b.length) return null; const t = b[i]; b[i] = b[j]; b[j] = t; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }
   removeBlock(i) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); b.splice(i, 1); if (!b.length) b.push({ type: 'text', value: '' }); return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }
 
+  // Finds a topic row by (subjectId, name); creates it in the topics table if
+  // it doesn't exist yet. This is what makes "+ Add new topic…" in the editor
+  // (and the free-form topic field) actually persist, instead of only living
+  // in local component state until the next reload.
+  ensureTopicId(subjectId, topicName) {
+    const name = (topicName || '').trim();
+    if (!subjectId || !name) return Promise.resolve(null);
+    const existing = (this.state.topics || []).find(t => t.subject_id === subjectId && t.name.toLowerCase() === name.toLowerCase());
+    if (existing) return Promise.resolve(existing.id);
+    return RecallAuth.authedFetch('/rest/v1/topics', {
+      method: 'POST', headers: { Prefer: 'return=representation' },
+      body: JSON.stringify({ subject_id: subjectId, name })
+    }).then(r => r.json()).then((rows) => {
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      if (row && row.id) this.setState(s => ({ topics: [...(s.topics || []), row] }));
+      return row ? row.id : null;
+    });
+  }
+
   saveQ() {
     const s = this.state, d = s.draftQ;
+    if (s.qSaving) return;
     if (!d.stem.trim()) { this.setState({ qErrorMsg: 'Add a question stem.' }); return; }
     const filled = d.choices.filter(c => c.text.trim());
     if (filled.length < 2) { this.setState({ qErrorMsg: 'Add at least two answer choices.' }); return; }
     if (!d.choices.find(c => c.letter === d.correct && c.text.trim())) { this.setState({ qErrorMsg: 'Mark which choice is the correct answer.' }); return; }
-    const blocks = (d.explanationBlocks || []).filter(b => b.type === 'image' ? b.src : (b.value && b.value.trim()));
+    const topicName = (d.topic || '').trim();
+    if (!topicName) { this.setState({ qErrorMsg: 'Choose or add a topic.' }); return; }
+    const blocks = (d.explanationBlocks || []).filter(b => this.blockKeep(b));
     const keepLetters = filled.map(c => c.letter);
     const wrongWhy = {};
     Object.keys(d.wrongWhy || {}).forEach(k => { if (keepLetters.indexOf(k) !== -1 && k !== d.correct && d.wrongWhy[k] && d.wrongWhy[k].trim()) wrongWhy[k] = d.wrongWhy[k]; });
-    const clean = { ...d, choices: filled, explanationBlocks: blocks, explanation: blocks.filter(b => b.type === 'text').map(b => b.value).join('\n\n'), wrongWhy, updated: Date.now() };
-    delete clean._addingTopic;
-    const qs = s.questions.slice();
-    if (s.qEditIndex != null) { clean.id = qs[s.qEditIndex].id; qs[s.qEditIndex] = clean; }
-    else { const maxId = qs.reduce((m, q) => Math.max(m, parseInt(q.id, 10) || 0), 11400); clean.id = String(maxId + 1); qs.unshift(clean); }
-    this.saveQuestions(qs);
-    this.setState({ questions: qs, qEditorOpen: false, qEditIndex: null, draftQ: null, qErrorMsg: '', previewOn: false });
+    const isEdit = s.qEditIndex != null;
+    const id = isEdit ? s.questions[s.qEditIndex].id : this.newId();
+    const subjectId = this.subjectIdByName(d.subject);
+    this.setState({ qErrorMsg: '', qSaving: true });
+    this.ensureTopicId(subjectId, topicName).then((topicId) => {
+      const row = {
+        id, subject: d.subject, topic: topicName, status: d.status, stem: d.stem,
+        choices: filled, correct: d.correct, image: d.image || '',
+        explanation_blocks: blocks, wrong_why: wrongWhy,
+        subject_id: subjectId, topic_id: topicId
+      };
+      const url = isEdit ? ('/rest/v1/questions?id=eq.' + encodeURIComponent(id)) : '/rest/v1/questions';
+      return RecallAuth.authedFetch(url, { method: isEdit ? 'PATCH' : 'POST', body: JSON.stringify(row) }).then((r) => {
+        if (r.ok) return row;
+        return r.json().catch(() => ({})).then((b) => { throw new Error((b && b.message) || 'Save failed.'); });
+      });
+    }).then((row) => {
+      const clean = {
+        id: row.id, subject: row.subject, topic: row.topic, status: row.status, stem: row.stem,
+        choices: row.choices, correct: row.correct, image: row.image,
+        explanationBlocks: row.explanation_blocks, wrongWhy: row.wrong_why, updated: Date.now()
+      };
+      const qs = s.questions.slice();
+      if (isEdit) qs[s.qEditIndex] = clean; else qs.unshift(clean);
+      this.setState({ questions: qs, qEditorOpen: false, qEditIndex: null, draftQ: null, qErrorMsg: '', previewOn: false, qSaving: false });
+    }).catch((e) => {
+      this.setState({ qSaving: false, qErrorMsg: e.message || 'Could not save — try again.' });
+    });
   }
-  deleteQ(i) { const qs = this.state.questions.slice(); qs.splice(i, 1); this.saveQuestions(qs); this.setState({ questions: qs }); }
+  deleteQ(i) {
+    const id = this.state.questions[i].id;
+    const qs = this.state.questions.slice(); qs.splice(i, 1);
+    this.setState({ questions: qs });
+    RecallAuth.authedFetch('/rest/v1/questions?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => {});
+  }
 
   // ---- Bulk ----
   toggleSel(id) { this.setState(s => { const sel = { ...s.selectedIds }; if (sel[id]) delete sel[id]; else sel[id] = true; return { selectedIds: sel }; }); }
@@ -711,22 +832,34 @@ class Component extends DCLogic {
       const sel = { ...s.selectedIds }; ids.forEach(id => sel[id] = true); return { selectedIds: sel };
     });
   }
+  idFilter(ids) { return 'id=in.(' + ids.map(id => encodeURIComponent(id)).join(',') + ')'; }
   bulkStatus(st) {
     const sel = this.state.selectedIds;
+    const ids = Object.keys(sel).filter(k => sel[k]);
+    if (!ids.length) return;
     const qs = this.state.questions.map(q => sel[q.id] ? { ...q, status: st, updated: Date.now() } : q);
-    this.saveQuestions(qs); this.setState({ questions: qs, selectedIds: {} });
+    this.setState({ questions: qs, selectedIds: {} });
+    RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'PATCH', body: JSON.stringify({ status: st }) }).catch(() => {});
   }
   bulkDelete() {
     const sel = this.state.selectedIds;
+    const ids = Object.keys(sel).filter(k => sel[k]);
+    if (!ids.length) return;
     const qs = this.state.questions.filter(q => !sel[q.id]);
-    this.saveQuestions(qs); this.setState({ questions: qs, selectedIds: {} });
+    this.setState({ questions: qs, selectedIds: {} });
+    RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'DELETE' }).catch(() => {});
   }
   bulkMove(value) {
     if (!value) return;
     const [subject, topic] = value.split('||');
     const sel = this.state.selectedIds;
+    const ids = Object.keys(sel).filter(k => sel[k]);
+    if (!ids.length) return;
+    const subjectId = this.subjectIdByName(subject);
+    const topicId = this.topicIdByName(subject, topic);
     const qs = this.state.questions.map(q => sel[q.id] ? { ...q, subject, topic, updated: Date.now() } : q);
-    this.saveQuestions(qs); this.setState({ questions: qs, selectedIds: {}, bulkMoveVal: '' });
+    this.setState({ questions: qs, selectedIds: {}, bulkMoveVal: '' });
+    RecallAuth.authedFetch('/rest/v1/questions?' + this.idFilter(ids), { method: 'PATCH', body: JSON.stringify({ subject, topic, subject_id: subjectId, topic_id: topicId }) }).catch(() => {});
   }
 
   // ---- Pricing ----
@@ -911,7 +1044,7 @@ class Component extends DCLogic {
         style: { display: 'flex', alignItems: 'center', gap: '11px', padding: '11px 14px', borderRadius: '10px', border: on ? '1.5px solid #1a7f37' : '1px solid rgba(0,0,0,.12)', background: on ? '#e5f5ea' : '#fff' },
         letterStyle: { flex: 'none', width: '24px', height: '24px', borderRadius: '50%', background: on ? '#1a7f37' : '#f0f0f4', color: on ? '#fff' : 'rgba(0,0,0,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '600' } };
     });
-    const pvBlocks = (d.explanationBlocks || []).filter(b => b.type === 'image' ? b.src : (b.value && b.value.trim())).map(b => ({ isText: b.type === 'text', isImage: b.type === 'image', value: b.value || '', src: b.src || '', caption: b.caption || '' }));
+    const pvBlocks = (d.explanationBlocks || []).filter(b => this.blockKeep(b)).map(b => this.blockView(b));
     const pvWrong = wrongRows.filter(w => w.why.trim());
 
     // lectures
@@ -953,7 +1086,8 @@ class Component extends DCLogic {
       ovStats, ovBars, thinTopics, hasThin: thinTopics.length > 0, noThin: thinTopics.length === 0, recent,
       goQuestions: () => this.setState({ tab: 'questions' }),
 
-      qCountLabel: total + ' questions · ' + published + ' live · ' + drafts + ' draft · changes save automatically',
+      qCountLabel: (s.loadingQ ? 'Loading… · ' : '') + total + ' questions · ' + published + ' live · ' + drafts + ' draft · changes save automatically',
+      hasLoadError: !!s.loadError, loadErrorMsg: s.loadError,
       subjectRail, subjectOptions,
       showBack: s.subjectFilter !== 'All',
       backLabel: s.topicFilter ? ('Back to ' + s.subjectFilter) : 'All subjects',
@@ -977,16 +1111,17 @@ class Component extends DCLogic {
       previewBtnStyle: { height: '30px', padding: '0 13px', borderRadius: '980px', border: '1px solid rgba(0,0,0,.16)', background: s.previewOn ? '#0071e3' : '#fff', color: s.previewOn ? '#fff' : '#0071e3', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' },
       qEditorTitle: editQ ? ('Edit question #' + d.id) : 'New question',
       qEditorSub: editQ ? 'Update any field — saved to the question bank instantly.' : 'Add a question to the bank. Students see the stem, choices, then your explanation.',
-      qSaveLabel: editQ ? 'Save changes' : 'Add to bank',
+      qSaveLabel: s.qSaving ? 'Saving…' : (editQ ? 'Save changes' : 'Add to bank'),
       qFileRef: this.qFileRef, expFileRef: this.expFileRef,
       dImage: d.image, dHasImage: !!(d.image && d.image.length), dNoImage: !(d.image && d.image.length),
       openQFile: () => this.openQFile(), onQFile: (e) => this.onQFile(e), removeQImage: () => this.removeQImage(),
       onDropQ: (e) => this.onDropQ(e), onDragOver: (e) => this.onDragOver(e),
       blocks: (d.explanationBlocks || []).map((b, i) => ({
-        isText: b.type === 'text', isImage: b.type === 'image',
-        value: b.value || '', src: b.src || '', caption: b.caption || '',
-        tag: b.type === 'image' ? 'Image' : 'Paragraph',
-        tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: b.type === 'image' ? '#0071e3' : 'rgba(0,0,0,.45)', background: b.type === 'image' ? '#eaf3ff' : '#f0f0f4', padding: '2px 8px', borderRadius: '980px' },
+        ...this.blockView(b),
+        tag: b.type === 'image' ? 'Image' : (b.type === 'table' ? 'Table' : 'Paragraph'),
+        tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase',
+          color: b.type === 'image' ? '#0071e3' : (b.type === 'table' ? '#7856ff' : 'rgba(0,0,0,.45)'),
+          background: b.type === 'image' ? '#eaf3ff' : (b.type === 'table' ? '#f2eeff' : '#f0f0f4'), padding: '2px 8px', borderRadius: '980px' },
         ctrlStyle: { width: '28px', height: '28px', borderRadius: '7px', border: 'none', background: '#f0f0f4', color: 'rgba(0,0,0,.6)', cursor: 'pointer', fontFamily: 'inherit', fontSize: '13px' },
         delStyle: { width: '28px', height: '28px', borderRadius: '7px', border: 'none', background: '#fdecec', color: '#d70015', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12px' },
         onText: (e) => this.setBlockText(i, e.target.value), onCaption: (e) => this.setBlockCaption(i, e.target.value),
