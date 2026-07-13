@@ -89,9 +89,17 @@ subject **Internal Medicine** (`7cece2df-7fd8-49e8-87ef-75e56c6ae4fc`):
 Rheumatology 52, Nephrology 49, Infectious Disease 26, Cardiology 92,
 Respiratory 73, Gastrointestinal 87, Others 20. All passed QA.
 
-Load is done by upserting each row into `public.questions` (`on conflict (id)
-do update`). At the time of writing, ~24 rheumatology rows are loaded; the rest
-resume once the Supabase connection is available.
+**One-shot load:** `data/imports/load_internal_medicine.sql` is a single
+idempotent transaction that creates the subject + 7 topics (if missing) and
+upserts all 399 questions (`on conflict (id) do update`). Run it directly —
+no MCP round-trips needed:
+```bash
+psql "<session-pooler-conn-string>" -f data/imports/load_internal_medicine.sql
+# or paste it into the Supabase SQL editor
+```
+Regenerate it from the admin.json files with `scratchpad/build_load_sql.py`
+if the batch changes. At the time of writing ~24 rheumatology rows are already
+loaded; re-running the file is safe (upsert) and brings the rest in.
 
 Per the product owner's rule: **filename = topic/subject** (not the internal
 MCQology `session_id`), and `internalMINIOSCE` is a **separate subject** from
