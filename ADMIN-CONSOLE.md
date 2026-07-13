@@ -89,7 +89,17 @@ subject **Internal Medicine** (`7cece2df-7fd8-49e8-87ef-75e56c6ae4fc`):
 Rheumatology 52, Nephrology 49, Infectious Disease 26, Cardiology 92,
 Respiratory 73, Gastrointestinal 87, Others 20. All passed QA.
 
-**One-shot load:** `data/imports/load_internal_medicine.sql` is a single
+**Best way to load (any batch, cheap + repeatable):** run the local loader —
+`python data/imports/load_questions.py` with `SUPABASE_SERVICE_KEY` set. It is
+file-driven (auto-creates subjects/topics by name, upserts every
+`*.admin.json`), so future batches need zero code changes — just drop the new
+files in and re-run. The question bytes go straight from disk to the database,
+never through an AI context, which is what kept the earlier chat/agent-based
+loads hitting token and usage limits. `--dry-run` validates without touching
+the DB. This is the recommended method; the SQL files below are fallbacks for
+when only the Supabase SQL editor is available.
+
+**One-shot SQL load:** `data/imports/load_internal_medicine.sql` is a single
 idempotent transaction that creates the subject + 7 topics (if missing) and
 upserts all 399 questions (`on conflict (id) do update`). Run it directly —
 no MCP round-trips needed:
