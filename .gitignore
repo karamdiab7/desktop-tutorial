@@ -1,6 +1,9 @@
 # Local-only React/Babel copies used to render preview screenshots (not app code)
 .preview-vendor/
 
+# Supabase service_role key saved by the question uploader — must never be committed
+data/imports/keyfile.txt
+
 # Node
 node_modules/
 
