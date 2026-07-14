@@ -1317,7 +1317,7 @@ class Component extends DCLogic {
         letterStyle: { flex: 'none', width: '22px', fontSize: '13px', fontWeight: '600', color: on ? '#1a7f37' : 'rgba(0,0,0,.5)', textAlign: 'center' },
         removeStyle: { flex: 'none', width: '30px', height: '30px', borderRadius: '8px', border: 'none', background: (d.choices.length > 2) ? '#f0f0f4' : '#f7f7fa', color: (d.choices.length > 2) ? 'rgba(0,0,0,.45)' : 'rgba(0,0,0,.2)', cursor: (d.choices.length > 2) ? 'pointer' : 'not-allowed', fontSize: '13px', fontFamily: 'inherit' } };
     });
-    const wrongRows = (d.choices || []).filter(c => c.text.trim() && c.letter !== d.correct).map(c => ({
+    const wrongRows = (d.choices || []).filter(c => (c.text || '').trim() && c.letter !== d.correct).map(c => ({
       letter: c.letter, choiceText: c.text, why: (d.wrongWhy || {})[c.letter] || '',
       onWhy: (e) => this.setWrongWhy(c.letter, e.target.value)
     }));
@@ -1327,7 +1327,7 @@ class Component extends DCLogic {
     }));
 
     // preview
-    const pvChoices = (d.choices || []).filter(c => c.text.trim()).map(c => {
+    const pvChoices = (d.choices || []).filter(c => (c.text || '').trim()).map(c => {
       const on = c.letter === d.correct;
       return { letter: c.letter, text: c.text,
         style: { display: 'flex', alignItems: 'center', gap: '11px', padding: '11px 14px', borderRadius: '10px', border: on ? '1.5px solid #1a7f37' : '1px solid rgba(0,0,0,.12)', background: on ? '#e5f5ea' : '#fff' },
