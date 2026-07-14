@@ -20,367 +20,46 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#000}
   a{text-decoration:none;color:inherit}
-  @keyframes wmDrift{0%{transform:translate(0,0)}25%{transform:translate(40%,130%)}50%{transform:translate(-28%,250%)}75%{transform:translate(30%,70%)}100%{transform:translate(0,0)}}
-  .theater{max-width:1120px;margin:0 auto;padding:26px 22px 70px}
-  .libgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .vidgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-  @media(max-width:900px){ .theater{padding-left:16px !important;padding-right:16px !important} .keycols{grid-template-columns:1fr !important} .lechead{flex-direction:column !important;align-items:flex-start !important;gap:14px !important} .libgrid{grid-template-columns:1fr !important} .vidgrid{grid-template-columns:1fr 1fr !important} }
-  @media(max-width:560px){ .vidgrid{grid-template-columns:1fr !important} }
 </style>
 </helmet>
 <div style="min-height:100vh;background:#000;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif);color:#f5f5f7;-webkit-font-smoothing:antialiased">
 
   <dc-import name="AppHeader" hint-size="100%,48px"></dc-import>
 
-  <!-- ===== STAGE 1 · LIBRARY ===== -->
-  <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ true }}">
-    <div class="theater">
-      <div style="margin-bottom:24px">
-        <div style="display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;letter-spacing:-.12px;color:rgba(245,245,247,.55);margin-bottom:8px"><span style="width:6px;height:6px;border-radius:50%;background:#2997ff;box-shadow:0 0 8px #2997ff"></span>Lecture library</div>
-        <h1 style="margin:0;font-size:34px;line-height:1.08;letter-spacing:-.7px;font-weight:600;color:#f5f5f7">Your video courses</h1>
-        <p style="margin:8px 0 0;font-size:16px;letter-spacing:-.2px;color:rgba(245,245,247,.55)">{{ libSub }}</p>
-      </div>
+  <!-- Lectures are deferred until video hosting is set up. Real content today is
+       the question bank; this page is an honest "coming soon" rather than a mock
+       player showing fake courses. -->
+  <div style="max-width:720px;margin:0 auto;padding:90px 22px 80px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:500;letter-spacing:-.12px;color:rgba(245,245,247,.55);margin-bottom:20px"><span style="width:6px;height:6px;border-radius:50%;background:#2997ff;box-shadow:0 0 8px #2997ff"></span>Lecture library</div>
 
-      <div class="libgrid">
-        <sc-for list="{{ libSubjects }}" as="c" hint-placeholder-count="2">
-          <button onClick="{{ c.onClick }}" style="{{ c.cardStyle }}">
-            <span style="{{ c.artStyle }}">
-              <span style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,0,0,0),rgba(0,0,0,.5))"></span>
-              <span style="position:absolute;left:16px;top:14px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.75)">{{ c.tag }}</span>
-              <span style="position:absolute;left:16px;bottom:14px;right:16px;font-size:20px;font-weight:600;letter-spacing:-.3px;color:#fff;line-height:1.15">{{ c.name }}</span>
-            </span>
-            <span style="display:block;padding:16px 18px">
-              <span style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px"><span style="font-size:13px;letter-spacing:-.15px;color:rgba(245,245,247,.6)">{{ c.meta }}</span><span style="font-size:13px;font-weight:600;letter-spacing:-.15px;color:#2997ff">{{ c.pct }}</span></span>
-              <span style="display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden"><span style="{{ c.barStyle }}"></span></span>
-              <span style="display:flex;align-items:center;gap:6px;margin-top:13px;font-size:13.5px;font-weight:500;letter-spacing:-.2px;color:#f5f5f7">Enter course<span style="color:rgba(255,255,255,.4)">›</span></span>
-            </span>
-          </button>
-        </sc-for>
-      </div>
-
-      <sc-if value="{{ hasLocked }}" hint-placeholder-val="{{ false }}">
-        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(245,245,247,.4);margin:30px 0 12px">Not unlocked · {{ progYear }}</div>
-        <div class="vidgrid">
-          <sc-for list="{{ lockedSubjects }}" as="l" hint-placeholder-count="2">
-            <a href="Payment.dc.html" onClick="{{ l.buy }}" style="display:flex;align-items:center;gap:12px;background:#111113;border:1px dashed rgba(255,255,255,.14);border-radius:12px;padding:16px 18px">
-              <span style="flex:none;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"></rect><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path></svg></span>
-              <span style="flex:1;min-width:0"><span style="display:block;font-size:14.5px;font-weight:500;letter-spacing:-.2px;color:rgba(245,245,247,.85)">{{ l.name }}</span><span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(245,245,247,.45)">Locked</span></span>
-              <span style="flex:none;font-size:13px;font-weight:600;letter-spacing:-.15px;color:#2997ff">Buy</span>
-            </a>
-          </sc-for>
-        </div>
-      </sc-if>
-    </div>
-  </sc-if>
-
-  <!-- ===== STAGE 2 · SUBJECT (videos by topic) ===== -->
-  <sc-if value="{{ isSubject }}" hint-placeholder-val="{{ false }}">
-    <div class="theater">
-      <button onClick="{{ backToLibrary }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;color:rgba(245,245,247,.6);font-family:inherit;font-size:13.5px;letter-spacing:-.15px;cursor:pointer;padding:0;margin-bottom:16px"><span style="font-size:16px">‹</span>All courses</button>
-
-      <div class="lechead" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px">
-        <div>
-          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#2997ff;margin-bottom:7px">Video course</div>
-          <h1 style="margin:0;font-size:32px;line-height:1.08;letter-spacing:-.6px;font-weight:600;color:#f5f5f7">{{ subjName }}</h1>
-          <div style="font-size:14px;letter-spacing:-.2px;color:rgba(245,245,247,.5);margin-top:6px">{{ subjMeta }}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:11px;flex:none">
-          <div style="position:relative;width:46px;height:46px">
-            <svg viewBox="0 0 46 46" style="width:46px;height:46px;transform:rotate(-90deg)"><circle cx="23" cy="23" r="19" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4"></circle><circle cx="23" cy="23" r="19" fill="none" stroke="#2997ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="{{ ringOffset }}"></circle></svg>
-          </div>
-          <div style="line-height:1.15"><div style="font-size:17px;font-weight:600;letter-spacing:-.3px;color:#f5f5f7">{{ pctDone }}</div><div style="font-size:11px;letter-spacing:-.1px;color:rgba(245,245,247,.5)">complete</div></div>
-        </div>
-      </div>
-
-      <sc-for list="{{ topicGroups }}" as="g" hint-placeholder-count="3">
-        <div style="margin-bottom:26px">
-          <div style="display:flex;align-items:center;gap:9px;margin-bottom:13px"><span style="{{ g.tagStyle }}">{{ g.tag }}</span><span style="font-size:12px;letter-spacing:-.1px;color:rgba(245,245,247,.4)">{{ g.count }} lessons</span></div>
-          <div class="vidgrid">
-            <sc-for list="{{ g.videos }}" as="v" hint-placeholder-count="3">
-              <button onClick="{{ v.onClick }}" style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#111113;cursor:pointer;font-family:inherit;padding:0;text-align:left">
-                <span style="{{ v.thumbStyle }}">
-                  <span style="position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.55))"></span>
-                  <span style="{{ v.badgeStyle }}">{{ v.glyph }}</span>
-                  <span style="position:absolute;right:8px;bottom:7px;font-size:10.5px;font-weight:600;letter-spacing:-.1px;color:#fff;background:rgba(0,0,0,.6);border-radius:5px;padding:2px 6px;font-variant-numeric:tabular-nums">{{ v.dur }}</span>
-                  <span style="{{ v.underStyle }}"></span>
-                </span>
-                <span style="display:block;padding:11px 13px 14px">
-                  <span style="display:block;font-size:13.5px;font-weight:500;letter-spacing:-.15px;color:#f5f5f7;line-height:1.32">{{ v.title }}</span>
-                  <span style="display:block;font-size:11.5px;letter-spacing:-.1px;color:rgba(245,245,247,.42);margin-top:5px">{{ v.metaLine }}</span>
-                </span>
-              </button>
-            </sc-for>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-  </sc-if>
-
-  <!-- ===== STAGE 3 · PROTECTED PLAYER ===== -->
-  <sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ false }}">
-  <div class="theater">
-
-    <div class="lechead" style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px">
-      <button onClick="{{ backToSubject }}" style="display:inline-flex;align-items:center;gap:6px;border:none;background:none;color:rgba(245,245,247,.6);font-family:inherit;font-size:13.5px;letter-spacing:-.15px;cursor:pointer;padding:0"><span style="font-size:16px">‹</span>{{ subjName }} · Lesson {{ currentNo }} of {{ total }}</button>
-      <span style="font-size:11px;letter-spacing:-.1px;color:rgba(255,255,255,.4);flex:none">Session expires in <b style="color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums">{{ expiry }}</b></span>
+    <div style="width:72px;height:72px;border-radius:20px;background:linear-gradient(160deg,#12233a,#0a0f14);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 24px">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#2997ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="3"></rect><path d="M10 9l5 3-5 3z" fill="#2997ff" stroke="none"></path></svg>
     </div>
 
-    <div ref="{{ playerRef }}" onContextMenu="{{ blockCtx }}" style="position:relative;aspect-ratio:16/9;width:100%;border-radius:16px;overflow:hidden;user-select:none;background:#000;box-shadow:rgba(0,0,0,.6) 0 30px 80px, rgba(41,151,255,.10) 0 0 0 1px">
-      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 66% 62% at 50% 40%,#16222e 0%,#0a0f14 66%,#000 100%)"></div>
-      <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden"><div style="position:absolute;left:16%;top:14%;font-size:14px;letter-spacing:.02em;color:rgba(255,255,255,.12);white-space:nowrap;animation:wmDrift 52s linear infinite">alex.morgan@university.edu · RC-88412</div></div>
-      <div style="position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);text-align:center;padding:0 24px;pointer-events:none"><div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:10px">{{ nowLabel }}</div><div style="font-size:26px;font-weight:600;letter-spacing:-.4px;color:#f5f5f7;max-width:540px;margin:0 auto;text-shadow:0 2px 30px rgba(0,0,0,.7)">{{ currentTitle }}</div></div>
-      <div style="position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:980px;padding:5px 11px;pointer-events:none"><span style="width:6px;height:6px;border-radius:50%;background:#30d158"></span><span style="font-size:11px;font-weight:600;letter-spacing:-.1px;color:rgba(255,255,255,.85)">Protected</span></div>
-      <button onClick="{{ togglePlay }}" style="{{ bigPlayStyle }}">{{ bigPlayGlyph }}</button>
-      <div style="position:absolute;left:0;right:0;bottom:0;padding:26px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.72))">
-        <div onClick="{{ onSeek }}" ref="{{ barRef }}" style="height:5px;border-radius:3px;background:rgba(255,255,255,.2);cursor:pointer;position:relative"><span style="{{ progressStyle }}"></span><span style="{{ scrubberStyle }}"></span></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:11px">
-          <div style="display:flex;align-items:center;gap:13px">
-            <button onClick="{{ prev }}" title="Previous lesson" style="{{ ctrlStyle }}">‹‹</button>
-            <button onClick="{{ togglePlay }}" title="Play / pause" style="{{ ctrlStyle }}">{{ smallPlayGlyph }}</button>
-            <button onClick="{{ next }}" title="Next lesson" style="{{ ctrlStyle }}">››</button>
-            <span style="font-size:13px;letter-spacing:-.1px;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums">{{ timeLabel }}</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:9px">
-            <button onClick="{{ cycleSpeed }}" title="Playback speed" style="background:rgba(255,255,255,.12);border:none;border-radius:980px;padding:5px 12px;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.1px;color:rgba(255,255,255,.9);cursor:pointer">{{ speedLabel }}</button>
-            <button onClick="{{ toggleFullscreen }}" title="{{ fsTitle }}" style="{{ ctrlStyle }}">{{ fsGlyph }}</button>
-          </div>
-        </div>
-      </div>
-    </div>
+    <h1 style="margin:0 0 12px;font-size:34px;line-height:1.1;letter-spacing:-.7px;font-weight:600;color:#f5f5f7">Video lectures are coming soon</h1>
+    <p style="margin:0 auto 30px;max-width:480px;font-size:17px;line-height:1.5;letter-spacing:-.2px;color:rgba(245,245,247,.6)">We're building protected video courses taught by real lecturers. For now, everything you need to study is in the question bank — hundreds of past-paper questions with worked explanations.</p>
 
-    <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-top:16px">
-      <div style="flex:1;min-width:260px;background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px">
-        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(245,245,247,.45);margin-bottom:11px">Chapters</div>
-        <div style="display:flex;flex-direction:column;gap:1px">
-          <sc-for list="{{ markers }}" as="m" hint-placeholder-count="4">
-            <button onClick="{{ m.onClick }}" style="{{ m.style }}"><span style="font-size:12.5px;font-weight:600;letter-spacing:-.1px;color:#2997ff;font-variant-numeric:tabular-nums;flex:none;width:44px;text-align:left">{{ m.time }}</span><span style="font-size:14px;letter-spacing:-.2px;color:rgba(245,245,247,.85)">{{ m.label }}</span></button>
-          </sc-for>
-        </div>
-      </div>
-      <div style="flex:none;width:230px;display:flex;flex-direction:column;gap:10px">
-        <a href="Question Bank.dc.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 16px"><span style="font-size:14px;font-weight:500;letter-spacing:-.2px;color:#f5f5f7">Practice this topic</span><span style="color:#2997ff">›</span></a>
-        <a href="Saved.dc.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#111113;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 16px"><span style="font-size:14px;font-weight:500;letter-spacing:-.2px;color:#f5f5f7">Saved &amp; flagged</span><span style="color:#2997ff">›</span></a>
-        <div style="display:flex;align-items:center;gap:8px;padding:2px 4px"><span style="width:6px;height:6px;border-radius:50%;background:#30d158;flex:none"></span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(245,245,247,.5);line-height:1.4">Watermarked to <b style="color:rgba(245,245,247,.8);font-weight:600">RC-88412</b> · stream-only, no downloads</span></div>
-      </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="Question Bank.dc.html" style="height:48px;padding:0 24px;border-radius:980px;background:#2997ff;color:#fff;font-size:16px;font-weight:600;letter-spacing:-.3px;display:inline-flex;align-items:center;gap:8px">Go to the question bank ›</a>
+      <a href="Create Test.dc.html" style="height:48px;padding:0 24px;border-radius:980px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#f5f5f7;font-size:16px;font-weight:500;letter-spacing:-.3px;display:inline-flex;align-items:center">Create a test</a>
     </div>
-
   </div>
-  </sc-if>
 
-  <dc-import name="Paywall" locked="{{ subjectLocked }}" subject="{{ lockedSubject }}" on-switch="{{ backToLibrary }}" hint-size="0,0"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1180, &quot;height&quot;: 1000 } }">
+<script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1180, &quot;height&quot;: 720 } }">
 class Component extends DCLogic {
-  playerRef = React.createRef();
-  barRef = React.createRef();
-
-  state = { view: 'library', current: 0, playing: false, t: 0, speed: 1, expirySec: 600, subject: null, program: null, registered: [], subjectLocked: false, fullscreen: false };
-
-  META = {
-    'Cardiovascular System': { tag: 'Cardiology', pct: 38, hue: '#ff453a' },
-    'Respiratory System': { tag: 'Pulmonology', pct: 12, hue: '#2997ff' },
-    'Internal Medicine': { tag: 'Medicine', pct: 0, hue: '#30d158' },
-    'Surgery': { tag: 'Surgery', pct: 0, hue: '#ff9f0a' },
-    'Neurology': { tag: 'Neuroscience', pct: 0, hue: '#bf5af2' },
-    'Respiratory': { tag: 'Pulmonology', pct: 12, hue: '#2997ff' }
-  };
-
-  LECTURES = [
-    { title: 'Cardiac anatomy & the conduction system', by: 'Dr. S. Patel', dur: '28:40', durSec: 1720, q: 41, tag: 'Anatomy', desc: 'Chamber and valve anatomy, the SA\u2013AV nodal pathway, and how the conduction sequence maps onto the surface ECG.' },
-    { title: 'The cardiac cycle & pressure\u2013volume loops', by: 'Dr. S. Patel', dur: '31:05', durSec: 1865, q: 38, tag: 'Physiology', desc: 'Systole and diastole broken down beat by beat, with pressure\u2013volume loops and the effect of preload, afterload, and contractility.' },
-    { title: 'Cardiac action potentials & pharmacology', by: 'Prof. M. El-Sayed', dur: '26:18', durSec: 1578, q: 0, tag: 'Physiology', desc: 'Fast- and slow-response action potentials, the ionic currents behind each phase, and where antiarrhythmics act.' },
-    { title: 'Coronary circulation & ischaemic heart disease', by: 'Dr. S. Patel', dur: '33:52', durSec: 2032, q: 36, tag: 'Pathology', desc: 'Coronary artery territories, the pathophysiology of angina and myocardial infarction, and ECG localisation of infarcts.' },
-    { title: 'Heart failure \u2014 mechanisms & management', by: 'Dr. L. Haddad', dur: '29:44', durSec: 1784, q: 33, tag: 'Clinical', desc: 'Systolic versus diastolic failure, neurohormonal compensation, and the evidence base behind modern therapy.' },
-    { title: 'Valvular heart disease', by: 'Dr. L. Haddad', dur: '30:11', durSec: 1811, q: 0, tag: 'Clinical', desc: 'Stenosis and regurgitation of each valve, the murmurs they produce, and the manoeuvres that change them.' },
-    { title: 'Arrhythmias & the 12-lead ECG', by: 'Dr. S. Patel', dur: '35:26', durSec: 2126, q: 47, tag: 'ECG', desc: 'A systematic approach to rate, rhythm, axis, and intervals, with the tracings that turn up most often in exams.' },
-    { title: 'Blood pressure regulation & antihypertensives', by: 'Prof. M. El-Sayed', dur: '27:09', durSec: 1629, q: 31, tag: 'Pharmacology', desc: 'Short- and long-term control of arterial pressure and how each class of antihypertensive intervenes.' }
-  ];
-  TAG_ORDER = ['Anatomy', 'Physiology', 'Pathology', 'Clinical', 'ECG', 'Pharmacology'];
-  TAGCOLORS = { Anatomy: '#2997ff', Physiology: '#30d158', Pathology: '#ff9f0a', Clinical: '#bf5af2', ECG: '#ff453a', Pharmacology: '#64d2ff' };
-
-  YEAR_SUBJECTS = {
-    'Year 1': ['Anatomy & Embryology', 'Physiology', 'Biochemistry', 'Histology'],
-    'Year 2': ['Pathology', 'Microbiology', 'Pharmacology I', 'Immunology'],
-    'Year 3': ['Pharmacology II', 'Pathophysiology', 'Clinical Skills'],
-    'Year 4': ['Internal Medicine', 'Surgery', 'Cardiovascular System', 'Respiratory System'],
-    'Year 5': ['Obstetrics & Gynaecology', 'Paediatrics', 'Psychiatry', 'Neurology'],
-    'Final year': ['Final MBBS Comprehensive Review', 'Emergency Medicine', 'Renal Medicine']
-  };
-
-  MARKERS = [
-    { time: '0:00', sec: 0, label: 'Introduction & learning objectives' },
-    { time: '4:12', sec: 252, label: 'Coronary artery territories' },
-    { time: '11:30', sec: 690, label: 'Angina vs. myocardial infarction' },
-    { time: '19:48', sec: 1188, label: 'ECG localisation of infarcts' },
-    { time: '27:05', sec: 1625, label: 'Summary & high-yield points' }
-  ];
-  PROTECTIONS = [
-    { name: 'Dynamic watermark', desc: 'your student ID drifts across every frame, so any screen recording is traceable to you.' },
-    { name: 'Expiring links', desc: 'the stream URL is re-signed every 10 minutes and can\u2019t be shared or resumed elsewhere.' },
-    { name: 'Device limit', desc: 'playback is bound to two registered devices per account.' },
-    { name: 'Stream-only', desc: 'there is no downloadable file to copy or forward.' }
-  ];
-
-  componentDidMount() {
-    let subj = null, prog = null, direct = false, courses = [];
-    try {
-      subj = localStorage.getItem('recall-subject');
-      prog = JSON.parse(localStorage.getItem('recall-program') || 'null');
-      // lecture subscriptions are separate products from question banks
-      courses = JSON.parse(localStorage.getItem('recall-lecture-courses') || '[]');
-      if (!courses || courses.length === 0) courses = JSON.parse(localStorage.getItem('recall-courses') || '[]');
-    } catch (e) {}
-    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
-    try { direct = sessionStorage.getItem('recall-direct') === '1'; if (direct) sessionStorage.removeItem('recall-direct'); } catch (e) {}
-    const locked = !!(subj && courses.indexOf(subj) === -1);
-    // Landing: library. Only skip straight to player when a registered subject was chosen deliberately (direct).
-    let view = 'library';
-    if (subj && !locked && direct) view = 'player';
-    this.setState({ subject: subj && !locked ? subj : null, program: prog, registered: courses, subjectLocked: locked, lockedName: subj || '', view });
-    document.addEventListener('fullscreenchange', this._onFsChange);
-    document.addEventListener('webkitfullscreenchange', this._onFsChange);
-    this._tick = setInterval(() => {
-      this.setState(s => {
-        if (s.view !== 'player') return null;
-        const dur = this.LECTURES[s.current].durSec;
-        let t = s.t; if (s.playing) t = Math.min(dur, s.t + s.speed);
-        const expirySec = s.expirySec > 0 ? s.expirySec - 1 : 600;
-        return { t, expirySec, playing: t >= dur ? false : s.playing };
-      });
-    }, 1000);
-  }
-  componentWillUnmount() { clearInterval(this._tick); document.removeEventListener('fullscreenchange', this._onFsChange); document.removeEventListener('webkitfullscreenchange', this._onFsChange); }
-
-  enterSubject(name) { this.setState({ subject: name, view: 'subject', subjectLocked: false }); }
-  backToLibrary() { this.setState({ view: 'library' }); }
-  backToSubject() { this.setState({ view: 'subject', playing: false }); }
-  openLesson(i) { this.setState({ view: 'player', current: i, t: 0, playing: true }); }
-
-  fmt(s) { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); }
-  togglePlay() { this.setState(s => ({ playing: !s.playing })); }
-  cycleSpeed() { const o = [1, 1.25, 1.5, 2]; this.setState(s => ({ speed: o[(o.indexOf(s.speed) + 1) % o.length] })); }
-  blockCtx(e) { e.preventDefault(); }
-  toggleFullscreen() {
-    const el = this.playerRef.current; if (!el) return;
-    const doc = document;
-    if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
-      (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
-    } else {
-      (doc.exitFullscreen || doc.webkitExitFullscreen || function(){}).call(doc);
-    }
-  }
-  _onFsChange = () => { this.setState({ fullscreen: !!(document.fullscreenElement || document.webkitFullscreenElement) }); };
-  prev() { this.setState(s => ({ current: Math.max(0, s.current - 1), t: 0 })); }
-  next() { this.setState(s => ({ current: Math.min(this.LECTURES.length - 1, s.current + 1), t: 0 })); }
-  seekTo(sec) { this.setState({ t: sec, playing: true }); }
-  onSeek(e) { const bar = this.barRef.current; if (!bar) return; const r = bar.getBoundingClientRect(); const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); this.setState(s => ({ t: Math.round(frac * this.LECTURES[s.current].durSec) })); }
-
-  metaOf(name) { return this.META[name] || { tag: 'Course', pct: 0, hue: '#2997ff' }; }
-
   nav(label) {
-    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Payment': 'Payment.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
     const dest = map[label]; if (dest) window.location.href = dest;
   }
-
   renderVals() {
-    const s = this.state;
-    const cur = this.LECTURES[s.current];
-    const dur = cur.durSec;
-    const frac = Math.max(0, Math.min(1, s.t / dur));
-    const doneCount = s.current;
-    const pct = Math.round((doneCount / this.LECTURES.length) * 100);
-    const RING = 119.4;
-    const subjName = s.subject || 'Cardiovascular System';
-    const prog = s.program || {};
-    const programLabel = [prog.year, subjName].filter(Boolean).join(' · ') || subjName;
-
-    // STAGE 1 — library
-    const libSubjects = s.registered.map(name => {
-      const m = this.metaOf(name);
-      return {
-        name, tag: m.tag, meta: this.LECTURES.length + ' lessons · 4h 12m',
-        pct: (m.pct || 0) + '%',
-        onClick: () => this.enterSubject(name),
-        cardStyle: { borderRadius: '14px', overflow: 'hidden', border: '1px solid rgba(255,255,255,.08)', background: '#111113', cursor: 'pointer', fontFamily: 'inherit', padding: 0, textAlign: 'left' },
-        artStyle: { position: 'relative', display: 'block', width: '100%', height: '150px', background: 'radial-gradient(ellipse 80% 90% at 30% 20%, ' + m.hue + '55 0%, #0a0f14 72%)' },
-        barStyle: { display: 'block', height: '100%', width: (m.pct || 0) + '%', background: '#2997ff', borderRadius: '3px' }
-      };
-    });
-    const year = prog.year || 'Year 4';
-    const regSet = new Set(s.registered);
-    const lockedSubjects = (this.YEAR_SUBJECTS[year] || []).filter(n => !regSet.has(n)).map(name => ({ name, buy: () => { try { localStorage.setItem('recall-pay-subject', name); } catch (e) {} } }));
-
-    // STAGE 2 — subject grouped by topic
-    const groups = this.TAG_ORDER.map(tag => {
-      const vids = this.LECTURES.map((l, i) => ({ l, i })).filter(x => x.l.tag === tag);
-      if (vids.length === 0) return null;
-      const tc = this.TAGCOLORS[tag];
-      return {
-        tag, count: vids.length,
-        tagStyle: { fontSize: '11px', fontWeight: '700', letterSpacing: '.03em', textTransform: 'uppercase', color: tc, background: tc + '1f', padding: '3px 10px', borderRadius: '980px' },
-        videos: vids.map(({ l, i }) => {
-          const done = i < s.current;
-          return {
-            title: l.title, dur: l.dur, q: l.q, no: i + 1, glyph: done ? '✓' : '▶',
-            metaLine: 'Lesson ' + (i + 1) + ' · ' + l.by + (l.q > 0 ? ' · ' + l.q + ' linked Qs' : ''),
-            onClick: () => this.openLesson(i),
-            thumbStyle: { position: 'relative', display: 'block', width: '100%', aspectRatio: '16/9', background: 'radial-gradient(ellipse 70% 80% at 50% 35%, ' + tc + '22 0%, #0a0f14 70%)' },
-            badgeStyle: { position: 'absolute', left: '50%', top: '46%', transform: 'translate(-50%,-50%)', width: '36px', height: '36px', borderRadius: '50%', background: done ? 'rgba(48,209,88,.92)' : 'rgba(255,255,255,.92)', color: done ? '#fff' : '#0a0f14', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: done ? '15px' : '13px', paddingLeft: done ? '0' : '2px' },
-            underStyle: { position: 'absolute', left: 0, bottom: 0, height: '3px', width: done ? '100%' : '0%', background: '#30d158' }
-          };
-        })
-      };
-    }).filter(Boolean);
-
-    // STAGE 3 — up next (chapter cards)
-    const upNext = this.LECTURES.map((l, i) => {
-      const isCurrent = i === s.current, done = i < s.current, tc = this.TAGCOLORS[l.tag] || '#2997ff';
-      return {
-        title: l.title, dur: l.dur, tag: l.tag, thumbGlyph: done ? '✓' : '▶',
-        onClick: () => this.openLesson(i),
-        cardStyle: { borderRadius: '12px', overflow: 'hidden', border: '1px solid ' + (isCurrent ? 'rgba(41,151,255,.6)' : 'rgba(255,255,255,.08)'), background: isCurrent ? '#12233a' : '#111113', cursor: 'pointer', fontFamily: 'inherit', padding: 0, textAlign: 'left' },
-        thumbStyle: { position: 'relative', display: 'block', width: '100%', aspectRatio: '16/9', background: 'radial-gradient(ellipse 70% 80% at 50% 35%, ' + tc + '22 0%, #0a0f14 70%)' },
-        playBadgeStyle: { position: 'absolute', left: '50%', top: '46%', transform: 'translate(-50%,-50%)', width: '34px', height: '34px', borderRadius: '50%', background: done ? 'rgba(48,209,88,.92)' : 'rgba(255,255,255,.92)', color: done ? '#fff' : '#0a0f14', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: done ? '15px' : '12px', paddingLeft: done ? '0' : '2px' },
-        underlineStyle: { position: 'absolute', left: 0, bottom: 0, height: '3px', width: isCurrent ? (frac * 100).toFixed(1) + '%' : (done ? '100%' : '0%'), background: isCurrent ? '#2997ff' : '#30d158' },
-        tagStyle: { fontSize: '10px', fontWeight: '700', letterSpacing: '.03em', textTransform: 'uppercase', color: tc, background: tc + '1f', padding: '2px 7px', borderRadius: '980px' }
-      };
-    });
-
-    const markers = this.MARKERS.map(m => ({ time: m.time, label: m.label, onClick: () => this.seekTo(m.sec), style: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', textAlign: 'left', padding: '9px 10px', borderRadius: '9px', border: 'none', background: (s.t >= m.sec) ? 'rgba(41,151,255,.08)' : 'transparent', cursor: 'pointer', fontFamily: 'inherit' } }));
-    const ctrlStyle = { width: '34px', height: '34px', borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,.14)', color: '#fff', fontSize: '14px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit' };
-
     return {
-      yes: true, n12: 12,
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
-      onNav: (l) => this.nav(l),
-      isLibrary: s.view === 'library', isSubject: s.view === 'subject', isPlayer: s.view === 'player',
-      libSub: s.registered.length + ' course' + (s.registered.length === 1 ? '' : 's') + ' unlocked · pick one to start watching',
-      libSubjects, lockedSubjects, hasLocked: lockedSubjects.length > 0, progYear: year,
-      subjName, subjMeta: this.LECTURES.length + ' lessons · ' + topicGroupsCount(groups) + ' topics · 4h 12m',
-      topicGroups: groups,
-      backToLibrary: () => this.backToLibrary(), backToSubject: () => this.backToSubject(),
-      subjectLocked: s.subjectLocked, lockedSubject: s.lockedName || '',
-      programLabel, upNext,
-      currentTitle: cur.title, currentDur: cur.dur, currentDesc: cur.desc,
-      currentNo: s.current + 1, total: this.LECTURES.length,
-      pctDone: pct + '%', ringOffset: (RING * (1 - pct / 100)).toFixed(1),
-      nowLabel: s.playing ? 'Now playing' : 'Paused',
-      togglePlay: () => this.togglePlay(), bigPlayGlyph: s.playing ? '❙❙' : '▶', smallPlayGlyph: s.playing ? '❙❙' : '▶',
-      bigPlayStyle: { position: 'absolute', left: '50%', top: '70%', transform: 'translate(-50%,-50%)', width: '62px', height: '62px', borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,.95)', color: '#0a0f14', fontSize: s.playing ? '17px' : '21px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: 'rgba(0,0,0,.4) 0 8px 26px', paddingLeft: s.playing ? '0' : '4px' },
-      prev: () => this.prev(), next: () => this.next(), ctrlStyle,
-      onSeek: (e) => this.onSeek(e), playerRef: this.playerRef, barRef: this.barRef, blockCtx: (e) => this.blockCtx(e),
-      progressStyle: { position: 'absolute', left: 0, top: 0, height: '100%', width: (frac * 100).toFixed(2) + '%', background: '#2997ff', borderRadius: '3px' },
-      scrubberStyle: { position: 'absolute', top: '50%', left: (frac * 100).toFixed(2) + '%', transform: 'translate(-50%,-50%)', width: '13px', height: '13px', borderRadius: '50%', background: '#fff', boxShadow: 'rgba(0,0,0,.4) 0 1px 4px' },
-      timeLabel: this.fmt(s.t) + ' / ' + this.fmt(dur),
-      cycleSpeed: () => this.cycleSpeed(), speedLabel: s.speed + '×', expiry: this.fmt(s.expirySec),
-      toggleFullscreen: () => this.toggleFullscreen(), fsGlyph: s.fullscreen ? '⤡' : '⤢', fsTitle: s.fullscreen ? 'Exit full screen' : 'Full screen',
-      markers, protections: this.PROTECTIONS
+      onNav: (l) => this.nav(l)
     };
   }
 }
-function topicGroupsCount(g) { return g.length; }
 </script>
 </body>
 </html>
