@@ -399,8 +399,13 @@ class Component extends DCLogic {
         difficulty: q.difficulty || null, explanation_blocks: q.explanationBlocks || [], wrong_why: q.wrongWhy || {},
         subject_id: subjIds[q.subject], topic_id: topicIds[q.subject + '||' + (q.topic || 'General')]
       }));
+      // Upsert via the admin_upsert_questions RPC, not a direct table POST:
+      // Postgres requires SELECT on a column to upsert into it (ON CONFLICT DO
+      // UPDATE has to read the conflicting row), and the answer-key columns are
+      // deliberately unreadable by the authenticated role (anti-cheat). The RPC
+      // runs with elevated privilege server-side, gated to admins only.
       for (let i = 0; i < rows.length; i += 50) {
-        const res = await RecallAuth.authedFetch('/rest/v1/questions', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify(rows.slice(i, i + 50)) });
+        const res = await RecallAuth.authedFetch('/rest/v1/rpc/admin_upsert_questions', { method: 'POST', body: JSON.stringify({ p_rows: rows.slice(i, i + 50) }) });
         if (!res.ok) { const b = await res.json().catch(() => ({})); throw new Error((b && b.message) || 'Upload failed around question ' + (i + 1) + '.'); }
       }
       this.setState({ publishing: false, published: true, publishedCount: rows.length });
