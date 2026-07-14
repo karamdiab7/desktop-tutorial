@@ -36,14 +36,14 @@
       <span style="flex:none;color:rgba(0,0,0,.35)">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
       </span>
-      <input ref="{{ inputRef }}" value="{{ query }}" onInput="{{ onInput }}" placeholder="Search subjects, lectures, and questions…" style="flex:1;border:none;background:none;font-size:17px;letter-spacing:-.3px;color:#1d1d1f">
+      <input ref="{{ inputRef }}" value="{{ query }}" onInput="{{ onInput }}" placeholder="Search subjects and questions…" style="flex:1;border:none;background:none;font-size:17px;letter-spacing:-.3px;color:#1d1d1f">
       <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
         <button onClick="{{ clear }}" style="flex:none;width:26px;height:26px;border-radius:50%;border:none;background:#ededf2;color:rgba(0,0,0,.5);font-size:13px;line-height:1;font-family:inherit;cursor:pointer">✕</button>
       </sc-if>
     </div>
 
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px">
-      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
         <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}<span style="{{ f.countStyle }}">{{ f.count }}</span></button>
       </sc-for>
     </div>
@@ -58,6 +58,11 @@
           </sc-for>
         </div>
       </div>
+    </sc-if>
+
+    <!-- SEARCHING -->
+    <sc-if value="{{ searching }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:22px;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.45)">Searching…</div>
     </sc-if>
 
     <!-- NO RESULTS -->
@@ -75,7 +80,7 @@
           <a href="{{ r.href }}" onClick="{{ r.go }}" style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:rgba(0,0,0,.05) 0 1px 6px">
             <span style="{{ r.iconWrap }}">{{ r.icon }}</span>
             <span style="flex:1;min-width:0">
-              <span style="display:flex;align-items:center;gap:8px"><span style="font-size:15.5px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">{{ r.title }}</span><span style="{{ r.tagStyle }}">{{ r.kind }}</span><sc-if value="{{ r.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#8a5a00;background:#fdf3e0;padding:2px 7px;border-radius:980px">Locked</span></sc-if></span>
+              <span style="display:flex;align-items:center;gap:8px"><span style="font-size:15.5px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</span><span style="{{ r.tagStyle }}">{{ r.kind }}</span><sc-if value="{{ r.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#8a5a00;background:#fdf3e0;padding:2px 7px;border-radius:980px">Locked</span></sc-if></span>
               <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.52);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.sub }}</span>
             </span>
             <span style="flex:none;font-size:13px;font-weight:500;letter-spacing:-.15px;color:{{ r.actionColor }}">{{ r.action }} ›</span>
@@ -90,117 +95,92 @@
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 900, &quot;height&quot;: 820 } }">
 class Component extends DCLogic {
   inputRef = React.createRef();
+  state = { query: '', filter: 'all', subjects: [], enrolled: {}, qResults: [], searching: false };
 
-  SUBJECTS = [
-    { name: 'Cardiovascular System', topics: 'ecg, arrhythmia, heart failure, ischaemia, valves, hypertension', lec: 30, q: 1420 },
-    { name: 'Respiratory System', topics: 'asthma, copd, pneumonia, pulmonary embolism, abg', lec: 24, q: 980 },
-    { name: 'Internal Medicine', topics: 'diabetes, thyroid, anaemia, sepsis', lec: 48, q: 1120 },
-    { name: 'Surgery', topics: 'acute abdomen, hernia, appendicitis, trauma', lec: 44, q: 1040 },
-    { name: 'Neurology', topics: 'stroke, seizure, meningitis, parkinson, localisation', lec: 26, q: 1340 },
-    { name: 'Renal Medicine', topics: 'acid base, aki, ckd, electrolytes, glomerulonephritis', lec: 18, q: 760 }
-  ];
-
-  LECTURES = [
-    { title: 'Arrhythmias & the 12-lead ECG', subject: 'Cardiovascular System', kw: 'ecg arrhythmia rate rhythm axis' },
-    { title: 'Coronary circulation & ischaemic heart disease', subject: 'Cardiovascular System', kw: 'ischaemia mi angina coronary infarct' },
-    { title: 'Heart failure — mechanisms & management', subject: 'Cardiovascular System', kw: 'heart failure bnp systolic diastolic' },
-    { title: 'Acid–base balance & the ABG', subject: 'Renal Medicine', kw: 'acid base abg acidosis alkalosis' },
-    { title: 'Stroke localisation', subject: 'Neurology', kw: 'stroke localisation mca territory' }
-  ];
-
-  QUESTIONS = [
-    { stem: 'Irregularly irregular pulse with no P waves — most likely rhythm?', subject: 'Cardiovascular System', kw: 'atrial fibrillation af ecg' },
-    { stem: 'ST elevation in II, III, aVF localises infarction to which territory?', subject: 'Cardiovascular System', kw: 'inferior mi rca stemi' },
-    { stem: 'First-line antihypertensive in a diabetic with proteinuria?', subject: 'Cardiovascular System', kw: 'ace inhibitor hypertension diabetes' },
-    { stem: 'Biomarker most useful to rule out heart failure?', subject: 'Cardiovascular System', kw: 'bnp heart failure' },
-    { stem: 'Mid-systolic click with late systolic murmur — which lesion?', subject: 'Cardiovascular System', kw: 'mitral valve prolapse murmur' }
-  ];
-
-  constructor(props) {
-    super(props);
-    let courses = [];
-    try { courses = JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) {}
-    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
-    this.state = { query: '', filter: 'all', registered: new Set(courses) };
+  componentDidMount() {
+    if (this.inputRef.current) this.inputRef.current.focus();
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    // subject catalogue (public counts) + this student's enrollments to mark locked
+    RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,published_count&order=subject')
+      .then(r => r.json()).then(rows => { if (Array.isArray(rows)) this.setState({ subjects: rows }); }).catch(() => {});
+    if (signedIn) {
+      const uid = RecallAuth.userId();
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at')
+        .then(r => r.json()).then(rows => {
+          const now = Date.now(), map = {};
+          (Array.isArray(rows) ? rows : []).forEach(e => { if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) map[e.subject_id] = true; });
+          this.setState({ enrolled: map });
+        }).catch(() => {});
+    }
   }
-
-  componentDidMount() { if (this.inputRef.current) this.inputRef.current.focus(); }
 
   setFilter(f) { this.setState({ filter: f }); }
-  onInput(e) { this.setState({ query: e.target.value }); }
-  clear() { this.setState({ query: '' }); if (this.inputRef.current) this.inputRef.current.focus(); }
-
-  enter(subject, dest) {
-    try { localStorage.setItem('recall-subject', subject); sessionStorage.setItem('recall-direct', '1'); } catch (e) {}
+  onInput(e) {
+    const query = e.target.value;
+    this.setState({ query });
+    const q = query.trim();
+    if (this._t) clearTimeout(this._t);
+    if (q.length < 2) { this.setState({ qResults: [], searching: false }); return; }
+    this.setState({ searching: true });
+    // debounce the live question search
+    this._t = setTimeout(() => this.searchQuestions(q), 250);
   }
+  searchQuestions(q) {
+    const enc = encodeURIComponent('%' + q + '%');
+    // RLS returns only questions this user may see (enrolled + published, or admin)
+    RecallAuth.authedFetch('/rest/v1/questions?or=(stem.ilike.' + enc + ',topic.ilike.' + enc + ')&select=id,stem,subject,topic,subject_id&limit=25')
+      .then(r => r.ok ? r.json() : []).then(rows => {
+        this.setState({ qResults: Array.isArray(rows) ? rows : [], searching: false });
+      }).catch(() => this.setState({ qResults: [], searching: false }));
+  }
+  clear() { this.setState({ query: '', qResults: [], searching: false }); if (this.inputRef.current) this.inputRef.current.focus(); }
+
+  enter(subject) { try { localStorage.setItem('recall-subject', subject); sessionStorage.setItem('recall-direct', '1'); } catch (e) {} }
   buy(subject) { try { localStorage.setItem('recall-pay-subject', subject); } catch (e) {} }
 
   nav(label) {
-    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
-    const dest = map[label];
-    if (dest) window.location.href = dest;
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'Performance': 'Performance.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const dest = map[label]; if (dest) window.location.href = dest;
   }
 
-  buildResults(q) {
-    const reg = this.state.registered;
-    const out = [];
-    const svg = (children) => React.createElement('svg', { viewBox: '0 0 24 24', width: 17, height: 17, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, ...children);
-    const iconSubject = svg([React.createElement('rect', { key: 1, x: 3, y: 4, width: 18, height: 16, rx: 2 }), React.createElement('line', { key: 2, x1: 3, y1: 9, x2: 21, y2: 9 })]);
-    const iconLecture = svg([React.createElement('polygon', { key: 1, points: '10 8 16 12 10 16 10 8' })]);
-    const iconQuestion = svg([React.createElement('circle', { key: 1, cx: 12, cy: 12, r: 9 }), React.createElement('path', { key: 2, d: 'M9.5 9a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3' }), React.createElement('line', { key: 3, x1: 12, y1: 17, x2: 12, y2: 17 })]);
-
-    this.SUBJECTS.forEach(s => {
-      if (!q || (s.name + ' ' + s.topics).toLowerCase().includes(q)) {
-        const locked = !reg.has(s.name);
-        out.push({ kind: 'Subject', _cat: 'subjects', title: s.name, sub: 'Lecture course & Q bank · ' + s.topics.split(', ').slice(0, 3).join(', '),
-          icon: iconSubject, locked, subject: s.name });
-      }
-    });
-    this.LECTURES.forEach(l => {
-      if (!q || (l.title + ' ' + l.kw + ' ' + l.subject).toLowerCase().includes(q)) {
-        const locked = !reg.has(l.subject);
-        out.push({ kind: 'Lecture', _cat: 'lectures', title: l.title, sub: l.subject, icon: iconLecture, locked, subject: l.subject, dest: 'Lectures' });
-      }
-    });
-    this.QUESTIONS.forEach(qq => {
-      if (!q || (qq.stem + ' ' + qq.kw + ' ' + qq.subject).toLowerCase().includes(q)) {
-        const locked = !reg.has(qq.subject);
-        out.push({ kind: 'Question', _cat: 'questions', title: qq.stem, sub: qq.subject, icon: iconQuestion, locked, subject: qq.subject, dest: 'Questions' });
-      }
-    });
-    return out;
-  }
+  svg(children) { return React.createElement('svg', { viewBox: '0 0 24 24', width: 17, height: 17, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, ...children); }
 
   renderVals() {
     const s = this.state;
     const q = s.query.trim().toLowerCase();
-    const all = this.buildResults(q);
+    const iconSubject = this.svg([React.createElement('rect', { key: 1, x: 3, y: 4, width: 18, height: 16, rx: 2 }), React.createElement('line', { key: 2, x1: 3, y1: 9, x2: 21, y2: 9 })]);
+    const iconQuestion = this.svg([React.createElement('circle', { key: 1, cx: 12, cy: 12, r: 9 }), React.createElement('path', { key: 2, d: 'M9.5 9a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3' }), React.createElement('line', { key: 3, x1: 12, y1: 17, x2: 12, y2: 17 })]);
 
-    const counts = { all: all.length, subjects: all.filter(r => r._cat === 'subjects').length, lectures: all.filter(r => r._cat === 'lectures').length, questions: all.filter(r => r._cat === 'questions').length };
+    const subjectResults = (q ? s.subjects.filter(x => (x.subject || '').toLowerCase().includes(q)) : []).map(x => ({
+      _cat: 'subjects', kind: 'Subject', title: x.subject, sub: (x.published_count || 0).toLocaleString() + ' questions',
+      icon: iconSubject, locked: !s.enrolled[x.subject_id], subject: x.subject
+    }));
+    const questionResults = s.qResults.map(x => ({
+      _cat: 'questions', kind: 'Question', title: x.stem, sub: [x.subject, x.topic].filter(Boolean).join(' · '),
+      icon: iconQuestion, locked: false, subject: x.subject
+    }));
+    const all = subjectResults.concat(questionResults);
+
+    const counts = { all: all.length, subjects: subjectResults.length, questions: questionResults.length };
     const filtered = all.filter(r => s.filter === 'all' || r._cat === s.filter);
 
-    const filters = [['all', 'All'], ['subjects', 'Subjects'], ['lectures', 'Lectures'], ['questions', 'Questions']].map(([k, label]) => {
+    const filters = [['all', 'All'], ['subjects', 'Subjects'], ['questions', 'Questions']].map(([k, label]) => {
       const on = k === s.filter;
       return { label, count: counts[k], onClick: () => this.setFilter(k),
         style: { display: 'inline-flex', alignItems: 'center', gap: '7px', height: '34px', padding: '0 14px', borderRadius: '980px', border: '1px solid ' + (on ? '#0071e3' : 'rgba(0,0,0,.12)'), background: on ? '#0071e3' : '#fff', color: on ? '#fff' : '#1d1d1f', fontSize: '14px', fontWeight: on ? '600' : '400', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: 'pointer' },
         countStyle: { fontSize: '11.5px', fontWeight: '600', padding: '1px 6px', borderRadius: '980px', background: on ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.06)', color: on ? '#fff' : 'rgba(0,0,0,.5)' } };
     });
 
-    const results = filtered.map(r => {
-      const color = r.locked ? '#8a5a00' : '#0071e3';
-      return {
-        title: r.title, sub: r.sub, kind: r.kind, icon: r.icon, locked: r.locked,
-        href: r.locked ? 'Payment.dc.html' : (r.dest === 'Lectures' ? 'Lectures.dc.html' : r.dest === 'Questions' ? 'Question Bank.dc.html' : 'Question Bank.dc.html'),
-        go: r.locked ? () => this.buy(r.subject) : () => this.enter(r.subject, r.dest),
-        action: r.locked ? 'Unlock' : 'Open',
-        actionColor: color,
-        iconWrap: { flex: 'none', width: '40px', height: '40px', borderRadius: '10px', background: r.locked ? '#fdf3e0' : '#e8f1fd', color: r.locked ? '#8a5a00' : '#0071e3', display: 'flex', alignItems: 'center', justifyContent: 'center' },
-        tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: 'rgba(0,0,0,.4)', background: '#f0f0f3', padding: '2px 8px', borderRadius: '980px' }
-      };
-    });
+    const results = filtered.map(r => ({
+      title: r.title, sub: r.sub, kind: r.kind, icon: r.icon, locked: r.locked,
+      href: r.locked ? 'Payment.dc.html' : 'Question Bank.dc.html',
+      go: r.locked ? () => this.buy(r.subject) : () => this.enter(r.subject),
+      action: r.locked ? 'Unlock' : 'Open', actionColor: r.locked ? '#8a5a00' : '#0071e3',
+      iconWrap: { flex: 'none', width: '40px', height: '40px', borderRadius: '10px', background: r.locked ? '#fdf3e0' : '#e8f1fd', color: r.locked ? '#8a5a00' : '#0071e3', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+      tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: 'rgba(0,0,0,.4)', background: '#f0f0f3', padding: '2px 8px', borderRadius: '980px', flex: 'none' }
+    }));
 
-    const suggestions = ['Cardiovascular', 'ECG', 'Heart failure', 'Acid–base', 'Stroke'].map(t => ({ text: t, onClick: () => { this.setState({ query: t }); if (this.inputRef.current) this.inputRef.current.focus(); } }));
+    const suggestions = (s.subjects.slice(0, 5).map(x => x.subject)).map(t => ({ text: t, onClick: () => { this.setState({ query: t }); this.onInput({ target: { value: t } }); if (this.inputRef.current) this.inputRef.current.focus(); } }));
 
     return {
       yes: true, n12: 12,
@@ -209,9 +189,11 @@ class Component extends DCLogic {
       inputRef: this.inputRef,
       query: s.query, hasQuery: s.query.length > 0,
       onInput: (e) => this.onInput(e), clear: () => this.clear(),
-      filters, results, hasResults: q.length > 0 && results.length > 0,
+      filters, results,
+      searching: s.searching && results.length === 0,
+      hasResults: results.length > 0,
       showSuggest: q.length === 0,
-      showNoResults: q.length > 0 && results.length === 0,
+      showNoResults: q.length >= 2 && !s.searching && results.length === 0,
       suggestions
     };
   }
