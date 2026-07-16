@@ -90,7 +90,7 @@
         <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="24px 24px" hint-size="100%,auto">
           <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#2997ff;margin-bottom:10px">Your access</div>
           <div style="font-size:24px;font-weight:600;letter-spacing:-.5px;color:#fff;font-family:var(--font-display,sans-serif)">{{ courseCount }} subjects unlocked</div>
-          <p style="margin:6px 0 18px;font-size:13.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(255,255,255,.6)">Each subject includes lectures, the full question bank, and analytics for one year.</p>
+          <p style="margin:6px 0 18px;font-size:13.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(255,255,255,.6)">Each subject includes the full question bank and analytics while your subscription is active.</p>
           <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px">
             <sc-for list="{{ courses }}" as="c" hint-placeholder-count="2">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
@@ -102,23 +102,10 @@
           <a href="Payment.dc.html" style="display:flex;align-items:center;justify-content:center;height:44px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px">Add more subjects</a>
         </x-import>
 
-        <!-- BILLING -->
+        <!-- BILLING (no payments provider yet — no fake cards or invoices) -->
         <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="22px 24px" hint-size="100%,auto">
-          <h2 style="margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Billing</h2>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-            <span style="flex:none;width:42px;height:28px;border-radius:6px;background:#1d1d1f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;letter-spacing:.04em">VISA</span>
-            <div style="flex:1"><div style="font-size:14px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">•••• 4242</div><div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">Expires 08/28</div></div>
-            <button onClick="{{ noop }}" style="border:none;background:none;font-family:inherit;font-size:13px;letter-spacing:-.15px;color:#0066cc;cursor:pointer">Update</button>
-          </div>
-          <div style="height:1px;background:#ececf0;margin:4px 0 14px"></div>
-          <div style="display:flex;flex-direction:column;gap:11px">
-            <sc-for list="{{ invoices }}" as="v" hint-placeholder-count="2">
-              <div style="display:flex;align-items:center;justify-content:space-between">
-                <div><div style="font-size:13.5px;font-weight:500;letter-spacing:-.15px;color:#1d1d1f">{{ v.item }}</div><div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ v.date }}</div></div>
-                <div style="display:flex;align-items:center;gap:12px"><span style="font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f">{{ v.amount }}</span><a href="#" onClick="{{ v.receipt }}" style="font-size:12.5px;letter-spacing:-.12px;color:#0066cc">Receipt</a></div>
-              </div>
-            </sc-for>
-          </div>
+          <h2 style="margin:0 0 8px;font-size:17px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Billing</h2>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Online card payments are coming soon. Subjects are currently activated manually — your active subscriptions are listed above under “Your access”.</p>
         </x-import>
 
         <button onClick="{{ signOut }}" style="width:100%;height:44px;border-radius:980px;border:1px solid #d2d2d7;background:#fff;color:#d70015;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Sign out</button>
@@ -130,88 +117,93 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1120, &quot;height&quot;: 900 } }">
 class Component extends DCLogic {
-  META = {
-    'Cardiovascular System': 1420, 'Respiratory System': 980, 'Internal Medicine': 1120,
-    'Surgery': 1040, 'Neurology': 1340, 'Anatomy & Embryology': 860
-  };
+  // Live: profiles (name/email/program) + universities/majors (names) +
+  // enrollments/subject_stats (real "Your access" list with expiry dates).
+  // Program is set via the ProgramFunnel (Browse) - profiles is canonical.
+  state = { loading: true, signedIn: false, fullName: '', email: '', profile: {}, uniName: '', majorName: '', courses: [], saved: false, saving: false };
 
-  constructor(props) {
-    super(props);
-    let courses = [], prog = null, profile = null;
-    try {
-      courses = JSON.parse(localStorage.getItem('recall-courses') || '[]');
-      prog = JSON.parse(localStorage.getItem('recall-program') || 'null');
-      profile = JSON.parse(localStorage.getItem('recall-profile') || 'null');
-    } catch (e) {}
-    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
-    this.state = {
-      courses, program: prog,
-      fullName: (profile && profile.name) || 'Alex Morgan',
-      email: (profile && profile.email) || 'alex.morgan@university.edu',
-      saved: false,
-      removed: {}
-    };
+  componentDidMount() { this.load(); }
+
+  load() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    const uid = RecallAuth.userId();
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=name,email,year,university_id,major_id').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/universities?select=id,name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/majors?select=id,name').then(r => r.json())
+    ]).then(([profRows, enrolls, stats, unis, majors]) => {
+      const prof = (Array.isArray(profRows) && profRows[0]) || {};
+      const nameById = {}; (Array.isArray(stats) ? stats : []).forEach(x => nameById[x.subject_id] = x.subject);
+      const now = Date.now();
+      const fmt = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+      const courses = (Array.isArray(enrolls) ? enrolls : [])
+        .filter(e => e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now))
+        .map(e => ({ name: nameById[e.subject_id] || 'Subject', expiry: e.expires_at ? ('Renews ' + fmt(e.expires_at)) : 'No expiry' }));
+      const uniName = ((Array.isArray(unis) ? unis : []).find(u => u.id === prof.university_id) || {}).name || '';
+      const majorName = ((Array.isArray(majors) ? majors : []).find(m => m.id === prof.major_id) || {}).name || '';
+      this.setState({ loading: false, signedIn: true, profile: prof, fullName: prof.name || '', email: prof.email || '', uniName, majorName, courses });
+    }).catch(() => this.setState({ loading: false, signedIn: true }));
   }
 
   onName(e) { this.setState({ fullName: e.target.value, saved: false }); }
-  onEmail(e) { this.setState({ email: e.target.value, saved: false }); }
   save() {
-    try { localStorage.setItem('recall-profile', JSON.stringify({ name: this.state.fullName, email: this.state.email })); } catch (e) {}
-    this.setState({ saved: true });
+    if (this.state.saving || !(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const uid = RecallAuth.userId();
+    const name = this.state.fullName.trim();
+    if (!name) return;
+    this.setState({ saving: true });
+    RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid), { method: 'PATCH', body: JSON.stringify({ name }) })
+      .then(r => {
+        if (r.ok) { try { localStorage.setItem('recall-profile', JSON.stringify({ name, email: this.state.email })); } catch (e) {} }
+        this.setState({ saving: false, saved: r.ok });
+      }).catch(() => this.setState({ saving: false }));
   }
-  removeDevice(id) { this.setState(s => ({ removed: { ...s.removed, [id]: true } })); }
   signOut() {
     try { if (window.RecallAuth) RecallAuth.signOut(); } catch (e) {}
     window.location.href = 'Home.dc.html';
   }
 
   nav(label) {
-    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Account': 'Account.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
     const dest = map[label];
     if (dest) window.location.href = dest;
   }
 
   renderVals() {
     const s = this.state;
-    const prog = s.program || {};
-    const initials = s.fullName.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
-    const programLine = [prog.uni, prog.major, prog.year].filter(Boolean).join(' · ') || 'Set your program in Browse';
+    const prof = s.profile || {};
+    const initials = (s.fullName || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+    const programLine = s.loading ? 'Loading...'
+      : !s.signedIn ? 'Sign in to manage your account'
+      : [s.uniName, s.majorName, prof.year ? ('Year ' + prof.year) : ''].filter(Boolean).join(' · ') || 'Set your program in Browse';
 
     const inputStyle = { width: '100%', height: '42px', padding: '0 13px', borderRadius: '10px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', fontSize: '15px', letterSpacing: '-.2px', color: '#1d1d1f' };
 
-    const courses = s.courses.map((name, i) => ({ name, expiry: 'Renews ' + (i % 2 ? 'Aug 3' : 'Aug 6') + ', 2026' }));
-
+    // the only device we truthfully know about is this session's browser
     const laptop = React.createElement('svg', { viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
       React.createElement('rect', { x: 3, y: 4, width: 18, height: 12, rx: 2 }), React.createElement('line', { x1: 2, y1: 20, x2: 22, y2: 20 }));
-    const phone = React.createElement('svg', { viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' },
-      React.createElement('rect', { x: 6, y: 2, width: 12, height: 20, rx: 3 }), React.createElement('line', { x1: 11, y1: 18, x2: 13, y2: 18 }));
-
-    const rawDevices = [
-      { id: 'd1', name: 'MacBook Pro', meta: 'Chrome · Cairo · active now', icon: laptop, current: true },
-      { id: 'd2', name: 'iPhone 15', meta: '777Uni app · last used 2 days ago', icon: phone, current: false }
-    ];
-    const devices = rawDevices.filter(d => !s.removed[d.id]).map(d => ({
-      ...d,
-      remove: () => { if (!d.current) this.removeDevice(d.id); },
-      btnLabel: d.current ? '' : 'Remove',
-      btnStyle: { flex: 'none', border: 'none', background: d.current ? 'transparent' : 'none', fontFamily: 'inherit', fontSize: '13px', letterSpacing: '-.15px', color: d.current ? 'transparent' : '#d70015', cursor: d.current ? 'default' : 'pointer', padding: '4px 6px', pointerEvents: d.current ? 'none' : 'auto' }
-    }));
-
-    const invoices = [
-      { item: s.courses[0] || 'Cardiovascular System', date: 'Jul 1, 2026', amount: '$14.00', receipt: (e) => e.preventDefault() },
-      { item: s.courses[1] || 'Respiratory System', date: 'Jun 18, 2026', amount: '$9.80', receipt: (e) => e.preventDefault() }
-    ];
+    const ua = navigator.userAgent || '';
+    const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+    const devices = [{
+      name: 'This browser', meta: browser + ' · signed in now', icon: laptop, current: true,
+      remove: () => {}, btnLabel: '',
+      btnStyle: { flex: 'none', border: 'none', background: 'transparent', fontFamily: 'inherit', fontSize: '13px', color: 'transparent', cursor: 'default', padding: '4px 6px', pointerEvents: 'none' }
+    }];
 
     return {
       yes: true, n12: 12,
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       initials, fullName: s.fullName, email: s.email, programLine, inputStyle,
-      onName: (e) => this.onName(e), onEmail: (e) => this.onEmail(e), save: () => this.save(), saved: s.saved,
-      courses, courseCount: s.courses.length,
+      onName: (e) => this.onName(e),
+      onEmail: () => {},   // email comes from the auth account; not editable here
+      save: () => this.save(), saved: s.saved,
+      courses: s.courses, courseCount: s.courses.length,
       devices, deviceCount: devices.length,
-      invoices, noop: () => {}, signOut: () => this.signOut()
+      invoices: [], noop: () => {}, signOut: () => this.signOut()
     };
   }
 }
