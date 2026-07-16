@@ -153,92 +153,107 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 980 } }">
 class Component extends DCLogic {
-  // Each subject → its topics with an available-question count
-  SUBJECT_TOPICS = {
-    'Cardiovascular System': [
-      { name: 'Anatomy & conduction system', n: 180 },
-      { name: 'Cardiac cycle & PV loops', n: 150 },
-      { name: 'Action potentials & pharmacology', n: 210 },
-      { name: 'Coronary circulation & ischaemia', n: 240 },
-      { name: 'Heart failure', n: 190 },
-      { name: 'Valvular disease', n: 130 },
-      { name: 'Arrhythmias & the 12-lead ECG', n: 220 },
-      { name: 'Blood pressure & antihypertensives', n: 100 }
-    ],
-    'Respiratory System': [
-      { name: 'Airway anatomy & mechanics', n: 150 },
-      { name: 'Gas exchange & transport', n: 140 },
-      { name: 'Obstructive disease (asthma, COPD)', n: 200 },
-      { name: 'Restrictive & interstitial disease', n: 110 },
-      { name: 'Pulmonary circulation & PE', n: 160 },
-      { name: 'Respiratory infections', n: 130 },
-      { name: 'ABG interpretation', n: 90 }
-    ],
-    'Internal Medicine': [
-      { name: 'Endocrine & diabetes', n: 220 }, { name: 'Haematology', n: 180 },
-      { name: 'Infectious disease & sepsis', n: 200 }, { name: 'Rheumatology', n: 140 }, { name: 'Fluids & electrolytes', n: 160 }
-    ],
-    'Surgery': [
-      { name: 'Acute abdomen', n: 210 }, { name: 'Hernias', n: 120 },
-      { name: 'Trauma & resuscitation', n: 180 }, { name: 'Perioperative care', n: 150 }
-    ],
-    'Neurology': [
-      { name: 'Stroke & localisation', n: 240 }, { name: 'Seizures & epilepsy', n: 170 },
-      { name: 'CNS infections', n: 130 }, { name: 'Movement disorders', n: 150 }, { name: 'Peripheral neuropathy', n: 120 }
-    ],
-    'Renal Medicine': [
-      { name: 'Acid–base balance', n: 160 }, { name: 'Acute kidney injury', n: 150 },
-      { name: 'Chronic kidney disease', n: 140 }, { name: 'Glomerular disease', n: 130 }
-    ]
+  // Question pools, computed live from this user's attempt history + saved flags.
+  POOL_DEFS = [
+    { k: 'unused', name: 'Unused', desc: 'Not attempted yet' },
+    { k: 'incorrect', name: 'Incorrect', desc: 'Got wrong before' },
+    { k: 'flagged', name: 'Flagged', desc: 'Marked for review' },
+    { k: 'all', name: 'All questions', desc: 'Everything in these topics' }
+  ];
+
+  state = {
+    loading: true, signedIn: false, err: false,
+    profile: {}, subjects: [], locked: [],
+    // selected subject + its lazily-loaded topics/questions/history
+    subject: null, subjectName: '',
+    subjLoading: false, topics: [], topicSel: {},
+    subjQ: [], attempted: {}, incorrect: {}, flagged: {},
+    pool: 'unused', mode: 'tutor', count: 40, saving: false
   };
 
-  YEAR_SUBJECTS = {
-    'Year 1': ['Anatomy & Embryology', 'Physiology', 'Biochemistry', 'Histology'],
-    'Year 2': ['Pathology', 'Microbiology', 'Pharmacology I', 'Immunology'],
-    'Year 3': ['Pharmacology II', 'Pathophysiology', 'Clinical Skills'],
-    'Year 4': ['Internal Medicine', 'Surgery', 'Cardiovascular System', 'Respiratory System'],
-    'Year 5': ['Obstetrics & Gynaecology', 'Paediatrics', 'Psychiatry', 'Neurology'],
-    'Final year': ['Final MBBS Comprehensive Review', 'Emergency Medicine', 'Renal Medicine']
-  };
+  componentDidMount() { this.load(); }
 
-  // pool availability as a fraction of selected-topic total
-  POOL_FRACTION = { unused: 0.62, incorrect: 0.14, flagged: 0.05, all: 1 };
-
-  constructor(props) {
-    super(props);
-    let courses = [], prog = null;
-    try { courses = JSON.parse(localStorage.getItem('recall-courses') || '[]'); prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
-    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
-    let subject = null;
-    try { const st = localStorage.getItem('recall-subject'); if (st && courses.indexOf(st) !== -1) subject = st; } catch (e) {}
-    if (!subject) subject = courses[0];
-    const topicSel = {};
-    (this.SUBJECT_TOPICS[subject] || []).forEach(t => topicSel[t.name] = true);
-    this.state = { registered: courses, program: prog, subject, topicSel, pool: 'unused', mode: 'tutor', count: 40 };
+  load() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    const uid = RecallAuth.userId();
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active&order=subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json())
+    ]).then(([profRows, stats, enrolls]) => {
+      const prof = (Array.isArray(profRows) && profRows[0]) || {};
+      const now = Date.now();
+      const unlocked = {};
+      (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
+        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) unlocked[e.subject_id] = true;
+      });
+      let subs = (Array.isArray(stats) ? stats : []).filter(s => s.active !== false);
+      if (prof.year) { const fy = subs.filter(s => s.year === prof.year); if (fy.length) subs = fy; }
+      const subjects = subs.filter(s => unlocked[s.subject_id]).map(s => ({ id: s.subject_id, name: s.subject, count: s.published_count || 0 }));
+      const locked = subs.filter(s => !unlocked[s.subject_id]).map(s => ({ id: s.subject_id, name: s.subject }));
+      this.setState({ loading: false, signedIn: true, profile: prof, subjects, locked });
+      // auto-select the subject handed off from the funnel/Browse, else the first unlocked one
+      let want = null; try { want = localStorage.getItem('recall-subject-id') || null; } catch (e) {}
+      const pick = subjects.find(s => s.id === want) || subjects[0] || null;
+      if (pick) this.selectSubject(pick.id, pick.name);
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true }));
   }
 
-  topicsFor(subject) { return this.SUBJECT_TOPICS[subject] || [{ name: 'General', n: 400 }]; }
-
-  selectSubject(name) {
-    const topicSel = {};
-    this.topicsFor(name).forEach(t => topicSel[t.name] = true);
-    this.setState({ subject: name, topicSel });
+  selectSubject(id, name) {
+    this.setState({ subject: id, subjectName: name, subjLoading: true, topics: [], topicSel: {}, subjQ: [], attempted: {}, incorrect: {}, flagged: {}, pool: 'unused', count: 40 });
+    const uid = RecallAuth.userId();
+    // this subject's attempts → their items give the unused/incorrect pools
+    RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=id').then(r => r.json())
+      .then(attRows => {
+        const attIds = (Array.isArray(attRows) ? attRows : []).map(a => a.id);
+        const itemsP = attIds.length
+          ? RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=in.(' + attIds.join(',') + ')&select=question_id,status,selected_letter,correct_letter').then(r => r.json())
+          : Promise.resolve([]);
+        return Promise.all([
+          RecallAuth.authedFetch('/rest/v1/topic_stats?subject_id=eq.' + id + '&select=topic_id,topic,published_count&order=topic').then(r => r.json()),
+          RecallAuth.authedFetch('/rest/v1/questions?subject_id=eq.' + id + '&status=eq.Published&select=id,topic_id').then(r => r.json()),
+          itemsP,
+          RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json())
+        ]);
+      }).then(([topicRows, qRows, itemRows, savedRows]) => {
+        if (this.state.subject !== id) return; // a newer selection won the race
+        const topics = (Array.isArray(topicRows) ? topicRows : []).map(t => ({ id: t.topic_id, name: t.topic, count: t.published_count || 0 }));
+        const topicSel = {}; topics.forEach(t => topicSel[t.id] = true);
+        const subjQ = (Array.isArray(qRows) ? qRows : []).map(q => ({ id: q.id, topic_id: q.topic_id }));
+        const attempted = {}, incorrect = {};
+        (Array.isArray(itemRows) ? itemRows : []).forEach(it => {
+          attempted[it.question_id] = true;
+          const wrong = it.status ? (it.status !== 'correct') : (it.selected_letter && it.correct_letter && it.selected_letter !== it.correct_letter);
+          if (wrong) incorrect[it.question_id] = true;
+        });
+        const flagged = {}; (Array.isArray(savedRows) ? savedRows : []).forEach(s => { if (s.question_id) flagged[s.question_id] = true; });
+        this.setState({ subjLoading: false, topics, topicSel, subjQ, attempted, incorrect, flagged });
+      }).catch(() => { if (this.state.subject === id) this.setState({ subjLoading: false, topics: [], subjQ: [] }); });
   }
-  toggleTopic(name) { this.setState(s => ({ topicSel: { ...s.topicSel, [name]: !s.topicSel[name] } })); }
+
+  toggleTopic(id) { this.setState(s => ({ topicSel: { ...s.topicSel, [id]: !s.topicSel[id] } })); }
   toggleAllTopics() {
-    const list = this.topicsFor(this.state.subject);
-    const anyOff = list.some(t => !this.state.topicSel[t.name]);
-    const next = {}; list.forEach(t => next[t.name] = anyOff);
+    const anyOff = this.state.topics.some(t => !this.state.topicSel[t.id]);
+    const next = {}; this.state.topics.forEach(t => next[t.id] = anyOff);
     this.setState({ topicSel: next });
   }
   setPool(p) { this.setState({ pool: p }); }
-  buyLocked(name) { try { localStorage.setItem('recall-pay-subject', name); } catch (e) {} }
+  buyLocked(name, id) { try { localStorage.setItem('recall-pay-subject', name); if (id) localStorage.setItem('recall-pay-subject-id', id); } catch (e) {} }
 
-  selectedTopicTotal() {
-    return this.topicsFor(this.state.subject).filter(t => this.state.topicSel[t.name]).reduce((a, b) => a + b.n, 0);
+  // question ids in the currently selected topics
+  selectedIds() { return this.state.subjQ.filter(q => this.state.topicSel[q.topic_id]).map(q => q.id); }
+  // ids matching a given pool within the selected topics
+  poolIds(pool) {
+    const s = this.state;
+    return this.selectedIds().filter(id => {
+      if (pool === 'unused') return !s.attempted[id];
+      if (pool === 'incorrect') return !!s.incorrect[id];
+      if (pool === 'flagged') return !!s.flagged[id];
+      return true; // all
+    });
   }
-  poolCount(pool) { return Math.round(this.selectedTopicTotal() * this.POOL_FRACTION[pool]); }
+  poolCount(pool) { return this.poolIds(pool).length; }
 
   nav(label) {
     const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
@@ -253,38 +268,34 @@ class Component extends DCLogic {
     const check = (active) => ({ width: '20px', height: '20px', flex: 'none', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', color: '#fff', background: active ? accent : 'transparent', border: active ? '2px solid ' + accent : '2px solid #c7c7cc' });
     const radio = (active) => ({ width: '20px', height: '20px', flex: 'none', borderRadius: '50%', border: active ? '6px solid ' + accent : '2px solid #c7c7cc', background: '#fff' });
 
-    // STEP 1 — subject (single-select from registered)
-    const subjTotals = {}; Object.keys(this.SUBJECT_TOPICS).forEach(k => subjTotals[k] = this.SUBJECT_TOPICS[k].reduce((a, b) => a + b.n, 0));
-    const subjects = st.registered.map(name => ({
-      name, count: (subjTotals[name] || 400).toLocaleString(),
-      onClick: () => this.selectSubject(name),
-      style: chip(st.subject === name), radioStyle: radio(st.subject === name)
+    // STEP 1 — subject (single-select from unlocked subjects)
+    const subjects = st.subjects.map(s => ({
+      name: s.name, count: (s.count || 0).toLocaleString(),
+      onClick: () => this.selectSubject(s.id, s.name),
+      style: chip(st.subject === s.id), radioStyle: radio(st.subject === s.id)
     }));
+    const locked = st.locked.map(s => ({ name: s.name, buy: () => this.buyLocked(s.name, s.id) }));
+    const programLine = st.loading ? 'Loading…'
+      : !st.signedIn ? 'Sign in to build a test'
+      : st.profile.year ? ('Year ' + st.profile.year)
+      : 'Your unlocked subjects';
 
-    const prog = st.program || {};
-    const year = prog.year || 'Year 4';
-    const regSet = new Set(st.registered);
-    const locked = (this.YEAR_SUBJECTS[year] || []).filter(n => !regSet.has(n)).map(name => ({ name, buy: () => this.buyLocked(name) }));
-    const programLine = [prog.year, prog.major].filter(Boolean).join(' · ') || 'Your unlocked subjects';
-
-    // STEP 2 — topics for the chosen subject
-    const topicList = this.topicsFor(st.subject);
+    // STEP 2 — topics for the chosen subject (real counts from topic_stats)
+    const topicList = st.topics;
     const topics = topicList.map(t => {
-      const on = !!st.topicSel[t.name];
-      return { name: t.name, count: t.n, onClick: () => this.toggleTopic(t.name), style: chip(on), checkStyle: check(on), check: on ? '✓' : '' };
+      const on = !!st.topicSel[t.id];
+      return { name: t.name, count: (t.count || 0).toLocaleString(), onClick: () => this.toggleTopic(t.id), style: chip(on), checkStyle: check(on), check: on ? '✓' : '' };
     });
-    const selTopicCount = topicList.filter(t => st.topicSel[t.name]).length;
-    const allTopicsOn = selTopicCount === topicList.length;
-    const topicsHint = selTopicCount === 0 ? 'Select at least one topic within ' + st.subject + '.' : selTopicCount + ' of ' + topicList.length + ' topics in ' + st.subject;
+    const selTopicCount = topicList.filter(t => st.topicSel[t.id]).length;
+    const allTopicsOn = topicList.length > 0 && selTopicCount === topicList.length;
+    const subjLabel = st.subjectName || 'this subject';
+    const topicsHint = st.subjLoading ? 'Loading topics…'
+      : topicList.length === 0 ? 'No topics in ' + subjLabel + ' yet.'
+      : selTopicCount === 0 ? 'Select at least one topic within ' + subjLabel + '.'
+      : selTopicCount + ' of ' + topicList.length + ' topics in ' + subjLabel;
 
-    // STEP 3 — question type
-    const poolDefs = [
-      { k: 'unused', name: 'Unused', desc: 'Not attempted yet' },
-      { k: 'incorrect', name: 'Incorrect', desc: 'Got wrong before' },
-      { k: 'flagged', name: 'Flagged', desc: 'Marked for review' },
-      { k: 'all', name: 'All questions', desc: 'Everything in these topics' }
-    ];
-    const pools = poolDefs.map(p => {
+    // STEP 3 — question type (live pool sizes)
+    const pools = this.POOL_DEFS.map(p => {
       const on = st.pool === p.k;
       const cnt = this.poolCount(p.k);
       return { name: p.name, desc: p.desc, count: cnt.toLocaleString(), countColor: on ? accent : 'rgba(0,0,0,.4)', onClick: () => this.setPool(p.k), style: chip(on), checkStyle: check(on), check: on ? '✓' : '' };
@@ -293,8 +304,8 @@ class Component extends DCLogic {
     const avail = this.poolCount(st.pool);
     const maxCount = Math.max(5, Math.min(80, Math.floor(avail / 5) * 5)) || 5;
     const count = Math.min(st.count, maxCount);
-    const poolName = poolDefs.find(p => p.k === st.pool).name;
-    const canStart = selTopicCount > 0 && avail > 0;
+    const poolName = (this.POOL_DEFS.find(p => p.k === st.pool) || {}).name || '';
+    const canStart = !st.saving && selTopicCount > 0 && avail > 0;
 
     return {
       yes: true, n12: 12,
@@ -312,28 +323,52 @@ class Component extends DCLogic {
       examStyle: chip(st.mode === 'exam'), examRadio: radio(st.mode === 'exam'),
       count, maxCount, availLabel: maxCount,
       onCount: (e) => this.setState({ count: parseInt(e.target.value, 10) }),
-      subjectSummary: st.subject,
+      subjectSummary: st.subjectName || '—',
       topicSummary: allTopicsOn ? 'All (' + topicList.length + ')' : selTopicCount + ' selected',
       poolSummary: poolName + ' · ' + avail.toLocaleString(),
       modeSummary: st.mode === 'tutor' ? 'Tutor' : 'Exam',
-      availableNote: canStart ? avail.toLocaleString() + ' questions match your filters' : 'Pick a topic to continue',
+      availableNote: st.saving ? 'Creating your test…' : canStart ? avail.toLocaleString() + ' questions match your filters' : 'Pick a topic to continue',
       startDisabled: !canStart,
-      startLabel: canStart ? 'Start ' + count + '-question test ›' : 'Select a topic',
+      startLabel: st.saving ? 'Creating…' : canStart ? 'Start ' + count + '-question test ›' : 'Select a topic',
       startBtnStyle: { width: '100%', height: '50px', borderRadius: '11px', border: 'none', background: canStart ? accent : 'rgba(255,255,255,.18)', color: '#fff', fontSize: '16px', fontWeight: '600', letterSpacing: '-.3px', fontFamily: 'inherit', cursor: canStart ? 'pointer' : 'default' },
-      goStart: () => {
-        if (!canStart) return;
-        try {
-          // save this manual test as a practice block (resumable from the Practice page)
-          const topics = Object.keys(st.topicSel).filter(t => st.topicSel[t]);
-          const tests = JSON.parse(localStorage.getItem('recall-custom-tests') || '[]');
-          tests.unshift({ id: 't' + Date.now(), subject: st.subject, topics, count, mode: st.mode, pool: st.pool, done: 0, created: 'Jul 6, 2026' });
-          localStorage.setItem('recall-custom-tests', JSON.stringify(tests.slice(0, 20)));
-          localStorage.setItem('recall-subject', st.subject);
-          sessionStorage.setItem('recall-direct', '1');
-        } catch (e) {}
-        window.location.href = 'Question Bank.dc.html';
-      }
+      goStart: () => this.goStart(count)
     };
+  }
+
+  goStart(count) {
+    const st = this.state;
+    if (st.saving || !st.signedIn) return;
+    const selTopics = st.topics.filter(t => st.topicSel[t.id]);
+    if (selTopics.length === 0) return;
+    // pick the pool, shuffle, and take `count`
+    let ids = this.poolIds(st.pool);
+    if (ids.length === 0) return;
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+    ids = ids.slice(0, count);
+    const uid = RecallAuth.userId();
+    // hand off to Question Bank regardless of whether the DB write succeeds
+    const handoff = () => {
+      try {
+        localStorage.setItem('recall-subject', st.subjectName);
+        if (st.subject) localStorage.setItem('recall-subject-id', st.subject);
+        sessionStorage.setItem('recall-direct', '1');
+      } catch (e) {}
+      window.location.href = 'Question Bank.dc.html';
+    };
+    this.setState({ saving: true });
+    RecallAuth.authedFetch('/rest/v1/custom_tests', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=representation' },
+      body: JSON.stringify({
+        user_id: uid, subject_id: st.subject, subject: st.subjectName,
+        topics: selTopics.map(t => t.name), question_count: ids.length,
+        mode: st.mode, pool: ids, done: 0
+      })
+    }).then(r => r.json()).then(rows => {
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      try { if (row && row.id) localStorage.setItem('recall-test-id', row.id); } catch (e) {}
+      handoff();
+    }).catch(() => handoff());
   }
 }
 </script>
