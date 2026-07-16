@@ -2,15 +2,16 @@
 
 Big → small. Each milestone (M-number) is a major deliverable; the checkboxes
 are its subtasks. `✅ done` · `🟡 in progress` · `🔴 not started`.
-Last updated during the admin-dashboard reliability pass.
+Last updated 2026-07-16 after the real-data conversion pass (Opus 4.8, PC session)
+ran in parallel with the admin-dashboard reliability pass (this session).
 
 ---
 
-## M1 — Question bank foundation ✅ (essentially done)
+## M1 — Question bank foundation ✅ (done)
 The answer bank + the tools to fill and manage it.
 - ✅ Schema: questions / subjects / topics (+ RLS, anti-cheat column lockdown)
 - ✅ Admin read/write RPCs: `admin_list_questions`, `admin_upsert_questions`
-- ✅ Load all questions — 404 across 7 topics (Rheum 57, Neph 49, Infect 26, GI 87, Cardio 92, Resp 73, Others 20) — *verify Cardiology reached 92*
+- ✅ Load all questions — 404 across 7 topics (Rheum 57, Neph 49, Infect 26, GI 87, Cardio 92, Resp 73, Others 20) — *verify Cardiology reached 92, still blocked on Supabase re-auth*
 - ✅ Question images hosted at their referenced path (figures now render)
 - ✅ Admin Console question CRUD: create/edit/delete, bulk status/move/delete
 - ✅ Explanation blocks: text + image + **table** (inline table editor)
@@ -18,48 +19,78 @@ The answer bank + the tools to fill and manage it.
 - ✅ Bulk import page (file → validate → map → publish) wired to DB
 - ✅ Reusable importers: `load_questions.py`, `Upload questions.bat`, `Question Import` page
 
-## M2 — Admin dashboard reliability & UX 🟡 (current focus)
+## M2 — Admin dashboard reliability & UX 🟡 (current focus, this session)
 Make the owner console solid and organized, not "hazardous".
 - ✅ Fix Questions tab horizontal overflow (grid column `min-width:0`)
-- 🔴 **Fix the question Preview** (student-preview mode currently broken)
+- ✅ Harden question editor/preview against null-choice-text crash
+- ✅ Subject manager upgraded: Pricing tab now edits name/year/price/active,
+  sorted by year — catalogue no longer needs a migration to add a subject
+  (landed as part of migration 0017's commit, folded in here)
+- 🟡 **Fix the question Preview** — crash guarded; needs your visual confirmation
+  it now renders correctly (I can't render React in this sandbox)
 - 🔴 **"Publish & manage a subject/course" flow** — one place to create a
   subject, set year/discipline/price/active, see its topics + question counts,
-  and publish. Today subjects are only half-managed via the Pricing tab.
+  and publish (partially subsumed by the Pricing-tab upgrade above — reassess
+  what's left once you've used it)
 - 🔴 Create/rename/delete **topics** from the console (not only implicitly on save)
 - 🔴 Dashboard information architecture: clearer tabs, consistent headers,
   loading/empty/error states everywhere, no dead demo controls
 - 🔴 Questions list: pagination or virtualization (400+ rows), sticky filters
 - 🔴 Publish workflow: Draft → In review → Published visible & filterable per subject
 
-## M3 — Real data across the whole site 🟡 (started)
+## M3 — Real data across the whole site ✅ (essentially done — big PC-session push)
 Every page reads the DB, no demo arrays.
 - ✅ Browse (profile-driven, real subjects + counts)
 - ✅ Search (real subjects + live question search)
 - ✅ Lectures (honest "coming soon", deferred)
 - ✅ `subject_stats` / `topic_stats` views (real counts)
-- 🔴 Create Test (needs the attempts model — moves with M4)
-- 🔴 Dashboard / Performance / Results / Practice / Saved / My Courses
-- 🔴 Seed real universities + majors (Jordanian medical schools)
-- 🔴 Auth signup collects university / major / year into the profile
+- ✅ Seed real universities + majors (migration 0016: University of Jordan +
+  JUST, each with Medicine) — confirmed applied to the live DB
+- ✅ Seed real subjects, years 2–4 (migration 0017) — confirmed applied
+- ✅ ProgramFunnel wired to live universities/majors/subject_stats/enrollments
+- ✅ Create Test wired to live subjects/topics/custom_tests + real pool sizes
+- ✅ Paywall wired to live subject prices (subject_stats)
+- 🔴 Account page — still makes zero data calls; counters are fake (only
+  `RecallAuth.signOut()` is real) — flagged in REALDATA-PLAN, not yet fixed
+- 🔴 My Courses — still unwired (enrollments table exists, page doesn't read it)
+- 🔴 Dashboard (the home/streaks page) — still unwired
+- 🔴 Creator Studio — still unwired; also blocked on payouts (M5)
+- 🟡 Open schema decision (REALDATA-PLAN §8.1): subjects have no `major_id`,
+  so ProgramFunnel's "major" step doesn't actually filter the subject list yet
+  (global-by-year only). Deferred until a second major's catalogue diverges.
 
-## M4 — Student experience & progress 🔴
+## M4 — Student experience & progress 🟡 (started — bigger jump than planned)
 The core study loop that produces the "numbers".
-- 🔴 Answer submission + attempt tracking (attempts / attempt_items)
-- 🔴 Real streaks, accuracy %, per-topic mastery
-- 🔴 Saved / flagged questions (saved_questions)
-- 🔴 Create Test pools (Unused / Incorrect / Flagged) computed from attempts
-- 🔴 Resume in-progress tests (custom_tests)
+- ✅ Question Bank wired to live `questions` + `submit_answer` RPC (grading,
+  explanation blocks, wrong-why are now server-authoritative, not a local key)
+- ✅ Trial gate (30 questions/subject) enforced server-side via `submit_answer`
+  + `trial_usage`, surfaced by the Question Bank/Paywall
+- ✅ Attempts + attempt_items written on Finish
+- ✅ Results wired to live attempts/attempt_items (persisted-attempt lookup)
+- ✅ Performance wired to live attempts (accuracy, sets finished, per-topic) —
+  honest zero-state when no attempts exist yet; "peer percentile" replaced
+  with "Your average" (no cohort RPC exists)
+- ✅ Saved wired to live `saved_questions` (notes, remove, grouped by subject)
+- ✅ Create Test pools (Unused/Incorrect/Flagged/All) computed for real from
+  attempts/attempt_items/saved_questions
+- ✅ Resume in-progress Question Bank sessions (`session_progress` autosave)
+- 🔴 Dashboard (streaks, recent activity) — not yet wired
+- 🔴 My Courses — not yet wired
 
 ## M5 — Monetization 🔴 (needs your decisions)
+- ✅ Paywall now shows the real subscription price (subject_stats), no more
+  fabricated "one-time / 1 year" pricing model
 - 🔴 Choose payment provider (Stripe? manual/bank transfer for Jordan?)
-- 🔴 `payments` table + checkout (Payment / Paywall pages)
-- 🔴 Enrollment on successful payment (enrollments)
+- 🔴 `payments` table + real checkout flow
+- 🔴 Enrollment on successful payment (enrollments) — enrollments table exists
+  and is read everywhere already; only the payment→enrollment write is missing
 - 🔴 Creator `payouts` table + Creator Studio payouts
 
 ## M6 — Video lectures 🔴 (deferred until content exists)
 - 🔴 Pick video host (Mux / Cloudflare Stream)
 - 🔴 Protected streaming + signed URLs, watermarking
 - 🔴 Lecture library + player wired to real lectures + progress
+  (`get_lecture_playback` RPC already exists server-side, unwired)
 
 ## M7 — Launch readiness 🔴
 - 🔴 Security review (RLS coverage, key handling, anti-cheat holes)
@@ -69,10 +100,21 @@ The core study loop that produces the "numbers".
 
 ---
 
-## Where we are right now
-**M1 done. M2 is the active milestone** (this is the "fix the dashboard" work you
-just asked for). M3 is ~40% done. M4–M7 not started; M5/M6 are blocked on your
-business/infra decisions (payment provider, video host).
+## Tooling note
+A Graphify knowledge graph of the codebase is committed at `graphify-out/`
+(374 nodes, 662 edges, 59 labeled communities) — query it instead of grepping
+for "what connects to what" questions. See `GRAPH_REPORT.md` for the summary.
 
-**Immediate next steps (M2):** fix the preview, then build the
-"manage a subject/course" view, then the publish workflow + list pagination.
+## Where we are right now
+**M1 done. M3 is essentially done. M4 is well underway** — all from a real-data
+conversion pass that ran in parallel with the M2 admin-dashboard work. **M2 is
+still the active milestone** for dashboard reliability specifically, though the
+subject-manager upgrade already lands part of it. M5/M6 remain blocked on your
+business/infra decisions (payment provider, video host). M7 not started.
+
+**Immediate open items:**
+1. Confirm the Preview renders correctly now (visual check on your end).
+2. Wire Account, My Courses, and Dashboard (the 3 pages still fully unwired).
+3. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
+4. Verify Cardiology question count (blocked on Supabase MCP re-auth in this session).
+5. M2 dashboard IA work: topics CRUD, pagination, publish-status workflow.
