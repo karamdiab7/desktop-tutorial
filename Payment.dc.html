@@ -77,23 +77,7 @@
                 </sc-for>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-              <span style="width:24px;height:24px;border-radius:7px;background:#eaf3ff;color:#0071e3;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
-              <span style="font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f">Video lecture courses</span>
-              <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">· taught by their own lecturers</span>
-            </div>
-            <div class="subgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:20px">
-              <sc-for list="{{ lecCourses }}" as="c" hint-placeholder-count="4">
-                <button onClick="{{ c.onClick }}" style="{{ c.style }}">
-                  <span style="{{ c.checkStyle }}"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><span style="color:#fff;font-size:13px;line-height:1">✓</span></sc-if></span>
-                  <span style="flex:1;min-width:0;text-align:left">
-                    <span style="display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</span>
-                    <span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-top:1px">{{ c.meta }}</span>
-                  </span>
-                  <span style="flex:none;font-size:15px;font-weight:600;letter-spacing:-.2px;color:{{ c.priceColor }}">{{ c.price }}</span>
-                </button>
-              </sc-for>
-            </div>
+            <!-- Video lectures are still "coming soon" — no lecture products until real lectures exist -->
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
               <span style="width:24px;height:24px;border-radius:7px;background:#e5f5ea;color:#1a7f37;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"></path></svg></span>
               <span style="font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f">Question banks</span>
@@ -113,35 +97,17 @@
             </div>
             <div style="display:flex;align-items:center;gap:10px;margin-top:12px;background:#0d0d0f;border-radius:12px;padding:14px 16px">
               <span style="flex:none;width:26px;height:26px;border-radius:7px;background:rgba(41,151,255,.16);color:#2997ff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">%</span>
-              <span style="flex:1;min-width:0;font-size:13px;line-height:1.4;letter-spacing:-.12px;color:rgba(255,255,255,.75)"><b style="color:#fff">Take the whole year</b> — every lecture course and Q bank for all {{ courseCount }} subjects, 20% off.</span>
+              <span style="flex:1;min-width:0;font-size:13px;line-height:1.4;letter-spacing:-.12px;color:rgba(255,255,255,.75)"><b style="color:#fff">Take the whole year</b> — every question bank for all {{ courseCount }} subjects, 20% off.</span>
               <button onClick="{{ selectAll }}" style="flex:none;height:34px;padding:0 14px;border-radius:980px;border:none;background:#fff;color:#0d0d0f;font-size:13px;font-weight:600;letter-spacing:-.15px;font-family:inherit;cursor:pointer">Add all</button>
             </div>
           </div>
         </sc-if>
 
-        <!-- PAYMENT DETAILS -->
+        <!-- Checkout isn't live yet (no payment provider) — no card form until it is -->
         <sc-if value="{{ hasCart }}" hint-placeholder-val="{{ false }}">
           <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="22px 24px" hint-size="100%,auto">
-            <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.5);margin-bottom:16px">Payment details</div>
-            <div style="display:flex;gap:10px;margin-bottom:16px">
-              <sc-for list="{{ methods }}" as="m" hint-placeholder-count="3">
-                <button onClick="{{ m.onClick }}" style="{{ m.style }}">{{ m.label }}</button>
-              </sc-for>
-            </div>
-            <label style="display:block;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.6);margin-bottom:6px">Card number</label>
-            <input value="{{ cardNumber }}" onInput="{{ onCard }}" placeholder="1234 5678 9012 3456" inputMode="numeric" style="{{ inputStyle }}">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
-              <div>
-                <label style="display:block;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.6);margin-bottom:6px">Expiry</label>
-                <input value="{{ exp }}" onInput="{{ onExp }}" placeholder="MM / YY" style="{{ inputStyle }}">
-              </div>
-              <div>
-                <label style="display:block;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.6);margin-bottom:6px">CVC</label>
-                <input value="{{ cvc }}" onInput="{{ onCvc }}" placeholder="123" inputMode="numeric" style="{{ inputStyle }}">
-              </div>
-            </div>
-            <label style="display:block;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.6);margin:12px 0 6px">Name on card</label>
-            <input value="{{ name }}" onInput="{{ onName }}" placeholder="Full name" style="{{ inputStyle }}">
+            <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.5);margin-bottom:10px">How activation works</div>
+            <p style="margin:0;font-size:14px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.62)">Online card checkout is coming soon. For now, send us your selection and we activate your subjects on your account manually — prices shown are the real subscription prices.</p>
           </x-import>
         </sc-if>
       </div>
@@ -196,9 +162,9 @@
             </div>
 
             <sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;align-items:center;gap:10px;background:#eaf6ee;border-radius:11px;padding:14px 16px;margin-bottom:14px">
-                <span style="flex:none;width:26px;height:26px;border-radius:50%;background:#1a7f37;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">✓</span>
-                <span style="font-size:13.5px;line-height:1.4;letter-spacing:-.12px;color:#136c2e">Payment successful. Your subjects are unlocked.</span>
+              <div style="display:flex;align-items:center;gap:10px;background:#eaf3ff;border-radius:11px;padding:14px 16px;margin-bottom:14px">
+                <span style="flex:none;width:26px;height:26px;border-radius:50%;background:#0071e3;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">✓</span>
+                <span style="font-size:13.5px;line-height:1.4;letter-spacing:-.12px;color:#0a4f96">{{ paidNote }}</span>
               </div>
             </sc-if>
 
@@ -214,72 +180,79 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 980 } }">
 class Component extends DCLogic {
-  DATA = {
-    'Cairo University': { city: 'Cairo, Egypt', majors: ['Medicine (MBBCh)', 'Dentistry', 'Pharmacy'] },
-    'King Saud University': { city: 'Riyadh, KSA', majors: ['Medicine (MBBS)', 'Dentistry', 'Nursing'] },
-    'University of Jordan': { city: 'Amman, Jordan', majors: ['Medicine (MD)', 'Pharmacy', 'Nursing'] },
-    'Ain Shams University': { city: 'Cairo, Egypt', majors: ['Medicine (MBBCh)', 'Dentistry', 'Pharmacy'] },
-    'King Abdulaziz University': { city: 'Jeddah, KSA', majors: ['Medicine (MBBS)', 'Pharmacy', 'Nursing'] },
-    'Kuwait University': { city: 'Kuwait City', majors: ['Medicine (MD)', 'Dentistry', 'Pharmacy'] }
+  // Live catalogue: universities/majors/subject_stats/enrollments (same sources
+  // as ProgramFunnel + Paywall). Prices are the real price_cents_monthly/weekly.
+  // No lecture products until real lectures exist (Lectures is "coming soon").
+  YEARS = [1, 2, 3, 4, 5, 6];
+
+  state = {
+    loading: true, signedIn: false, err: false,
+    unis: [], majorsByUni: {}, subjects: [], enrolled: {},
+    uni: null, major: null, year: null,      // ids + int year
+    sel: {},                                  // subject_id -> true
+    code: '', codeMsg: '', cycle: 'monthly', paid: false
   };
 
-  YEARS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Final year'];
+  componentDidMount() { this.load(); }
 
-  COURSES = {
-    'Year 1': [
-      { name: 'Anatomy & Embryology', lec: 42, q: 860 }, { name: 'Physiology', lec: 38, q: 940 },
-      { name: 'Biochemistry', lec: 30, q: 720 }, { name: 'Histology', lec: 26, q: 540 }
-    ],
-    'Year 2': [
-      { name: 'Pathology', lec: 46, q: 980 }, { name: 'Microbiology', lec: 34, q: 760 },
-      { name: 'Pharmacology I', lec: 32, q: 700 }, { name: 'Immunology', lec: 20, q: 420 }
-    ],
-    'Year 3': [
-      { name: 'Pharmacology II', lec: 30, q: 680 }, { name: 'Pathophysiology', lec: 36, q: 800 },
-      { name: 'Clinical Skills', lec: 22, q: 300 }
-    ],
-    'Year 4': [
-      { name: 'Internal Medicine', lec: 48, q: 1120 }, { name: 'Surgery', lec: 44, q: 1040 },
-      { name: 'Cardiovascular System', lec: 30, q: 1420 }, { name: 'Respiratory System', lec: 24, q: 980 }
-    ],
-    'Year 5': [
-      { name: 'Obstetrics & Gynaecology', lec: 34, q: 760 }, { name: 'Paediatrics', lec: 32, q: 720 },
-      { name: 'Psychiatry', lec: 20, q: 460 }, { name: 'Neurology', lec: 26, q: 1340 }
-    ],
-    'Final year': [
-      { name: 'Final MBBS Comprehensive Review', lec: 56, q: 2400 }, { name: 'Emergency Medicine', lec: 22, q: 540 },
-      { name: 'Renal Medicine', lec: 18, q: 760 }
-    ]
-  };
-
-  CODES = { 'STUDENT20': 0.20, 'RECALL15': 0.15, 'WELCOME10': 0.10 };
-
-  constructor(props) {
-    super(props);
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
-    this.state = {
-      uni: saved && saved.uni ? saved.uni : null,
-      major: saved && saved.major ? saved.major : null,
-      year: saved && saved.year ? saved.year : null,
-      sel: {}, code: '', appliedCode: null, codeMsg: '', method: 'card', cycle: 'monthly',
-      cardNumber: '', exp: '', cvc: '', name: '', paid: false
-    };
+  load() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    const uid = RecallAuth.userId();
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/universities?select=id,name,city&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/majors?select=id,university_id,name&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,price_cents_monthly,price_cents_weekly,active&order=subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json())
+    ]).then(([profRows, unis, majors, stats, enrolls]) => {
+      const prof = (Array.isArray(profRows) && profRows[0]) || {};
+      const majorsByUni = {};
+      (Array.isArray(majors) ? majors : []).forEach(m => { (majorsByUni[m.university_id] = majorsByUni[m.university_id] || []).push(m); });
+      const now = Date.now();
+      const enrolled = {};
+      (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
+        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) enrolled[e.subject_id] = true;
+      });
+      const subjects = (Array.isArray(stats) ? stats : []).filter(s => s.active !== false)
+        .map(s => ({ id: s.subject_id, name: s.subject, year: s.year, count: s.published_count || 0, monthly: s.price_cents_monthly, weekly: s.price_cents_weekly }));
+      const unisArr = Array.isArray(unis) ? unis : [];
+      // resume: profile (canonical) first, then the localStorage cache
+      let saved = null; try { saved = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+      let uni = prof.university_id || (saved && saved.university_id) || null;
+      if (uni && !unisArr.some(u => u.id === uni)) uni = null;
+      let major = prof.major_id || (saved && saved.major_id) || null;
+      if (!(uni && (majorsByUni[uni] || []).some(m => m.id === major))) major = null;
+      let year = prof.year || (saved && saved.year_num) || null;
+      // Browse/Search/Paywall hand off a specific subject to unlock - preselect it
+      let payId = null, payName = null;
+      try { payId = localStorage.getItem('recall-pay-subject-id'); payName = localStorage.getItem('recall-pay-subject'); } catch (e) {}
+      const target = subjects.find(x => x.id === payId) || subjects.find(x => x.name === payName) || null;
+      const sel = {};
+      if (target && !enrolled[target.id]) { sel[target.id] = true; year = target.year || year; }
+      this.setState({ loading: false, signedIn: true, unis: unisArr, majorsByUni, subjects, enrolled, uni, major, year, sel });
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true }));
   }
 
-  priceMonthly(c) { return Math.min(24, Math.max(12, Math.round(c.q / 80))); }
-  priceWeekly(c) { return Math.max(4, Math.round(this.priceMonthly(c) * 0.38)); }
-  priceOf(c) { return this.state.cycle === 'weekly' ? this.priceWeekly(c) : this.priceMonthly(c); }
+  uniName(id) { const u = this.state.unis.find(x => x.id === id); return u ? u.name : null; }
+  majorName(id) { const m = (this.state.majorsByUni[this.state.uni] || []).find(x => x.id === id); return m ? m.name : null; }
   suffix() { return this.state.cycle === 'weekly' ? '/wk' : '/mo'; }
   setCycle(c) { this.setState({ cycle: c, paid: false }); }
-  money(n) { return '$' + n.toFixed(2); }
+  money(cents) { return '$' + (cents / 100).toFixed(2); }
 
   pick(step, value) {
     if (step === 'uni') this.setState({ uni: value, major: null, year: null, sel: {}, paid: false });
     else if (step === 'major') this.setState({ major: value, year: null, sel: {}, paid: false });
     else if (step === 'year') {
       this.setState({ year: value, sel: {}, paid: false });
-      try { localStorage.setItem('recall-program', JSON.stringify({ uni: this.state.uni, major: this.state.major, year: value })); } catch (e) {}
+      // cache in the same id+name shape the funnel writes (profiles stays canonical)
+      let prev = {}; try { prev = JSON.parse(localStorage.getItem('recall-program') || '{}') || {}; } catch (e) {}
+      const prog = Object.assign({}, prev, {
+        uni: this.uniName(this.state.uni), university_id: this.state.uni,
+        major: this.majorName(this.state.major), major_id: this.state.major,
+        year: 'Year ' + value, year_num: value
+      });
+      try { localStorage.setItem('recall-program', JSON.stringify(prog)); } catch (e) {}
     }
   }
   goCrumb(step) {
@@ -288,49 +261,29 @@ class Component extends DCLogic {
     else if (step === 'year') this.setState({ year: null, sel: {} });
   }
 
-  currentCourses() { return this.COURSES[this.state.year] || []; }
-  // two independent products per subject: 'L:' lectures, 'Q:' question bank (often different creators)
-  lecPriceMonthly(c) { return Math.min(18, Math.max(8, Math.round(c.lec / 3))); }
-  priceOfKey(key) {
-    const kind = key.slice(0, 2); const name = key.slice(2);
-    const c = this.currentCourses().find(x => x.name === name); if (!c) return 0;
-    const m = kind === 'L:' ? this.lecPriceMonthly(c) : this.priceMonthly(c);
-    return this.state.cycle === 'weekly' ? Math.max(3, Math.round(m * 0.38)) : m;
+  currentCourses() { return this.state.subjects.filter(x => x.year === this.state.year); }
+  priceCentsOf(c) { return this.state.cycle === 'weekly' ? c.weekly : c.monthly; }
+  // a subject is buyable when it has a price for this cycle and isn't already unlocked
+  buyable(c) { return this.priceCentsOf(c) != null && !this.state.enrolled[c.id]; }
+  toggle(id) {
+    const c = this.currentCourses().find(x => x.id === id);
+    if (!c || !this.buyable(c)) return;
+    this.setState(s => ({ sel: { ...s.sel, [id]: !s.sel[id] }, paid: false }));
   }
-  toggle(name) { this.setState(s => ({ sel: { ...s.sel, [name]: !s.sel[name] }, paid: false })); }
-  selectAll() { const sel = {}; this.currentCourses().forEach(c => { sel['L:' + c.name] = true; sel['Q:' + c.name] = true; }); this.setState({ sel, paid: false }); }
+  selectAll() { const sel = {}; this.currentCourses().forEach(c => { if (this.buyable(c)) sel[c.id] = true; }); this.setState({ sel, paid: false }); }
   clearAll() { this.setState({ sel: {}, paid: false }); }
-  setMethod(m) { this.setState({ method: m }); }
 
-  applyCode() {
-    const c = this.state.code.trim().toUpperCase();
-    if (this.CODES[c]) this.setState({ appliedCode: c, codeMsg: '' });
-    else this.setState({ appliedCode: null, codeMsg: c ? 'That code isn\u2019t valid.' : '' });
-  }
-  fmtCard(v) { return v.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim(); }
-  fmtExp(v) { const d = v.replace(/\D/g, '').slice(0, 4); return d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d; }
+  // no discount-code backend exists yet - never pretend a code applied
+  applyCode() { this.setState({ codeMsg: this.state.code.trim() ? 'Discount codes are coming soon.' : '' }); }
 
-  selectedList() {
-    const out = [];
-    this.currentCourses().forEach(c => {
-      if (this.state.sel['L:' + c.name]) out.push({ key: 'L:' + c.name, name: c.name, label: c.name + ' — Lectures' });
-      if (this.state.sel['Q:' + c.name]) out.push({ key: 'Q:' + c.name, name: c.name, label: c.name + ' — Q bank' });
-    });
-    return out;
-  }
+  selectedList() { return this.currentCourses().filter(c => this.state.sel[c.id]); }
+
+  // Checkout isn't live (no payments provider; enrollments INSERT is admin-only
+  // under RLS). Record nothing locally - enrollments stay the only source of
+  // "unlocked". The button acknowledges the request honestly instead.
   pay() {
     if (this.selectedList().length === 0) return;
     if (this.state.paid) { window.location.href = 'My Courses.dc.html'; return; }
-    try {
-      const chosen = this.selectedList();
-      const qNames = chosen.filter(p => p.key.slice(0, 2) === 'Q:').map(p => p.name);
-      const lNames = chosen.filter(p => p.key.slice(0, 2) === 'L:').map(p => p.name);
-      const existing = JSON.parse(localStorage.getItem('recall-courses') || '[]').map(c => typeof c === 'string' ? c : c.name);
-      localStorage.setItem('recall-courses', JSON.stringify(Array.from(new Set([...existing, ...qNames]))));
-      const existingL = JSON.parse(localStorage.getItem('recall-lecture-courses') || '[]');
-      localStorage.setItem('recall-lecture-courses', JSON.stringify(Array.from(new Set([...existingL, ...lNames]))));
-      localStorage.setItem('recall-program', JSON.stringify({ uni: this.state.uni, major: this.state.major, year: this.state.year }));
-    } catch (e) {}
     this.setState({ paid: true });
   }
 
@@ -345,10 +298,11 @@ class Component extends DCLogic {
     const step = !s.uni ? 'uni' : !s.major ? 'major' : !s.year ? 'year' : 'courses';
 
     const crumbBase = { border: 'none', background: 'none', fontFamily: 'inherit', padding: 0, cursor: 'pointer' };
+    const uniName = this.uniName(s.uni), majorName = this.majorName(s.major);
     const crumbs = [
-      { key: 'uni', label: s.uni || 'University', active: step === 'uni' },
-      { key: 'major', label: s.major || 'Major', active: step === 'major' },
-      { key: 'year', label: s.year || 'Year', active: step === 'year' }
+      { key: 'uni', label: uniName || 'University', active: step === 'uni' },
+      { key: 'major', label: majorName || 'Major', active: step === 'major' },
+      { key: 'year', label: s.year ? ('Year ' + s.year) : 'Year', active: step === 'year' }
     ].filter((c, i) => i === 0 || (i === 1 && s.uni) || (i === 2 && s.major))
      .map((c, i, arr) => ({
        label: c.label, hasNext: i < arr.length - 1,
@@ -358,60 +312,57 @@ class Component extends DCLogic {
 
     const optionStyle = { textAlign: 'left', padding: '16px 18px', borderRadius: '12px', border: '1px solid rgba(0,0,0,.06)', background: '#fff', cursor: 'pointer', fontFamily: 'inherit' };
 
-    let options = [], stepLabel = '', showOptions = false, showCourses = false, courses = [], lecCourses = [];
-    if (step === 'uni') {
-      stepLabel = 'Choose your university'; showOptions = true;
-      options = Object.keys(this.DATA).map(name => ({ name, meta: this.DATA[name].city, onClick: () => this.pick('uni', name) }));
+    let options = [], stepLabel = '', showOptions = false, showCourses = false, courses = [];
+    if (s.loading) {
+      stepLabel = 'Loading your catalogue...'; showOptions = true;
+    } else if (!s.signedIn) {
+      stepLabel = 'Sign in to unlock subjects'; showOptions = true;
+      options = [{ name: 'Sign in', meta: 'Your subjects are matched to your account', onClick: () => { window.location.href = 'Auth.dc.html'; } }];
+    } else if (s.err) {
+      stepLabel = "Couldn't load the catalogue. Refresh to retry."; showOptions = true;
+    } else if (step === 'uni') {
+      stepLabel = s.unis.length ? 'Choose your university' : 'No universities available yet'; showOptions = true;
+      options = s.unis.map(u => ({ name: u.name, meta: u.city || '', onClick: () => this.pick('uni', u.id) }));
     } else if (step === 'major') {
       stepLabel = 'Choose your major'; showOptions = true;
-      options = this.DATA[s.uni].majors.map(name => ({ name, meta: s.uni, onClick: () => this.pick('major', name) }));
+      options = (s.majorsByUni[s.uni] || []).map(m => ({ name: m.name, meta: uniName || '', onClick: () => this.pick('major', m.id) }));
     } else if (step === 'year') {
       stepLabel = 'Choose your year'; showOptions = true;
-      options = this.YEARS.map(name => ({ name, meta: s.major, onClick: () => this.pick('year', name) }));
+      options = this.YEARS.map(y => ({ name: 'Year ' + y, meta: majorName || '', onClick: () => this.pick('year', y) }));
     } else {
-      stepLabel = 'Pick what to unlock';
+      stepLabel = this.currentCourses().length ? 'Pick what to unlock' : 'No subjects published for this year yet';
       showCourses = true;
-      const mkCard = (c, kind) => {
-        const key = kind + c.name;
-        const on = !!s.sel[key];
-        const price = this.priceOfKey(key);
+      courses = this.currentCourses().map(c => {
+        const owned = !!s.enrolled[c.id];
+        const cents = this.priceCentsOf(c);
+        const on = !!s.sel[c.id];
+        const clickable = this.buyable(c);
         return {
           name: c.name,
-          meta: kind === 'L:' ? (c.lec + ' video lectures') : (c.q.toLocaleString() + ' exam questions'),
-          price: this.money(price) + this.suffix(), on,
-          priceColor: on ? '#0071e3' : 'rgba(0,0,0,.55)',
-          onClick: () => this.toggle(key),
-          style: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', padding: '14px 15px', borderRadius: '12px', border: '1.5px solid ' + (on ? '#0071e3' : 'rgba(0,0,0,.1)'), background: on ? '#f2f8ff' : '#fff', cursor: 'pointer', fontFamily: 'inherit' },
+          meta: owned ? 'Already unlocked on your account' : (c.count ? (c.count.toLocaleString() + ' exam questions') : 'No questions published yet'),
+          price: owned ? 'Unlocked' : (cents != null ? this.money(cents) + this.suffix() : 'Price TBA'),
+          on,
+          priceColor: owned ? '#1a7f37' : on ? '#0071e3' : 'rgba(0,0,0,.55)',
+          onClick: () => this.toggle(c.id),
+          style: { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', padding: '14px 15px', borderRadius: '12px', border: '1.5px solid ' + (on ? '#0071e3' : 'rgba(0,0,0,.1)'), background: on ? '#f2f8ff' : '#fff', cursor: clickable ? 'pointer' : 'default', opacity: clickable || owned ? 1 : 0.6, fontFamily: 'inherit' },
           checkStyle: { flex: 'none', width: '22px', height: '22px', borderRadius: '6px', border: on ? 'none' : '2px solid rgba(0,0,0,.22)', background: on ? '#0071e3' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }
         };
-      };
-      courses = this.currentCourses().map(c => mkCard(c, 'Q:'));
-      lecCourses = this.currentCourses().map(c => mkCard(c, 'L:'));
+      });
     }
 
     const chosen = this.selectedList();
-    const subtotal = chosen.reduce((a, b) => a + this.priceOfKey(b.key), 0);
-    const total0 = this.currentCourses().length;
-    const allSelected = total0 > 0 && chosen.length === total0 * 2;
+    const subtotal = chosen.reduce((a, c) => a + (this.priceCentsOf(c) || 0), 0);
+    const sellable = this.currentCourses().filter(c => this.buyable(c)).length;
+    const allSelected = sellable > 0 && chosen.length === sellable;
     const bundleRate = allSelected ? 0.20 : 0;
     const bundleAmt = subtotal * bundleRate;
-    const afterBundle = subtotal - bundleAmt;
-    const codeRate = s.appliedCode ? this.CODES[s.appliedCode] : 0;
-    const codeAmt = afterBundle * codeRate;
-    const total = afterBundle - codeAmt;
+    const total = subtotal - bundleAmt;
 
-    const methods = [['card', 'Card'], ['applepay', 'Apple Pay'], ['paypal', 'PayPal']].map(([k, label]) => {
-      const on = k === s.method;
-      return { label, onClick: () => this.setMethod(k),
-        style: { flex: 1, height: '42px', borderRadius: '10px', border: '1.5px solid ' + (on ? '#0071e3' : 'rgba(0,0,0,.12)'), background: on ? '#f2f8ff' : '#fff', color: '#1d1d1f', fontSize: '14px', fontWeight: on ? '600' : '400', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: 'pointer' } };
-    });
-
-    const inputStyle = { width: '100%', height: '44px', padding: '0 14px', borderRadius: '10px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', fontSize: '15px', letterSpacing: '-.2px', color: '#1d1d1f' };
     const codeInputStyle = { flex: 1, minWidth: 0, height: '40px', padding: '0 13px', borderRadius: '9px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', fontSize: '14px', letterSpacing: '-.1px', color: '#1d1d1f' };
 
-    const cart = chosen.map(c => ({ name: c.label, price: this.money(this.priceOfKey(c.key)) + this.suffix() }));
+    const cart = chosen.map(c => ({ name: c.name + ' - Q bank', price: this.money(this.priceCentsOf(c) || 0) + this.suffix() }));
     const hasCart = chosen.length > 0;
-    const emptyHint = step === 'courses' ? 'Tick the lecture courses or question banks you want above — each is a separate subscription, priced independently.' : 'Choose your university, major, and year to see your subjects.';
+    const emptyHint = step === 'courses' ? 'Tick the question banks you want above - each is its own subscription, priced independently.' : 'Choose your university, major, and year to see your subjects.';
     const sfx = this.suffix();
     const cycles = [['monthly', 'Monthly'], ['weekly', 'Weekly']].map(([k, label]) => ({ label, onClick: () => this.setCycle(k),
       style: { flex: 1, height: '34px', borderRadius: '8px', border: 'none', background: k === s.cycle ? '#fff' : 'transparent', color: k === s.cycle ? '#1d1d1f' : 'rgba(0,0,0,.5)', fontSize: '13px', fontWeight: k === s.cycle ? '600' : '400', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer', boxShadow: k === s.cycle ? 'rgba(0,0,0,.12) 0 1px 3px' : 'none' } }));
@@ -420,30 +371,27 @@ class Component extends DCLogic {
       yes: true, n12: 12,
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
-      crumbs, showOptions, showCourses, options, courses, lecCourses, stepLabel, optionStyle,
-      courseCount: total0,
+      crumbs, showOptions, showCourses, options, courses, stepLabel, optionStyle,
+      courseCount: sellable,
       toggleAll: () => allSelected ? this.clearAll() : this.selectAll(),
       toggleAllLabel: allSelected ? 'Clear all' : 'Select all',
       selectAll: () => this.selectAll(),
-      methods, inputStyle, codeInputStyle,
-      cardNumber: s.cardNumber, exp: s.exp, cvc: s.cvc, name: s.name, code: s.code,
-      onCard: (e) => this.setState({ cardNumber: this.fmtCard(e.target.value) }),
-      onExp: (e) => this.setState({ exp: this.fmtExp(e.target.value) }),
-      onCvc: (e) => this.setState({ cvc: e.target.value.replace(/\D/g, '').slice(0, 4) }),
-      onName: (e) => this.setState({ name: e.target.value }),
+      codeInputStyle,
+      code: s.code,
       onCode: (e) => this.setState({ code: e.target.value }),
       applyCode: () => this.applyCode(),
       cart, hasCart, cartEmpty: !hasCart, emptyHint,
       cartCount: chosen.length + (chosen.length === 1 ? ' subject' : ' subjects'),
       subtotal: this.money(subtotal) + sfx,
       hasBundle: bundleRate > 0, bundleAmt: this.money(bundleAmt),
-      hasCode: codeRate > 0, codeLabel: s.appliedCode, codeAmt: this.money(codeAmt),
+      hasCode: false, codeLabel: '', codeAmt: '',
       total: this.money(total) + sfx, codeMsg: s.codeMsg,
       cycles, cycleSuffix: sfx,
-      billNote: s.cycle === 'weekly' ? 'Billed weekly · cancel anytime' : 'Billed monthly · cancel anytime',
-      codeMsgStyle: { marginTop: '-4px', marginBottom: '8px', fontSize: '12.5px', letterSpacing: '-.1px', color: '#d70015' },
+      billNote: s.cycle === 'weekly' ? 'Billed weekly - cancel anytime' : 'Billed monthly - cancel anytime',
+      codeMsgStyle: { marginTop: '-4px', marginBottom: '8px', fontSize: '12.5px', letterSpacing: '-.1px', color: '#8a5a00' },
       paid: s.paid, pay: () => this.pay(),
-      payLabel: s.paid ? 'Go to my courses ›' : 'Subscribe · ' + this.money(total) + sfx,
+      paidNote: 'Request noted - online checkout is coming soon. Contact us to activate these subjects on your account; they appear in My Courses once active.',
+      payLabel: s.paid ? 'Go to my courses' : 'Request activation - ' + this.money(total) + sfx,
       payBtnStyle: { width: '100%', height: '50px', borderRadius: '980px', border: 'none', background: s.paid ? '#1a7f37' : '#0071e3', color: '#fff', fontSize: '17px', fontWeight: '500', letterSpacing: '-.3px', fontFamily: 'inherit', cursor: 'pointer' }
     };
   }
