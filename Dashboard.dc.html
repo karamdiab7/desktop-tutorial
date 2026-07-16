@@ -32,27 +32,31 @@
 
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap">
       <div>
-        <h1 style="margin:0;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Good evening, Alex.</h1>
-        <p style="margin:6px 0 0;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">You're 62% through the 2019 Final MBBS bank. Keep the momentum.</p>
+        <h1 style="margin:0;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">{{ greeting }}</h1>
+        <p style="margin:6px 0 0;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">{{ heroSub }}</p>
       </div>
+      <sc-if value="{{ hasStreak }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;align-items:center;gap:8px;background:#1d1d1f;color:#fff;padding:9px 15px;border-radius:980px">
-        <span style="width:7px;height:7px;border-radius:50%;background:#0071e3"></span><span style="font-size:15px;font-weight:600;letter-spacing:-.2px">12-day streak</span>
+        <span style="width:7px;height:7px;border-radius:50%;background:#0071e3"></span><span style="font-size:15px;font-weight:600;letter-spacing:-.2px">{{ streakLabel }}</span>
       </div>
+      </sc-if>
     </div>
 
+    <sc-if value="{{ hasResume }}" hint-placeholder-val="{{ true }}">
     <div style="margin-bottom:14px">
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="26px 28px" hint-size="100%,auto">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
           <div style="max-width:520px">
             <div style="font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#2997ff;margin-bottom:8px">Continue where you left off</div>
-            <div style="font-size:24px;font-weight:600;letter-spacing:-.4px;color:#fff">Cardiovascular System — Block 3</div>
-            <div style="font-size:15px;letter-spacing:-.2px;color:rgba(255,255,255,.62);margin-top:6px">Item 24 of 40 · Tutor mode · 23 answered, 3 flagged</div>
-            <div style="margin-top:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;width:280px;max-width:100%"><span style="display:block;height:100%;width:60%;background:#0071e3;border-radius:3px"></span></div>
+            <div style="font-size:24px;font-weight:600;letter-spacing:-.4px;color:#fff">{{ resumeTitle }}</div>
+            <div style="font-size:15px;letter-spacing:-.2px;color:rgba(255,255,255,.62);margin-top:6px">{{ resumeMeta }}</div>
+            <div style="margin-top:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;width:280px;max-width:100%"><span style="{{ resumeBarStyle }}"></span></div>
           </div>
-          <dc-import name="PillCTA" label="Resume block" href="Question Bank.dc.html" on-dark="{{ yes }}" open="true" width="222" height="48" trigger="hover" hint-size="222px,48px"></dc-import>
+          <button onClick="{{ goResume }}" style="flex:none;height:48px;padding:0 26px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:16px;font-weight:500;letter-spacing:-.3px;font-family:inherit;cursor:pointer">Resume block ›</button>
         </div>
       </x-import>
     </div>
+    </sc-if>
 
     <div class="stat4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0">
       <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
@@ -134,22 +138,79 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 960 } }">
 class Component extends DCLogic {
-  PROGRESS = {
-    'Cardiovascular System': { done: 148, pct: 78 },
-    'Respiratory System': { done: 96, pct: 71 },
-    'Internal Medicine': { done: 82, pct: 64 },
-    'Surgery': { done: 54, pct: 52 },
-    'Neurology': { done: 38, pct: 44 },
-    'Renal Medicine': { done: 41, pct: 58 }
-  };
+  // Live dashboard: profiles (greeting) + enrollments/subject_stats (subjects)
+  // + attempts/attempt_items (stats, weak topics, recent blocks, streak)
+  // + saved_questions (flagged) + session_progress (resume card).
+  state = { loading: true, signedIn: false, profile: {}, subjects: [], attempts: [], items: [], flaggedCount: 0, resume: null };
 
-  constructor(props) {
-    super(props);
-    let courses = [];
-    try { courses = JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) {}
-    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
-    this.state = { registered: courses };
+  componentDidMount() { this.load(); }
+
+  load() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    const uid = RecallAuth.userId();
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=name,year').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,mode,total,answered,correct,duration_sec,created_at&order=created_at.desc').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc&limit=1').then(r => r.json())
+    ]).then(([profRows, stats, enrolls, attempts, saved, progress]) => {
+      const prof = (Array.isArray(profRows) && profRows[0]) || {};
+      const now = Date.now();
+      const active = {};
+      (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
+        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) active[e.subject_id] = true;
+      });
+      const subjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false && active[x.subject_id])
+        .map(x => ({ id: x.subject_id, name: x.subject, count: x.published_count || 0 }));
+      attempts = Array.isArray(attempts) ? attempts : [];
+      // weak topics need attempt_items; fetch only for the latest 20 attempts
+      const ids = attempts.slice(0, 20).map(a => a.id);
+      const itemsP = ids.length
+        ? RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=in.(' + ids.join(',') + ')&select=topic,status').then(r => r.json())
+        : Promise.resolve([]);
+      const prog = Array.isArray(progress) && progress[0] ? progress[0] : null;
+      let resume = null;
+      if (prog && prog.snapshot && Array.isArray(prog.snapshot.qids) && prog.snapshot.qids.length) {
+        const sn = prog.snapshot;
+        const answered = Object.keys(sn.submittedMap || {}).length;
+        if (answered < sn.qids.length) {
+          resume = {
+            subject: String(prog.set_key || '').replace(/^qbank:/, ''),
+            idx: (sn.idx || 0) + 1, total: sn.qids.length,
+            answered, flagged: Object.keys(sn.flags || {}).filter(k => (sn.flags || {})[k]).length,
+            mode: sn.mode === 'exam' ? 'Exam' : 'Tutor'
+          };
+        }
+      }
+      itemsP.then(items => this.setState({
+        loading: false, signedIn: true, profile: prof, subjects, attempts,
+        items: Array.isArray(items) ? items : [],
+        flaggedCount: Array.isArray(saved) ? saved.length : 0, resume
+      }));
+    }).catch(() => this.setState({ loading: false, signedIn: true }));
+  }
+
+  streakDays() {
+    const days = new Set(this.state.attempts.map(a => new Date(a.created_at).toDateString()));
+    let streak = 0;
+    const d = new Date();
+    if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1); // today not practised yet still counts yesterday's run
+    while (days.has(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); }
+    return streak;
+  }
+
+  goResume() {
+    const r = this.state.resume; if (!r) return;
+    const sub = this.state.subjects.find(x => x.name === r.subject);
+    try {
+      localStorage.setItem('recall-subject', r.subject);
+      if (sub) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
+      sessionStorage.setItem('recall-direct', '1');
+    } catch (e) {}
+    window.location.href = 'Question Bank.dc.html';
   }
 
   nav(label) {
@@ -162,44 +223,96 @@ class Component extends DCLogic {
     return { display: 'block', height: '100%', width: pct + '%', background: color, borderRadius: '4px' };
   }
 
+  fmt(sec) { const m = Math.floor(sec / 60); return m + ':' + String(Math.round(sec % 60)).padStart(2, '0'); }
+  ago(iso) {
+    const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+    return days <= 0 ? 'today' : days === 1 ? 'yesterday' : days < 7 ? days + ' days ago' : Math.floor(days / 7) + ' week' + (days >= 14 ? 's' : '') + ' ago';
+  }
+
   renderVals() {
+    const s = this.state;
     const blue = '#0071e3', green = '#1a7f37', amber = '#b25000', red = '#d70015';
     const band = (p) => p >= 70 ? green : (p >= 60 ? blue : (p >= 50 ? amber : red));
-    const subjects = this.state.registered.map(name => {
-      const pr = this.PROGRESS[name] || { done: 0, pct: 0 };
-      const c = pr.pct === 0 ? blue : band(pr.pct);
-      return { name, done: pr.done + ' done', pct: pr.pct + '%', pctColor: c, barStyle: this.bar(pr.pct, c) };
+
+    const hour = new Date().getHours();
+    const daypart = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+    const firstName = (s.profile.name || '').split(' ')[0];
+    const greeting = 'Good ' + daypart + (firstName ? ', ' + firstName : '') + '.';
+
+    const answeredTotal = s.attempts.reduce((a, x) => a + (x.answered || 0), 0);
+    const correctTotal = s.attempts.reduce((a, x) => a + (x.correct || 0), 0);
+    const timeTotal = s.attempts.reduce((a, x) => a + (x.duration_sec || 0), 0);
+    const acc = answeredTotal ? Math.round((correctTotal / answeredTotal) * 100) : 0;
+    const heroSub = s.loading ? 'Loading your progress...'
+      : !s.signedIn ? 'Sign in to see your progress.'
+      : answeredTotal ? ('You have answered ' + answeredTotal.toLocaleString() + ' questions at ' + acc + '% accuracy. Keep the momentum.')
+      : s.subjects.length ? 'Your subjects are ready - answer your first questions to start tracking progress.'
+      : 'Unlock a subject in Browse to start practising.';
+
+    const streak = this.streakDays();
+
+    // per-subject: answered count + accuracy from attempts
+    const bySubj = {};
+    s.attempts.forEach(a => {
+      const k = a.subject_id || a.subject;
+      if (!k) return;
+      const b = bySubj[k] || (bySubj[k] = { answered: 0, correct: 0 });
+      b.answered += a.answered || 0; b.correct += a.correct || 0;
+    });
+    const subjects = s.subjects.map(x => {
+      const b = bySubj[x.id] || bySubj[x.name] || { answered: 0, correct: 0 };
+      const pct = b.answered ? Math.round((b.correct / b.answered) * 100) : 0;
+      const c = b.answered === 0 ? blue : band(pct);
+      return { name: x.name, done: b.answered + ' done', pct: b.answered ? pct + '%' : '-', pctColor: c, barStyle: this.bar(b.answered ? pct : 0, c) };
     });
 
-    const recent = [
-      { name: 'Cardiovascular — Block 3', meta: '40 items · Tutor · 2 days ago', score: '78%', good: true },
-      { name: 'Mixed timed exam', meta: '80 items · Exam · 4 days ago', score: '69%', good: true },
-      { name: 'Renal — Block 1', meta: '40 items · Tutor · 6 days ago', score: '52%', good: false },
-      { name: 'Neurology — Block 2', meta: '40 items · Tutor · 1 week ago', score: '44%', good: false }
-    ].map((r, i, arr) => ({
-      name: r.name, meta: r.meta, score: r.score,
-      rowStyle: { display: 'flex', alignItems: 'center', gap: '14px', padding: '13px 0', borderBottom: i < arr.length - 1 ? '1px solid #ececf0' : 'none' },
-      scoreStyle: { fontSize: '15px', fontWeight: '600', letterSpacing: '-.2px', color: r.good ? green : red, flex: 'none', width: '46px', textAlign: 'right' }
-    }));
+    // weak topics from recent attempt_items (lowest accuracy, min 3 answered)
+    const byTopic = {};
+    s.items.forEach(it => {
+      if (!it.topic || it.status === 'unanswered') return;
+      const b = byTopic[it.topic] || (byTopic[it.topic] = { c: 0, n: 0 });
+      b.n++; if (it.status === 'correct') b.c++;
+    });
+    let weakAreas = Object.keys(byTopic)
+      .map(t => ({ name: t, n: byTopic[t].n, p: Math.round((byTopic[t].c / byTopic[t].n) * 100) }))
+      .filter(w => w.n >= 3 && w.p < 70)
+      .sort((a, b) => a.p - b.p).slice(0, 3)
+      .map(w => ({ name: w.name, note: w.n + ' answered', score: w.p + '%' }));
+    if (!weakAreas.length) weakAreas = [{ name: answeredTotal ? 'No weak topics yet' : 'Not enough data yet', note: 'Answer more questions to surface weak topics', score: '' }];
 
+    const recent = (s.attempts.slice(0, 4).length ? s.attempts.slice(0, 4).map(a => ({
+      name: (a.subject || 'Practice') + ' - ' + (a.mode === 'exam' ? 'Exam' : 'Tutor') + ' set',
+      meta: (a.total || 0) + ' items · ' + this.ago(a.created_at),
+      score: a.answered ? Math.round(((a.correct || 0) / a.answered) * 100) + '%' : '-',
+      good: a.answered ? (a.correct / a.answered) >= 0.6 : true
+    })) : [{ name: 'No finished sets yet', meta: 'Finish a set in the Question Bank to see it here', score: '', good: true }])
+      .map((r, i, arr) => ({
+        name: r.name, meta: r.meta, score: r.score,
+        rowStyle: { display: 'flex', alignItems: 'center', gap: '14px', padding: '13px 0', borderBottom: i < arr.length - 1 ? '1px solid #ececf0' : 'none' },
+        scoreStyle: { fontSize: '15px', fontWeight: '600', letterSpacing: '-.2px', color: r.good ? green : red, flex: 'none', width: '46px', textAlign: 'right' }
+      }));
+
+    const r = s.resume;
     return {
       yes: true, n12: 12, fullH: { height: '100%' }, fullBtn: { width: '100%', textAlign: 'center', borderRadius: '11px' },
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
-      goResume: () => { window.location.href = 'Question Bank.dc.html'; },
+      greeting, heroSub,
+      hasStreak: streak > 0, streakLabel: streak + '-day streak',
+      hasResume: !!r,
+      resumeTitle: r ? r.subject : '',
+      resumeMeta: r ? ('Item ' + r.idx + ' of ' + r.total + ' · ' + r.mode + ' mode · ' + r.answered + ' answered, ' + r.flagged + ' flagged') : '',
+      resumeBarStyle: r ? { display: 'block', height: '100%', width: Math.round((r.answered / r.total) * 100) + '%', background: '#0071e3', borderRadius: '3px' } : {},
+      goResume: () => this.goResume(),
       goCreate: () => { window.location.href = 'Create Test.dc.html'; },
       stats: [
-        { label: 'Questions done', value: '1,840', delta: '+128 this week', deltaColor: green },
-        { label: 'Overall correct', value: '68%', delta: '+3% vs last week', deltaColor: green },
-        { label: 'Avg time / item', value: '1:04', delta: '−7s faster', deltaColor: green },
-        { label: 'Flagged', value: '46', delta: '12 to review', deltaColor: amber }
+        { label: 'Questions done', value: answeredTotal.toLocaleString(), delta: s.attempts.length + ' set' + (s.attempts.length === 1 ? '' : 's') + ' finished', deltaColor: 'rgba(0,0,0,.5)' },
+        { label: 'Overall correct', value: answeredTotal ? acc + '%' : '-', delta: answeredTotal ? (correctTotal + ' of ' + answeredTotal) : 'No answers yet', deltaColor: answeredTotal && acc >= 62 ? green : 'rgba(0,0,0,.5)' },
+        { label: 'Avg time / item', value: answeredTotal ? this.fmt(timeTotal / answeredTotal) : '-', delta: answeredTotal ? 'across all sets' : 'No answers yet', deltaColor: 'rgba(0,0,0,.5)' },
+        { label: 'Flagged', value: String(s.flaggedCount), delta: s.flaggedCount ? 'in Saved & flagged' : 'Nothing flagged yet', deltaColor: s.flaggedCount ? amber : 'rgba(0,0,0,.5)' }
       ],
-      subjects,
-      weakAreas: [
-        { name: 'Neurology', note: 'Stroke localisation', score: '44%' },
-        { name: 'Renal', note: 'Acid–base balance', score: '52%' },
-        { name: 'Pharmacology', note: 'Antiarrhythmics', score: '55%' }
-      ],
+      subjects: subjects.length ? subjects : [{ name: s.loading ? 'Loading...' : 'No subjects unlocked yet', done: '', pct: '', pctColor: 'rgba(0,0,0,.4)', barStyle: this.bar(0, blue) }],
+      weakAreas,
       recent
     };
   }

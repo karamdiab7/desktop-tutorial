@@ -72,10 +72,10 @@
         </x-import>
       </sc-for>
       <sc-if value="{{ noLec }}" hint-placeholder-val="{{ false }}">
-        <a href="Payment.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2px dashed rgba(0,0,0,.14);border-radius:12px;background:#fafafc;color:rgba(0,0,0,.5)">
-          <span style="font-size:14px;font-weight:500;letter-spacing:-.15px">No lecture courses yet</span>
-          <span style="font-size:13px;font-weight:600;letter-spacing:-.15px;color:#0071e3">Browse lecture courses ›</span>
-        </a>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;border:2px dashed rgba(0,0,0,.14);border-radius:12px;background:#fafafc;color:rgba(0,0,0,.5)">
+          <span style="font-size:14px;font-weight:500;letter-spacing:-.15px">Video lectures are coming soon</span>
+          <span style="font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.45)">The question bank is fully available now</span>
+        </div>
       </sc-if>
     </div>
 
@@ -146,44 +146,51 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1120, &quot;height&quot;: 900 } }">
 class Component extends DCLogic {
-  ALL = {
-    'Year 1': ['Anatomy & Embryology', 'Physiology', 'Biochemistry', 'Histology'],
-    'Year 2': ['Pathology', 'Microbiology', 'Pharmacology I', 'Immunology'],
-    'Year 3': ['Pharmacology II', 'Pathophysiology', 'Clinical Skills'],
-    'Year 4': ['Internal Medicine', 'Surgery', 'Cardiovascular System', 'Respiratory System'],
-    'Year 5': ['Obstetrics & Gynaecology', 'Paediatrics', 'Psychiatry', 'Neurology'],
-    'Final year': ['Final MBBS Comprehensive Review', 'Emergency Medicine', 'Renal Medicine']
-  };
+  // Live: enrollments (owned) + subject_stats (names/counts/prices) + attempts
+  // (real "answered" progress) + profiles (program line). No lecture products
+  // exist yet — that section is an honest "coming soon" empty state.
+  state = { loading: true, signedIn: false, profile: {}, uniName: '', majorName: '', owned: [], allSubjects: [], answeredBySubject: {}, expiresBySubject: {} };
 
-  META = {
-    'Cardiovascular System': { lec: 30, q: 1420, pct: 38 }, 'Respiratory System': { lec: 24, q: 980, pct: 12 },
-    'Internal Medicine': { lec: 48, q: 1120, pct: 0 }, 'Surgery': { lec: 44, q: 1040, pct: 0 },
-    'Neurology': { lec: 26, q: 1340, pct: 0 }, 'Anatomy & Embryology': { lec: 42, q: 860, pct: 0 }
-  };
+  componentDidMount() { this.load(); }
 
-  constructor(props) {
-    super(props);
-    let courses = [], lecCourses = [], prog = null;
-    try {
-      courses = JSON.parse(localStorage.getItem('recall-courses') || '[]');
-      lecCourses = JSON.parse(localStorage.getItem('recall-lecture-courses') || '[]');
-      prog = JSON.parse(localStorage.getItem('recall-program') || 'null');
-    } catch (e) {}
-    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    lecCourses = (lecCourses || []).map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
-    if (lecCourses.length === 0) lecCourses = ['Cardiovascular System'];
-    this.state = { courses, lecCourses, prog };
+  load() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    const uid = RecallAuth.userId();
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,price_cents_monthly,active&order=subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,answered').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/universities?select=id,name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/majors?select=id,name').then(r => r.json())
+    ]).then(([profRows, stats, enrolls, attempts, unis, majors]) => {
+      const prof = (Array.isArray(profRows) && profRows[0]) || {};
+      const now = Date.now();
+      const expiresBySubject = {}, active = {};
+      (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
+        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) {
+          active[e.subject_id] = true;
+          expiresBySubject[e.subject_id] = e.expires_at || null;
+        }
+      });
+      const answeredBySubject = {};
+      (Array.isArray(attempts) ? attempts : []).forEach(a => {
+        if (a.subject_id) answeredBySubject[a.subject_id] = (answeredBySubject[a.subject_id] || 0) + (a.answered || 0);
+      });
+      const allSubjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false)
+        .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, count: x.published_count || 0, monthly: x.price_cents_monthly }));
+      const owned = allSubjects.filter(x => active[x.id]);
+      const uniName = ((Array.isArray(unis) ? unis : []).find(u => u.id === prof.university_id) || {}).name || '';
+      const majorName = ((Array.isArray(majors) ? majors : []).find(m => m.id === prof.major_id) || {}).name || '';
+      this.setState({ loading: false, signedIn: true, profile: prof, uniName, majorName, owned, allSubjects, answeredBySubject, expiresBySubject });
+    }).catch(() => this.setState({ loading: false, signedIn: true }));
   }
 
-  metaOf(name) { return this.META[name] || { lec: 24, q: 900, pct: 0 }; }
-  priceOf(name) { const m = this.metaOf(name); return Math.min(18, Math.max(9, Math.round(m.q / 100))); }
-
-  go(name, dest) {
-    try { localStorage.setItem('recall-subject', name); } catch (e) {}
-    try { sessionStorage.setItem('recall-direct', '1'); } catch (e) {}
+  go(id, name) {
+    try { localStorage.setItem('recall-subject', name); localStorage.setItem('recall-subject-id', id); sessionStorage.setItem('recall-direct', '1'); } catch (e) {}
   }
-  buy(name) { try { localStorage.setItem('recall-pay-subject', name); } catch (e) {} }
+  buy(id, name) { try { localStorage.setItem('recall-pay-subject', name); if (id) localStorage.setItem('recall-pay-subject-id', id); } catch (e) {} }
 
   nav(label) {
     const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Payment': 'Payment.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
@@ -193,47 +200,53 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
-    const prog = s.prog || {};
-    const year = prog.year || 'Year 4';
-    const programLine = [prog.uni, prog.major, prog.year].filter(Boolean).join(' · ') || 'Set your program in Browse to personalise this.';
+    const prof = s.profile || {};
+    const programLine = s.loading ? 'Loading your courses…'
+      : !s.signedIn ? 'Sign in to see your courses.'
+      : [s.uniName, s.majorName, prof.year ? ('Year ' + prof.year) : ''].filter(Boolean).join(' · ') || 'Set your program in Browse to personalise this.';
 
-    const mkCard = (name, kind) => {
-      const m = this.metaOf(name);
-      const started = m.pct > 0;
+    const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+    const qCourses = s.owned.map(c => {
+      const answered = s.answeredBySubject[c.id] || 0;
+      const pct = c.count ? Math.min(100, Math.round((answered / c.count) * 100)) : 0;
+      const started = answered > 0;
+      const exp = s.expiresBySubject[c.id];
       return {
-        name,
-        meta: kind === 'L' ? (m.lec + ' video lectures') : (m.q.toLocaleString() + ' exam questions'),
+        name: c.name,
+        meta: c.count.toLocaleString() + ' exam questions',
         badge: started ? 'In progress' : 'Not started',
         badgeStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', padding: '4px 9px', borderRadius: '980px', color: started ? '#0071e3' : 'rgba(0,0,0,.45)', background: started ? '#e8f1fd' : '#ededf2' },
-        pct: m.pct + '%',
-        expiry: kind === 'L' ? 'Renews Aug 3, 2026' : 'Renews Aug 6, 2026',
-        barStyle: { display: 'block', height: '100%', width: m.pct + '%', background: kind === 'L' ? '#0071e3' : '#1a7f37', borderRadius: '4px' },
-        open: () => this.go(name, kind === 'L' ? 'Lectures' : 'Questions')
+        pct: pct + '%',
+        expiry: exp ? ('Renews ' + fmtDate(exp)) : 'Active — no expiry',
+        barStyle: { display: 'block', height: '100%', width: pct + '%', background: '#1a7f37', borderRadius: '4px' },
+        open: () => this.go(c.id, c.name)
       };
-    };
-    const lecCourses = s.lecCourses.map(n => mkCard(n, 'L'));
-    const qCourses = s.courses.map(n => mkCard(n, 'Q'));
+    });
 
-    const owned = new Set([...s.courses, ...s.lecCourses]);
-    const sameYear = (this.ALL[year] || this.ALL['Year 4']).filter(n => !owned.has(n));
-    const recommended = sameYear.slice(0, 3).map(name => ({
-      name, meta: 'Lectures & Q bank sold separately',
-      price: 'from $' + Math.min(this.priceOf(name), 8).toFixed(2) + '/mo', buy: () => this.buy(name)
-    }));
-    const uniShort = (prog.uni || '').replace(/ University$/, '');
-    const recRationale = prog.uni
-      ? 'Core ' + year + ' subjects your peers in ' + prog.major + ' at ' + uniShort + ' are studying now.'
-      : 'Set your university and year in Browse to tailor these to your curriculum.';
+    // recommendations: same-year subjects not yet unlocked, real catalogue prices
+    const ownedIds = new Set(s.owned.map(c => c.id));
+    const recommended = s.allSubjects
+      .filter(c => !ownedIds.has(c.id) && (!prof.year || c.year === prof.year))
+      .slice(0, 3)
+      .map(c => ({
+        name: c.name,
+        meta: c.count ? (c.count.toLocaleString() + ' exam questions') : 'New subject',
+        price: c.monthly != null ? ('$' + (c.monthly / 100).toFixed(2) + '/mo') : 'Price TBA',
+        buy: () => this.buy(c.id, c.name)
+      }));
+    const recRationale = prof.year
+      ? 'Subjects from your year you haven’t unlocked yet.'
+      : 'Set your program in Browse to tailor these to your year.';
 
     return {
       yes: true, n12: 12,
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
-      programLine, courseCount: s.courses.length,
-      lecCourses, qCourses,
-      lecCount: lecCourses.length, qCount: qCourses.length,
-      noLec: lecCourses.length === 0, noQ: qCourses.length === 0,
-      recommended, hasRecs: recommended.length > 0, recRationale, progLevel: year
+      programLine, courseCount: qCourses.length,
+      lecCourses: [], qCourses,
+      lecCount: 'coming soon', qCount: qCourses.length,
+      noLec: true, noQ: !s.loading && qCourses.length === 0,
+      recommended, hasRecs: !s.loading && s.signedIn && recommended.length > 0, recRationale, progLevel: prof.year ? ('Year ' + prof.year) : ''
     };
   }
 }
