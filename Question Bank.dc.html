@@ -280,167 +280,7 @@ class Component extends DCLogic {
   stemRef = React.createRef();
   _sec = 0;
 
-  // ── Question bank dataset ─────────────────────────────────────────────
-  CARDIO_Q = [
-    {
-      qid: '11427', topic: 'Ischaemic heart disease', difficulty: 'Moderate', paper: '2019 · Paper II · Q14',
-      stem: 'A 67-year-old man comes to the emergency department because of crushing substernal chest pain that began 90 minutes ago while shoveling snow. The pain radiates to his left arm and is accompanied by diaphoresis and nausea. He has a history of hypertension and type 2 diabetes mellitus. Temperature is 37.0°C (98.6°F), pulse is 96/min, and blood pressure is 148/92 mm Hg. A 12-lead ECG shows ST-segment elevation in leads II, III, and aVF.',
-      question: 'Which of the following coronary arteries is most likely occluded?',
-      choices: [
-        { text: 'Left anterior descending artery', pct: 12 },
-        { text: 'Left circumflex artery', pct: 9 },
-        { text: 'Posterior descending artery', pct: 5 },
-        { text: 'Right coronary artery', pct: 71, correct: true },
-        { text: 'Left main coronary artery', pct: 3 }
-      ],
-      explanation: [
-        'ST-segment elevation in the inferior leads (II, III, and aVF) is the hallmark of an inferior wall myocardial infarction. In the ~85% of people with right-dominant coronary circulation, the inferior wall of the left ventricle is supplied by the right coronary artery (RCA), so acute RCA occlusion is the most common cause of an inferior STEMI.',
-        'The RCA also gives rise to the AV nodal artery, which is why inferior MIs are frequently accompanied by sinus bradycardia and AV block. Coexisting right ventricular involvement can cause hypotension that is dangerously worsened by nitrates.'
-      ],
-      whyNot: 'LAD occlusion causes anterior infarcts (V1–V4); left circumflex causes lateral changes (I, aVL, V5–V6); left main occlusion produces extensive anterior-lateral injury with hemodynamic collapse; the posterior descending artery is usually a branch of the RCA, not the primary culprit vessel.',
-      objective: 'Inferior wall STEMI (ST elevation in II, III, aVF) is most commonly caused by occlusion of the right coronary artery, which supplies the inferior LV and the AV node in right-dominant circulation.',
-      ref: 'First Aid 2024 · Cardiovascular p.305 · 2019 Final MBBS, Paper II, Q14',
-      lecture: 'Coronary circulation', lectureBy: 'by Dr. S. Patel'
-    },
-    {
-      qid: '11428', topic: 'ECG interpretation', difficulty: 'Easy', paper: '2020 · Paper I · Q7',
-      stem: 'A 24-year-old woman is seen for a routine pre-employment examination. She is asymptomatic and takes no medications. Her pulse is 58/min and regular. A 12-lead ECG shows a PR interval of 240 ms that is constant, with every P wave followed by a QRS complex.',
-      question: 'Which of the following best describes this ECG finding?',
-      choices: [
-        { text: 'First-degree AV block', pct: 64, correct: true },
-        { text: 'Mobitz type I (Wenckebach)', pct: 18 },
-        { text: 'Mobitz type II', pct: 9 },
-        { text: 'Third-degree AV block', pct: 5 },
-        { text: 'Sinus arrhythmia', pct: 4 }
-      ],
-      explanation: [
-        'A constant, prolonged PR interval greater than 200 ms (one large box) with a 1:1 relationship between P waves and QRS complexes defines first-degree AV block. Every atrial impulse is conducted to the ventricles — just with delay at the AV node.',
-        'It is usually benign and asymptomatic, often an incidental finding in young, healthy, or athletic individuals with high vagal tone.'
-      ],
-      whyNot: 'Mobitz I shows progressive PR lengthening until a dropped beat; Mobitz II has intermittent non-conducted P waves with a constant PR; third-degree block shows AV dissociation; sinus arrhythmia varies with respiration and has a normal PR.',
-      objective: 'A constant PR interval >200 ms with 1:1 AV conduction defines first-degree AV block, typically benign.',
-      ref: 'First Aid 2024 · Cardiovascular p.291',
-      lecture: 'Arrhythmias & the 12-lead ECG', lectureBy: 'by Dr. S. Patel'
-    },
-    {
-      qid: '11429', topic: 'Heart failure', difficulty: 'Hard', paper: '2021 · Paper II · Q22',
-      stem: 'A 58-year-old man with a history of ischaemic cardiomyopathy (ejection fraction 30%) is reviewed in clinic. He remains breathless on moderate exertion despite treatment with an ACE inhibitor and a beta-blocker at target doses. His blood pressure is 118/74 mm Hg, potassium is 4.2 mmol/L, and eGFR is 68 mL/min.',
-      question: 'Which of the following additions is most likely to reduce his mortality?',
-      choices: [
-        { text: 'Digoxin', pct: 11 },
-        { text: 'Spironolactone', pct: 68, correct: true },
-        { text: 'Furosemide', pct: 12 },
-        { text: 'Amlodipine', pct: 5 },
-        { text: 'Ivabradine', pct: 4 }
-      ],
-      explanation: [
-        'In patients with heart failure with reduced ejection fraction (HFrEF) who remain symptomatic on an ACE inhibitor and beta-blocker, adding a mineralocorticoid receptor antagonist such as spironolactone reduces both mortality and hospitalisation (RALES, EMPHASIS-HF).',
-        'His normal potassium and preserved renal function make him a safe candidate, though both must be monitored after starting therapy.'
-      ],
-      whyNot: 'Digoxin reduces hospitalisations but not mortality; furosemide relieves congestion symptomatically without a mortality benefit; amlodipine is neutral in HFrEF; ivabradine helps only if the heart rate stays ≥70/min in sinus rhythm.',
-      objective: 'Adding a mineralocorticoid receptor antagonist to an ACE inhibitor and beta-blocker reduces mortality in symptomatic HFrEF.',
-      ref: 'First Aid 2024 · Cardiovascular p.312',
-      lecture: 'Heart failure — mechanisms & management', lectureBy: 'by Dr. S. Patel'
-    },
-    {
-      qid: '11430', topic: 'Valvular disease', difficulty: 'Moderate', paper: '2018 · Paper I · Q19',
-      stem: 'A 72-year-old man reports exertional dyspnoea, chest tightness, and two episodes of syncope. On examination there is a harsh late-peaking systolic murmur at the right second intercostal space that radiates to the carotids, with a slow-rising carotid pulse and a soft second heart sound.',
-      question: 'Which of the following is the most likely diagnosis?',
-      choices: [
-        { text: 'Aortic stenosis', pct: 74, correct: true },
-        { text: 'Mitral regurgitation', pct: 10 },
-        { text: 'Aortic regurgitation', pct: 8 },
-        { text: 'Hypertrophic cardiomyopathy', pct: 6 },
-        { text: 'Mitral stenosis', pct: 2 }
-      ],
-      explanation: [
-        'The triad of exertional dyspnoea, angina, and syncope with a harsh, late-peaking ejection systolic murmur radiating to the carotids, a slow-rising (pulsus parvus et tardus) carotid pulse, and a soft A2 is classic for severe aortic stenosis.',
-        'Once symptoms appear, prognosis without valve replacement is poor, making prompt referral for intervention essential.'
-      ],
-      whyNot: 'Mitral regurgitation gives a pansystolic murmur at the apex radiating to the axilla; aortic regurgitation is an early diastolic murmur with a collapsing pulse; HCM murmur increases with Valsalva and has a jerky pulse; mitral stenosis is a mid-diastolic rumble.',
-      objective: 'Angina, syncope, and exertional dyspnoea with an ejection systolic murmur radiating to the carotids and a slow-rising pulse indicate aortic stenosis.',
-      ref: 'First Aid 2024 · Cardiovascular p.308',
-      lecture: 'Valvular heart disease', lectureBy: 'by Dr. S. Patel'
-    }
-  ];
-
-  RESP_Q = [
-    {
-      qid: '21510', topic: 'Obstructive disease', difficulty: 'Easy', paper: '2020 · Paper I · Q9',
-      stem: 'A 24-year-old woman presents with a 3-month history of episodic breathlessness, wheeze, and a nocturnal cough that wakes her most nights. Symptoms are worse after exercise and during the spring. Between episodes she is asymptomatic. Spirometry shows an FEV1/FVC ratio of 0.62 that improves to 0.79 fifteen minutes after inhaled salbutamol.',
-      question: 'Which of the following is the most likely diagnosis?',
-      choices: [
-        { text: 'Asthma', pct: 78, correct: true },
-        { text: 'Chronic obstructive pulmonary disease', pct: 9 },
-        { text: 'Bronchiectasis', pct: 6 },
-        { text: 'Idiopathic pulmonary fibrosis', pct: 4 },
-        { text: 'Vocal cord dysfunction', pct: 3 }
-      ],
-      explanation: [
-        'Episodic, variable airflow obstruction with nocturnal and exercise-related symptoms in a young atopic patient, together with an obstructive spirometry pattern (FEV1/FVC < 0.70) that is significantly reversible after a bronchodilator, is diagnostic of asthma.',
-        'Reversibility of ≥12% and 200 mL in FEV1 after salbutamol is the key objective feature separating asthma from fixed obstruction.'
-      ],
-      whyNot: 'COPD occurs in older smokers with largely irreversible obstruction; bronchiectasis causes chronic productive cough with recurrent infections; idiopathic pulmonary fibrosis gives a restrictive pattern with a raised ratio; vocal cord dysfunction produces inspiratory stridor with normal spirometry.',
-      objective: 'Variable, reversible airflow obstruction (FEV1/FVC < 0.70 improving ≥12% post-bronchodilator) with nocturnal and exercise symptoms indicates asthma.',
-      ref: 'First Aid 2024 · Respiratory p.661 · 2020 Final MBBS, Paper I, Q9',
-      lecture: 'Obstructive airway disease — asthma & COPD', lectureBy: 'by Dr. R. Nasser'
-    },
-    {
-      qid: '21511', topic: 'Infection', difficulty: 'Moderate', paper: '2019 · Paper II · Q17',
-      stem: 'A 70-year-old man presents with a 3-day history of fever, productive cough with rusty sputum, and right-sided pleuritic chest pain. Temperature is 38.7°C, respiratory rate 26/min, blood pressure 104/68 mm Hg, and he is newly confused. Urea is 8.1 mmol/L. Chest X-ray shows right lower lobe consolidation.',
-      question: 'According to CURB-65, what is the most appropriate management setting?',
-      choices: [
-        { text: 'Discharge with oral antibiotics', pct: 8 },
-        { text: 'Hospital admission for assessment', pct: 15 },
-        { text: 'Admission with consideration of intensive care', pct: 70, correct: true },
-        { text: 'Outpatient review in 48 hours', pct: 4 },
-        { text: 'Antivirals and isolation only', pct: 3 }
-      ],
-      explanation: [
-        'CURB-65 scores one point each for Confusion, Urea > 7 mmol/L, Respiratory rate ≥ 30, Blood pressure < 90/60, and age ≥ 65. This man scores 4 (confusion, urea, age, and borderline blood pressure/RR), indicating severe community-acquired pneumonia.',
-        'A score of 3–5 carries high mortality and warrants urgent hospital admission with consideration of intensive care and prompt IV antibiotics.'
-      ],
-      whyNot: 'Scores of 0–1 may be managed at home; a score of 2 usually warrants hospital assessment; outpatient or antiviral-only strategies are unsafe with a high CURB-65 score and lobar consolidation.',
-      objective: 'CURB-65 stratifies community-acquired pneumonia severity; a score of 3–5 indicates severe disease requiring admission and possible intensive care.',
-      ref: 'First Aid 2024 · Respiratory p.674',
-      lecture: 'Pneumonia — diagnosis & management', lectureBy: 'by Dr. R. Nasser'
-    },
-    {
-      qid: '21512', topic: 'Pulmonary vascular', difficulty: 'Hard', paper: '2021 · Paper I · Q24',
-      stem: 'A 34-year-old woman presents with sudden-onset pleuritic chest pain and breathlessness 6 days after a long-haul flight. She takes the combined oral contraceptive pill. Heart rate is 112/min, respiratory rate 24/min, and oxygen saturation 92% on air. Her chest X-ray is normal and her Wells score is 6.',
-      question: 'Which of the following is the most appropriate next step?',
-      choices: [
-        { text: 'D-dimer measurement', pct: 22 },
-        { text: 'CT pulmonary angiography', pct: 64, correct: true },
-        { text: 'Ventilation–perfusion (V/Q) scan', pct: 8 },
-        { text: 'Lower-limb venous ultrasound', pct: 4 },
-        { text: 'Reassurance and discharge', pct: 2 }
-      ],
-      explanation: [
-        'With a Wells score > 4 (“PE likely”), pulmonary embolism is sufficiently probable that imaging — not a D-dimer — is indicated. CT pulmonary angiography is the first-line confirmatory investigation.',
-        'A D-dimer is only useful to rule out PE when clinical probability is low; ordering it in a high-probability patient risks a false-negative delaying treatment.'
-      ],
-      whyNot: 'D-dimer is reserved for “PE unlikely” (Wells ≤ 4); a V/Q scan is an alternative when CTPA is contraindicated (e.g. renal failure, contrast allergy, pregnancy); leg ultrasound helps only if DVT signs are present; discharge is unsafe with a high Wells score and hypoxia.',
-      objective: 'When PE is clinically likely (Wells > 4), proceed directly to CT pulmonary angiography rather than measuring D-dimer.',
-      ref: 'First Aid 2024 · Respiratory p.681',
-      lecture: 'Pulmonary embolism', lectureBy: 'by Dr. R. Nasser'
-    }
-  ];
-
-  QUESTIONS = this.CARDIO_Q;
-
-  demoBanks() { return { 'Cardiovascular System': this.CARDIO_Q, 'Respiratory System': this.RESP_Q }; }
-  genericFor(subject) {
-    const s = subject || 'This subject';
-    return [{
-      qid: '0000', topic: s, difficulty: '', paper: '',
-      stem: 'Questions for ' + s + ' haven’t been published to the bank yet.',
-      question: 'What would you like to do?',
-      choices: [{ text: 'Pick another subject from Practice', correct: true }],
-      explanation: ['Your tutor hasn’t published a question set for ' + s + ' yet. Choose a different subject from the Practice page, or check back soon.'],
-      whyNot: '', objective: '', ref: '', lecture: '', lectureBy: ''
-    }];
-  }
+  QUESTIONS = [];
 
   state = {
     idx: 0,
@@ -448,6 +288,7 @@ class Component extends DCLogic {
     submitted: false,
     answers: {},        // idx -> chosen letter
     submittedMap: {},   // idx -> true once submitted
+    submittedInfo: {},  // idx -> { correctLetter, correct, explanationBlocks, wrongWhy }
     flags: {},          // idx -> true
     times: {},          // idx -> seconds spent
     mode: 'tutor',
@@ -455,81 +296,101 @@ class Component extends DCLogic {
     notesOpen: false,
     funnelOpen: false,
     subject: null,
+    subjectId: null,
     program: null,
     signedIn: false,
+    enrolled: false,
+    grading: false,
+    loading: true,
+    bootMsg: '',
     trialUsed: 0,
     needSignIn: false,
     notes: ''
   };
   TRIAL_LIMIT = 30;
   letterFor(i) { return 'ABCDE'[i]; }
-  cur() { return this.QUESTIONS[this.state.idx]; }
-  correctLetterOf(q) { return this.letterFor(q.choices.findIndex(c => c.correct)); }
+  placeholderQ(msg) { return { qid: '—', topic: '', stem: msg, question: '', choices: [], image: '' }; }
+  cur() { return this.QUESTIONS[this.state.idx] || this.placeholderQ(this.state.loading ? 'Loading questions...' : (this.state.bootMsg || 'No questions available.')); }
 
-  // Map an admin-authored question (Admin Console shape) into the Question Bank shape
-  adminToQB(a) {
-    const blocks = a.explanationBlocks || [];
-    const explanation = blocks.filter(b => b.type === 'text' && b.value && b.value.trim()).map(b => b.value);
-    const explImages = blocks.filter(b => b.type === 'image' && b.src).map(b => ({ src: b.src, caption: b.caption || '' }));
-    const explTables = blocks.filter(b => b.type === 'table' && Array.isArray(b.rows) && b.rows.length)
-      .map(b => ({ title: b.title || '', headers: b.headers || [], rows: b.rows || [] }));
-    const choices = (a.choices || []).map(c => ({ text: c.text, correct: c.letter === a.correct }));
-    const ww = a.wrongWhy || {}, letterText = {};
-    (a.choices || []).forEach(c => { letterText[c.letter] = c.text; });
-    const whyNot = Object.keys(ww).filter(k => ww[k] && ww[k].trim() && k !== a.correct)
-      .map(k => (letterText[k] ? letterText[k] + ' \u2014 ' + ww[k] : ww[k])).join('  ');
-    // Per-option list (PDF style): one line per wrong choice, "B) <reason>", in letter order
-    const whyNotList = (a.choices || [])
-      .filter(c => c.letter !== a.correct && ww[c.letter] && String(ww[c.letter]).trim())
-      .map(c => ({ letter: c.letter, name: c.text, text: String(ww[c.letter]).trim() }));
-    return {
-      qid: a.id, topic: a.topic || 'General', paper: '',
-      stem: a.stem || '', question: '',
-      questionImage: a.image || '',
-      choices, explanation, explImages, explTables, whyNot, whyNotList,
-      objective: '', ref: '', lecture: '', lectureBy: '',
-      authored: true
-    };
+  // ---------- live question loading (from the questions table) ----------
+  normChoices(raw) {
+    const arr = Array.isArray(raw) ? raw : [];
+    return arr.map((c, i) => {
+      const letter = 'ABCDE'[i] || String(i + 1);
+      if (c && typeof c === 'object') return { letter: (c.letter || letter), text: (c.text != null ? c.text : '') };
+      return { letter, text: c == null ? '' : String(c) };
+    });
   }
-  // Replace the working set with admin-authored Published questions for a subject, if any exist
-  loadQuestionsFor(subject) {
-    if (!subject) return false;
-    // 1. admin-authored Published questions for this exact subject
-    let admin = null;
-    try { admin = JSON.parse(localStorage.getItem('recall-admin-questions') || 'null'); } catch (e) { admin = null; }
-    if (Array.isArray(admin) && admin.length) {
-      const pool = admin.filter(a => a && (a.status ? a.status === 'Published' : true) && a.subject === subject);
-      const mapped = pool.map(a => this.adminToQB(a)).filter(q => q.choices.length >= 2 && q.choices.some(c => c.correct) && q.stem.trim());
-      if (mapped.length) { this.QUESTIONS = mapped; return true; }
-    }
-    // 2. built-in demo bank matching this subject (exact, then first-word fuzzy)
-    const banks = this.demoBanks();
-    let demo = banks[subject];
-    if (!demo) {
-      const key = Object.keys(banks).find(k => k.toLowerCase() === String(subject).toLowerCase()
-        || k.split(' ')[0].toLowerCase() === String(subject).split(' ')[0].toLowerCase());
-      if (key) demo = banks[key];
-    }
-    if (demo && demo.length) { this.QUESTIONS = demo; return true; }
-    // 3. never show the wrong subject — fall back to a subject-named placeholder
-    this.QUESTIONS = this.genericFor(subject);
-    return true;
+  buildQuestions(rows) {
+    const qs = (Array.isArray(rows) ? rows : []).map(r => ({
+      qid: r.id, topic: r.topic || 'General', stem: r.stem || '', question: '',
+      choices: this.normChoices(r.choices), image: r.image || ''
+    }));
+    this.QUESTIONS = qs;
+    this.setState({ loading: false, bootMsg: qs.length ? '' : ('No published questions for ' + (this.state.subject || 'this subject') + ' yet.') },
+      () => this.loadProgress());
   }
+  fetchQuestions(filter) {
+    return RecallAuth.authedFetch('/rest/v1/questions?' + filter + '&select=id,topic,stem,choices,image&order=created_at').then(r => r.json());
+  }
+  loadBySubject() {
+    const sid = this.state.subjectId, name = this.state.subject;
+    const filter = sid ? ('subject_id=eq.' + sid + '&status=eq.Published')
+                       : ('subject=eq.' + encodeURIComponent(name || '') + '&status=eq.Published');
+    this.fetchQuestions(filter).then(rows => this.buildQuestions(rows)).catch(() => this.buildQuestions([]));
+  }
+  // Honor a custom-test pool (exact ids/order) from Create Test; else all Published for the subject.
+  loadQuestionSet() {
+    let testId = null; try { testId = localStorage.getItem('recall-test-id'); } catch (e) {}
+    if (!testId) { this.loadBySubject(); return; }
+    try { localStorage.removeItem('recall-test-id'); } catch (e) {}
+    RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + testId + '&select=pool').then(r => r.json()).then(rows => {
+      const t = Array.isArray(rows) && rows[0];
+      const pool = t && Array.isArray(t.pool) ? t.pool.filter(Boolean) : null;
+      if (!pool || !pool.length) { this.loadBySubject(); return; }
+      this.fetchQuestions('id=in.(' + pool.map(encodeURIComponent).join(',') + ')&status=eq.Published').then(rowsQ => {
+        const byId = {}; (Array.isArray(rowsQ) ? rowsQ : []).forEach(q => { byId[q.id] = q; });
+        this.buildQuestions(pool.map(id => byId[id]).filter(Boolean));   // preserve pool order
+      }).catch(() => this.loadBySubject());
+    }).catch(() => this.loadBySubject());
+  }
+  // Resolve subject_id (prefer the funnel/Create Test hand-off), then load questions + entitlement.
+  resolveAndLoad() {
+    let sid = null; try { sid = localStorage.getItem('recall-subject-id') || null; } catch (e) {}
+    if (sid) { this.setState({ subjectId: sid }, () => { this.loadEntitlement(); this.loadQuestionSet(); }); return; }
+    const name = this.state.subject;
+    RecallAuth.authedFetch('/rest/v1/subjects?name=eq.' + encodeURIComponent(name || '') + '&select=id').then(r => r.json()).then(rows => {
+      const row = Array.isArray(rows) && rows[0];
+      this.setState({ subjectId: row ? row.id : null }, () => { this.loadEntitlement(); this.loadQuestionSet(); });
+    }).catch(() => { this.loadEntitlement(); this.loadQuestionSet(); });
+  }
+  // Enrollment + trial usage drive the trial banner (submit_answer enforces the gate server-side).
+  loadEntitlement() {
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const uid = RecallAuth.userId(), sid = this.state.subjectId, name = this.state.subject;
+    if (sid) {
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&subject_id=eq.' + sid + '&select=status,expires_at').then(r => r.json())
+        .then(rows => {
+          const now = Date.now();
+          const enrolled = (Array.isArray(rows) ? rows : []).some(e => e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now));
+          this.setState({ enrolled });
+        }).catch(() => {});
+    }
+    RecallAuth.authedFetch('/rest/v1/trial_usage?user_id=eq.' + encodeURIComponent(uid) + '&subject=eq.' + encodeURIComponent(name || '') + '&select=questions_used').then(r => r.json())
+      .then(rows => { const row = Array.isArray(rows) && rows[0]; if (row) this.setState({ trialUsed: row.questions_used || 0 }); }).catch(() => {});
+  }
+  isEnrolled() { return !!this.state.enrolled; }
 
   componentDidMount() {
-    let subj = null, prog = null, direct = false, courses = [];
-    try { subj = localStorage.getItem('recall-subject'); prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); courses = JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) {}
-    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
-    let signedIn = false, trialUsed = 0;
-    try { signedIn = localStorage.getItem('recall-signed-in') === '1'; trialUsed = parseInt(localStorage.getItem('recall-trial-used') || '0', 10) || 0; } catch (e) {}
-    try { direct = sessionStorage.getItem('recall-direct') === '1'; if (direct) sessionStorage.removeItem('recall-direct'); } catch (e) {}
+    let subj = null, prog = null;
+    try { subj = localStorage.getItem('recall-subject'); prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+    try { if (sessionStorage.getItem('recall-direct') === '1') sessionStorage.removeItem('recall-direct'); } catch (e) {}
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     // The Question Bank is a pure runtime — subjects/topics are chosen in Practice / Create Test.
     // If someone lands here with nothing selected, send them to Practice instead of showing a picker.
     if (!subj) { window.location.href = 'Practice.dc.html'; return; }
-    this.loadQuestionsFor(subj);
-    this.setState({ subject: subj, program: prog, registered: courses, funnelOpen: false, signedIn, trialUsed, notes: this.loadNote(0) },
-      () => this.loadProgress());   // resume any saved progress for this subject
+    this.setState({ subject: subj, program: prog, funnelOpen: false, signedIn, notes: this.loadNote(0) },
+      () => this.resolveAndLoad());   // resolve subject_id, load questions + entitlement, then resume progress
     this._timer = setInterval(() => {
       this._sec++;
       if (this.timerRef.current) this.timerRef.current.textContent = this.fmt(this._sec);
@@ -610,50 +471,70 @@ class Component extends DCLogic {
     });
   }
 
-  isLocked() { const s = this.state; return !!(s.subject && s.registered && s.registered.indexOf(s.subject) === -1); }
+  isLocked() { return !this.isEnrolled(); }
   select(letter) { const i = this.state.idx; if (this.state.submittedMap[i]) return; this.setState(st => ({ selected: letter, answers: { ...st.answers, [i]: letter } }), () => this.queueSave()); }
   submit() {
-    const i = this.state.idx;
-    if (!this.state.selected || this.state.submittedMap[i]) return;
-    if (this.isLocked()) {
-      if (!this.state.signedIn) { this.setState({ needSignIn: true }); return; }
-      if (this.state.trialUsed >= this.TRIAL_LIMIT) return;
-      const used = this.state.trialUsed + 1;
-      try { localStorage.setItem('recall-trial-used', String(used)); } catch (e) {}
-      this.setState({ trialUsed: used });
-    }
-    this.setState(st => ({ submitted: true, submittedMap: { ...st.submittedMap, [i]: true } }), () => this.queueSave());
+    const i = this.state.idx, q = this.cur();
+    if (this.state.grading || !this.state.selected || this.state.submittedMap[i]) return;
+    if (!q || !q.qid || q.qid === '—') return;
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) { this.setState({ needSignIn: true }); return; }
+    const letter = this.state.selected;
+    this.setState({ grading: true });
+    // submit_answer grades the item, returns the explanation, and enforces the trial gate server-side
+    RecallAuth.authedFetch('/rest/v1/rpc/submit_answer', { method: 'POST', body: JSON.stringify({ p_question_id: q.qid, p_letter: letter }) })
+      .then(r => r.json().then(d => ({ ok: r.ok, status: r.status, d })))
+      .then(({ ok, status, d }) => {
+        if (!ok) {
+          const msg = (d && (d.message || d.error || d.hint)) || '';
+          if (status === 401 || /signed in/i.test(msg)) { this.setState({ grading: false, needSignIn: true }); return; }
+          if (/trial limit/i.test(msg)) { this.setState({ grading: false }); return; } // paywall shows via trialUsed
+          this.setState({ grading: false });
+          return;
+        }
+        const info = { correctLetter: String(d.correctLetter || '').toUpperCase(), correct: !!d.correct, explanationBlocks: d.explanationBlocks || [], wrongWhy: d.wrongWhy || {} };
+        this.setState(st => ({
+          grading: false, submitted: true,
+          submittedMap: { ...st.submittedMap, [i]: true },
+          submittedInfo: { ...st.submittedInfo, [i]: info },
+          trialUsed: this.isLocked() ? st.trialUsed + 1 : st.trialUsed
+        }), () => this.queueSave());
+      }).catch(() => this.setState({ grading: false }));
   }
   goSignIn() { try { localStorage.setItem('recall-return', 'Question Bank.dc.html'); } catch (e) {} window.location.href = 'Auth.dc.html'; }
   finishSet() {
-    // persist a summary of this set for the results page, then leave
     const s = this.state;
     const total = this.QUESTIONS.length;
     let correct = 0, answered = 0, time = 0;
-    this.QUESTIONS.forEach((q, i) => {
-      if (s.submittedMap[i]) { answered++; if (s.answers[i] === this.correctLetterOf(q)) correct++; }
+    // grading is authoritative from submit_answer (submittedInfo), not a local answer key
+    const perItem = this.QUESTIONS.map((q, i) => {
+      const info = s.submittedInfo[i];
+      const done = !!s.submittedMap[i];
+      let status = 'unanswered';
+      if (done && info) { answered++; if (info.correct) { correct++; status = 'correct'; } else status = 'wrong'; }
       time += s.times[i] || 0;
+      return { question_id: q.qid, topic: q.topic, status, selected_letter: s.answers[i] || null, correct_letter: (info && info.correctLetter) || null, flagged: !!s.flags[i] };
     });
-    const items = this.QUESTIONS.map((q, i) => ({
-      topic: q.topic, lecture: q.lecture || '',
-      status: s.submittedMap[i] ? (s.answers[i] === this.correctLetterOf(q) ? 'correct' : 'wrong') : 'unanswered',
-      flagged: !!s.flags[i]
-    }));
-    const summary = {
-      subject: s.subject || 'Cardiovascular System', total, answered, correct,
-      flagged: Object.keys(s.flags).filter(k => s.flags[k]).length,
-      timeSec: time, when: Date.now(), mode: s.mode, items
-    };
-    try {
-      localStorage.setItem('recall-last-set', JSON.stringify(summary));
-      // append to history so Performance can show real cumulative stats
-      const hist = JSON.parse(localStorage.getItem('recall-set-history') || '[]');
-      hist.push({ subject: summary.subject, total, answered, correct, flagged: summary.flagged, timeSec: time, when: summary.when, mode: s.mode,
-        topics: items.map(it => ({ topic: it.topic, status: it.status })) });
-      localStorage.setItem('recall-set-history', JSON.stringify(hist.slice(-50)));
-    } catch (e) {}
+    const flagged = Object.keys(s.flags).filter(k => s.flags[k]).length;
+    // recall-last-set is the immediate hand-off; Results prefers the persisted attempt (below)
+    const summary = { subject: s.subject || '', total, answered, correct, flagged, timeSec: time, when: Date.now(), mode: s.mode,
+      items: perItem.map(it => ({ topic: it.topic, status: it.status, flagged: it.flagged })) };
+    try { localStorage.removeItem('recall-last-attempt-id'); localStorage.setItem('recall-last-set', JSON.stringify(summary)); } catch (e) {}
     this.clearProgress();   // set is finished — drop the in-progress autosave
-    window.location.href = 'Results.dc.html';
+
+    const go = () => { window.location.href = 'Results.dc.html'; };
+    if (total === 0 || !(window.RecallAuth && RecallAuth.isSignedIn())) { go(); return; }
+    const uid = RecallAuth.userId();
+    // persist the attempt + its items so Results/Performance read live data
+    RecallAuth.authedFetch('/rest/v1/attempts', {
+      method: 'POST', headers: { 'Prefer': 'return=representation' },
+      body: JSON.stringify({ user_id: uid, subject_id: s.subjectId, subject: s.subject, mode: s.mode, total, answered, correct, flagged, duration_sec: time })
+    }).then(r => r.json()).then(rows => {
+      const a = Array.isArray(rows) ? rows[0] : rows;
+      if (!a || !a.id) { go(); return; }
+      try { localStorage.setItem('recall-last-attempt-id', a.id); } catch (e) {}
+      const body = perItem.map(it => ({ attempt_id: a.id, question_id: it.question_id, topic: it.topic, status: it.status, selected_letter: it.selected_letter, correct_letter: it.correct_letter, flagged: it.flagged }));
+      RecallAuth.authedFetch('/rest/v1/attempt_items', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: JSON.stringify(body) }).then(go).catch(go);
+    }).catch(go);
   }
   goTo(i) {
     if (i < 0 || i >= this.QUESTIONS.length) return;
@@ -669,10 +550,13 @@ class Component extends DCLogic {
   openFunnel() { this.setState({ funnelOpen: true }); }
   closeFunnel() { this.setState(s => ({ funnelOpen: s.subject ? false : s.funnelOpen })); }
   onPickSubject(subject) {
-    let prog = null; try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
-    this.loadQuestionsFor(subject);
-    this.setState({ subject, program: prog, funnelOpen: false, idx: 0, selected: null, submitted: false, answers: {}, submittedMap: {}, times: {}, flags: {} },
-      () => this.loadProgress());   // resume saved progress for the newly-picked subject
+    let prog = null, sid = null;
+    try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+    try { sid = localStorage.getItem('recall-subject-id') || null; } catch (e) {}
+    this.QUESTIONS = [];
+    this.setState({ subject, subjectId: sid, program: prog, funnelOpen: false, loading: true, bootMsg: '', enrolled: false, trialUsed: 0,
+      idx: 0, selected: null, submitted: false, answers: {}, submittedMap: {}, submittedInfo: {}, times: {}, flags: {} },
+      () => { this.loadEntitlement(); this.loadQuestionSet(); });   // load the newly-picked subject live
   }
 
   onStemMouseUp() {
@@ -700,19 +584,20 @@ class Component extends DCLogic {
     const subjName = s.subject || 'Cardiovascular system';
     const prog = s.program || {};
     const subjectContext = [prog.year, subjName].filter(Boolean).join(' · ') || subjName;
-    const peer = this.props.showPeerStats !== false && !(this.cur() || {}).authored;
     const q = this.cur();
-    const paperLabel = q.paper || (q.authored ? '' : (this.props.paperLabel || ''));
-    const correct = this.correctLetterOf(q);
-    const isCorrect = s.selected === correct;
-    const correctChoice = q.choices[q.choices.findIndex(c => c.correct)];
+    const info = s.submittedInfo[s.idx] || {};
+    const correct = String(info.correctLetter || '');      // known only after submit_answer
+    const peer = false;                                    // students have no per-choice cohort stats
+    const paperLabel = '';                                 // not exposed to students
+    const isCorrect = !!info.correct;
+    const correctChoice = q.choices.find(c => c.letter === correct) || { text: '' };
 
     // Functional semantic colors (answer correctness) — kept per usability
     const GREEN = '#1a7f37', GREEN_BG = '#eaf6ee', GREEN_BORDER = '#b6ddc2';
     const RED = '#d70015', RED_BG = '#fdecec', RED_BORDER = '#f2c2c2';
     const BLUE_TINT = '#e8f1fd';
 
-    const data = q.choices.map((c, i) => ({ letter: this.letterFor(i), text: c.text, pct: c.pct, correct: !!c.correct }));
+    const data = q.choices.map((c) => ({ letter: c.letter, text: c.text, pct: 0, correct: !!(correct && c.letter === correct) }));
 
     const choices = data.map(c => {
       const sel = s.selected === c.letter;
@@ -764,10 +649,10 @@ class Component extends DCLogic {
       bannerIconWrap = { width: '40px', height: '40px', borderRadius: '50%', background: RED, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' };
     }
 
-    const canSubmit = !!s.selected;
+    const canSubmit = !!s.selected && !s.grading;
     let primaryBtnStyle, primaryLabel, primaryIcon, primaryAction, primaryDisabled;
     if (!s.submitted) {
-      primaryLabel = 'Submit answer'; primaryIcon = 'check'; primaryDisabled = !canSubmit;
+      primaryLabel = s.grading ? 'Checking...' : 'Submit answer'; primaryIcon = 'check'; primaryDisabled = !canSubmit;
       primaryBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', padding: '9px 22px', borderRadius: '980px', border: 'none', background: canSubmit ? accent : '#c7c7cc', color: '#fff', fontWeight: '400', fontSize: '15px', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: canSubmit ? 'pointer' : 'not-allowed' };
       primaryAction = () => this.submit();
     } else {
@@ -780,7 +665,7 @@ class Component extends DCLogic {
     const palette = this.QUESTIONS.map((qq, i) => {
       const isCur = i === s.idx;
       const done = !!s.submittedMap[i];
-      const gotRight = done && s.answers[i] === this.correctLetterOf(qq);
+      const gotRight = done && !!(s.submittedInfo[i] && s.submittedInfo[i].correct);
       let st = { width: '26px', height: '26px', flex: 'none', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11.5px', fontWeight: '500', border: '1px solid #d2d2d7', background: '#fff', color: 'rgba(0,0,0,.42)', cursor: 'pointer', position: 'relative' };
       if (done) st = gotRight
         ? { ...st, background: GREEN_BG, borderColor: GREEN_BORDER, color: GREEN }
@@ -789,6 +674,14 @@ class Component extends DCLogic {
       if (isCur) st = { ...st, background: accent, borderColor: accent, color: '#fff', fontWeight: '600' };
       return { n: i + 1, style: st, flagged: !!s.flags[i], onGo: () => this.goTo(i), flagDot: { position: 'absolute', top: '-3px', right: '-3px', width: '7px', height: '7px', borderRadius: '50%', background: accent, border: '1.5px solid #fff' } };
     });
+
+    // Explanation content comes from submit_answer's response (protected columns).
+    const blocks = info.explanationBlocks || [];
+    const explanation = blocks.filter(b => b && b.type === 'text' && b.value && String(b.value).trim()).map(b => b.value);
+    const explImages = blocks.filter(b => b && b.type === 'image' && b.src).map(b => ({ src: b.src, caption: b.caption || '' }));
+    const explTables = blocks.filter(b => b && b.type === 'table' && Array.isArray(b.rows) && b.rows.length).map(b => ({ title: b.title || '', headers: b.headers || [], rows: b.rows || [] }));
+    const ww = info.wrongWhy || {};
+    const whyNotList = q.choices.filter(c => c.letter !== correct && ww[c.letter] && String(ww[c.letter]).trim()).map(c => ({ letter: c.letter, name: c.text, text: String(ww[c.letter]).trim() }));
 
     const shortSubj = subjName.replace(/\s*System$/, '');
     const yourTimeSec = s.times[s.idx] || 0;
@@ -801,22 +694,22 @@ class Component extends DCLogic {
       stemFigId: 'stem-fig-' + q.qid, explFigId: 'expl-fig-' + q.qid,
       correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
       yourTime: this.fmt(yourTimeSec),
-      explParas: (q.explanation || []).map(t => ({ text: t })),
-      explImages: (q.explImages || []).map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
-      explTables: (q.explTables || []).map(t => ({
+      explParas: explanation.map(t => ({ text: t })),
+      explImages: explImages.map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
+      explTables: explTables.map(t => ({
         title: t.title || '', hasTitle: !!(t.title && t.title.trim()),
         headers: (t.headers || []).map(h => ({ text: h })),
         rows: (t.rows || []).map(r => ({ cells: r.map(c => ({ text: c })) }))
       })),
-      authored: !!q.authored, showStemSlot: !q.authored, showExplSlot: !q.authored,
-      hasQImage: !!(q.authored && q.questionImage), qImage: q.questionImage || '',
-      whyNot: q.whyNot || '',
-      whyNotList: (q.whyNotList || []).map(w => ({ letter: w.letter, name: w.name, text: w.text })),
-      hasWhyNotList: !!(q.whyNotList && q.whyNotList.length),
-      hasWhyNotPlain: !!(q.whyNot && q.whyNot.trim()) && !(q.whyNotList && q.whyNotList.length),
-      objective: q.objective || '', hasObjective: !!(q.objective && q.objective.trim()),
-      refLabel: q.ref || '', hasRef: !!(q.ref && q.ref.trim()),
-      lectureLabel: q.lecture ? ('Lecture: ' + q.lecture) : '', hasLecture: !!q.lecture, lectureBy: q.lectureBy || '',
+      authored: false, showStemSlot: false, showExplSlot: false,
+      hasQImage: !!q.image, qImage: q.image || '',
+      whyNot: '',
+      whyNotList: whyNotList,
+      hasWhyNotList: whyNotList.length > 0,
+      hasWhyNotPlain: false,
+      objective: '', hasObjective: false,
+      refLabel: '', hasRef: false,
+      lectureLabel: '', hasLecture: false, lectureBy: '',
       toggleFlag: () => this.toggleFlag(), flagBtnStyle, flagLabel: curFlagged ? 'Flagged' : 'Flag', isFlagged: curFlagged,
       toggleMode: () => this.toggleMode(), modeBtnStyle, modeDotStyle, modeLabel: modeTutor ? 'Tutor mode' : 'Exam mode',
       toggleHighlighter: () => this.toggleHighlighter(), hlBtnStyle,
@@ -842,7 +735,7 @@ class Component extends DCLogic {
       trialLabel: s.trialUsed + ' of ' + this.TRIAL_LIMIT + ' free questions',
       trialLeft: Math.max(0, this.TRIAL_LIMIT - s.trialUsed) + ' left',
       trialBarStyle: { display: 'block', height: '100%', width: Math.min(100, (s.trialUsed / this.TRIAL_LIMIT) * 100) + '%', background: '#0071e3', borderRadius: '3px' },
-      needSignIn: this.isLocked() && !s.signedIn,
+      needSignIn: (this.isLocked() && !s.signedIn) || s.needSignIn,
       goSignIn: () => this.goSignIn(),
       goSwitch: () => this.openFunnel()
     };
