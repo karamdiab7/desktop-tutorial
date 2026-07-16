@@ -31,7 +31,7 @@
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap">
       <div>
         <h1 style="margin:0;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Performance</h1>
-        <p style="margin:6px 0 0;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">Across 1,840 answered questions · last 30 days</p>
+        <p style="margin:6px 0 0;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">{{ subtitle }}</p>
       </div>
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" onClick="{{ goCreate }}" hint-size="auto,40px">Drill weak areas</x-import>
     </div>
@@ -74,18 +74,18 @@
       </x-import>
 
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" style="{{ fullH }}" hint-size="100%,auto">
-        <h2 style="margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.3px;color:#fff;font-family:var(--font-display,sans-serif)">Vs. your peers</h2>
-        <p style="margin:0 0 20px;font-size:14px;line-height:1.45;letter-spacing:-.2px;color:rgba(255,255,255,.55)">How you rank against everyone on the same bank.</p>
+        <h2 style="margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.3px;color:#fff;font-family:var(--font-display,sans-serif)">Your average</h2>
+        <p style="margin:0 0 20px;font-size:14px;line-height:1.45;letter-spacing:-.2px;color:rgba(255,255,255,.55)">{{ avgSub }}</p>
         <div style="text-align:center;padding:6px 0 4px">
-          <div style="font-size:60px;font-weight:600;letter-spacing:-1.5px;color:#fff;line-height:1">72<span style="font-size:26px;color:rgba(255,255,255,.5)">nd</span></div>
-          <div style="font-size:14px;letter-spacing:-.2px;color:#2997ff;margin-top:2px">percentile</div>
+          <div style="font-size:60px;font-weight:600;letter-spacing:-1.5px;color:#fff;line-height:1">{{ avgValue }}<span style="font-size:26px;color:rgba(255,255,255,.5)">{{ avgUnit }}</span></div>
+          <div style="font-size:14px;letter-spacing:-.2px;color:#2997ff;margin-top:2px">{{ avgCaption }}</div>
         </div>
         <div style="margin-top:20px;height:8px;border-radius:4px;background:rgba(255,255,255,.14);position:relative">
-          <span style="position:absolute;left:0;top:0;height:100%;width:72%;background:#0071e3;border-radius:4px"></span>
-          <span style="position:absolute;left:72%;top:-4px;width:2px;height:16px;background:#fff"></span>
+          <span style="{{ avgBarStyle }}"></span>
+          <span style="{{ avgTickStyle }}"></span>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;letter-spacing:-.1px;color:rgba(255,255,255,.4);margin-top:8px"><span>Bottom</span><span>Top</span></div>
-        <div style="margin-top:20px;font-size:13px;line-height:1.5;letter-spacing:-.12px;color:rgba(255,255,255,.66)">Your 68% average is above the 61% cohort mean. Push renal and neurology to break the 80th percentile.</div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;letter-spacing:-.1px;color:rgba(255,255,255,.4);margin-top:8px"><span>0%</span><span>100%</span></div>
+        <div style="margin-top:20px;font-size:13px;line-height:1.5;letter-spacing:-.12px;color:rgba(255,255,255,.66)">{{ avgNote }}</div>
       </x-import>
 
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" style="{{ gridSpan }}" hint-size="100%,auto">
@@ -113,12 +113,23 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 900 } }">
 class Component extends DCLogic {
-  state = { history: [] };
+  state = { loading: true, signedIn: false, attempts: [], items: [] };
 
-  componentDidMount() {
-    let history = [];
-    try { history = JSON.parse(localStorage.getItem('recall-set-history') || '[]'); } catch (e) {}
-    if (Array.isArray(history) && history.length) this.setState({ history });
+  componentDidMount() { this.load(); }
+
+  load() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    const uid = RecallAuth.userId();
+    RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=id,total,answered,correct,subject,duration_sec,created_at&order=created_at.asc').then(r => r.json())
+      .then(attempts => {
+        attempts = Array.isArray(attempts) ? attempts : [];
+        const ids = attempts.map(a => a.id);
+        const itemsP = ids.length
+          ? RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=in.(' + ids.join(',') + ')&select=topic,status').then(r => r.json())
+          : Promise.resolve([]);
+        return itemsP.then(items => this.setState({ loading: false, signedIn: true, attempts, items: Array.isArray(items) ? items : [] }));
+      }).catch(() => this.setState({ loading: false, signedIn: true, attempts: [], items: [] }));
   }
 
   nav(label) {
@@ -129,73 +140,74 @@ class Component extends DCLogic {
 
   renderVals() {
     const green = '#1a7f37', blue = '#0071e3', amber = '#b25000', red = '#d70015';
+    const st = this.state;
+    const attempts = st.attempts;
+    const answered = attempts.reduce((a, h) => a + (h.answered || 0), 0);
+    const correct = attempts.reduce((a, h) => a + (h.correct || 0), 0);
+    const acc = answered ? Math.round((correct / answered) * 100) : 0;
+    const timeMin = Math.round(attempts.reduce((a, h) => a + (h.duration_sec || 0), 0) / 60);
+    const hasData = attempts.length > 0 && answered > 0;
 
-    // accuracy trend (8 weeks) as %
-    const series = [54, 58, 57, 62, 64, 63, 67, 68];
+    // accuracy trend — one point per finished set (last 8), real per-set accuracy
+    const recent = attempts.filter(a => (a.answered || 0) > 0).slice(-8);
+    const series = recent.map(a => Math.round((a.correct / a.answered) * 100));
     const x0 = 40, x1 = 548, y0 = 180, yTop = 20;
-    const xFor = (i) => x0 + (x1 - x0) * (i / (series.length - 1));
+    const xFor = (i) => series.length <= 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * (i / (series.length - 1));
     const yFor = (v) => y0 - (v / 100) * (y0 - yTop);
     const pts = series.map((v, i) => ({ x: +xFor(i).toFixed(1), y: +yFor(v).toFixed(1) }));
     const linePoints = pts.map(p => p.x + ',' + p.y).join(' ');
-    const areaPoints = x0 + ',' + y0 + ' ' + linePoints + ' ' + x1 + ',' + y0;
-    const weeks = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8'];
+    const areaPoints = pts.length ? (x0 + ',' + y0 + ' ' + linePoints + ' ' + pts[pts.length - 1].x + ',' + y0) : '';
+    const weeks = recent.map((a, i) => 'Set ' + (attempts.length - recent.length + i + 1));
 
-    // real data from finished sets (recall-set-history); demo data only when none exists yet
-    const hist = this.state.history;
-    let sysData;
-    if (hist.length) {
-      const byTopic = {};
-      hist.forEach(h => (h.topics || []).forEach(t => {
-        if (!t.topic || t.status === 'unanswered') return;
-        const b = byTopic[t.topic] || (byTopic[t.topic] = { c: 0, n: 0 });
-        b.n++; if (t.status === 'correct') b.c++;
-      }));
-      sysData = Object.keys(byTopic).map(name => {
-        const b = byTopic[name];
-        return { name, p: Math.round((b.c / b.n) * 100), done: b.n + ' done' };
-      }).sort((a, b) => a.p - b.p);
-      if (!sysData.length) sysData = null;
-    }
-    if (!sysData) sysData = [
-      { name: 'Neurology', p: 44, done: '340 done' },
-      { name: 'Renal', p: 52, done: '210 done' },
-      { name: 'Pharmacology', p: 55, done: '180 done' },
-      { name: 'Endocrine', p: 58, done: '150 done' },
-      { name: 'Gastrointestinal', p: 64, done: '290 done' },
-      { name: 'Respiratory', p: 71, done: '260 done' },
-      { name: 'Cardiovascular', p: 78, done: '380 done' },
-      { name: 'Musculoskeletal', p: 82, done: '120 done' }
-    ];
+    // performance by system — real, from this user's attempt_items
+    const byTopic = {};
+    st.items.forEach(t => {
+      if (!t.topic || t.status === 'unanswered') return;
+      const b = byTopic[t.topic] || (byTopic[t.topic] = { c: 0, n: 0 });
+      b.n++; if (t.status === 'correct') b.c++;
+    });
+    const sysData = Object.keys(byTopic).map(name => {
+      const b = byTopic[name];
+      return { name, p: Math.round((b.c / b.n) * 100), done: b.n + ' done' };
+    }).sort((a, b) => a.p - b.p);
     const colorFor = (p) => p < 50 ? red : p < 62 ? amber : p < 75 ? blue : green;
     const systems = sysData.map(s => ({
       name: s.name, pct: s.p + '%', done: s.done, color: colorFor(s.p),
       barStyle: { position: 'absolute', left: 0, top: 0, height: '100%', width: s.p + '%', background: colorFor(s.p), borderRadius: '6px' }
     }));
 
+    const grade = acc >= 85 ? 'A' : acc >= 75 ? 'B+' : acc >= 65 ? 'B' : acc >= 50 ? 'C' : 'Needs work';
+    const lastSubj = attempts.length ? (attempts[attempts.length - 1].subject || '') : '';
+
     return {
       yes: true, n12: 12, fullH: { height: '100%' }, gridSpan: { gridColumn: '1 / -1' },
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       goCreate: () => { window.location.href = 'Create Test.dc.html'; },
-      stats: (() => {
-        if (!hist.length) return [
-          { label: 'Overall correct', value: '68%', sub: '+3% vs last week', sub2Color: green },
-          { label: 'Peer percentile', value: '72nd', sub: 'Cohort mean 61%', sub2Color: 'rgba(0,0,0,.5)' },
-          { label: 'Questions done', value: '1,840', sub: '13% of bank', sub2Color: 'rgba(0,0,0,.5)' },
-          { label: 'Predicted score', value: 'B+', sub: 'On current trajectory', sub2Color: green }
-        ];
-        const answered = hist.reduce((a, h) => a + (h.answered || 0), 0);
-        const correct = hist.reduce((a, h) => a + (h.correct || 0), 0);
-        const acc = answered ? Math.round((correct / answered) * 100) : 0;
-        const timeMin = Math.round(hist.reduce((a, h) => a + (h.timeSec || 0), 0) / 60);
-        const grade = acc >= 85 ? 'A' : acc >= 75 ? 'B+' : acc >= 65 ? 'B' : acc >= 50 ? 'C' : 'Needs work';
-        return [
-          { label: 'Overall correct', value: acc + '%', sub: correct + ' of ' + answered + ' answered', sub2Color: acc >= 62 ? green : amber },
-          { label: 'Sets finished', value: String(hist.length), sub: hist[hist.length - 1] ? ('Last: ' + (hist[hist.length - 1].subject || '')) : '', sub2Color: 'rgba(0,0,0,.5)' },
-          { label: 'Questions done', value: answered.toLocaleString(), sub: timeMin + ' min practised', sub2Color: 'rgba(0,0,0,.5)' },
-          { label: 'Predicted score', value: grade, sub: 'On current trajectory', sub2Color: acc >= 62 ? green : amber }
-        ];
-      })(),
+      subtitle: st.loading ? 'Loading…'
+        : !st.signedIn ? 'Sign in to see your performance'
+        : hasData ? ('Across ' + answered.toLocaleString() + ' answered question' + (answered === 1 ? '' : 's') + ' · ' + attempts.length + ' set' + (attempts.length === 1 ? '' : 's'))
+        : 'No questions answered yet — finish a set to see your stats',
+      stats: hasData ? [
+        { label: 'Overall correct', value: acc + '%', sub: correct + ' of ' + answered + ' answered', sub2Color: acc >= 62 ? green : amber },
+        { label: 'Sets finished', value: String(attempts.length), sub: lastSubj ? ('Last: ' + lastSubj) : '', sub2Color: 'rgba(0,0,0,.5)' },
+        { label: 'Questions done', value: answered.toLocaleString(), sub: timeMin + ' min practised', sub2Color: 'rgba(0,0,0,.5)' },
+        { label: 'Predicted score', value: grade, sub: 'On current trajectory', sub2Color: acc >= 62 ? green : amber }
+      ] : [
+        { label: 'Overall correct', value: '—', sub: 'No answers yet', sub2Color: 'rgba(0,0,0,.5)' },
+        { label: 'Sets finished', value: '0', sub: 'Finish a set to begin', sub2Color: 'rgba(0,0,0,.5)' },
+        { label: 'Questions done', value: '0', sub: '0 min practised', sub2Color: 'rgba(0,0,0,.5)' },
+        { label: 'Predicted score', value: '—', sub: 'Needs data', sub2Color: 'rgba(0,0,0,.5)' }
+      ],
+      // "Your average" card (peer ranking needs cohort data RLS doesn't expose)
+      avgSub: 'Your accuracy across every finished set.',
+      avgValue: hasData ? String(acc) : '—', avgUnit: hasData ? '%' : '',
+      avgCaption: hasData ? 'overall accuracy' : 'no data yet',
+      avgBarStyle: { position: 'absolute', left: 0, top: 0, height: '100%', width: (hasData ? acc : 0) + '%', background: '#0071e3', borderRadius: '4px' },
+      avgTickStyle: { position: 'absolute', left: (hasData ? acc : 0) + '%', top: '-4px', width: '2px', height: '16px', background: '#fff' },
+      avgNote: hasData
+        ? ('You are averaging ' + acc + '% across ' + attempts.length + ' set' + (attempts.length === 1 ? '' : 's') + '. Peer ranking will appear once cohort data is available.')
+        : 'Finish a set to start tracking your average. Peer ranking needs cohort data.',
       linePoints, areaPoints, dots: pts, weeks, systems
     };
   }

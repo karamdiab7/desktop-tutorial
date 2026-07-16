@@ -150,18 +150,42 @@ class Component extends DCLogic {
   CIRC = 515.2; // 2 * PI * 82
 
   componentDidMount() {
-    // read the summary the question bank stored on "Finish set"
-    try {
-      const raw = localStorage.getItem('recall-last-set');
-      if (raw) {
-        const set = JSON.parse(raw);
-        if (set && set.total) {
-          this.SCORE = Math.round((set.correct / set.total) * 100);
-          this.setState({ set });
-        }
-      }
-    } catch (e) {}
+    // Prefer the persisted attempt (written by Question Bank on "Finish set");
+    // fall back to the recall-last-set localStorage hand-off, then demo data.
+    let aid = null; try { aid = localStorage.getItem('recall-last-attempt-id'); } catch (e) {}
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (aid && signedIn) {
+      Promise.all([
+        RecallAuth.authedFetch('/rest/v1/attempts?id=eq.' + aid + '&select=total,answered,correct,duration_sec,mode,subject').then(r => r.json()),
+        RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=eq.' + aid + '&select=topic,status,flagged').then(r => r.json())
+      ]).then(([aRows, items]) => {
+        const a = Array.isArray(aRows) && aRows[0];
+        if (!a) { this.useLocalSet(); return; }
+        const set = {
+          total: a.total, answered: a.answered, correct: a.correct, timeSec: a.duration_sec, mode: a.mode, subject: a.subject,
+          items: (Array.isArray(items) ? items : []).map(it => ({ topic: it.topic, status: it.status, flagged: !!it.flagged }))
+        };
+        this.applySet(set);
+      }).catch(() => this.useLocalSet());
+    } else {
+      this.useLocalSet();
+    }
+  }
+
+  useLocalSet() {
+    let set = null;
+    try { const raw = localStorage.getItem('recall-last-set'); if (raw) { const s = JSON.parse(raw); if (s && s.total) set = s; } } catch (e) {}
+    this.applySet(set);
+  }
+
+  applySet(set) {
+    if (set && set.total) this.SCORE = Math.round((set.correct / set.total) * 100);
+    this.setState({ set: set || null });
     this.refreshIcons();
+    this.animateScore();
+  }
+
+  animateScore() {
     const t0 = performance.now(), dur = 1200;
     const tick = (now) => {
       const p = Math.min((now - t0) / dur, 1);
