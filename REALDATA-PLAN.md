@@ -265,3 +265,28 @@ UUID alongside the name so downstream pages can match without a name lookup:
   read — the registered-subject shortcuts come from live `enrollments`. Loading,
   signed-out, error, and empty-catalogue states added. **Still deferred:** §8.1
   (a) vs (b), unchanged.
+
+---
+
+## 9. Question figures — move to Supabase Storage 🔴 (standalone task)
+
+**Current state (verified 2026-07-16):** the 404 loaded questions reference
+figures as **relative paths** (`assets/imported/<topic>/<sha>.png`) on both
+`questions.image` and inside `explanation_blocks` image blocks. All 230 files
+exist in the repo under `assets/imported/**` (fix `9d3403d`) and render **only
+because localhost serves the repo root**. Off-localhost, and for any image added
+through the browser, they break — `Question Import.dc.html` and the Admin image
+picker pass the image string through untouched with **no upload step**.
+
+**Plan:** create a public-read `question-media` Storage bucket (admin-only
+write, SHA-named files), migrate the 230 files into it and rewrite every
+`assets/imported/...` src in the DB to the full Storage URL (idempotent), then
+wire `Question Import` + the Admin image picker to upload base64/local images to
+the bucket and store the returned URL — never base64 in the DB. Keep
+`assets/imported/` as a repo backup; the DB should no longer depend on it.
+
+**Watch out:** `explanation_blocks` is content-protected (students can't SELECT
+it before answering). A public bucket makes the image URL reachable if guessed;
+SHA names make that impractical, but a signed-URL approach may be needed later.
+Unblocks deployment (M7) — relative-path images otherwise require co-deploying
+`assets/imported/` with the site.
