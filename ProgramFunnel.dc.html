@@ -155,6 +155,24 @@ class Component extends DCLogic {
     if (this.state.year) { set.year = 'Year ' + this.state.year; set.year_num = this.state.year; }
     const prog = Object.assign({}, prev, set, extra || {});
     try { localStorage.setItem('recall-program', JSON.stringify(prog)); } catch (e) {}
+    this.persistProfile();
+  }
+
+  // The funnel IS the profile-setup step: persist the program to the profiles
+  // row (RLS: students may update their own year/university_id/major_id) so
+  // Browse and every other profile-driven page see it. localStorage stays as a
+  // same-page cache only — the DB is the source of truth.
+  persistProfile() {
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const uid = RecallAuth.userId(); if (!uid) return;
+    const body = {};
+    if (this.state.uni) body.university_id = this.state.uni;
+    if (this.state.major) body.major_id = this.state.major;
+    if (this.state.year) body.year = this.state.year;
+    if (!Object.keys(body).length) return;
+    RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid), {
+      method: 'PATCH', body: JSON.stringify(body)
+    }).catch(() => {});
   }
 
   chooseSubject(sub) {

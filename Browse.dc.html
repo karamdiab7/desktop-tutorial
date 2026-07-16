@@ -45,8 +45,8 @@
     <sc-if value="{{ showNoProgram }}" hint-placeholder-val="{{ false }}">
       <div style="background:#fff;border-radius:16px;padding:40px 26px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px;max-width:520px">
         <h2 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-.3px">Finish setting up your profile</h2>
-        <p style="margin:0 auto 20px;max-width:380px;font-size:15px;line-height:1.5;color:rgba(0,0,0,.55)">Add your university, major, and year so we can show the right subjects.</p>
-        <a href="Account.dc.html" style="height:44px;padding:0 22px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;display:inline-flex;align-items:center">Set my program</a>
+        <p style="margin:0 auto 20px;max-width:380px;font-size:15px;line-height:1.5;color:rgba(0,0,0,.55)">Pick your university, major, and year so we can show the right subjects.</p>
+        <button onClick="{{ openFunnel }}" style="height:44px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center">Set my program</button>
       </div>
     </sc-if>
 
@@ -96,11 +96,13 @@
     </sc-if>
 
   </div>
+
+  <dc-import name="ProgramFunnel" open="{{ funnelOpen }}" title="Set up your program" dismissible="true" on-pick="{{ onFunnelPick }}" on-close="{{ closeFunnel }}" hint-size="0,0"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { loading: true, signedIn: false, hasProgram: false, program: {}, subjects: [] };
+  state = { loading: true, signedIn: false, hasProgram: false, program: {}, subjects: [], funnelOpen: false };
 
   componentDidMount() { this.load(); }
 
@@ -130,8 +132,10 @@ class Component extends DCLogic {
     }).catch(() => this.setState({ loading: false, signedIn: true, hasProgram: true, subjects: [] }));
   }
 
-  go(name) { try { localStorage.setItem('recall-subject', name); sessionStorage.setItem('recall-direct', '1'); } catch (e) {} }
-  pay(name) { try { localStorage.setItem('recall-pay-subject', name); } catch (e) {} }
+  // write id + name together so Question Bank never pairs this name with a
+  // stale recall-subject-id from an earlier funnel pick
+  go(id, name) { try { localStorage.setItem('recall-subject', name); localStorage.setItem('recall-subject-id', id); sessionStorage.setItem('recall-direct', '1'); } catch (e) {} }
+  pay(id, name) { try { localStorage.setItem('recall-pay-subject', name); localStorage.setItem('recall-pay-subject-id', id); } catch (e) {} }
 
   nav(label) {
     const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
@@ -158,8 +162,14 @@ class Component extends DCLogic {
         badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: c.unlocked ? '#1a7f37' : 'rgba(0,0,0,.45)', background: c.unlocked ? '#e5f5ea' : '#f0f0f4', padding: '3px 9px', borderRadius: '980px', flex: 'none' },
         actionLabel: c.unlocked ? 'Study questions' : 'Try free questions',
         locked: !c.unlocked, unlocked: c.unlocked,
-        pickGo: () => this.go(c.name), pickPay: () => this.pay(c.name)
-      }))
+        pickGo: () => this.go(c.id, c.name), pickPay: () => this.pay(c.id, c.name)
+      })),
+      funnelOpen: s.funnelOpen,
+      openFunnel: () => this.setState({ funnelOpen: true }),
+      // closing after a partial walk may still have persisted a program — re-check
+      closeFunnel: () => this.setState({ funnelOpen: false, loading: true }, () => this.load()),
+      // the funnel persisted the program to profiles — reload so the gate lifts
+      onFunnelPick: () => this.setState({ funnelOpen: false, loading: true }, () => this.load())
     };
   }
 }
