@@ -31,7 +31,7 @@
       <div style="padding:22px 30px 26px">
         <div style="display:flex;align-items:baseline;justify-content:center;gap:8px;margin-bottom:18px">
           <span style="font-size:30px;font-weight:600;letter-spacing:-.6px;color:#1d1d1f;font-family:var(--font-display,sans-serif)">{{ price }}</span>
-          <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">one-time · 1 year access</span>
+          <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ cycleNote }}</span>
         </div>
         <a href="Payment.dc.html" onClick="{{ onBuy }}" style="display:flex;align-items:center;justify-content:center;height:50px;border-radius:980px;background:#0071e3;color:#fff;font-size:16px;font-weight:500;letter-spacing:-.3px;margin-bottom:10px">{{ unlockLabel }}</a>
         <div style="display:flex;gap:10px">
@@ -46,22 +46,34 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 460, &quot;height&quot;: 520 }, &quot;locked&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }, &quot;subject&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Neurology&quot;, &quot;tsType&quot;: &quot;string&quot; }, &quot;onSwitch&quot;: { &quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot; } }">
 class Component extends DCLogic {
-  PRICES = {
-    'Cardiovascular System': 14, 'Respiratory System': 10, 'Internal Medicine': 12,
-    'Surgery': 11, 'Neurology': 14, 'Renal Medicine': 8
-  };
-  price(name) { return this.PRICES[name] || 12; }
+  // Price comes live from the catalogue (subject_stats.price_cents_monthly).
+  state = { monthly: null, weekly: null, loaded: false };
+
+  componentDidMount() {
+    const name = this.props.subject;
+    if (!name || !(window.RecallAuth)) { this.setState({ loaded: true }); return; }
+    RecallAuth.authedFetch('/rest/v1/subject_stats?subject=eq.' + encodeURIComponent(name) + '&select=price_cents_monthly,price_cents_weekly').then(r => r.json())
+      .then(rows => {
+        const row = Array.isArray(rows) && rows[0];
+        if (row) this.setState({ monthly: row.price_cents_monthly, weekly: row.price_cents_weekly, loaded: true });
+        else this.setState({ loaded: true });
+      }).catch(() => this.setState({ loaded: true }));
+  }
+
+  money(cents) { return '$' + (cents / 100).toFixed(2); }
 
   renderVals() {
     const p = this.props;
     const locked = (p.locked === true || p.locked === 'true');
     const subject = p.subject || 'This subject';
     const short = subject.replace(/ System$/, '').replace(/ Medicine$/, '');
+    const m = this.state.monthly;
     return {
       locked, unlocked: !locked,
       subject, subjectShort: short,
       unlockLabel: 'Unlock ' + short,
-      price: '$' + this.price(subject).toFixed(2),
+      price: m != null ? this.money(m) : (this.state.loaded ? 'Subscribe' : '…'),
+      cycleNote: m != null ? 'per month · cancel anytime' : 'monthly subscription',
       onBuy: () => { try { localStorage.setItem('recall-pay-subject', subject); } catch (e) {} },
       onSwitch: () => { if (typeof p.onSwitch === 'function') p.onSwitch(); }
     };
