@@ -12,3 +12,6 @@ node_modules/
 
 # Claude Code local-only settings (personal overrides, not shared)
 .claude/settings.local.json
+
+# graphify local build-cost data (per-machine, not shared)
+graphify-out/cost.json

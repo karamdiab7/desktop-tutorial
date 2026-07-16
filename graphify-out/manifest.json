@@ -1,0 +1,477 @@
+{
+  ".claude/skills/mcq-import/scripts/crop_tables.py": {
+    "mtime": 1783953923.3660102,
+    "ast_hash": "f3c197f2baecec4ef523172ffe6a21cf",
+    "semantic_hash": "f3c197f2baecec4ef523172ffe6a21cf"
+  },
+  ".claude/skills/mcq-import/scripts/dedupe_mcq.py": {
+    "mtime": 1783953923.3670096,
+    "ast_hash": "82b2bf5cc08e208e62a6d5d9a89f15ef",
+    "semantic_hash": "82b2bf5cc08e208e62a6d5d9a89f15ef"
+  },
+  ".claude/skills/mcq-import/scripts/extract_mcq.py": {
+    "mtime": 1783953923.3680103,
+    "ast_hash": "c4fc71e21ee2484b424353762e854f7e",
+    "semantic_hash": "c4fc71e21ee2484b424353762e854f7e"
+  },
+  ".claude/skills/mcq-import/scripts/gen_seed.py": {
+    "mtime": 1783953923.3690383,
+    "ast_hash": "c1e94651860ad54568247389e3cd238c",
+    "semantic_hash": "c1e94651860ad54568247389e3cd238c"
+  },
+  ".claude/skills/mcq-import/scripts/mcqology_json_to_admin.py": {
+    "mtime": 1783953923.370011,
+    "ast_hash": "427bfee1b8cbecdab28749bcbedd809c",
+    "semantic_hash": "427bfee1b8cbecdab28749bcbedd809c"
+  },
+  ".claude/skills/mcq-import/scripts/merge_tables.py": {
+    "mtime": 1783953923.370011,
+    "ast_hash": "6d44953d3af72d6abdfd3bb4af7fdc48",
+    "semantic_hash": "6d44953d3af72d6abdfd3bb4af7fdc48"
+  },
+  ".claude/skills/mcq-import/scripts/pre_load_qa.py": {
+    "mtime": 1783953923.3710146,
+    "ast_hash": "d079e1ce33d7c28f5a5750ee93c3ab8b",
+    "semantic_hash": "d079e1ce33d7c28f5a5750ee93c3ab8b"
+  },
+  ".claude/skills/mcq-import/scripts/split_extract.py": {
+    "mtime": 1783953923.3720136,
+    "ast_hash": "a2fed16514a3b4e48f9c7edf0db4048b",
+    "semantic_hash": "a2fed16514a3b4e48f9c7edf0db4048b"
+  },
+  ".claude/skills/mcq-import/scripts/validate_mcq.py": {
+    "mtime": 1783953923.3720136,
+    "ast_hash": "f910046a8dfaeca2e03d1f78b1b972d9",
+    "semantic_hash": "f910046a8dfaeca2e03d1f78b1b972d9"
+  },
+  ".mcp.json": {
+    "mtime": 1783953923.3740113,
+    "ast_hash": "5ad0b405a4f0555211ad6963073f27f9",
+    "semantic_hash": "5ad0b405a4f0555211ad6963073f27f9"
+  },
+  "_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_adherence.oxlintrc.json": {
+    "mtime": 1783953923.398015,
+    "ast_hash": "9618e4e8751aa9179a04b81753b5bb81",
+    "semantic_hash": "9618e4e8751aa9179a04b81753b5bb81"
+  },
+  "_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_bundle.js": {
+    "mtime": 1783953923.398015,
+    "ast_hash": "c515958b2a1341eb98625eba4a92dc5f",
+    "semantic_hash": "c515958b2a1341eb98625eba4a92dc5f"
+  },
+  "_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/_ds_manifest.json": {
+    "mtime": 1783953923.399014,
+    "ast_hash": "91c5c1032f7fd5b6303404ba8b28fd30",
+    "semantic_hash": "91c5c1032f7fd5b6303404ba8b28fd30"
+  },
+  "data/imports/build_load_parts.py": {
+    "mtime": 1783953924.2261374,
+    "ast_hash": "6054ee29ab7b0999d30b4e1bdc06d5a8",
+    "semantic_hash": "6054ee29ab7b0999d30b4e1bdc06d5a8"
+  },
+  "data/imports/build_load_sql.py": {
+    "mtime": 1783953924.2261374,
+    "ast_hash": "3342cc8aded4e1856a74db48d26dbe64",
+    "semantic_hash": "3342cc8aded4e1856a74db48d26dbe64"
+  },
+  "data/imports/build_rheum_sample.py": {
+    "mtime": 1783953924.227139,
+    "ast_hash": "c771e9bd17eb37827c5c38f1de7d7369",
+    "semantic_hash": "c771e9bd17eb37827c5c38f1de7d7369"
+  },
+  "data/imports/cardiology.admin.json": {
+    "mtime": 1783953924.2321393,
+    "ast_hash": "addfec5df1d3643e1768c6cd3a956a26",
+    "semantic_hash": "addfec5df1d3643e1768c6cd3a956a26"
+  },
+  "data/imports/gen_seed_sql.py": {
+    "mtime": 1783953924.233142,
+    "ast_hash": "8ff40d18582a64b2eb14646528c351da",
+    "semantic_hash": "8ff40d18582a64b2eb14646528c351da"
+  },
+  "data/imports/gi.admin.json": {
+    "mtime": 1783953924.237145,
+    "ast_hash": "fb9b556a70d59eaa60e02bf84ed26fed",
+    "semantic_hash": "fb9b556a70d59eaa60e02bf84ed26fed"
+  },
+  "data/imports/infectious-disease.admin.json": {
+    "mtime": 1783953924.2391462,
+    "ast_hash": "41505158104610dbed903aab3b305724",
+    "semantic_hash": "41505158104610dbed903aab3b305724"
+  },
+  "data/imports/infectious-disease.pdf-based.old.json": {
+    "mtime": 1783953924.24014,
+    "ast_hash": "f389a99bdba78efe28e192a61bd73d9a",
+    "semantic_hash": "f389a99bdba78efe28e192a61bd73d9a"
+  },
+  "data/imports/infectious-disease.report.json": {
+    "mtime": 1783953924.2411394,
+    "ast_hash": "bcfefa9fb7842ba7204afcab43512964",
+    "semantic_hash": "bcfefa9fb7842ba7204afcab43512964"
+  },
+  "data/imports/infectious-disease.tables.json": {
+    "mtime": 1783953924.2421415,
+    "ast_hash": "1613e5fba774e511e41c21bced423a95",
+    "semantic_hash": "1613e5fba774e511e41c21bced423a95"
+  },
+  "data/imports/load_internal_medicine.sql": {
+    "mtime": 1783953924.2541487,
+    "ast_hash": "f4b2e8ab9b7668572cee37d21771c245",
+    "semantic_hash": "f4b2e8ab9b7668572cee37d21771c245"
+  },
+  "data/imports/load_parts/00_setup.sql": {
+    "mtime": 1783953924.2551448,
+    "ast_hash": "195daefc91e09db982795d1209401dfc",
+    "semantic_hash": "195daefc91e09db982795d1209401dfc"
+  },
+  "data/imports/load_parts/01_rheumatology_1.sql": {
+    "mtime": 1783953924.2631443,
+    "ast_hash": "18ca65376e9b6dbc69ba1ca6cd3aa78e",
+    "semantic_hash": "18ca65376e9b6dbc69ba1ca6cd3aa78e"
+  },
+  "data/imports/load_parts/02_nephrology_1.sql": {
+    "mtime": 1783953924.264146,
+    "ast_hash": "a9cadb604da61b596cc27e633555c736",
+    "semantic_hash": "a9cadb604da61b596cc27e633555c736"
+  },
+  "data/imports/load_parts/03_infectious_disease_1.sql": {
+    "mtime": 1783953924.2651434,
+    "ast_hash": "25d0f1914759402c74a9821792d4aa26",
+    "semantic_hash": "25d0f1914759402c74a9821792d4aa26"
+  },
+  "data/imports/load_parts/04_cardiology_1.sql": {
+    "mtime": 1783953924.266143,
+    "ast_hash": "568e5f503a31b7b240893f0a32c402b5",
+    "semantic_hash": "568e5f503a31b7b240893f0a32c402b5"
+  },
+  "data/imports/load_parts/05_respiratory_1.sql": {
+    "mtime": 1783953924.2681513,
+    "ast_hash": "a9e87127bd4761549645fcbbf262becc",
+    "semantic_hash": "a9e87127bd4761549645fcbbf262becc"
+  },
+  "data/imports/load_parts/06_gastrointestinal_1.sql": {
+    "mtime": 1783953924.2701585,
+    "ast_hash": "e6fea848b25dda5d1a640890c52b6895",
+    "semantic_hash": "e6fea848b25dda5d1a640890c52b6895"
+  },
+  "data/imports/load_parts/07_others_1.sql": {
+    "mtime": 1783953924.2711482,
+    "ast_hash": "2be6f260317079ce8b7e27fb0a32872b",
+    "semantic_hash": "2be6f260317079ce8b7e27fb0a32872b"
+  },
+  "data/imports/load_questions.py": {
+    "mtime": 1784034627.2669933,
+    "ast_hash": "c78cf9ad271611061919516eb33b66cf",
+    "semantic_hash": "c78cf9ad271611061919516eb33b66cf"
+  },
+  "data/imports/nephrology.admin.json": {
+    "mtime": 1783953924.273145,
+    "ast_hash": "2500fad13415d1e66c64d24cfd9ce5a1",
+    "semantic_hash": "2500fad13415d1e66c64d24cfd9ce5a1"
+  },
+  "data/imports/others.admin.json": {
+    "mtime": 1783953924.274145,
+    "ast_hash": "ae0c4d637391db0d883373d730d827f1",
+    "semantic_hash": "ae0c4d637391db0d883373d730d827f1"
+  },
+  "data/imports/respiratory.admin.json": {
+    "mtime": 1783953924.2761462,
+    "ast_hash": "78e52a5a0620f932448af44b3ed753fb",
+    "semantic_hash": "78e52a5a0620f932448af44b3ed753fb"
+  },
+  "data/imports/rheumatology-sample.admin.json": {
+    "mtime": 1783953924.278145,
+    "ast_hash": "e33bbd192ebc7318005cedd75c97d11c",
+    "semantic_hash": "e33bbd192ebc7318005cedd75c97d11c"
+  },
+  "data/imports/rheumatology-sample.friendly.json": {
+    "mtime": 1783953924.278145,
+    "ast_hash": "f967f23679ebf5afc58611ea6113ac50",
+    "semantic_hash": "f967f23679ebf5afc58611ea6113ac50"
+  },
+  "data/imports/rheumatology.admin.json": {
+    "mtime": 1783953924.2801456,
+    "ast_hash": "5bb9e8cbf070f468252d3318ffcf90e3",
+    "semantic_hash": "5bb9e8cbf070f468252d3318ffcf90e3"
+  },
+  "data/imports/rheumatology.report.json": {
+    "mtime": 1783953924.2821472,
+    "ast_hash": "fb21363983cdfa49a8f32d53db96dd19",
+    "semantic_hash": "fb21363983cdfa49a8f32d53db96dd19"
+  },
+  "data/imports/rheumatology.tables.json": {
+    "mtime": 1783953924.2831492,
+    "ast_hash": "dcbf65b87b4843cb63f8a1eb25ef35e2",
+    "semantic_hash": "dcbf65b87b4843cb63f8a1eb25ef35e2"
+  },
+  "data/imports/upload_images.py": {
+    "mtime": 1784046905.3446946,
+    "ast_hash": "94cfd4df77f1750069e981642c84a8b7",
+    "semantic_hash": "94cfd4df77f1750069e981642c84a8b7"
+  },
+  "image-slot.js": {
+    "mtime": 1783953924.2841516,
+    "ast_hash": "d4aa6ef18b7479e4f00c14240488a352",
+    "semantic_hash": "d4aa6ef18b7479e4f00c14240488a352"
+  },
+  "supabase-client.js": {
+    "mtime": 1783953924.2851493,
+    "ast_hash": "59fc320d6b179a6da1b9fae5d023d402",
+    "semantic_hash": "59fc320d6b179a6da1b9fae5d023d402"
+  },
+  "supabase/migrations/0001_m1_initial_schema.sql": {
+    "mtime": 1783953924.2871552,
+    "ast_hash": "e61ae5a90de67c56f5719d6454f35667",
+    "semantic_hash": "e61ae5a90de67c56f5719d6454f35667"
+  },
+  "supabase/migrations/0002_seed_rheumatology_sample.sql": {
+    "mtime": 1783953924.2881482,
+    "ast_hash": "d28875ee8335461ee65e7743a8d79153",
+    "semantic_hash": "d28875ee8335461ee65e7743a8d79153"
+  },
+  "supabase/migrations/0003_catalog_and_links.sql": {
+    "mtime": 1783953924.2881482,
+    "ast_hash": "a94f5bab147d821acb24561e84a53411",
+    "semantic_hash": "a94f5bab147d821acb24561e84a53411"
+  },
+  "supabase/migrations/0004_auth_and_rls.sql": {
+    "mtime": 1783953924.2891462,
+    "ast_hash": "2f91a3ceefc53f23746e8daf654bea05",
+    "semantic_hash": "2f91a3ceefc53f23746e8daf654bea05"
+  },
+  "supabase/migrations/0005_lock_down_internal_functions.sql": {
+    "mtime": 1783953924.2891462,
+    "ast_hash": "44eb607c3716ac39ca3a809bd072178e",
+    "semantic_hash": "44eb607c3716ac39ca3a809bd072178e"
+  },
+  "supabase/migrations/0006_signup_role_intent.sql": {
+    "mtime": 1783953924.2901466,
+    "ast_hash": "76c6033d2a8736440c1984d321c1f20d",
+    "semantic_hash": "76c6033d2a8736440c1984d321c1f20d"
+  },
+  "supabase/migrations/0007_performance_hardening.sql": {
+    "mtime": 1783953924.2901466,
+    "ast_hash": "1d65d1ff3396adfc7bc6ca4b2e77b967",
+    "semantic_hash": "1d65d1ff3396adfc7bc6ca4b2e77b967"
+  },
+  "supabase/migrations/0008_content_protection.sql": {
+    "mtime": 1783953924.2911468,
+    "ast_hash": "5481f25bca48f804d551a531d65738f7",
+    "semantic_hash": "5481f25bca48f804d551a531d65738f7"
+  },
+  "supabase/migrations/0009_column_lockdown.sql": {
+    "mtime": 1783953924.2911468,
+    "ast_hash": "1af3dc6d21b205a90a29429c0f3b6b40",
+    "semantic_hash": "1af3dc6d21b205a90a29429c0f3b6b40"
+  },
+  "supabase/migrations/0010_fix_lecture_null_guard.sql": {
+    "mtime": 1783953924.2911468,
+    "ast_hash": "0a4ea02d09cf8f181a74a5fefdaf8870",
+    "semantic_hash": "0a4ea02d09cf8f181a74a5fefdaf8870"
+  },
+  "supabase/migrations/0011_session_progress.sql": {
+    "mtime": 1783953924.2921467,
+    "ast_hash": "474011ed88f61b3030a7a5aea0cbedf9",
+    "semantic_hash": "474011ed88f61b3030a7a5aea0cbedf9"
+  },
+  "supabase/migrations/0012_admin_list_questions.sql": {
+    "mtime": 1783953924.2921467,
+    "ast_hash": "d3195bbbc32908a94145778230a3f6d5",
+    "semantic_hash": "d3195bbbc32908a94145778230a3f6d5"
+  },
+  "supabase/migrations/0013_profile_suspended.sql": {
+    "mtime": 1783953924.2921467,
+    "ast_hash": "32dc0e54390b36e0945795a0206eaafe",
+    "semantic_hash": "32dc0e54390b36e0945795a0206eaafe"
+  },
+  "supabase/migrations/0014_catalog_stats.sql": {
+    "mtime": 1784034627.2779891,
+    "ast_hash": "2365b134680c459221b1087e15a8f013",
+    "semantic_hash": "2365b134680c459221b1087e15a8f013"
+  },
+  "supabase/migrations/0015_admin_upsert_questions.sql": {
+    "mtime": 1784036075.533997,
+    "ast_hash": "47dc6de2be85a5bbfb5891f7eb4f99cc",
+    "semantic_hash": "47dc6de2be85a5bbfb5891f7eb4f99cc"
+  },
+  "support.js": {
+    "mtime": 1783953924.2931461,
+    "ast_hash": "48bc5f1a349cb75d33bfaaa61499b2c7",
+    "semantic_hash": "48bc5f1a349cb75d33bfaaa61499b2c7"
+  },
+  ".claude/skills/mcq-import/SKILL.md": {
+    "mtime": 1783953923.3640094,
+    "ast_hash": "339396b1ece2ce3ea7389b65561331a2",
+    "semantic_hash": "339396b1ece2ce3ea7389b65561331a2"
+  },
+  ".claude/skills/mcq-import/references/accuracy.md": {
+    "mtime": 1783953923.3650098,
+    "ast_hash": "96884d8359e4900aa58a92a83d1aa09c",
+    "semantic_hash": "96884d8359e4900aa58a92a83d1aa09c"
+  },
+  "ADMIN-CONSOLE.md": {
+    "mtime": 1784034627.1849928,
+    "ast_hash": "ad99f46202d0b3c87f69b23c9bbd70d6",
+    "semantic_hash": "ad99f46202d0b3c87f69b23c9bbd70d6"
+  },
+  "Account.dc.html": {
+    "mtime": 1783953923.3750114,
+    "ast_hash": "2da1b9758a21b18c08172ef5f22f9b12",
+    "semantic_hash": "2da1b9758a21b18c08172ef5f22f9b12"
+  },
+  "Admin Console.dc.html": {
+    "mtime": 1783953923.3760114,
+    "ast_hash": "e59f39307b793fa6c376ad257921e01e",
+    "semantic_hash": "e59f39307b793fa6c376ad257921e01e"
+  },
+  "Animated Pill Button.dc.html": {
+    "mtime": 1783953923.377012,
+    "ast_hash": "12e55a1d36dfc89337eadf7d762c3d8f",
+    "semantic_hash": "12e55a1d36dfc89337eadf7d762c3d8f"
+  },
+  "AppHeader.dc.html": {
+    "mtime": 1783953923.377012,
+    "ast_hash": "21814f43c8e818f8b4529455ad522e68",
+    "semantic_hash": "21814f43c8e818f8b4529455ad522e68"
+  },
+  "Auth.dc.html": {
+    "mtime": 1783953923.3780107,
+    "ast_hash": "d341ef220fe14c346ceb3aadab33179c",
+    "semantic_hash": "d341ef220fe14c346ceb3aadab33179c"
+  },
+  "Browse.dc.html": {
+    "mtime": 1784034627.1939907,
+    "ast_hash": "561d1f63ed99c235cb0b74f237ca3e12",
+    "semantic_hash": "561d1f63ed99c235cb0b74f237ca3e12"
+  },
+  "CLAUDE-CODE-BRIEF.md": {
+    "mtime": 1783953923.3790457,
+    "ast_hash": "f07767956ff49464570f46b05c3ae835",
+    "semantic_hash": "f07767956ff49464570f46b05c3ae835"
+  },
+  "Create Test.dc.html": {
+    "mtime": 1783953923.3800116,
+    "ast_hash": "eba27945f87ed8e432df1476c74ff638",
+    "semantic_hash": "eba27945f87ed8e432df1476c74ff638"
+  },
+  "Creator Studio.dc.html": {
+    "mtime": 1783953923.381046,
+    "ast_hash": "8d493da8a55e809c4517b6ac215330e8",
+    "semantic_hash": "8d493da8a55e809c4517b6ac215330e8"
+  },
+  "DESIGN-UPDATES.md": {
+    "mtime": 1783953923.3820102,
+    "ast_hash": "d774f3b5e4dd222a811a4474bed9f7ae",
+    "semantic_hash": "d774f3b5e4dd222a811a4474bed9f7ae"
+  },
+  "Dashboard.dc.html": {
+    "mtime": 1783953923.3820102,
+    "ast_hash": "97bbcd42229f6546940a73c4707dbdb4",
+    "semantic_hash": "97bbcd42229f6546940a73c4707dbdb4"
+  },
+  "HANDOFF.md": {
+    "mtime": 1783953923.3830135,
+    "ast_hash": "709a6d5b8f6d56d1f2a345e6c0943adf",
+    "semantic_hash": "709a6d5b8f6d56d1f2a345e6c0943adf"
+  },
+  "Home - Classic (archived).dc.html": {
+    "mtime": 1783953923.384012,
+    "ast_hash": "a5ffb34d280250cd8b249a59e8696b3f",
+    "semantic_hash": "a5ffb34d280250cd8b249a59e8696b3f"
+  },
+  "Home.dc.html": {
+    "mtime": 1783953923.3860166,
+    "ast_hash": "425f8491c690d213c734fc88e56415ba",
+    "semantic_hash": "425f8491c690d213c734fc88e56415ba"
+  },
+  "IMPORT-GUIDE.md": {
+    "mtime": 1783953923.3860166,
+    "ast_hash": "f43c2a03101a9a0c8806bbc74fb024b9",
+    "semantic_hash": "f43c2a03101a9a0c8806bbc74fb024b9"
+  },
+  "Lectures.dc.html": {
+    "mtime": 1784034627.2140248,
+    "ast_hash": "5ad734173b8d6cb5f67dae51e83f2f8e",
+    "semantic_hash": "5ad734173b8d6cb5f67dae51e83f2f8e"
+  },
+  "Logo.dc.html": {
+    "mtime": 1783953923.3880165,
+    "ast_hash": "7c7e072a211ef2cf55a15a970928b45c",
+    "semantic_hash": "7c7e072a211ef2cf55a15a970928b45c"
+  },
+  "My Courses.dc.html": {
+    "mtime": 1783953923.3890126,
+    "ast_hash": "b5df5626b91d3f995f0d9cde939ead34",
+    "semantic_hash": "b5df5626b91d3f995f0d9cde939ead34"
+  },
+  "Payment.dc.html": {
+    "mtime": 1783953923.3900373,
+    "ast_hash": "3047f695a137ee5ae249a9ab1b0c4cb2",
+    "semantic_hash": "3047f695a137ee5ae249a9ab1b0c4cb2"
+  },
+  "Paywall.dc.html": {
+    "mtime": 1783953923.3900373,
+    "ast_hash": "50b51f521a3126b1f8819f10dc515cf0",
+    "semantic_hash": "50b51f521a3126b1f8819f10dc515cf0"
+  },
+  "Performance.dc.html": {
+    "mtime": 1783953923.3910124,
+    "ast_hash": "63528ca4722554284d3bd6b8ee80b78d",
+    "semantic_hash": "63528ca4722554284d3bd6b8ee80b78d"
+  },
+  "PillCTA.dc.html": {
+    "mtime": 1783953923.3910124,
+    "ast_hash": "d7a7d6f327bdd8849f58a0e65a12a471",
+    "semantic_hash": "d7a7d6f327bdd8849f58a0e65a12a471"
+  },
+  "Practice.dc.html": {
+    "mtime": 1783953923.3920145,
+    "ast_hash": "9e7c7f7bc6262bc044a521336042b2d6",
+    "semantic_hash": "9e7c7f7bc6262bc044a521336042b2d6"
+  },
+  "ProgramFunnel.dc.html": {
+    "mtime": 1783953923.3930144,
+    "ast_hash": "f096e666369c62ffe4db13fb4be5e55d",
+    "semantic_hash": "f096e666369c62ffe4db13fb4be5e55d"
+  },
+  "Question Bank.dc.html": {
+    "mtime": 1783953923.394015,
+    "ast_hash": "0b6ca70f5209549d08e3857c278213c5",
+    "semantic_hash": "0b6ca70f5209549d08e3857c278213c5"
+  },
+  "Question Import.dc.html": {
+    "mtime": 1784036075.519997,
+    "ast_hash": "080395a76602d3d0b434bbc42d3cf9c6",
+    "semantic_hash": "080395a76602d3d0b434bbc42d3cf9c6"
+  },
+  "README.md": {
+    "mtime": 1774605970.9511957,
+    "ast_hash": "72af7c6717fa577276fe0edc82c24d93",
+    "semantic_hash": "72af7c6717fa577276fe0edc82c24d93"
+  },
+  "REALDATA-PLAN.md": {
+    "mtime": 1784034627.235028,
+    "ast_hash": "1ef381577c05dbbfde10da48ffa68bf2",
+    "semantic_hash": "1ef381577c05dbbfde10da48ffa68bf2"
+  },
+  "Results.dc.html": {
+    "mtime": 1783953923.3950155,
+    "ast_hash": "a6f113030285c3bac1ffdc4e4fd7b451",
+    "semantic_hash": "a6f113030285c3bac1ffdc4e4fd7b451"
+  },
+  "Saved.dc.html": {
+    "mtime": 1783953923.396014,
+    "ast_hash": "6c7e90385c7e1040588b35193668341b",
+    "semantic_hash": "6c7e90385c7e1040588b35193668341b"
+  },
+  "Search.dc.html": {
+    "mtime": 1784034627.244991,
+    "ast_hash": "11c35c5a355136c26cff7187a4ecc0f9",
+    "semantic_hash": "11c35c5a355136c26cff7187a4ecc0f9"
+  },
+  "_ds/cupertino-design-system-c50699cf-9e69-4efa-bc04-532dbfa126bb/readme.md": {
+    "mtime": 1783953923.4000154,
+    "ast_hash": "45346ea7ef50d662ef7e3c28151f02e2",
+    "semantic_hash": "45346ea7ef50d662ef7e3c28151f02e2"
+  }
+}
