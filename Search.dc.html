@@ -135,8 +135,16 @@ class Component extends DCLogic {
   }
   clear() { this.setState({ query: '', qResults: [], searching: false }); if (this.inputRef.current) this.inputRef.current.focus(); }
 
-  enter(subject) { try { localStorage.setItem('recall-subject', subject); sessionStorage.setItem('recall-direct', '1'); } catch (e) {} }
-  buy(subject) { try { localStorage.setItem('recall-pay-subject', subject); } catch (e) {} }
+  // carry the subject_id with the name so Question Bank never pairs this name
+  // with a stale recall-subject-id from an earlier pick
+  enter(subject, sid) {
+    try {
+      localStorage.setItem('recall-subject', subject);
+      if (sid) localStorage.setItem('recall-subject-id', sid); else localStorage.removeItem('recall-subject-id');
+      sessionStorage.setItem('recall-direct', '1');
+    } catch (e) {}
+  }
+  buy(subject, sid) { try { localStorage.setItem('recall-pay-subject', subject); if (sid) localStorage.setItem('recall-pay-subject-id', sid); } catch (e) {} }
 
   nav(label) {
     const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'Performance': 'Performance.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
@@ -153,11 +161,11 @@ class Component extends DCLogic {
 
     const subjectResults = (q ? s.subjects.filter(x => (x.subject || '').toLowerCase().includes(q)) : []).map(x => ({
       _cat: 'subjects', kind: 'Subject', title: x.subject, sub: (x.published_count || 0).toLocaleString() + ' questions',
-      icon: iconSubject, locked: !s.enrolled[x.subject_id], subject: x.subject
+      icon: iconSubject, locked: !s.enrolled[x.subject_id], subject: x.subject, sid: x.subject_id
     }));
     const questionResults = s.qResults.map(x => ({
       _cat: 'questions', kind: 'Question', title: x.stem, sub: [x.subject, x.topic].filter(Boolean).join(' · '),
-      icon: iconQuestion, locked: false, subject: x.subject
+      icon: iconQuestion, locked: false, subject: x.subject, sid: x.subject_id
     }));
     const all = subjectResults.concat(questionResults);
 
@@ -174,7 +182,7 @@ class Component extends DCLogic {
     const results = filtered.map(r => ({
       title: r.title, sub: r.sub, kind: r.kind, icon: r.icon, locked: r.locked,
       href: r.locked ? 'Payment.dc.html' : 'Question Bank.dc.html',
-      go: r.locked ? () => this.buy(r.subject) : () => this.enter(r.subject),
+      go: r.locked ? () => this.buy(r.subject, r.sid) : () => this.enter(r.subject, r.sid),
       action: r.locked ? 'Unlock' : 'Open', actionColor: r.locked ? '#8a5a00' : '#0071e3',
       iconWrap: { flex: 'none', width: '40px', height: '40px', borderRadius: '10px', background: r.locked ? '#fdf3e0' : '#e8f1fd', color: r.locked ? '#8a5a00' : '#0071e3', display: 'flex', alignItems: 'center', justifyContent: 'center' },
       tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: 'rgba(0,0,0,.4)', background: '#f0f0f3', padding: '2px 8px', borderRadius: '980px', flex: 'none' }

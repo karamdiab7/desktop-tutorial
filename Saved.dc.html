@@ -224,7 +224,7 @@ class Component extends DCLogic {
         rows = Array.isArray(rows) ? rows : [];
         const qids = rows.map(r => r.question_id).filter(Boolean);
         const metaP = qids.length
-          ? RecallAuth.authedFetch('/rest/v1/questions?id=in.(' + qids.map(encodeURIComponent).join(',') + ')&select=id,subject,topic,stem').then(r => r.json())
+          ? RecallAuth.authedFetch('/rest/v1/questions?id=in.(' + qids.map(encodeURIComponent).join(',') + ')&select=id,subject,subject_id,topic,stem').then(r => r.json())
           : Promise.resolve([]);
         return metaP.then(meta => {
           const byId = {};
@@ -233,7 +233,7 @@ class Component extends DCLogic {
             const q = byId[r.question_id] || {};
             return {
               rowId: r.id, qid: r.question_id,
-              subject: r.subject || q.subject || 'Other',
+              subject: r.subject || q.subject || 'Other', subjectId: q.subject_id || null,
               topic: q.topic || '', stem: q.stem || '(question unavailable)',
               note: r.note || ''
             };
@@ -266,7 +266,13 @@ class Component extends DCLogic {
   }
 
   studySubject(name) {
-    try { localStorage.setItem('recall-subject', name); sessionStorage.setItem('recall-direct', '1'); } catch (e) {}
+    // pair the name with its id (or clear a stale one) so Question Bank loads the right subject
+    const row = this.state.saved.find(q => q.subject === name && q.subjectId);
+    try {
+      localStorage.setItem('recall-subject', name);
+      if (row) localStorage.setItem('recall-subject-id', row.subjectId); else localStorage.removeItem('recall-subject-id');
+      sessionStorage.setItem('recall-direct', '1');
+    } catch (e) {}
     window.location.href = 'Question Bank.dc.html';
   }
 
