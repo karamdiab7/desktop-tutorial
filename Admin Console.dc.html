@@ -23,7 +23,7 @@
   input,textarea,select{font-family:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
   .qcols{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
-  .prirow{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 96px;gap:12px;align-items:center}
+  .prirow{display:grid;grid-template-columns:1.6fr 64px 1fr 1fr 1fr 96px;gap:12px;align-items:center}
   .lecrow{display:grid;grid-template-columns:2.2fr 1fr 1fr 90px;gap:12px;align-items:center}
   .ovcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .ovcols{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
@@ -233,14 +233,14 @@
 
       <div style="background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow:hidden;margin-bottom:18px">
         <div class="prirow" style="padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">
-          <span>Subject</span><span>Monthly $</span><span class="prihide">Weekly $</span><span class="prihide">Status</span><span style="text-align:right">Remove</span>
+          <span>Subject</span><span class="prihide">Year</span><span>Monthly $</span><span class="prihide">Weekly $</span><span class="prihide">Status</span><span style="text-align:right">Remove</span>
         </div>
         <sc-for list="{{ pricing }}" as="p" hint-placeholder-count="4">
           <div class="prirow" style="padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.05)">
             <span style="min-width:0">
-              <sc-if value="{{ p.isNew }}" hint-placeholder-val="{{ false }}"><input value="{{ p.name }}" onChange="{{ p.onName }}" class="fld" style="height:36px" placeholder="New subject name"></sc-if>
-              <sc-if value="{{ p.notNew }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;font-weight:500;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span></sc-if>
+              <input value="{{ p.name }}" onChange="{{ p.onName }}" class="fld" style="height:36px" placeholder="Subject name">
             </span>
+            <input value="{{ p.year }}" onChange="{{ p.onYear }}" inputmode="numeric" class="fld prihide" style="height:36px" placeholder="Yr" title="Year (1-6)">
             <input value="{{ p.monthly }}" onChange="{{ p.onMonthly }}" inputmode="decimal" class="fld" style="height:36px">
             <input value="{{ p.weekly }}" onChange="{{ p.onWeekly }}" inputmode="decimal" class="fld prihide" style="height:36px">
             <button class="prihide" onClick="{{ p.toggleActive }}" style="{{ p.activeStyle }}">{{ p.activeLabel }}</button>
@@ -716,7 +716,7 @@ class Component extends DCLogic {
   loadAdminData() {
     this.setState({ loadingQ: true, loadError: '' });
     Promise.all([
-      RecallAuth.authedFetch('/rest/v1/subjects?select=id,name,price_cents_monthly,price_cents_weekly,active&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subjects?select=id,name,year,price_cents_monthly,price_cents_weekly,active&order=year,name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/topics?select=id,subject_id,name&order=name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/rpc/admin_list_questions', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json())
     ]).then(([subjects, topics, questions]) => {
@@ -725,7 +725,7 @@ class Component extends DCLogic {
         subjects: subs,
         topics: Array.isArray(topics) ? topics : [],
         questions: Array.isArray(questions) && questions.length ? questions : (this.state.questions.length ? this.state.questions : this.SEED_Q.map((q, i) => ({ ...q, updated: Date.now() - i * 3600000 }))),
-        pricing: subs.length ? subs.map(sx => ({ id: sx.id, name: sx.name, monthly: (sx.price_cents_monthly / 100).toString(), weekly: (sx.price_cents_weekly / 100).toString(), active: !!sx.active, _new: false })) : this.state.pricing,
+        pricing: subs.length ? subs.map(sx => ({ id: sx.id, name: sx.name, year: sx.year != null ? String(sx.year) : '', monthly: sx.price_cents_monthly != null ? (sx.price_cents_monthly / 100).toString() : '', weekly: sx.price_cents_weekly != null ? (sx.price_cents_weekly / 100).toString() : '', active: !!sx.active, _new: false })) : this.state.pricing,
         loadingQ: false
       });
     }).catch(() => {
@@ -1074,6 +1074,7 @@ class Component extends DCLogic {
   // and are INSERTed on save. Prices are edited in dollars, stored as cents.
   setPrice(i, field, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], [field]: val.replace(/[^0-9.]/g, '') }; return { pricing: p, pricingSaved: false }; }); }
   setSubjectName(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], name: val }; return { pricing: p, pricingSaved: false }; }); }
+  setSubjectYear(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], year: val.replace(/[^0-9]/g, '').slice(0, 1) }; return { pricing: p, pricingSaved: false }; }); }
   toggleActive(i) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], active: !p[i].active }; return { pricing: p, pricingSaved: false }; }); }
   removeSubject(i) {
     const row = this.state.pricing[i];
@@ -1091,28 +1092,32 @@ class Component extends DCLogic {
       }
     });
   }
-  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { id: null, name: '', monthly: '12', weekly: '5', active: false, _new: true }], pricingSaved: false })); }
+  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { id: null, name: '', year: '', monthly: '', weekly: '', active: false, _new: true }], pricingSaved: false })); }
   dollarsToCents(v) { const n = parseFloat(v); return isNaN(n) ? 0 : Math.round(n * 100); }
+  centsOrNull(v) { const t = String(v == null ? '' : v).trim(); if (!t) return null; const n = parseFloat(t); return isNaN(n) ? null : Math.round(n * 100); }
+  yearOrNull(v) { const n = parseInt(v, 10); return (n >= 1 && n <= 6) ? n : null; }
   savePricing() {
     this.persist('recall-admin-bundle', this.state.bundle || '20');
     const rows = this.state.pricing;
-    const bad = rows.find(p => p._new && !(p.name || '').trim());
-    if (bad) { this.showToast('Give every new subject a name before saving.', 'error'); return; }
+    const bad = rows.find(p => !(p.name || '').trim());
+    if (bad) { this.showToast('Give every subject a name before saving.', 'error'); return; }
     const jobs = rows.map((p) => {
-      const body = { price_cents_monthly: this.dollarsToCents(p.monthly), price_cents_weekly: this.dollarsToCents(p.weekly), active: !!p.active };
+      // year drives which funnel step a subject appears under; empty price stays NULL
+      const body = { price_cents_monthly: this.centsOrNull(p.monthly), price_cents_weekly: this.centsOrNull(p.weekly), active: !!p.active, year: this.yearOrNull(p.year) };
       if (p._new) {
         return RecallAuth.authedFetch('/rest/v1/subjects', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ ...body, name: p.name.trim() }) })
           .then(r => r.ok ? r.json() : Promise.reject()).then(rowsBack => { const nr = Array.isArray(rowsBack) ? rowsBack[0] : rowsBack; return { ...p, id: nr.id, _new: false }; });
       }
-      return RecallAuth.authedFetch('/rest/v1/subjects?id=eq.' + encodeURIComponent(p.id), { method: 'PATCH', body: JSON.stringify(body) })
+      return RecallAuth.authedFetch('/rest/v1/subjects?id=eq.' + encodeURIComponent(p.id), { method: 'PATCH', body: JSON.stringify({ ...body, name: p.name.trim() }) })
         .then(r => r.ok ? p : Promise.reject());
     });
     Promise.all(jobs).then((saved) => {
-      // refresh subjects list so new subjects appear in the question editor too
-      const subs = saved.map(p => ({ id: p.id, name: p.name, price_cents_monthly: this.dollarsToCents(p.monthly), price_cents_weekly: this.dollarsToCents(p.weekly), active: !!p.active }));
+      // keep the list grouped by year, then name; refresh subjects for the question editor
+      saved.sort((a, b) => (this.yearOrNull(a.year) || 99) - (this.yearOrNull(b.year) || 99) || String(a.name).localeCompare(String(b.name)));
+      const subs = saved.map(p => ({ id: p.id, name: p.name, year: this.yearOrNull(p.year), price_cents_monthly: this.centsOrNull(p.monthly), price_cents_weekly: this.centsOrNull(p.weekly), active: !!p.active }));
       this.setState({ pricing: saved, subjects: subs, pricingSaved: true });
       this.showToast('Pricing saved.');
-    }).catch(() => this.showToast('Some prices failed to save — check your connection.', 'error'));
+    }).catch(() => this.showToast('Some subjects failed to save — check your connection.', 'error'));
   }
   setBundle(v) { this.setState({ bundle: v.replace(/[^0-9]/g, ''), pricingSaved: false }); }
 
@@ -1464,15 +1469,19 @@ class Component extends DCLogic {
       qError: !!s.qErrorMsg, qErrorMsg: s.qErrorMsg,
 
       // pricing
+      // rows carry their original index in the handler closures, so sorting the
+      // rendered list by year then name doesn't break editing
       pricing: s.pricing.map((p, i) => ({
-        name: p.name, monthly: p.monthly, weekly: p.weekly, isNew: !!p._new, notNew: !p._new,
+        name: p.name, year: p.year, monthly: p.monthly, weekly: p.weekly, isNew: !!p._new, notNew: !p._new,
+        _year: this.yearOrNull(p.year) || 99, _name: String(p.name || ''),
         onName: (e) => this.setSubjectName(i, e.target.value),
+        onYear: (e) => this.setSubjectYear(i, e.target.value),
         onMonthly: (e) => this.setPrice(i, 'monthly', e.target.value),
         onWeekly: (e) => this.setPrice(i, 'weekly', e.target.value),
         toggleActive: () => this.toggleActive(i), remove: () => this.removeSubject(i),
         activeLabel: p.active ? 'Live' : 'Hidden',
         activeStyle: { height: '30px', padding: '0 12px', borderRadius: '980px', border: 'none', background: p.active ? '#e5f5ea' : '#f0f0f4', color: p.active ? '#1a7f37' : 'rgba(0,0,0,.5)', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' }
-      })),
+      })).sort((a, b) => a._year - b._year || a._name.localeCompare(b._name)),
       addSubject: () => this.addSubject(), savePricing: () => this.savePricing(), pricingSaved: s.pricingSaved,
       bundle: s.bundle != null ? s.bundle : '20', onBundle: (e) => this.setBundle(e.target.value),
 

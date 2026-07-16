@@ -114,8 +114,11 @@ wire Question Bank to `get_question_full`/`submit_answer` → Paywall (`trial_us
   of Jordan + Jordan University of Science and Technology (JUST), each with a
   `Medicine` major. Add more universities/majors the same way.
 - `lectures` — empty until you add real lectures (admin Lectures tab already writes here).
-- `subjects` — only 1 row today (year 4). Years 1–6 are a fixed Medicine structure
-  (see §8.1); each year is empty until its subjects are seeded.
+- `subjects` — ✅ **years 2–4 seeded 2026-07-16** (migration `0017`): Year 2 (HLS,
+  MSS, RS), Year 3 (NS, UGS, CVS, GI, Endocrine), Year 4 (Internal Medicine, Surgery,
+  Minors). Years 1, 5, 6 intentionally left empty ("soon"). Admin → Pricing now edits
+  each subject's **name, year, price, and active** and sorts by year, so the catalogue
+  is managed from the Console (no more migrations needed to add subjects).
 - `enrollments`, `attempts`, etc. — fill naturally as students use the site; no seeding needed.
 
 ---
