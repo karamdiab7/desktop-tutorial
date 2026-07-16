@@ -253,5 +253,12 @@ UUID alongside the name so downstream pages can match without a name lookup:
 - **Still open:** §8.1 (a) vs (b) — whether `subjects` gets a `major_id` so the major
   step filters subjects. Deferred until a second major's catalogue diverges; go with
   (a) global-by-year for now.
-- **Not yet done:** ProgramFunnel is still unwired — it reads the hard-coded `DATA`
-  object, so the seeded unis/majors are not shown until the fetch wiring (§8.3) lands.
+- ~~**Not yet done:** ProgramFunnel is still unwired~~ — ✅ **wired 2026-07-16.**
+  `DATA`/`YEARS`/`COURSES` removed; the modal now loads `universities`, `majors`,
+  `subject_stats`, and the student's `enrollments` in one `authedFetch` batch
+  (Browse's `load()` pattern), took option **(a)** global-by-year, and stores the
+  `subject_id`/`university_id`/`major_id` ids alongside the display names in
+  `recall-program` + a new `recall-subject-id` (§8.2). `recall-courses` is no longer
+  read — the registered-subject shortcuts come from live `enrollments`. Loading,
+  signed-out, error, and empty-catalogue states added. **Still deferred:** §8.1
+  (a) vs (b), unchanged.

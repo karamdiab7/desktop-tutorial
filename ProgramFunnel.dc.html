@@ -65,6 +65,12 @@
         </div>
       </sc-if>
 
+      <sc-if value="{{ notice }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:8px 24px 30px;text-align:center">
+          <div style="font-size:15px;line-height:1.5;letter-spacing:-.2px;color:rgba(0,0,0,.55)">{{ noticeText }}</div>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ showSteps }}" hint-placeholder-val="{{ true }}">
       <div style="padding:6px 24px 24px">
         <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#0071e3;margin-bottom:12px">{{ stepLabel }}</div>
@@ -86,59 +92,83 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 620, &quot;height&quot;: 520 }, &quot;open&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }, &quot;title&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Pick a subject to study&quot;, &quot;tsType&quot;: &quot;string&quot; }, &quot;dismissible&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }, &quot;onPick&quot;: { &quot;editor&quot;: null, &quot;tsType&quot;: &quot;(subject: string) =&gt; void&quot; }, &quot;onClose&quot;: { &quot;editor&quot;: null, &quot;tsType&quot;: &quot;() =&gt; void&quot; } }">
 class Component extends DCLogic {
-  DATA = {
-    'Cairo University': { city: 'Cairo, Egypt', majors: ['Medicine (MBBCh)', 'Dentistry', 'Pharmacy'] },
-    'King Saud University': { city: 'Riyadh, KSA', majors: ['Medicine (MBBS)', 'Dentistry', 'Nursing'] },
-    'University of Jordan': { city: 'Amman, Jordan', majors: ['Medicine (MD)', 'Pharmacy', 'Nursing'] },
-    'Ain Shams University': { city: 'Cairo, Egypt', majors: ['Medicine (MBBCh)', 'Dentistry', 'Pharmacy'] },
-    'King Abdulaziz University': { city: 'Jeddah, KSA', majors: ['Medicine (MBBS)', 'Pharmacy', 'Nursing'] },
-    'Kuwait University': { city: 'Kuwait City', majors: ['Medicine (MD)', 'Dentistry', 'Pharmacy'] }
-  };
-  YEARS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Final year'];
-  COURSES = {
-    'Year 1': ['Anatomy & Embryology', 'Physiology', 'Biochemistry', 'Histology'],
-    'Year 2': ['Pathology', 'Microbiology', 'Pharmacology I', 'Immunology'],
-    'Year 3': ['Pharmacology II', 'Pathophysiology', 'Clinical Skills'],
-    'Year 4': ['Internal Medicine', 'Surgery', 'Cardiovascular System', 'Respiratory System'],
-    'Year 5': ['Obstetrics & Gynaecology', 'Paediatrics', 'Psychiatry', 'Neurology'],
-    'Final year': ['Final MBBS Comprehensive Review', 'Emergency Medicine', 'Renal Medicine']
+  // Medicine is a fixed 6-year structure (REALDATA-PLAN §8.1). The subject step
+  // then reads `subjects WHERE year = N` from the live catalogue.
+  YEARS = [1, 2, 3, 4, 5, 6];
+
+  // Live data replaces the old hard-coded DATA/YEARS/COURSES objects.
+  state = {
+    loading: true, signedIn: false, err: false,
+    unis: [], majorsByUni: {}, subjects: [], enrolled: [],
+    // selections are stored as ids (uni/major) + int year, resolved to names for display
+    uni: null, major: null, year: null
   };
 
-  constructor(props) {
-    super(props);
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
-    const regOnly = props && (props.registeredOnly === true || props.registeredOnly === 'true');
-    this.state = {
-      uni: saved && saved.uni ? saved.uni : null,
-      major: saved && saved.major ? saved.major : null,
-      // in registered-only mode always let the student pick which registered year/subject
-      year: (!regOnly && saved && saved.year) ? saved.year : null
-    };
+  componentDidMount() { this.load(); }
+
+  load() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    const uid = RecallAuth.userId();
+    const regOnly = this.props.registeredOnly === true || this.props.registeredOnly === 'true';
+    // universities + majors + the catalogue (with real counts) + this student's enrollments
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/universities?select=id,name,city&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/majors?select=id,university_id,name&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active&order=subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json())
+    ]).then(([unis, majors, stats, enrolls]) => {
+      const majorsByUni = {};
+      (Array.isArray(majors) ? majors : []).forEach(m => { (majorsByUni[m.university_id] = majorsByUni[m.university_id] || []).push(m); });
+      const now = Date.now();
+      const unlocked = {};
+      (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
+        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) unlocked[e.subject_id] = true;
+      });
+      const subjects = (Array.isArray(stats) ? stats : [])
+        .filter(s => s.active !== false)
+        .map(s => ({ id: s.subject_id, name: s.subject, year: s.year, count: s.published_count || 0, unlocked: !!unlocked[s.subject_id] }));
+      const enrolled = subjects.filter(s => s.unlocked);
+      // resume the student's prior selection from recall-program (ids), unless
+      // registered-only mode always re-picks the year/subject.
+      let saved = null; try { saved = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+      const unisArr = Array.isArray(unis) ? unis : [];
+      const uni = saved && saved.university_id && unisArr.some(u => u.id === saved.university_id) ? saved.university_id : null;
+      const major = uni && saved && saved.major_id && (majorsByUni[uni] || []).some(m => m.id === saved.major_id) ? saved.major_id : null;
+      const year = (!regOnly && saved && saved.year_num) ? saved.year_num : null;
+      this.setState({ loading: false, signedIn: true, unis: unisArr, majorsByUni, subjects, enrolled, uni, major, year });
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true }));
   }
 
-  registeredCourses() {
-    try { return JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) { return []; }
+  uniName(id) { const u = this.state.unis.find(x => x.id === id); return u ? u.name : null; }
+  majorName(id) { const list = this.state.majorsByUni[this.state.uni] || []; const m = list.find(x => x.id === id); return m ? m.name : null; }
+
+  // Persist the selection in a shape that is backward-compatible with every page
+  // that reads display strings (uni/major/year), while also carrying the ids (§8.2).
+  // Merges over the existing saved program so jumping straight to a registered
+  // subject (before picking uni/major/year) never wipes a prior selection.
+  persist(extra) {
+    let prev = {}; try { prev = JSON.parse(localStorage.getItem('recall-program') || '{}') || {}; } catch (e) {}
+    const set = {};
+    if (this.state.uni) { set.uni = this.uniName(this.state.uni); set.university_id = this.state.uni; }
+    if (this.state.major) { set.major = this.majorName(this.state.major); set.major_id = this.state.major; }
+    if (this.state.year) { set.year = 'Year ' + this.state.year; set.year_num = this.state.year; }
+    const prog = Object.assign({}, prev, set, extra || {});
+    try { localStorage.setItem('recall-program', JSON.stringify(prog)); } catch (e) {}
   }
 
-  pickReg(name) {
-    try { localStorage.setItem('recall-subject', name); } catch (e) {}
-    if (typeof this.props.onPick === 'function') this.props.onPick(name);
+  chooseSubject(sub) {
+    // recall-subject stays the display name (downstream pages key off it);
+    // recall-subject-id is the new UUID handoff so live pages can match without a name lookup.
+    try { localStorage.setItem('recall-subject', sub.name); localStorage.setItem('recall-subject-id', sub.id); } catch (e) {}
+    this.persist({ subject_id: sub.id, subject: sub.name });
+    if (typeof this.props.onPick === 'function') this.props.onPick(sub.name);
   }
 
   pick(step, value) {
     if (step === 'uni') this.setState({ uni: value, major: null, year: null });
     else if (step === 'major') this.setState({ major: value, year: null });
-    else if (step === 'year') {
-      this.setState({ year: value });
-      try { localStorage.setItem('recall-program', JSON.stringify({ uni: this.state.uni, major: this.state.major, year: value })); } catch (e) {}
-    } else if (step === 'subject') {
-      try {
-        localStorage.setItem('recall-subject', value);
-        localStorage.setItem('recall-program', JSON.stringify({ uni: this.state.uni, major: this.state.major, year: this.state.year }));
-      } catch (e) {}
-      if (typeof this.props.onPick === 'function') this.props.onPick(value);
-    }
+    else if (step === 'year') { this.setState({ year: value }); this.persist(); }
   }
 
   goCrumb(step) {
@@ -150,13 +180,15 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const open = this.props.open === true || this.props.open === 'true';
+    const regOnly = this.props.registeredOnly === true || this.props.registeredOnly === 'true';
+    const uniName = this.uniName(s.uni), majorName = this.majorName(s.major);
     const step = !s.uni ? 'uni' : !s.major ? 'major' : !s.year ? 'year' : 'subject';
 
     const crumbBase = { border: 'none', background: 'none', fontFamily: 'inherit', padding: 0, cursor: 'pointer' };
     const crumbs = [
-      { key: 'uni', label: s.uni || 'University', active: step === 'uni' },
-      { key: 'major', label: s.major || 'Major', active: step === 'major' },
-      { key: 'year', label: s.year || 'Year', active: step === 'year' }
+      { key: 'uni', label: uniName || 'University', active: step === 'uni' },
+      { key: 'major', label: majorName || 'Major', active: step === 'major' },
+      { key: 'year', label: s.year ? ('Year ' + s.year) : 'Year', active: step === 'year' }
     ].filter((c, i) => i === 0 || (i === 1 && s.uni) || (i === 2 && s.major))
      .map((c, i, arr) => ({
        label: c.label, hasNext: i < arr.length - 1,
@@ -165,42 +197,45 @@ class Component extends DCLogic {
      }));
 
     const optBase = { textAlign: 'left', padding: '13px 15px', borderRadius: '11px', border: '1px solid rgba(0,0,0,.1)', background: '#fff', cursor: 'pointer', fontFamily: 'inherit' };
+    const subBase = { ...optBase, border: '1.5px solid #a9ccf5', background: '#f2f8ff' };
 
-    // Registered-only mode: reveal only the funnel paths that lead to a purchased subject.
-    const regOnly = this.props.registeredOnly === true || this.props.registeredOnly === 'true';
-    const reg = this.registeredCourses();
-    const R = new Set(reg.map(r => typeof r === 'string' ? r : r.name));
-    // which years contain a registered subject
-    const regYears = new Set();
-    Object.keys(this.COURSES).forEach(y => { if (this.COURSES[y].some(n => R.has(n))) regYears.add(y); });
-    // which unis / majors a registered subject can belong to = the student's own program only
-    let prog = null; try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+    // years that contain at least one enrolled subject (registered-only filtering)
+    const enrolledYears = new Set(s.enrolled.map(x => x.year));
 
     let options = [], stepLabel = '';
     if (step === 'uni') {
       stepLabel = 'Choose your university';
-      let unis = Object.keys(this.DATA);
-      if (regOnly && prog && prog.uni) unis = unis.filter(u => u === prog.uni);
-      options = unis.map(name => ({ name, meta: this.DATA[name].city, onClick: () => this.pick('uni', name), style: optBase }));
+      options = s.unis.map(u => ({ name: u.name, meta: u.city || '', onClick: () => this.pick('uni', u.id), style: optBase }));
     } else if (step === 'major') {
       stepLabel = 'Choose your major';
-      let majors = this.DATA[s.uni].majors;
-      if (regOnly && prog && prog.major) majors = majors.filter(m => m === prog.major);
-      options = majors.map(name => ({ name, meta: s.uni, onClick: () => this.pick('major', name), style: optBase }));
+      options = (s.majorsByUni[s.uni] || []).map(m => ({ name: m.name, meta: uniName || '', onClick: () => this.pick('major', m.id), style: optBase }));
     } else if (step === 'year') {
       stepLabel = 'Choose your year';
       let years = this.YEARS;
-      if (regOnly && regYears.size) years = years.filter(y => regYears.has(y));
-      options = years.map(name => ({ name, meta: s.major, onClick: () => this.pick('year', name), style: optBase }));
+      if (regOnly && enrolledYears.size) years = years.filter(y => enrolledYears.has(y));
+      options = years.map(y => ({ name: 'Year ' + y, meta: majorName || '', onClick: () => this.pick('year', y), style: optBase }));
     } else {
       stepLabel = regOnly ? 'Choose a registered subject' : 'Choose your subject';
-      let subs = (this.COURSES[s.year] || []);
-      if (regOnly) subs = subs.filter(n => R.has(n));
-      options = subs.map(name => ({ name, meta: s.year, onClick: () => this.pick('subject', name), style: { ...optBase, border: '1.5px solid #a9ccf5', background: '#f2f8ff' } }));
+      let subs = s.subjects.filter(x => x.year === s.year);
+      if (regOnly) subs = subs.filter(x => x.unlocked);
+      options = subs.map(sub => ({
+        name: sub.name, meta: sub.count ? (sub.count + (sub.count === 1 ? ' question' : ' questions')) : 'No questions yet',
+        onClick: () => this.chooseSubject(sub), style: subBase
+      }));
     }
 
-    const noneRegistered = regOnly && R.size === 0;
-    const registered = regOnly ? [] : reg.map(r => ({ name: typeof r === 'string' ? r : r.name, onClick: () => this.pickReg(typeof r === 'string' ? r : r.name) }));
+    // Live registered-subject shortcuts (replaces the old recall-courses localStorage set).
+    const registered = regOnly ? [] : s.enrolled.map(sub => ({ name: sub.name, onClick: () => this.chooseSubject(sub) }));
+    const noneRegistered = regOnly && s.enrolled.length === 0;
+
+    // loading / signed-out / error / empty-catalogue notices
+    let notice = false, noticeText = '';
+    if (s.loading) { notice = true; noticeText = 'Loading your programs…'; }
+    else if (!s.signedIn) { notice = true; noticeText = 'Please sign in to pick a subject.'; }
+    else if (s.err) { notice = true; noticeText = "Couldn't load programs. Please try again."; }
+    else if (step === 'uni' && s.unis.length === 0) { notice = true; noticeText = 'No universities available yet.'; }
+
+    const showSteps = !notice && !noneRegistered;
 
     return {
       open, closed: !open,
@@ -210,8 +245,9 @@ class Component extends DCLogic {
       onScrim: () => { if (this.props.dismissible !== false && this.props.dismissible !== 'false' && typeof this.props.onClose === 'function') this.props.onClose(); },
       stop: (e) => { e.stopPropagation(); },
       crumbs, options, stepLabel,
-      noneRegistered, showSteps: !noneRegistered,
-      registered, hasRegistered: registered.length > 0
+      notice, noticeText,
+      noneRegistered: !notice && noneRegistered, showSteps,
+      registered: showSteps ? registered : [], hasRegistered: showSteps && registered.length > 0
     };
   }
 }
