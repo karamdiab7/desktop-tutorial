@@ -53,6 +53,49 @@ Three states you'll see flagged per page:
 
 ---
 
+## 1a. Verified wiring status (from code, 2026-07-16)
+
+The §1 audit above is the *planning* view. This section is the **ground truth**,
+extracted by grepping every `.dc.html` for actual `RecallAuth.authedFetch('/rest/v1/…')`
+calls. Only **6 pages** make live database calls today; the rest are still on
+`localStorage`/hard-coded data regardless of what §1 aspired to.
+
+**Pages that actually hit the database:**
+
+| Page | Tables / RPCs called | Operations |
+|------|----------------------|-----------|
+| Admin Console | `profiles`, `subjects`, `topics`, `questions`, `lectures`, rpc `admin_list_questions` | full CRUD + RPC read |
+| Question Import | `profiles`, `subjects`, `topics`, rpc `admin_upsert_questions` | read + insert + RPC write |
+| Browse | `profiles`, `subject_stats` (view), `enrollments` | read-only |
+| Search | `subject_stats` (view), `enrollments`, `questions` | read-only |
+| Question Bank | `session_progress` | read/write/delete |
+| Auth | `profiles` | read-only |
+
+**Corrections to §1 (now stale):**
+- **Browse** and **Search** are 🟢 Real, not 🟡 Wire — both went live today.
+- **Account** makes **zero** data calls (only `RecallAuth.signOut()`); its counters are still fake → 🟡 Wire, not "🟢 mostly".
+- **Question Bank** persists progress to `session_progress` but does **not** yet
+  fetch questions or grade via `get_question_full` / `submit_answer` — those RPCs
+  exist server-side but no page calls them.
+- **My Courses, Practice, ProgramFunnel, Payment, Dashboard, Performance, Results,
+  Saved, Create Test, Paywall, Creator Studio, Lectures** — all make **0** REST
+  calls (still 🟡 Wire / 🔴 Build, confirmed).
+
+**Schema objects defined but not consumed by any front-end call:**
+- Tables: `universities`, `majors`, `custom_tests`, `attempts`, `attempt_items`,
+  `saved_questions`, `trial_usage`, `topic_stats` (view).
+- Feature RPCs built but unwired: `get_question_full`, `submit_answer`,
+  `get_lecture_playback`.
+- Internal-only (correctly never called from the browser): `set_updated_at`,
+  `handle_new_user`, `guard_profile_role`, `current_app_role`, `trial_seen`.
+
+**Verified conversion order** (unwired feature pages, dependency order):
+ProgramFunnel (`universities`/`majors`) → Create Test (`custom_tests`) →
+Results/Performance (`attempts`/`attempt_items`) → Saved (`saved_questions`) →
+wire Question Bank to `get_question_full`/`submit_answer` → Paywall (`trial_usage`).
+
+---
+
 ## 2. What's fake that you specifically named
 
 - **Browse page** → hard-coded subject cards + "2,480 live" → build from `subjects` with live question counts.
@@ -67,8 +110,12 @@ Three states you'll see flagged per page:
 
 ## 3. Tables that exist but are EMPTY (need real data, not code)
 
-- `universities`, `majors` — seed with the real Jordanian universities + medical majors/years.
+- ~~`universities`, `majors`~~ — ✅ **seeded 2026-07-16** (migration `0016`): University
+  of Jordan + Jordan University of Science and Technology (JUST), each with a
+  `Medicine` major. Add more universities/majors the same way.
 - `lectures` — empty until you add real lectures (admin Lectures tab already writes here).
+- `subjects` — only 1 row today (year 4). Years 1–6 are a fixed Medicine structure
+  (see §8.1); each year is empty until its subjects are seeded.
 - `enrollments`, `attempts`, etc. — fill naturally as students use the site; no seeding needed.
 
 ---
@@ -135,3 +182,76 @@ Same proven pattern as the Admin Console/Question Bank:
 5. Flag anything that must stay static (pure marketing) explicitly in the page.
 
 Nothing here needs a rebuild — it's wiring + a little new schema for money.
+
+---
+
+## 8. Worked conversion spec — ProgramFunnel (first unwired page)
+
+ProgramFunnel is the `University → Major → Year → Subject` picker modal
+(`ProgramFunnel.dc.html`). It currently reads three hard-coded objects — `DATA`
+(6 universities + their majors), `YEARS`, and `COURSES` (year → subject list) —
+and stores the choice in `localStorage` under `recall-program` and `recall-subject`.
+
+### 8.1 ⚠️ Schema mismatch to resolve first (blocks a truthful wiring)
+
+The funnel is **4 levels deep** (uni → major → year → subject) but the schema is
+only **~2.5 levels deep**:
+
+- `universities (id, name, city, country)` — ✅ maps to step 1.
+- `majors (id, university_id, name)` — ✅ maps to step 2 (scoped to a university).
+- **year** — not a table. `subjects` has a `year int` column. **Decision
+  (2026-07-16): Medicine uses a fixed 6-year structure (Year 1–6)** that the funnel
+  always shows; the subject step then reads `subjects WHERE year = N` (a year may be
+  empty until its subjects are seeded — today only Year 4 has any).
+- `subjects (id, name UNIQUE, discipline, year, price…)` — here's the gap:
+  **subjects have no `major_id` and no `university_id`.** A subject's name is
+  globally unique and it carries only `year` (int) and `discipline` (text).
+
+**Consequence:** as the schema stands, every major at every university would show
+the *same* subject list for a given year (filtered only by `year`/`discipline`).
+The funnel's "major" step would be cosmetic. Two ways forward:
+
+- **(a) Accept global-by-year subjects** — simplest. Steps 1–2 come from
+  `universities`/`majors` (real), step 3 is `DISTINCT subjects.year`, step 4 is
+  `subjects WHERE year = ?`. Major is collected for the profile but doesn't
+  filter subjects. Good enough if your catalogue is genuinely shared across
+  majors (common for pre-clinical years).
+- **(b) Scope subjects to major/discipline** — add `major_id uuid references
+  majors(id)` (or a `subjects_majors` join table if a subject spans majors) so
+  the funnel's major step actually narrows the list. More correct long-term;
+  needs a migration + admin UI change. Recommend (a) now, (b) when a second
+  major's catalogue diverges.
+
+### 8.2 ID vs name handoff
+
+The funnel stores **display names** (`recall-subject = "Internal Medicine"`), but
+the live pages key off **`subject_id` UUIDs** (Browse/Search read
+`enrollments.subject_id`, Question Bank uses `subject_id`). When wiring, store the
+UUID alongside the name so downstream pages can match without a name lookup:
+`recall-program = { university_id, major_id, year, subject_id, subject_name }`.
+
+### 8.3 The wiring (follows the §7 pattern)
+
+1. Seed `universities` + `majors` first (Phase C) — the funnel is empty until then.
+2. Replace `DATA`/`YEARS`/`COURSES` with three `authedFetch` reads, lazily per step:
+   - uni: `/rest/v1/universities?select=id,name&order=name` (name only — no city/meta)
+   - major: `/rest/v1/majors?university_id=eq.<id>&select=id,name&order=name`
+   - year: `/rest/v1/subjects?select=year&order=year` (distinct client-side) — or a
+     `year_label` lookup if you keep "Final year" style labels.
+   - subject: `/rest/v1/subjects?year=eq.<n>&active=eq.true&select=id,name&order=name`
+     (add `&major_id=eq.<id>` if you take option (b)).
+3. Keep the `registeredOnly` mode: intersect the subject step with the student's
+   `enrollments` (`/rest/v1/enrollments?user_id=eq.<uid>&select=subject_id,status`)
+   instead of the current `recall-courses` localStorage set.
+4. Store both id + name in `recall-program`/`recall-subject` (§8.2).
+5. Empty-state and loading: the modal must handle "no universities seeded yet"
+   gracefully (today it always has 6 hard-coded ones).
+
+### 8.4 Blockers
+- ~~Needs `universities`/`majors` **seeded**~~ — ✅ done (migration `0016`): 2 unis + Medicine.
+- ~~Year model decision~~ — ✅ fixed 6 years (Year 1–6), see §8.1.
+- **Still open:** §8.1 (a) vs (b) — whether `subjects` gets a `major_id` so the major
+  step filters subjects. Deferred until a second major's catalogue diverges; go with
+  (a) global-by-year for now.
+- **Not yet done:** ProgramFunnel is still unwired — it reads the hard-coded `DATA`
+  object, so the seeded unis/majors are not shown until the fetch wiring (§8.3) lands.
