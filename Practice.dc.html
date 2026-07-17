@@ -280,110 +280,116 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1080, &quot;height&quot;: 900 } }">
 class Component extends DCLogic {
-  state = { view: 'library', subject: null, program: null, registered: [], progress: {}, resetOpen: false, resetProg: true, resetSaved: false, resetTests: false, resetDone: false, buildOpen: false, bSubject: null, bTopics: {}, bCount: 20, bPool: 'all' };
+  // Live: enrollments + subject_stats (library), topic_stats (topic blocks),
+  // attempts/attempt_items (real per-topic progress), custom_tests (my tests),
+  // session_progress (resume). Reset acts on the real tables.
+  state = { loading: true, signedIn: false, view: 'library', subject: null, profile: {},
+    subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRow: null,
+    resetOpen: false, resetProg: true, resetSaved: false, resetTests: false, resetDone: false, savedCount: 0 };
 
   META = {
     'Cardiovascular System': { tag: 'CV', hue: '#ff453a' },
     'Respiratory System': { tag: 'RS', hue: '#2997ff' },
     'Internal Medicine': { tag: 'IM', hue: '#30d158' },
     'Surgery': { tag: 'SU', hue: '#ff9f0a' },
-    'Neurology': { tag: 'NE', hue: '#bf5af2' }
+    'Nervous System': { tag: 'NS', hue: '#bf5af2' }
   };
 
-  // topic blocks per subject: [name, subtitle, totalQ]
-  BLOCKS = {
-    'Cardiovascular System': [
-      ['Cardiac anatomy', 'Chambers, valves, conduction', 120],
-      ['ECG interpretation', 'Rate, rhythm, axis, intervals', 160],
-      ['Ischaemic heart disease', 'Angina, MI, localisation', 140],
-      ['Heart failure', 'Mechanisms & management', 90],
-      ['Valvular disease', 'Murmurs & manoeuvres', 80],
-      ['Antihypertensives', 'Classes & mechanisms', 70]
-    ],
-    'Respiratory System': [
-      ['Lung mechanics', 'Compliance, volumes, flow', 110],
-      ['Obstructive disease', 'Asthma & COPD', 130],
-      ['Restrictive disease', 'Fibrosis & pleura', 70],
-      ['Infection', 'Pneumonia & TB', 100],
-      ['Gas exchange', 'ABG & oxygenation', 90]
-    ]
-  };
-  DEFAULT_BLOCKS = [
-    ['Core concepts', 'Foundations & definitions', 100],
-    ['Mechanisms', 'Pathophysiology', 120],
-    ['Clinical cases', 'Applied reasoning', 110],
-    ['High-yield review', 'Exam favourites', 90]
-  ];
+  componentDidMount() { this.load(); }
 
-  YEAR_SUBJECTS = {
-    'Year 1': ['Anatomy & Embryology', 'Physiology', 'Biochemistry', 'Histology'],
-    'Year 2': ['Pathology', 'Microbiology', 'Pharmacology I', 'Immunology'],
-    'Year 3': ['Pharmacology II', 'Pathophysiology', 'Clinical Skills'],
-    'Year 4': ['Internal Medicine', 'Surgery', 'Cardiovascular System', 'Respiratory System'],
-    'Year 5': ['Obstetrics & Gynaecology', 'Paediatrics', 'Psychiatry', 'Neurology'],
-    'Final year': ['Final MBBS Comprehensive Review', 'Emergency Medicine', 'Renal Medicine']
-  };
-
-  componentDidMount() {
-    let prog = null, courses = [], progress = {};
-    try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); courses = JSON.parse(localStorage.getItem('recall-courses') || '[]'); } catch (e) {}
-    courses = courses.map(c => typeof c === 'string' ? c : c.name).filter(Boolean);
-    if (courses.length === 0) courses = ['Cardiovascular System', 'Respiratory System'];
-    try { progress = JSON.parse(localStorage.getItem('recall-qbank-progress') || 'null') || {}; } catch (e) {}
-    let customTests = [];
-    try { customTests = JSON.parse(localStorage.getItem('recall-custom-tests') || '[]'); } catch (e) {}
-    if (customTests.length === 0) {
-      // seed one example so the section is visible before the first manual test
-      customTests = [
-        { id: 't-demo', subject: 'Cardiovascular System', topics: ['ECG interpretation', 'Arrhythmias'], count: 40, mode: 'tutor', pool: 'unused', done: 16, created: 'Jul 4, 2026' },
-        { id: 't-demo2', subject: 'Cardiovascular System', topics: ['Heart failure'], count: 20, mode: 'exam', pool: 'all', done: 20, created: 'Jul 6, 2026' },
-        { id: 't-demo3', subject: 'Respiratory System', topics: ['Obstructive disease', 'Infection'], count: 30, mode: 'tutor', pool: 'unused', done: 0, created: 'Jul 8, 2026' }
-      ];
-      try { localStorage.setItem('recall-custom-tests', JSON.stringify(customTests)); } catch (e) {}
-    }
-    // seed a realistic starting point once so resume/continue has something to show
-    if (!progress.__seeded) {
-      progress = { __seeded: true };
-      const cv = 'Cardiovascular System';
-      if (courses.indexOf(cv) !== -1) progress[cv] = { 0: 120, 1: 96, 2: 52 };
-      const rs = 'Respiratory System';
-      if (courses.indexOf(rs) !== -1) progress[rs] = { 0: 40 };
-      try { localStorage.setItem('recall-qbank-progress', JSON.stringify(progress)); } catch (e) {}
-    }
-    this.setState({ program: prog, registered: courses, progress, customTests });
+  load() {
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    const uid = RecallAuth.userId();
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/topic_stats?select=subject_id,topic_id,topic,published_count&order=topic').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id&order=created_at.desc&limit=50').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,topics,question_count,mode,done,created_at&order=created_at.desc').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc&limit=1').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject').then(r => r.json())
+    ]).then(([profRows, stats, enrolls, topicRows, attempts, tests, progress, saved]) => {
+      const prof = (Array.isArray(profRows) && profRows[0]) || {};
+      const now = Date.now();
+      const active = {};
+      (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
+        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) active[e.subject_id] = true;
+      });
+      const allSubjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false)
+        .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, count: x.published_count || 0 }));
+      const subjects = allSubjects.filter(x => active[x.id]);
+      const topicsBySubject = {};
+      (Array.isArray(topicRows) ? topicRows : []).forEach(t => {
+        (topicsBySubject[t.subject_id] = topicsBySubject[t.subject_id] || []).push({ id: t.topic_id, name: t.topic, count: t.published_count || 0 });
+      });
+      const ids = (Array.isArray(attempts) ? attempts : []).map(a => a.id);
+      const itemsP = ids.length
+        ? RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=in.(' + ids.join(',') + ')&select=topic,status').then(r => r.json())
+        : Promise.resolve([]);
+      const prog = Array.isArray(progress) && progress[0] ? progress[0] : null;
+      let resumeRow = null;
+      if (prog && prog.snapshot && Array.isArray(prog.snapshot.qids) && prog.snapshot.qids.length) {
+        const sn = prog.snapshot;
+        const answered = Object.keys(sn.submittedMap || {}).length;
+        if (answered < sn.qids.length) resumeRow = { subject: String(prog.set_key || '').replace(/^qbank:/, ''), answered, total: sn.qids.length };
+      }
+      itemsP.then(items => {
+        const doneByTopic = {};
+        (Array.isArray(items) ? items : []).forEach(it => {
+          if (!it.topic || it.status === 'unanswered') return;
+          doneByTopic[it.topic] = (doneByTopic[it.topic] || 0) + 1;
+        });
+        this.setState({
+          loading: false, signedIn: true, profile: prof, subjects, allSubjects, topicsBySubject, doneByTopic,
+          customTests: Array.isArray(tests) ? tests : [], resumeRow,
+          savedCount: Array.isArray(saved) ? saved.length : 0, savedBySubject: (Array.isArray(saved) ? saved : []).reduce((m, x) => { m[x.subject] = (m[x.subject] || 0) + 1; return m; }, {})
+        });
+      });
+    }).catch(() => this.setState({ loading: false, signedIn: true }));
   }
 
-  blocksFor(name) { return this.BLOCKS[name] || this.DEFAULT_BLOCKS; }
-  subjProgress(name) { return (this.state.progress && this.state.progress[name]) || {}; }
-  subjDone(name) { const p = this.subjProgress(name); return this.blocksFor(name).reduce((a, b, i) => a + Math.min(b[2], p[i] || 0), 0); }
-  subjTotal(name) { return this.blocksFor(name).reduce((a, b) => a + b[2], 0); }
-  subjPct(name) { const t = this.subjTotal(name); return t ? Math.round((this.subjDone(name) / t) * 100) : 0; }
+  blocksFor(id) { return this.state.topicsBySubject[id] || []; }
+  topicDone(t) { return Math.min(t.count, this.state.doneByTopic[t.name] || 0); }
+  subjDone(id) { return this.blocksFor(id).reduce((a, t) => a + this.topicDone(t), 0); }
+  subjTotal(id) { return this.blocksFor(id).reduce((a, t) => a + t.count, 0); }
+  subjPct(id) { const t = this.subjTotal(id); return t ? Math.round((this.subjDone(id) / t) * 100) : 0; }
+  subjByName(name) { return this.state.subjects.find(x => x.name === name) || this.state.allSubjects.find(x => x.name === name) || null; }
 
   enterSubject(name) { this.setState({ subject: name, view: 'subject' }); }
   backToLibrary() { this.setState({ view: 'library' }); }
 
-  openBuild(subject) {
-    const first = subject || (this.state.registered.length === 1 ? this.state.registered[0] : null);
-    this.setState({ buildOpen: true, bSubject: first, bTopics: {}, bCount: 20, bPool: 'all' });
-  }
-  closeBuild() { this.setState({ buildOpen: false }); }
-  bPickSubject(name) { this.setState({ bSubject: name, bTopics: {} }); }
-  bToggleTopic(i) { this.setState(s => ({ bTopics: { ...s.bTopics, [i]: !s.bTopics[i] } })); }
-  bStart() {
-    const s = this.state;
-    if (!s.bSubject) return;
-    const blocks = this.blocksFor(s.bSubject);
-    const chosenIdx = Object.keys(s.bTopics).filter(k => s.bTopics[k]).map(Number);
-    const topics = (chosenIdx.length ? chosenIdx : blocks.map((b, i) => i)).map(i => blocks[i][0]);
-    const test = { id: 't' + Date.now(), subject: s.bSubject, topics, count: s.bCount, mode: 'tutor', pool: s.bPool, done: 0, created: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) };
+  handoff(sub) {
     try {
-      const tests = JSON.parse(localStorage.getItem('recall-custom-tests') || '[]');
-      tests.unshift(test);
-      localStorage.setItem('recall-custom-tests', JSON.stringify(tests));
-      localStorage.setItem('recall-subject', s.bSubject);
+      localStorage.setItem('recall-subject', sub.name);
+      if (sub.id) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
       sessionStorage.setItem('recall-direct', '1');
     } catch (e) {}
+  }
+  launch(name) {
+    const sub = this.subjByName(name); if (!sub) return;
+    this.handoff(sub);
     window.location.href = 'Question Bank.dc.html';
+  }
+  startAll(name) { this.launch(name); }
+
+  // the real test builder lives on the Create Test page - route there with the subject preselected
+  openBuild(subject) {
+    const sub = subject ? this.subjByName(subject) : null;
+    if (sub) this.handoff(sub);
+    window.location.href = 'Create Test.dc.html';
+  }
+
+  launchTest(t) {
+    const sub = this.subjByName(t.subject) || { id: t.subject_id, name: t.subject };
+    this.handoff(sub);
+    try { localStorage.setItem('recall-test-id', t.id); } catch (e) {}
+    window.location.href = 'Question Bank.dc.html';
+  }
+  deleteTest(id) {
+    RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => {});
+    this.setState(s => ({ customTests: s.customTests.filter(t => t.id !== id) }));
   }
 
   openReset() { this.setState({ resetOpen: true, resetProg: true, resetSaved: false, resetTests: false, resetDone: false }); }
@@ -391,149 +397,99 @@ class Component extends DCLogic {
   toggleProg() { this.setState(s => ({ resetProg: !s.resetProg })); }
   toggleSaved() { this.setState(s => ({ resetSaved: !s.resetSaved })); }
   toggleTests() { this.setState(s => ({ resetTests: !s.resetTests })); }
+  // reset acts on the live tables (all writes are RLS-scoped to this user)
   confirmReset() {
-    const subject = this.state.subject;
-    if (!subject) return;
-    if (!this.state.resetProg && !this.state.resetSaved && !this.state.resetTests) return;
-    let progress = this.state.progress;
-    if (this.state.resetProg) {
-      try {
-        const prog = JSON.parse(localStorage.getItem('recall-qbank-progress') || '{}');
-        delete prog[subject];
-        localStorage.setItem('recall-qbank-progress', JSON.stringify(prog));
-        progress = prog;
-      } catch (e) {}
+    const name = this.state.subject; if (!name) return;
+    const st = this.state;
+    if (!st.resetProg && !st.resetSaved && !st.resetTests) return;
+    const jobs = [];
+    if (st.resetProg) {
+      jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=eq.' + encodeURIComponent('qbank:' + name), { method: 'DELETE' }));
+      try { localStorage.removeItem('recall-progress:' + name); } catch (e) {}
     }
-    if (this.state.resetSaved) {
-      try {
-        // clear this subject's flagged/saved + notes
-        const cleared = JSON.parse(localStorage.getItem('recall-saved-cleared') || '[]');
-        if (cleared.indexOf(subject) === -1) cleared.push(subject);
-        localStorage.setItem('recall-saved-cleared', JSON.stringify(cleared));
-        const notes = JSON.parse(localStorage.getItem('recall-saved-notes') || '{}');
-        Object.keys(notes).forEach(k => { if ((notes[k] && notes[k].subject) === subject) delete notes[k]; });
-        localStorage.setItem('recall-saved-notes', JSON.stringify(notes));
-      } catch (e) {}
-    }
-    let customTests = this.state.customTests;
-    if (this.state.resetTests) {
-      try {
-        // zero the progress of this subject's manual tests (keep the blocks themselves)
-        customTests = (JSON.parse(localStorage.getItem('recall-custom-tests') || '[]')).map(t => t.subject === subject ? { ...t, done: 0 } : t);
-        localStorage.setItem('recall-custom-tests', JSON.stringify(customTests));
-      } catch (e) {}
-    }
-    this.setState({ progress, customTests, resetDone: true });
-  }
-
-  launch(subject, blockIndex) {
-    // mark started so it shows as in-progress on return, then open the runtime
-    try {
-      const prog = JSON.parse(localStorage.getItem('recall-qbank-progress') || '{}');
-      const sp = prog[subject] || {};
-      const total = this.blocksFor(subject)[blockIndex][2];
-      if (!sp[blockIndex]) sp[blockIndex] = Math.max(1, Math.round(total * 0.05));
-      prog[subject] = sp;
-      localStorage.setItem('recall-qbank-progress', JSON.stringify(prog));
-      localStorage.setItem('recall-subject', subject);
-      sessionStorage.setItem('recall-direct', '1');
-    } catch (e) {}
-    window.location.href = 'Question Bank.dc.html';
-  }
-  startAll(subject) { this.launch(subject, 0); }
-
-  launchTest(t) {
-    try {
-      // simulate answering a stretch of the test so resume has real progress
-      const tests = JSON.parse(localStorage.getItem('recall-custom-tests') || '[]');
-      const hit = tests.find(x => x.id === t.id);
-      if (hit) { hit.done = Math.min(hit.count, (hit.done || 0) + 8); localStorage.setItem('recall-custom-tests', JSON.stringify(tests)); }
-      localStorage.setItem('recall-subject', t.subject);
-      sessionStorage.setItem('recall-direct', '1');
-    } catch (e) {}
-    window.location.href = 'Question Bank.dc.html';
-  }
-  deleteTest(id) {
-    let customTests = this.state.customTests.filter(t => t.id !== id);
-    try { localStorage.setItem('recall-custom-tests', JSON.stringify(customTests)); } catch (e) {}
-    this.setState({ customTests });
+    if (st.resetSaved) jobs.push(RecallAuth.authedFetch('/rest/v1/saved_questions?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
+    if (st.resetTests) jobs.push(RecallAuth.authedFetch('/rest/v1/custom_tests?subject=eq.' + encodeURIComponent(name), { method: 'PATCH', body: JSON.stringify({ done: 0 }) }));
+    Promise.all(jobs).then(() => this.setState({ resetDone: true }, () => this.load())).catch(() => this.setState({ resetDone: true }));
   }
 
   renderVals() {
     const s = this.state;
     const RING = 113.1;
-    const year = (s.program && s.program.year) || 'Year 4';
+    const year = s.profile && s.profile.year ? ('Year ' + s.profile.year) : '';
 
-    const libSubjects = s.registered.map(name => {
-      const m = this.META[name] || { tag: name.slice(0, 2).toUpperCase(), hue: '#0071e3' };
-      const pct = this.subjPct(name);
-      const blocks = this.blocksFor(name);
-      const started = blocks.filter((b, i) => (this.subjProgress(name)[i] || 0) > 0).length;
+    const libSubjects = s.subjects.map(sub => {
+      const m = this.META[sub.name] || { tag: sub.name.slice(0, 2).toUpperCase(), hue: '#0071e3' };
+      const pct = this.subjPct(sub.id);
+      const blocks = this.blocksFor(sub.id);
+      const started = blocks.filter(t => this.topicDone(t) > 0).length;
       return {
-        name, tag: m.tag, pct: pct + '%',
-        meta: this.subjTotal(name).toLocaleString() + ' questions',
+        name: sub.name, tag: m.tag, pct: pct + '%',
+        meta: this.subjTotal(sub.id).toLocaleString() + ' questions',
         blocksMeta: started + ' of ' + blocks.length + ' topics started',
         ringOffset: (RING * (1 - pct / 100)).toFixed(1),
-        onClick: () => this.enterSubject(name),
+        onClick: () => this.enterSubject(sub.name),
         iconStyle: { flex: 'none', width: '46px', height: '46px', borderRadius: '12px', background: m.hue + '1a', color: m.hue, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: '700', letterSpacing: '-.3px' },
         cardStyle: { display: 'block', width: '100%', background: '#fff', border: 'none', borderRadius: '16px', padding: '20px 22px', cursor: 'pointer', fontFamily: 'inherit', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px' }
       };
     });
 
-    const regSet = new Set(s.registered);
-    const lockedSubjects = (this.YEAR_SUBJECTS[year] || []).filter(n => !regSet.has(n)).map(name => ({ name, buy: () => { try { localStorage.setItem('recall-pay-subject', name); } catch (e) {} } }));
+    const ownedIds = new Set(s.subjects.map(x => x.id));
+    const lockedSubjects = s.allSubjects
+      .filter(x => !ownedIds.has(x.id) && (!s.profile.year || x.year === s.profile.year))
+      .map(x => ({ name: x.name, buy: () => { try { localStorage.setItem('recall-pay-subject', x.name); localStorage.setItem('recall-pay-subject-id', x.id); } catch (e) {} } }));
 
-    // resume = most-progressed but incomplete block across registered subjects
-    let best = null;
-    s.registered.forEach(name => {
-      const blocks = this.blocksFor(name); const p = this.subjProgress(name);
-      blocks.forEach((b, i) => {
-        const done = p[i] || 0; if (done <= 0 || done >= b[2]) return;
-        const frac = done / b[2];
-        if (!best || frac > best.frac) best = { name, i, block: b, done, frac };
-      });
-    });
-    const resume = best ? {
-      title: best.block[0] + ' · ' + best.name,
-      meta: best.done + ' of ' + best.block[2] + ' questions answered',
-      pct: Math.round(best.frac * 100) + '%',
-      onClick: () => this.launch(best.name, best.i)
+    // resume = the latest incomplete Question Bank session (server-side autosave)
+    const rr = s.resumeRow;
+    const resume = rr ? {
+      title: rr.subject,
+      meta: rr.answered + ' of ' + rr.total + ' questions answered',
+      pct: Math.round((rr.answered / rr.total) * 100) + '%',
+      onClick: () => this.launch(rr.subject)
     } : null;
 
-    // subject stage
+    // subject stage: real topic blocks with real per-topic progress
     const subjName = s.subject || '';
-    const blocks = subjName ? this.blocksFor(subjName).map((b, i) => {
-      const done = this.subjProgress(subjName)[i] || 0;
-      const total = b[2];
+    const subRow = subjName ? this.subjByName(subjName) : null;
+    const sid = subRow ? subRow.id : null;
+    const blocks = sid ? this.blocksFor(sid).map(t => {
+      const done = this.topicDone(t);
+      const total = t.count;
       const pct = total ? Math.round((done / total) * 100) : 0;
-      const complete = done >= total, started = done > 0;
+      const complete = total > 0 && done >= total, started = done > 0;
       const status = complete ? 'Completed' : started ? 'In progress' : 'Not started';
       const badgeColor = complete ? '#1a7f37' : started ? '#0071e3' : 'rgba(0,0,0,.4)';
       const badgeBg = complete ? '#e5f5ea' : started ? '#eaf3ff' : '#ededf2';
       return {
-        name: b[0], sub: b[1], count: total.toLocaleString() + ' Qs',
+        name: t.name, sub: '', count: total.toLocaleString() + ' Qs',
         status, progress: complete ? 'All done' : started ? (done + ' / ' + total) : 'Ready',
         action: complete ? 'Review' : started ? 'Resume' : 'Start',
-        onClick: () => this.launch(subjName, i),
+        onClick: () => this.launch(subjName),
         badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', color: badgeColor, background: badgeBg, padding: '3px 9px', borderRadius: '980px' },
         barStyle: { display: 'block', height: '100%', width: pct + '%', background: complete ? '#1a7f37' : '#0071e3', borderRadius: '3px' },
         cardStyle: { display: 'block', width: '100%', textAlign: 'left', background: '#fff', border: 'none', borderRadius: '14px', padding: '16px 17px', cursor: 'pointer', fontFamily: 'inherit', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px' }
       };
     }) : [];
 
+    const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+
     return {
       isLibrary: s.view === 'library', isSubject: s.view === 'subject',
-      libSub: s.registered.length + ' subject' + (s.registered.length === 1 ? '' : 's') + ' unlocked · practise by topic block',
+      libSub: s.loading ? 'Loading your subjects...'
+        : !s.signedIn ? 'Sign in to practise'
+        : s.subjects.length + ' subject' + (s.subjects.length === 1 ? '' : 's') + ' unlocked · practise by topic block',
       libSubjects, lockedSubjects, hasLocked: lockedSubjects.length > 0, progYear: year,
       myTestGroups: (() => {
         const mapTest = (t) => {
-          const pct = t.count ? Math.round(((t.done || 0) / t.count) * 100) : 0;
-          const complete = (t.done || 0) >= t.count;
+          const count = t.question_count || 0;
+          const done = t.done || 0;
+          const pct = count ? Math.round((done / count) * 100) : 0;
+          const complete = count > 0 && done >= count;
+          const topics = Array.isArray(t.topics) ? t.topics : [];
           return {
-            title: t.count + '-question ' + (t.mode === 'exam' ? 'exam' : 'tutor') + ' test',
-            topics: (t.topics || []).slice(0, 3).join(', ') + ((t.topics || []).length > 3 ? ' +' + (t.topics.length - 3) : ''),
-            progress: complete ? 'Completed' : (t.done || 0) + ' / ' + t.count + ' answered',
-            action: complete ? 'Review' : (t.done > 0 ? 'Resume' : 'Start'),
+            title: count + '-question ' + (t.mode === 'exam' ? 'exam' : 'tutor') + ' test',
+            topics: topics.slice(0, 3).join(', ') + (topics.length > 3 ? ' +' + (topics.length - 3) : '') + (t.created_at ? ' · ' + fmtDate(t.created_at) : ''),
+            progress: complete ? 'Completed' : done > 0 ? (done + ' / ' + count + ' answered') : 'Not started',
+            action: complete ? 'Review' : (done > 0 ? 'Resume' : 'Start'),
             onClick: () => this.launchTest(t),
             onDelete: (e) => { e.stopPropagation(); this.deleteTest(t.id); },
             barStyle: { display: 'block', height: '100%', width: pct + '%', background: complete ? '#1a7f37' : '#0071e3', borderRadius: '3px' }
@@ -541,11 +497,10 @@ class Component extends DCLogic {
         };
         const bySubj = {};
         (s.customTests || []).forEach(t => { (bySubj[t.subject] || (bySubj[t.subject] = [])).push(t); });
-        // order groups by the student's registered subjects first, then any extras
-        const order = s.registered.slice();
+        const order = s.subjects.map(x => x.name);
         Object.keys(bySubj).forEach(k => { if (order.indexOf(k) === -1) order.push(k); });
         return order.filter(name => bySubj[name] && bySubj[name].length).map(name => {
-          const m = this.META[name] || { tag: name.slice(0, 2).toUpperCase(), hue: '#0071e3' };
+          const m = this.META[name] || { tag: (name || '?').slice(0, 2).toUpperCase(), hue: '#0071e3' };
           const items = bySubj[name].map(mapTest);
           return {
             subject: name, tag: m.tag,
@@ -558,43 +513,19 @@ class Component extends DCLogic {
       hasTests: (s.customTests || []).length > 0,
       hasResume: !!resume, resume: resume || { onClick: () => {} },
       resumeStyle: { display: 'flex', alignItems: 'center', gap: '16px', width: '100%', background: '#0d0d0f', border: 'none', borderRadius: '16px', padding: '18px 22px', cursor: 'pointer', fontFamily: 'inherit', marginBottom: '14px', boxShadow: 'rgba(0,0,0,.22) 3px 5px 30px 0px' },
-      savedMeta: 'Your marked & noted questions',
+      savedMeta: s.savedCount ? (s.savedCount + ' marked question' + (s.savedCount === 1 ? '' : 's')) : 'Your marked & noted questions',
       backToLibrary: () => this.backToLibrary(),
-      subjName, subjMeta: (subjName ? this.blocksFor(subjName).length : 0) + ' topic blocks · ' + (subjName ? this.subjTotal(subjName).toLocaleString() : 0) + ' questions · ' + (subjName ? this.subjPct(subjName) : 0) + '% complete',
+      subjName,
+      subjMeta: (sid ? this.blocksFor(sid).length : 0) + ' topic blocks · ' + (sid ? this.subjTotal(sid).toLocaleString() : 0) + ' questions · ' + (sid ? this.subjPct(sid) : 0) + '% complete',
       blocks, startAll: () => this.startAll(subjName),
-      // new test builder
-      buildOpen: s.buildOpen,
-      openBuild: () => this.openBuild(), openBuildHere: () => this.openBuild(s.subject),
-      closeBuild: () => this.closeBuild(),
-      buildHint: s.bSubject ? 'Tap topics to focus, or just start — all topics by default.' : 'Pick a subject to begin.',
-      bHasSubject: !!s.bSubject,
-      bSubjects: s.registered.map(name => ({
-        name, onClick: () => this.bPickSubject(name),
-        style: { border: 'none', fontFamily: 'inherit', fontSize: '14px', fontWeight: s.bSubject === name ? '600' : '400', letterSpacing: '-.15px', padding: '10px 16px', borderRadius: '980px', cursor: 'pointer', background: s.bSubject === name ? '#0071e3' : '#f0f0f4', color: s.bSubject === name ? '#fff' : '#1d1d1f' }
-      })),
-      bTopicChips: (s.bSubject ? this.blocksFor(s.bSubject) : []).map((b, i) => {
-        const on = !!s.bTopics[i];
-        return {
-          name: b[0], count: b[2],
-          onClick: () => this.bToggleTopic(i),
-          style: { display: 'inline-flex', alignItems: 'center', gap: '7px', border: on ? '1px solid rgba(0,113,227,.55)' : '1px solid rgba(0,0,0,.12)', fontFamily: 'inherit', fontSize: '13.5px', fontWeight: on ? '600' : '400', letterSpacing: '-.15px', padding: '9px 14px', borderRadius: '980px', cursor: 'pointer', background: on ? '#eaf3ff' : '#fff', color: on ? '#0071e3' : '#1d1d1f' },
-          countStyle: { fontSize: '11.5px', fontWeight: '500', color: on ? 'rgba(0,113,227,.7)' : 'rgba(0,0,0,.4)', fontVariantNumeric: 'tabular-nums' }
-        };
-      }),
-      bAllTopics: () => this.setState({ bTopics: {} }),
-      bAllLabel: Object.values(s.bTopics).some(Boolean) ? 'Clear · use all topics' : 'All topics selected',
-      bCounts: [10, 20, 40].map(n => ({
-        label: String(n), onClick: () => this.setState({ bCount: n }),
-        style: { flex: 1, height: '36px', borderRadius: '8px', border: 'none', fontFamily: 'inherit', fontSize: '13.5px', fontWeight: s.bCount === n ? '600' : '400', letterSpacing: '-.1px', cursor: 'pointer', background: s.bCount === n ? '#fff' : 'transparent', color: s.bCount === n ? '#1d1d1f' : 'rgba(0,0,0,.5)', boxShadow: s.bCount === n ? 'rgba(0,0,0,.12) 0 1px 3px' : 'none' }
-      })),
-      bPools: [['all', 'All'], ['new', 'Unused'], ['flagged', 'Flagged']].map(([k, label]) => ({
-        label, onClick: () => this.setState({ bPool: k }),
-        style: { flex: 1, height: '36px', borderRadius: '8px', border: 'none', fontFamily: 'inherit', fontSize: '13.5px', fontWeight: s.bPool === k ? '600' : '400', letterSpacing: '-.1px', cursor: 'pointer', background: s.bPool === k ? '#fff' : 'transparent', color: s.bPool === k ? '#1d1d1f' : 'rgba(0,0,0,.5)', boxShadow: s.bPool === k ? 'rgba(0,0,0,.12) 0 1px 3px' : 'none' }
-      })),
-      bStart: () => this.bStart(),
-      bStartLabel: 'Start ' + s.bCount + ' questions',
-      bStartStyle: { flex: 1, height: '48px', borderRadius: '980px', border: 'none', background: '#0071e3', color: '#fff', fontSize: '16px', fontWeight: '500', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: 'pointer' },
-      // reset dialog
+      // the builder routes to the real Create Test page (single test-building flow)
+      buildOpen: false,
+      openBuild: () => this.openBuild(null), openBuildHere: () => this.openBuild(s.subject),
+      closeBuild: () => {},
+      buildHint: '', bHasSubject: false, bSubjects: [], bTopicChips: [],
+      bAllTopics: () => {}, bAllLabel: '', bCounts: [], bPools: [],
+      bStart: () => {}, bStartLabel: '', bStartStyle: {},
+      // reset dialog (acts on live tables)
       resetOpen: s.resetOpen, resetDone: s.resetDone, resetNotDone: !s.resetDone,
       openReset: () => this.openReset(), closeReset: () => this.closeReset(),
       toggleProg: () => this.toggleProg(), toggleSaved: () => this.toggleSaved(), toggleTests: () => this.toggleTests(),
@@ -603,7 +534,7 @@ class Component extends DCLogic {
       testsHint: (() => { const n = (s.customTests || []).filter(t => t.subject === subjName).length; return n ? ('Sets your ' + n + ' manual test' + (n === 1 ? '' : 's') + ' back to 0 answered') : 'No manual tests for this subject yet'; })(),
       testsRowStyle: { display: 'flex', alignItems: 'flex-start', gap: '11px', width: '100%', padding: '11px 11px', borderRadius: '9px', border: 'none', background: s.resetTests ? '#eaf3ff' : 'transparent', cursor: 'pointer', fontFamily: 'inherit' },
       testsBoxStyle: { flex: 'none', width: '20px', height: '20px', borderRadius: '6px', marginTop: '1px', background: s.resetTests ? '#0071e3' : 'transparent', border: s.resetTests ? 'none' : '2px solid rgba(0,0,0,.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700' },
-      progHint: subjName ? ('Clears ' + this.subjDone(subjName).toLocaleString() + ' answered · sets this course back to 0%') : '',
+      progHint: 'Clears the in-progress session for this subject (finished sets and analytics are kept)',
       progRowStyle: { display: 'flex', alignItems: 'flex-start', gap: '11px', width: '100%', padding: '11px 11px', borderRadius: '9px', border: 'none', background: s.resetProg ? '#eaf3ff' : 'transparent', cursor: 'pointer', fontFamily: 'inherit' },
       savedRowStyle: { display: 'flex', alignItems: 'flex-start', gap: '11px', width: '100%', padding: '11px 11px', borderRadius: '9px', border: 'none', background: s.resetSaved ? '#eaf3ff' : 'transparent', cursor: 'pointer', fontFamily: 'inherit' },
       progBoxStyle: { flex: 'none', width: '20px', height: '20px', borderRadius: '6px', marginTop: '1px', background: s.resetProg ? '#0071e3' : 'transparent', border: s.resetProg ? 'none' : '2px solid rgba(0,0,0,.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700' },
@@ -615,7 +546,8 @@ class Component extends DCLogic {
         if (s.resetProg) parts.push('question progress');
         if (s.resetTests) parts.push('your manual tests');
         if (s.resetSaved) parts.push('saved & flagged');
-        return subjName + '\u2019s ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]) + ' ' + (parts.length > 1 ? 'were' : 'was') + ' reset.';
+        if (!parts.length) return '';
+        return subjName + "'s " + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]) + ' ' + (parts.length > 1 ? 'were' : 'was') + ' reset.';
       })()
     };
   }
