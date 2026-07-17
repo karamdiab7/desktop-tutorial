@@ -62,12 +62,7 @@
             <div style="margin-top:14px"><a href="Dashboard.dc.html" style="font-size:14px;letter-spacing:-.2px;color:#0066cc">Continue as a student ›</a></div>
           </sc-if>
 
-          <!-- Owner-only approval control -->
-          <div style="margin-top:34px;padding-top:20px;border-top:1px solid rgba(0,0,0,.09)">
-            <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:rgba(0,0,0,.35);margin-bottom:9px">Owner controls</div>
-            <button onClick="{{ toggleApprove }}" style="height:36px;padding:0 16px;border-radius:9px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#1d1d1f;font-size:13px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer">{{ ownerBtnLabel }}</button>
-            <p style="margin:9px 0 0;font-size:11.5px;line-height:1.45;letter-spacing:-.08px;color:rgba(0,0,0,.4)">Only the platform owner can approve creators. This control simulates that decision.</p>
-          </div>
+          <!-- Creator approval happens in the Admin Console (Accounts tab) — no self-service control here -->
         </div>
       </div>
     </div>
@@ -97,12 +92,12 @@
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
         <div>
           <div style="display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#2997ff;margin-bottom:10px"><span style="width:6px;height:6px;border-radius:50%;background:#2997ff;box-shadow:0 0 8px #2997ff"></span>Creator studio</div>
-          <h1 style="margin:0;font-size:34px;line-height:1.07;letter-spacing:-.8px;font-weight:600">Good evening, Dr. Patel.</h1>
-          <p style="margin:9px 0 0;font-size:16px;letter-spacing:-.2px;color:rgba(245,245,247,.6)">Your lectures reached <b style="color:#f5f5f7;font-weight:600">2,480 students</b> this month across 4 subjects.</p>
+          <h1 style="margin:0;font-size:34px;line-height:1.07;letter-spacing:-.8px;font-weight:600">{{ heroGreeting }}</h1>
+          <p style="margin:9px 0 0;font-size:16px;letter-spacing:-.2px;color:rgba(245,245,247,.6)">{{ heroSub }}</p>
         </div>
         <div style="text-align:right">
-          <div style="font-size:12px;letter-spacing:-.1px;color:rgba(245,245,247,.5);margin-bottom:3px">Next payout · Jul 15</div>
-          <div style="font-size:30px;font-weight:600;letter-spacing:-.8px;color:#30d158;font-variant-numeric:tabular-nums">$1,842.60</div>
+          <div style="font-size:12px;letter-spacing:-.1px;color:rgba(245,245,247,.5);margin-bottom:3px">Payouts</div>
+          <div style="font-size:16px;font-weight:500;letter-spacing:-.3px;color:rgba(245,245,247,.75)">Launching with online payments</div>
         </div>
       </div>
     </div>
@@ -283,39 +278,42 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1040, &quot;height&quot;: 900 } }">
 class Component extends DCLogic {
-  state = { tab: 'overview', filter: 'all', uploadOpen: false, subjectOpen: false, picked: {}, role: null };
+  // Live: role from profiles.role (DB canonical; recall-role is a cache),
+  // subjects where creator_id = me, lectures for those subjects. Earnings/
+  // audience numbers need the payments tables (M5) - shown as honest pending.
+  state = { tab: 'overview', filter: 'all', uploadOpen: false, subjectOpen: false, picked: {}, role: null, name: '', subjects: [], lectures: [], loading: true };
 
   componentDidMount() {
-    let role = 'guest';
-    try { role = localStorage.getItem('recall-role') || 'guest'; } catch (e) {}
-    this.setState({ role });
+    let cached = null;
+    try { cached = localStorage.getItem('recall-role'); } catch (e) {}
+    if (cached) this.setState({ role: cached });
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) { this.setState({ role: cached || 'guest', loading: false }); return; }
+    const uid = RecallAuth.userId();
+    RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=name,role').then(r => r.json()).then(rows => {
+      const prof = (Array.isArray(rows) && rows[0]) || {};
+      const role = prof.role || cached || 'student';
+      try { localStorage.setItem('recall-role', role); } catch (e) {}
+      this.setState({ role, name: prof.name || '' });
+      if (role !== 'creator' && role !== 'admin') { this.setState({ loading: false }); return; }
+      // this creator's real catalogue + lectures
+      RecallAuth.authedFetch('/rest/v1/subjects?creator_id=eq.' + encodeURIComponent(uid) + '&select=id,name,year,price_cents_monthly,active&order=name').then(r => r.json()).then(subs => {
+        subs = Array.isArray(subs) ? subs : [];
+        const ids = subs.map(x => x.id);
+        const lecP = ids.length
+          ? RecallAuth.authedFetch('/rest/v1/lectures?subject_id=in.(' + ids.join(',') + ')&select=id,subject_id,title,topic,duration_sec,status&order=created_at.desc').then(r => r.json())
+          : Promise.resolve([]);
+        lecP.then(lecs => this.setState({ subjects: subs, lectures: Array.isArray(lecs) ? lecs : [], loading: false }));
+      }).catch(() => this.setState({ loading: false }));
+    }).catch(() => this.setState({ role: cached || 'guest', loading: false }));
   }
-  toggleApprove() {
-    const next = this.state.role === 'creator' ? 'creator-pending' : 'creator';
-    try { localStorage.setItem('recall-role', next); } catch (e) {}
-    this.setState({ role: next });
-  }
-
-  SUBJECTS = [
-    { name: 'Cardiovascular System', tag: 'Cardiology', hue: '#ff453a', lectures: 8, published: true, price: '$12/mo', students: '842 students' },
-    { name: 'Respiratory System', tag: 'Pulmonology', hue: '#2997ff', lectures: 5, published: true, price: '$12/mo', students: '410 students' },
-    { name: 'Renal Medicine', tag: 'Nephrology', hue: '#30d158', lectures: 3, published: false, price: '$10/mo', students: 'Draft' }
-  ];
-
-  LECTURES = [
-    { title: 'Coronary circulation & ischaemic heart disease', subject: 'Cardiovascular', dur: '33:52', status: 'Published', students: 842, earned: '$512.40' },
-    { title: 'The cardiac cycle & pressure–volume loops', subject: 'Cardiovascular', dur: '31:05', status: 'Published', students: 730, earned: '$438.00' },
-    { title: 'Arrhythmias & the 12-lead ECG', subject: 'Cardiovascular', dur: '35:26', status: 'Published', students: 611, earned: '$366.60' },
-    { title: 'Heart failure — mechanisms & management', subject: 'Cardiovascular', dur: '29:44', status: 'In review', students: 0, earned: '—' },
-    { title: 'Valvular heart disease', subject: 'Cardiovascular', dur: '30:11', status: 'Draft', students: 0, earned: '—' },
-    { title: 'Blood pressure regulation & antihypertensives', subject: 'Cardiovascular', dur: '27:09', status: 'Published', students: 297, earned: '$178.20' }
-  ];
 
   STATUS = {
-    'Published': { c: '#1a7f37', bg: '#e5f5ea' },
-    'In review': { c: '#0071e3', bg: '#eaf3ff' },
-    'Draft': { c: 'rgba(0,0,0,.5)', bg: '#ededf2' }
+    'published': { label: 'Published', c: '#1a7f37', bg: '#e5f5ea' },
+    'review': { label: 'In review', c: '#0071e3', bg: '#eaf3ff' },
+    'draft': { label: 'Draft', c: 'rgba(0,0,0,.5)', bg: '#ededf2' }
   };
+  stOf(status) { return this.STATUS[String(status || 'draft').toLowerCase()] || this.STATUS.draft; }
+  clock(sec) { if (!sec) return '-'; const m = Math.floor(sec / 60); return m + ':' + String(sec % 60).padStart(2, '0'); }
 
   openUpload() { this.setState({ uploadOpen: true }); }
   closeUpload() { this.setState({ uploadOpen: false }); }
@@ -323,7 +321,6 @@ class Component extends DCLogic {
   closeSubject() { this.setState({ subjectOpen: false }); }
   togglePick(i) { this.setState(s => ({ picked: { ...s.picked, [i]: !s.picked[i] } })); }
 
-  html(s) { return React.createElement('span', { dangerouslySetInnerHTML: { __html: s }, style: { display: 'inline-flex' } }); }
   setFilter(f) { this.setState({ filter: f }); }
   setTab(t) { this.setState({ tab: t }); }
   html(s) { return React.createElement('span', { dangerouslySetInnerHTML: { __html: s } }); }
@@ -331,8 +328,8 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const role = s.role;
-    const approved = role === 'creator';
-    const pending = role === 'creator-pending';
+    const approved = role === 'creator' || role === 'admin';
+    const pending = role === 'creator-pending' || role === 'pending';
     const gated = role != null && !approved;
     const applySteps = [
       { n: '1', title: 'Apply with your details', desc: 'Tell us your subject area and institution.' },
@@ -345,11 +342,12 @@ class Component extends DCLogic {
       style: { border: 'none', background: 'none', fontFamily: 'inherit', fontSize: '13.5px', fontWeight: k === s.tab ? '600' : '400', letterSpacing: '-.15px', color: k === s.tab ? '#f5f5f7' : 'rgba(245,245,247,.55)', padding: '6px 11px', borderRadius: '8px', cursor: 'pointer' }
     }));
 
+    const pubCount = s.lectures.filter(l => String(l.status).toLowerCase() === 'published').length;
     const stats = [
-      { label: 'Published lectures', value: '4', delta: '+1 this month', up: true },
-      { label: 'Students reached', value: '2,480', delta: '+312 vs last', up: true },
-      { label: 'Avg. completion', value: '78%', delta: '+4 pts', up: true },
-      { label: 'This month', value: '$1,673', delta: '+$240', up: true }
+      { label: 'Published lectures', value: String(pubCount), delta: s.lectures.length + ' total uploaded', up: pubCount > 0 },
+      { label: 'Your subjects', value: String(s.subjects.length), delta: s.subjects.filter(x => x.active).length + ' live in the catalogue', up: s.subjects.length > 0 },
+      { label: 'Students reached', value: '-', delta: 'Available with analytics', up: false },
+      { label: 'This month', value: '-', delta: 'Payouts launch with online payments', up: false }
     ].map(x => ({ ...x, deltaStyle: { fontSize: '12px', letterSpacing: '-.1px', marginTop: '5px', color: x.up ? '#1a7f37' : 'rgba(0,0,0,.45)' } }));
 
     const filters = [['all', 'All'], ['Published', 'Live'], ['Draft', 'Drafts']].map(([k, label]) => ({
@@ -357,15 +355,18 @@ class Component extends DCLogic {
       style: { border: 'none', background: k === s.filter ? '#fff' : 'transparent', color: k === s.filter ? '#1d1d1f' : 'rgba(0,0,0,.5)', fontSize: '12.5px', fontWeight: k === s.filter ? '600' : '400', letterSpacing: '-.1px', fontFamily: 'inherit', padding: '5px 12px', borderRadius: '7px', cursor: 'pointer', boxShadow: k === s.filter ? 'rgba(0,0,0,.1) 0 1px 2px' : 'none' }
     }));
 
-    const lectures = this.LECTURES.filter(l => s.filter === 'all' || l.status === s.filter).map(l => {
-      const st = this.STATUS[l.status] || this.STATUS['Draft'];
-      return { ...l, statusStyle: { fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.05px', color: st.c, background: st.bg, padding: '3px 9px', borderRadius: '980px', whiteSpace: 'nowrap' } };
+    const subjNameById = {}; s.subjects.forEach(x => { subjNameById[x.id] = x.name; });
+    const lecturesAll = s.lectures.map(l => {
+      const st = this.stOf(l.status);
+      return { title: l.title || '(untitled)', subject: subjNameById[l.subject_id] || '', dur: this.clock(l.duration_sec), status: st.label, students: '-', earned: '-',
+        statusStyle: { fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.05px', color: st.c, background: st.bg, padding: '3px 9px', borderRadius: '980px', whiteSpace: 'nowrap' } };
     });
+    const lectures = lecturesAll.filter(l => s.filter === 'all' || l.status === s.filter);
 
     const splitRows = [
-      { label: 'Gross this month', value: '$2,390' },
-      { label: 'Your share (70%)', value: '$1,673' },
-      { label: 'Lifetime earned', value: '$14,208' }
+      { label: 'Your revenue share', value: '70%' },
+      { label: 'Earnings tracking', value: 'Launches with online payments' },
+      { label: 'Lifetime earned', value: '-' }
     ];
 
     const checklist = [
@@ -378,15 +379,18 @@ class Component extends DCLogic {
       dotStyle: { flex: 'none', width: '20px', height: '20px', borderRadius: '50%', background: c.done ? '#1a7f37' : 'transparent', border: c.done ? 'none' : '2px solid rgba(0,0,0,.18)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700', marginTop: '1px' }
     }));
 
-    const subjects = this.SUBJECTS.map(sj => ({
-      name: sj.name, tag: sj.tag, price: sj.price, students: sj.students,
-      meta: sj.lectures + ' lecture' + (sj.lectures === 1 ? '' : 's'),
-      pubLabel: sj.published ? 'Live' : 'Draft',
-      artStyle: { position: 'relative', height: '110px', background: 'radial-gradient(ellipse 90% 90% at 30% 20%, ' + sj.hue + '66 0%, #0a0f14 74%)' },
-      pubStyle: { position: 'absolute', right: '12px', top: '11px', fontSize: '10.5px', fontWeight: '600', letterSpacing: '.02em', color: sj.published ? '#30d158' : 'rgba(255,255,255,.7)', background: 'rgba(0,0,0,.5)', border: '1px solid rgba(255,255,255,.18)', padding: '2px 8px', borderRadius: '980px' }
+    const hues = ['#ff453a', '#2997ff', '#30d158', '#ff9f0a', '#bf5af2'];
+    const lecCountBySubject = {}; s.lectures.forEach(l => { lecCountBySubject[l.subject_id] = (lecCountBySubject[l.subject_id] || 0) + 1; });
+    const subjects = s.subjects.map((sj, i) => ({
+      name: sj.name, tag: sj.year ? ('Year ' + sj.year) : '', price: sj.price_cents_monthly != null ? ('$' + (sj.price_cents_monthly / 100).toFixed(2) + '/mo') : 'Price TBA',
+      students: '-',
+      meta: (lecCountBySubject[sj.id] || 0) + ' lecture' + ((lecCountBySubject[sj.id] || 0) === 1 ? '' : 's'),
+      pubLabel: sj.active ? 'Live' : 'Hidden',
+      artStyle: { position: 'relative', height: '110px', background: 'radial-gradient(ellipse 90% 90% at 30% 20%, ' + hues[i % hues.length] + '66 0%, #0a0f14 74%)' },
+      pubStyle: { position: 'absolute', right: '12px', top: '11px', fontSize: '10.5px', fontWeight: '600', letterSpacing: '.02em', color: sj.active ? '#30d158' : 'rgba(255,255,255,.7)', background: 'rgba(0,0,0,.5)', border: '1px solid rgba(255,255,255,.18)', padding: '2px 8px', borderRadius: '980px' }
     }));
 
-    const pickLectures = this.LECTURES.map((l, i) => {
+    const pickLectures = lecturesAll.map((l, i) => {
       const on = !!s.picked[i];
       return {
         title: l.title, dur: l.dur, toggle: () => this.togglePick(i), mark: on ? '✓' : '',
@@ -396,19 +400,25 @@ class Component extends DCLogic {
     });
     const pickCount = Object.values(s.picked).filter(Boolean).length;
 
+    const firstName = (s.name || '').split(' ')[0];
+    const hour = new Date().getHours();
+    const daypart = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+
     return {
       approved, gated,
       showApply: gated && !pending, showPending: pending,
-      gateIcon: pending ? '⏳' : '🔒',
+      gateIcon: pending ? '' : '',
       gateGlyph: pending
         ? this.html('<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#b25e00" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>')
         : this.html('<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0071e3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>'),
       gateIconStyle: { width: '64px', height: '64px', borderRadius: '18px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', background: pending ? '#fff4e5' : '#eaf3ff' },
       gateTitle: pending ? 'Application under review' : 'Creator Studio is invite-only',
-      gateBody: pending ? 'Thanks for applying. The platform owner is reviewing your application — you’ll get an email the moment you’re approved.' : 'Publishing lectures requires an approved creator account. Apply below and the platform owner will review your request.',
+      gateBody: pending ? 'Thanks for applying. The platform owner is reviewing your application.' : 'Publishing lectures requires an approved creator account. The platform owner reviews every request.',
       applySteps,
-      toggleApprove: () => this.toggleApprove(),
-      ownerBtnLabel: approved ? 'Revoke creator access' : 'Approve this creator',
+      heroGreeting: 'Good ' + daypart + (firstName ? ', ' + firstName : '') + '.',
+      heroSub: s.loading ? 'Loading your studio...'
+        : s.subjects.length ? ('You have ' + pubCount + ' published lecture' + (pubCount === 1 ? '' : 's') + ' across ' + s.subjects.length + ' subject' + (s.subjects.length === 1 ? '' : 's') + '.')
+        : 'Create your first subject in the Admin Console to start publishing.',
       navItems, stats, filters, lectures, splitRows, checklist, subjects,
       uploadOpen: s.uploadOpen, subjectOpen: s.subjectOpen,
       pickLectures, pickCount,
