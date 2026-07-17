@@ -268,25 +268,48 @@ UUID alongside the name so downstream pages can match without a name lookup:
 
 ---
 
-## 9. Question figures — move to Supabase Storage 🔴 (standalone task)
+## 9. Question figures — move to Supabase Storage 🟡 (one command left)
 
-**Current state (verified 2026-07-16):** the 404 loaded questions reference
-figures as **relative paths** (`assets/imported/<topic>/<sha>.png`) on both
-`questions.image` and inside `explanation_blocks` image blocks. All 230 files
-exist in the repo under `assets/imported/**` (fix `9d3403d`) and render **only
-because localhost serves the repo root**. Off-localhost, and for any image added
-through the browser, they break — `Question Import.dc.html` and the Admin image
-picker pass the image string through untouched with **no upload step**.
+**Reality check (DB queried 2026-07-17):** the §9 premise was stale — the
+earlier `upload_images.py` fix (`4b852c9`) already did most of the migration
+into the existing public **`question-images`** bucket (kept; no second
+`question-media` bucket). `questions.image` is empty on all 392 rows; figures
+live only in `explanation_blocks`. Of its **200 image blocks**:
+- **191** already point at Storage ✅
+- **7** still hot-link external hosts (osmosis ×5, ahajournals, an *expiring*
+  Facebook CDN URL) 🔴
+- **2** still relative (`assets/imported/q4_fmf.png`, `q5_oa.png`) — they were
+  missed because the script only indexed `data/imports/assets/` (228 files),
+  not repo-root `assets/imported/` (230) 🔴
 
-**Plan:** create a public-read `question-media` Storage bucket (admin-only
-write, SHA-named files), migrate the 230 files into it and rewrite every
-`assets/imported/...` src in the DB to the full Storage URL (idempotent), then
-wire `Question Import` + the Admin image picker to upload base64/local images to
-the bucket and store the returned URL — never base64 in the DB. Keep
-`assets/imported/` as a repo backup; the DB should no longer depend on it.
+**Done 2026-07-17:**
+- `upload_images.py` now indexes **both** asset roots, so the 2 missed files
+  (and any future `assets/imported/` figures) upload on the next run.
+- **Migration `0019` (applied live):** `storage.objects` had *zero* policies —
+  browser uploads were impossible. Now: admin-only INSERT/UPDATE/DELETE on
+  `question-images` (`current_app_role() = 'admin'`), read for all. Verified:
+  anon POST → 403 RLS; public URL fetch → 200 straight from Supabase, no repo
+  server involved.
+- `RecallAuth.uploadImage(fileOrDataUri, prefix)` added to
+  `supabase-client.js` — SHA-256-named, content-addressed, upserts to the
+  bucket, returns the permanent public URL.
+- **Admin Console** stem + explanation image pickers now upload on pick/drop
+  and store the URL (base64 never reaches the DB; failures toast).
+- **Question Import** hosts any `data:` URI (stem or explanation block) on
+  Storage at publish time, deduped, before `admin_upsert_questions`.
 
-**Watch out:** `explanation_blocks` is content-protected (students can't SELECT
-it before answering). A public bucket makes the image URL reachable if guessed;
-SHA names make that impractical, but a signed-URL approach may be needed later.
-Unblocks deployment (M7) — relative-path images otherwise require co-deploying
-`assets/imported/` with the site.
+**Remaining — needs your service key (one command, idempotent):**
+```
+set SUPABASE_SERVICE_KEY=<service_role key>
+python data/imports/upload_images.py
+```
+This uploads the 2 missed files, re-hosts the 7 external hot-links, and
+rewrites those 9 srcs in the DB. Expected end state: 200/200 image blocks on
+Storage, 0 external, 0 relative. Do the Facebook one soon — its URL carries an
+expiry token.
+
+**Tradeoff (unchanged):** the bucket is public-read; SHA names make URLs
+impractical to guess, but anyone holding a URL can fetch that figure even
+before answering (explanation images are otherwise content-protected). Move to
+signed URLs if that ever matters. `assets/imported/` stays in the repo as
+backup only.

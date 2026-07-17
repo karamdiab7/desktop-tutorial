@@ -120,10 +120,49 @@
     clearSession();
   }
 
+  // Upload a question figure to the public question-images bucket and return
+  // its permanent public URL. Accepts a File/Blob or a data: URI string.
+  // SHA-named keys (content-addressed) so re-uploads dedupe and URLs aren't
+  // guessable. Storage RLS allows writes only for admins (migration 0019) —
+  // never store base64 in the database; store the URL this returns.
+  var IMG_BUCKET = 'question-images';
+  var IMG_EXT = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/gif': '.gif', 'image/webp': '.webp', 'image/svg+xml': '.svg' };
+  function dataUriToBlob(uri) {
+    var m = /^data:([^;,]*)(;base64)?,([\s\S]*)$/.exec(uri);
+    if (!m) return null;
+    var type = m[1] || 'application/octet-stream';
+    if (m[2]) {
+      var bin = atob(m[3]), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: type });
+    }
+    return new Blob([decodeURIComponent(m[3])], { type: type });
+  }
+  function uploadImage(input, prefix) {
+    var blob = (typeof input === 'string') ? dataUriToBlob(input) : input;
+    if (!blob) return Promise.reject(new Error('Not an image I can upload.'));
+    return blob.arrayBuffer().then(function (buf) {
+      return crypto.subtle.digest('SHA-256', buf);
+    }).then(function (digest) {
+      var sha = Array.prototype.map.call(new Uint8Array(digest), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 16);
+      var ext = IMG_EXT[blob.type] || '.png';
+      var key = (prefix || 'admin') + '/' + sha + ext;
+      return authedFetch('/storage/v1/object/' + IMG_BUCKET + '/' + key, {
+        method: 'POST',
+        headers: { 'Content-Type': blob.type || 'application/octet-stream', 'x-upsert': 'true' },
+        body: blob
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Image upload failed (' + res.status + ') — are you signed in as an admin?');
+        return URL + '/storage/v1/object/public/' + IMG_BUCKET + '/' + key;
+      });
+    });
+  }
+
   window.RecallAuth = {
     URL: URL, ANON: ANON,
     storeSession: storeSession, clearSession: clearSession,
     getValidToken: getValidToken, authedFetch: authedFetch, refresh: refresh,
+    uploadImage: uploadImage,
     signUp: signUp, signInWithPassword: signInWithPassword,
     resetPasswordForEmail: resetPasswordForEmail, signOut: signOut,
     userId: function () { return get(K.uid); },

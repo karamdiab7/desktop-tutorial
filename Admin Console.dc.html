@@ -789,8 +789,6 @@ class Component extends DCLogic {
     if (!b.length) b.push({ type: 'text', value: '' });
     return b;
   }
-  readFile(file) { return new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(file); }); }
-
   persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 
   // ---- Toasts (transient success/error feedback) ----
@@ -870,9 +868,11 @@ class Component extends DCLogic {
     });
   }
   openQFile() { if (this.qFileRef.current) this.qFileRef.current.click(); }
-  onQFile(e) { const f = e.target.files && e.target.files[0]; if (f) this.readFile(f).then(src => this.patchQ({ image: src })); e.target.value = ''; }
+  // Upload to Storage on pick/drop and store the URL — never base64 in the DB.
+  hostImage(f) { return RecallAuth.uploadImage(f, 'admin').catch(err => { this.showToast((err && err.message) || 'Image upload failed.', 'error'); return null; }); }
+  onQFile(e) { const f = e.target.files && e.target.files[0]; if (f) this.hostImage(f).then(src => { if (src) this.patchQ({ image: src }); }); e.target.value = ''; }
   removeQImage() { this.patchQ({ image: '' }); }
-  onDropQ(e) { e.preventDefault(); const f = [...(e.dataTransfer.files || [])].find(x => x.type.indexOf('image/') === 0); if (f) this.readFile(f).then(src => this.patchQ({ image: src })); }
+  onDropQ(e) { e.preventDefault(); const f = [...(e.dataTransfer.files || [])].find(x => x.type.indexOf('image/') === 0); if (f) this.hostImage(f).then(src => { if (src) this.patchQ({ image: src }); }); }
   onDragOver(e) { e.preventDefault(); }
 
   pushBlock(b) { this.setState(s => ({ draftQ: { ...s.draftQ, explanationBlocks: [...(s.draftQ.explanationBlocks || []), b] } })); }
@@ -923,8 +923,8 @@ class Component extends DCLogic {
     });
   }
   openExpFiles() { if (this.expFileRef.current) this.expFileRef.current.click(); }
-  onExpFiles(e) { const files = [...(e.target.files || [])]; files.forEach(f => this.readFile(f).then(src => this.pushBlock({ type: 'image', src, caption: '' }))); e.target.value = ''; }
-  onDropExp(e) { e.preventDefault(); const files = [...(e.dataTransfer.files || [])].filter(x => x.type.indexOf('image/') === 0); files.forEach(f => this.readFile(f).then(src => this.pushBlock({ type: 'image', src, caption: '' }))); }
+  onExpFiles(e) { const files = [...(e.target.files || [])]; files.forEach(f => this.hostImage(f).then(src => { if (src) this.pushBlock({ type: 'image', src, caption: '' }); })); e.target.value = ''; }
+  onDropExp(e) { e.preventDefault(); const files = [...(e.dataTransfer.files || [])].filter(x => x.type.indexOf('image/') === 0); files.forEach(f => this.hostImage(f).then(src => { if (src) this.pushBlock({ type: 'image', src, caption: '' }); })); }
   setBlockText(i, v) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); b[i] = { ...b[i], value: v }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }
   setBlockCaption(i, v) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); b[i] = { ...b[i], caption: v }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }
   moveBlock(i, dir) { this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const j = i + dir; if (j < 0 || j >= b.length) return null; const t = b[i]; b[i] = b[j]; b[j] = t; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; }); }

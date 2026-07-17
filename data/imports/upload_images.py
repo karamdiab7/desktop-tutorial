@@ -32,6 +32,10 @@ PROJECT_REF = "ylvioepdnlzkmhnsvnxs"
 URL = "https://%s.supabase.co" % PROJECT_REF
 BUCKET = "question-images"
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+# repo-root assets/imported/ is where newer figures land (commit 9d3403d);
+# index it too so those files upload — data/imports/assets wins on collisions
+REPO_ASSETS_DIR = os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "imported"))
 LOCAL_PREFIX = "assets/imported/"           # how the DB references local images
 PUBLIC_BASE = "%s/storage/v1/object/public/%s/" % (URL, BUCKET)
 
@@ -98,11 +102,15 @@ def main():
     print("2) uploading local images…")
     disk = {}          # relpath -> full path
     by_base = {}       # basename -> relpath (fallback resolver)
-    for p in glob.glob(os.path.join(ASSETS_DIR, "**", "*"), recursive=True):
-        if not os.path.isfile(p):
+    # repo assets first so data/imports/assets overrides on duplicate relpaths
+    for root in (REPO_ASSETS_DIR, ASSETS_DIR):
+        if not os.path.isdir(root):
             continue
-        rel = os.path.relpath(p, ASSETS_DIR).replace(os.sep, "/")
-        disk[rel] = p; by_base[os.path.basename(p)] = rel
+        for p in glob.glob(os.path.join(root, "**", "*"), recursive=True):
+            if not os.path.isfile(p):
+                continue
+            rel = os.path.relpath(p, root).replace(os.sep, "/")
+            disk[rel] = p; by_base[os.path.basename(p)] = rel
     up = 0
     for rel, p in disk.items():
         with open(p, "rb") as f:

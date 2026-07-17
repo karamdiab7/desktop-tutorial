@@ -392,7 +392,25 @@ class Component extends DCLogic {
         const idx = pair.indexOf('||'); const sn = pair.slice(0, idx), tn = pair.slice(idx + 2);
         topicIds[pair] = await this.ensureTopicId(subjIds[sn], tn);
       }
-      // 2. upsert questions in chunks (merge-duplicates = no duplicates, safe to re-run)
+      // 2. host any embedded base64 images on Storage first — the DB stores
+      // permanent public URLs, never data: URIs (they bloat rows and only
+      // render where the original file happened to be served from).
+      const hosted = {};   // data-uri -> public URL (dedupes repeats)
+      const hostSrc = async (src) => {
+        if (!src || typeof src !== 'string' || src.indexOf('data:') !== 0) return src;
+        if (!hosted[src]) hosted[src] = await RecallAuth.uploadImage(src, 'import');
+        return hosted[src];
+      };
+      for (const q of out) {
+        q.image = await hostSrc(q.image);
+        for (const b of (q.explanationBlocks || [])) {
+          if (b && b.type === 'image') {
+            if (b.src) b.src = await hostSrc(b.src);
+            if (b.value) b.value = await hostSrc(b.value);
+          }
+        }
+      }
+      // 3. upsert questions in chunks (merge-duplicates = no duplicates, safe to re-run)
       const rows = out.map(q => ({
         id: q.id, subject: q.subject, topic: q.topic || 'General', status: q.status || 'Draft',
         stem: q.stem, choices: q.choices, correct: q.correct || null, image: q.image || '',
