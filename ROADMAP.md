@@ -104,6 +104,11 @@ The core study loop that produces the "numbers".
 A Graphify knowledge graph of the codebase is committed at `graphify-out/`
 (374 nodes, 662 edges, 59 labeled communities) — query it instead of grepping
 for "what connects to what" questions. See `GRAPH_REPORT.md` for the summary.
+- 🔴 **Add question figures to the graph** — the build skipped the ~230 medical
+  images in `assets/imported/` (they need a vision-model semantic pass = credits
+  + parallel agents). Standalone task: extract just the images, merge into the
+  existing graph (`merge-graphs`), re-cluster, regenerate. Do a 3-image cost
+  test first. Low priority vs. the demo-data and image→Storage fixes.
 
 ## Where we are right now
 **M1 done. M3 is essentially done. M4 is well underway** — all from a real-data
