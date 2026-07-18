@@ -140,20 +140,21 @@ flag no longer self-editable) and 0019 (storage policies for question-images).
 
 ## Reported issues to fix (surfaced 2026-07-18, from live testing)
 A batch found by clicking through localhost — see the consolidated fix prompt.
-- 🔴 **Admin: manage student course access** — Payment page promises "we activate
-  manually," but there's no admin tool to grant/revoke a subject on a user's
-  account. Wire Accounts to real profiles; add grant/revoke via an
-  `admin_set_enrollment` SECURITY DEFINER RPC. (M5 interim until real checkout.)
+- ✅ **Admin: manage student course access** — Accounts (already on real
+  profiles) now has a per-student "Manage access" panel that grants/revokes a
+  subject via the `admin_set_enrollment` SECURITY DEFINER RPC (migration 0021),
+  optimistic with rollback (2026-07-19). (M5 interim until real checkout.)
 - ✅ **Question Bank — resume shows Incorrect/blank/hidden** — `buildSnapshot`
   now persists `submittedInfo` (snapshot v2) and `loadProgress` restores it, so
   a resumed answered question keeps its correct answer + explanation (2026-07-18).
 - ✅ **Question Bank — "Save to my list" doesn't save** — now a real
   `saved_questions` toggle (POST merge-duplicates / DELETE by user+question),
   optimistic with rollback, existing saves loaded on entry (2026-07-18).
-- 🔴 **Admin: full Course/Subject manager** — the "Pricing" tab only edits
-  name/year/price/active. Add description + editable discipline, manual
-  `sort_order` (migration, honored by Browse/Payment/Create Test/ProgramFunnel),
-  and question/topic/lecture counts. Reframe the tab as "Courses". (Expands M2.)
+- ✅ **Admin: full Course/Subject manager** — the tab is now "Courses": edits
+  name/year/discipline/price/active + a new description, reorders via manual
+  `sort_order` (migration 0022, honored by Browse/Payment/Create Test/
+  ProgramFunnel), and shows live question/topic/lecture counts from
+  `subject_stats` (2026-07-19).
 - 🟡 **Images one-step** — browser upload + migration done (`3081bbd`); remaining:
   make the `mcqology_json_to_admin.py` converter emit Storage URLs so the
   convert→upload flow carries photos in one step (REALDATA-PLAN §9).
