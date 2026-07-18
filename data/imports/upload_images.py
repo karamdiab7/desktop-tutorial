@@ -87,8 +87,41 @@ def upload(key, raw, ext):
     return True
 
 
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+
+
+def unwrap(src):
+    """Osmosis serves figures through a Next.js image proxy
+    (/_next/image?url=<encoded CDN url>&w=..&q=..) that 403s bots. The wrapped
+    CloudFront URL itself is fetchable, so unwrap to it."""
+    if "/_next/image" in src and "url=" in src:
+        inner = urllib.parse.parse_qs(urllib.parse.urlparse(src).query).get("url", [None])[0]
+        if inner:
+            return inner
+    return src
+
+
+def sniff_ext(raw, url):
+    """Trust the bytes over the URL's extension (osmosis names webp files _.png)."""
+    if raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        return ".webp"
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        return ".png"
+    if raw[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if raw[:6] in (b"GIF87a", b"GIF89a"):
+        return ".gif"
+    ext = os.path.splitext(url.split("?")[0])[1].lower()
+    return ext if ext in EXT_CT else ".png"
+
+
 def fetch(url):
-    r = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    r = urllib.request.Request(url, headers={
+        "User-Agent": BROWSER_UA,
+        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+        "Referer": "https://www.osmosis.org/",
+    })
     with urllib.request.urlopen(r, timeout=30) as resp:
         return resp.read()
 
@@ -146,15 +179,15 @@ def main():
         if src.startswith("http"):
             if src in remote_cache:
                 return remote_cache[src]
+            target = unwrap(src)
             try:
-                raw = fetch(src)
+                raw = fetch(target)
             except Exception as e:
-                # a dead/expired remote (e.g. an fbcdn URL past its oe= token)
-                # can't be rehosted from source — flag it for a manual replace
+                # a dead/expired or hotlink-protected remote (e.g. an fbcdn URL
+                # past its oe= token, or ahajournals) can't be rehosted from
+                # source — flag it for a manual replacement figure
                 unresolved.append((qid, src, str(e))); return None
-            ext = os.path.splitext(src.split("?")[0])[1].lower()
-            if ext not in EXT_CT:
-                ext = ".png" if raw[:4] == b"\x89PNG" else ".jpg"
+            ext = sniff_ext(raw, target)
             key = "remote/" + hashlib.sha1(raw).hexdigest()[:16] + ext
             upload(key, raw, ext)
             u = PUBLIC_BASE + key; remote_cache[src] = u; return u
