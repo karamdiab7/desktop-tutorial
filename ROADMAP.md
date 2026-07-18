@@ -2,8 +2,9 @@
 
 Big → small. Each milestone (M-number) is a major deliverable; the checkboxes
 are its subtasks. `✅ done` · `🟡 in progress` · `🔴 not started`.
-Last updated 2026-07-16 after the real-data conversion pass (Opus 4.8, PC session)
-ran in parallel with the admin-dashboard reliability pass (this session).
+Last updated 2026-07-18 after the second real-data push (Account, My Courses,
+Dashboard, Practice, Payment, Creator Studio all wired) + question-figure
+Storage work.
 
 ---
 
@@ -11,7 +12,11 @@ ran in parallel with the admin-dashboard reliability pass (this session).
 The answer bank + the tools to fill and manage it.
 - ✅ Schema: questions / subjects / topics (+ RLS, anti-cheat column lockdown)
 - ✅ Admin read/write RPCs: `admin_list_questions`, `admin_upsert_questions`
-- ✅ Load all questions — 404 across 7 topics (Rheum 57, Neph 49, Infect 26, GI 87, Cardio 92, Resp 73, Others 20) — *verify Cardiology reached 92, still blocked on Supabase re-auth*
+- ✅ Load all questions — 404 across 7 topics (GI 87, Cardio 92, Resp 73, Rheum
+  57, Neph 49, Infect 26, Others 20), verified live 2026-07-18. Cardiology's
+  last 12 (built into the SQL but never landed) were backfilled as migration
+  0020; 6 of them reference `assets/imported/cardiology/*` figures still pending
+  the Storage upload pass (REALDATA-PLAN §9)
 - ✅ Question images hosted at their referenced path (figures now render)
 - ✅ Admin Console question CRUD: create/edit/delete, bulk status/move/delete
 - ✅ Explanation blocks: text + image + **table** (inline table editor)
@@ -50,11 +55,13 @@ Every page reads the DB, no demo arrays.
 - ✅ ProgramFunnel wired to live universities/majors/subject_stats/enrollments
 - ✅ Create Test wired to live subjects/topics/custom_tests + real pool sizes
 - ✅ Paywall wired to live subject prices (subject_stats)
-- 🔴 Account page — still makes zero data calls; counters are fake (only
-  `RecallAuth.signOut()` is real) — flagged in REALDATA-PLAN, not yet fixed
-- 🔴 My Courses — still unwired (enrollments table exists, page doesn't read it)
-- 🔴 Dashboard (the home/streaks page) — still unwired
-- 🔴 Creator Studio — still unwired; also blocked on payouts (M5)
+- ✅ Account page wired to live profile + real access list (commit e50f62d)
+- ✅ My Courses wired to live enrollments (commit af715fc)
+- ✅ Dashboard wired to live attempts/session_progress (commit af715fc)
+- ✅ Payment wired to the live catalogue — honest checkout, no fake success
+  (commit 0b89dc9); the actual payment→enrollment write remains M5
+- ✅ Creator Studio wired to live role/subjects/lectures, fake controls
+  removed (commit 7657916); payouts still blocked on M5
 - 🟡 Open schema decision (REALDATA-PLAN §8.1): subjects have no `major_id`,
   so ProgramFunnel's "major" step doesn't actually filter the subject list yet
   (global-by-year only). Deferred until a second major's catalogue diverges.
@@ -74,8 +81,10 @@ The core study loop that produces the "numbers".
 - ✅ Create Test pools (Unused/Incorrect/Flagged/All) computed for real from
   attempts/attempt_items/saved_questions
 - ✅ Resume in-progress Question Bank sessions (`session_progress` autosave)
-- 🔴 Dashboard (streaks, recent activity) — not yet wired
-- 🔴 My Courses — not yet wired
+- ✅ Dashboard (streaks, recent activity) wired to live data (commit af715fc)
+- ✅ My Courses wired to live enrollments (commit af715fc)
+- ✅ Practice wired to live data — off demo data + dead localStorage
+  (commit 6c9ba55)
 
 ## M5 — Monetization 🔴 (needs your decisions)
 - ✅ Paywall now shows the real subscription price (subject_stats), no more
@@ -111,17 +120,21 @@ for "what connects to what" questions. See `GRAPH_REPORT.md` for the summary.
   test first. Low priority vs. the demo-data and image→Storage fixes.
 
 ## Where we are right now
-**M1 done. M3 is essentially done. M4 is well underway** — all from a real-data
-conversion pass that ran in parallel with the M2 admin-dashboard work. **M2 is
-still the active milestone** for dashboard reliability specifically, though the
-subject-manager upgrade already lands part of it. M5/M6 remain blocked on your
-business/infra decisions (payment provider, video host). M7 not started.
+**M1 done. M3 done. M4 essentially done** — every feature page now reads the
+live DB (Lectures is an honest "coming soon" by design; Home stays marketing).
+**M2 is the active milestone** for admin-console reliability. M5/M6 remain
+blocked on your business/infra decisions (payment provider, video host). M7 not
+started, though two security fixes already landed: migration 0018 (suspended
+flag no longer self-editable) and 0019 (storage policies for question-images).
 
 **Immediate open items:**
-1. Confirm the Preview renders correctly now (visual check on your end).
-2. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
-3. Verify Cardiology question count (blocked on Supabase MCP re-auth in this session).
-4. M2 dashboard IA work: topics CRUD, pagination, publish-status workflow.
+1. Re-host the last 9 question figures: `python data/imports/upload_images.py`
+   with `SUPABASE_SERVICE_KEY` set (REALDATA-PLAN §9) — the Facebook-CDN URL
+   has an expiry token, so soonest is best.
+2. Confirm the question Preview renders correctly now (visual check on your end).
+3. M2 dashboard work: topics CRUD, questions-list pagination, publish-status
+   workflow, IA cleanup.
+4. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
 
 ## Reported issues to fix (surfaced 2026-07-18, from live testing)
 A batch found by clicking through localhost — see the consolidated fix prompt.
