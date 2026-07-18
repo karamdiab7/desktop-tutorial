@@ -211,6 +211,12 @@
                 </div>
               </div>
             </sc-for>
+            <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 4px">
+                <span style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.4)">{{ showingLabel }}</span>
+                <button onClick="{{ showMore }}" style="height:38px;padding:0 20px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#0071e3;font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.15px;cursor:pointer">{{ moreLabel }}</button>
+              </div>
+            </sc-if>
           </sc-if>
           <sc-if value="{{ noGroups }}" hint-placeholder-val="{{ false }}">
             <div style="background:#fff;border-radius:14px;padding:48px 22px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
@@ -562,6 +568,7 @@ class Component extends DCLogic {
     questions: [], subjects: [], topics: [], loadingQ: false, loadError: '',
     pricing: [], lectures: [], accounts: [],
     subjectFilter: 'All', topicFilter: null, search: '', sort: 'recent', fHasImage: false, fMissingExp: false,
+    qLimit: 60,
     selectedIds: {}, bulkMoveVal: '',
     qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', qErrorMsg: '', qSaving: false, previewOn: false,
     lecEditorOpen: false, lecEditIndex: null, draftLec: null,
@@ -569,6 +576,9 @@ class Component extends DCLogic {
   };
 
   LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  QPAGE = 60;   // question rows rendered per page (400+ rows would otherwise all mount)
+  // Any change to what the list shows resets the page window back to the first QPAGE.
+  setQFilter(patch) { this.setState({ ...patch, qLimit: this.QPAGE }); }
 
   // Subjects/topics come from the live Supabase catalogue (state.subjects / state.topics),
   // loaded in loadAdminData(). Topics are created on the fly (see ensureTopicId) whenever
@@ -1231,7 +1241,7 @@ class Component extends DCLogic {
     thin.sort((a, b) => a.count - b.count);
     const thinTopics = thin.slice(0, 6).map(t => ({
       subject: t.subject, topic: t.topic, count: t.count + '/5',
-      onClick: () => this.setState({ tab: 'questions', subjectFilter: t.subject, search: '' }),
+      onClick: () => this.setState({ tab: 'questions', subjectFilter: t.subject, search: '', qLimit: this.QPAGE }),
       dotStyle: { flex: 'none', width: '9px', height: '9px', borderRadius: '50%', background: t.count === 0 ? '#d70015' : '#b25000' },
       countStyle: { flex: 'none', fontSize: '11.5px', fontWeight: '600', color: t.count === 0 ? '#d70015' : '#b25000', background: t.count === 0 ? '#fdecec' : '#fff4e5', padding: '2px 9px', borderRadius: '980px', fontVariantNumeric: 'tabular-nums' }
     }));
@@ -1258,9 +1268,9 @@ class Component extends DCLogic {
     const subjectRail = rail.map(r => {
       const on = r.active; const isTopic = r.kind === 'topic';
       let onClick;
-      if (r.kind === 'all') onClick = () => this.setState({ subjectFilter: 'All', topicFilter: null, selectedIds: {} });
-      else if (r.kind === 'subject') onClick = () => this.setState(st => ({ subjectFilter: st.subjectFilter === r.key ? 'All' : r.key, topicFilter: null, selectedIds: {} }));
-      else { const tp = r.name; onClick = () => this.setState(st => ({ topicFilter: st.topicFilter === tp ? null : tp, selectedIds: {} })); }
+      if (r.kind === 'all') onClick = () => this.setState({ subjectFilter: 'All', topicFilter: null, selectedIds: {}, qLimit: this.QPAGE });
+      else if (r.kind === 'subject') onClick = () => this.setState(st => ({ subjectFilter: st.subjectFilter === r.key ? 'All' : r.key, topicFilter: null, selectedIds: {}, qLimit: this.QPAGE }));
+      else { const tp = r.name; onClick = () => this.setState(st => ({ topicFilter: st.topicFilter === tp ? null : tp, selectedIds: {}, qLimit: this.QPAGE })); }
       return { name: r.name, count: r.count, onClick,
         icon: r.kind === 'topic' ? fileSvg : (r.expanded ? openFolderSvg : folderSvg),
         iconStyle: { flex: 'none', fontSize: isTopic ? '13px' : '13px', width: '16px', textAlign: 'center', color: on ? (isTopic ? '#fff' : '#fff') : 'rgba(0,0,0,.4)', opacity: isTopic ? 0.7 : 1 },
@@ -1282,11 +1292,16 @@ class Component extends DCLogic {
 
     const visibleIds = filtered.map(x => x.qq.id);
     const groupBy = s.topicFilter ? null : (s.subjectFilter === 'All' ? 'subject' : 'topic');
+    const groupKeyOf = (x) => groupBy ? (x.qq[groupBy] || 'General') : s.topicFilter;
+    // Group headings show the TRUE match count; only the first qLimit rows mount.
+    const fullCounts = {};
+    filtered.forEach(x => { const k = groupKeyOf(x); fullCounts[k] = (fullCounts[k] || 0) + 1; });
+    const shown = filtered.slice(0, s.qLimit);
+    const moreCount = filtered.length - shown.length;
     const gmap = {};
-    if (!groupBy) { gmap[s.topicFilter] = filtered.slice(); }
-    else filtered.forEach(x => { const key = x.qq[groupBy] || 'General'; (gmap[key] || (gmap[key] = [])).push(x); });
+    shown.forEach(x => { const key = groupKeyOf(x); (gmap[key] || (gmap[key] = [])).push(x); });
     const groups = Object.keys(gmap).map(key => ({
-      heading: key, count: gmap[key].length + (gmap[key].length === 1 ? ' question' : ' questions'),
+      heading: key, count: fullCounts[key] + (fullCounts[key] === 1 ? ' question' : ' questions'),
       items: gmap[key].map(({ qq, i }) => {
         const imgN = (qq.image ? 1 : 0) + ((qq.explanationBlocks || []).filter(b => b.type === 'image' && b.src).length);
         const noExp = !(qq.explanationBlocks || []).some(b => b.type === 'text' && b.value && b.value.trim());
@@ -1300,8 +1315,8 @@ class Component extends DCLogic {
     }));
 
     const filterChips = [
-      { key: 'img', label: 'Has image', on: s.fHasImage, onClick: () => this.setState({ fHasImage: !s.fHasImage }) },
-      { key: 'exp', label: 'Missing explanation', on: s.fMissingExp, onClick: () => this.setState({ fMissingExp: !s.fMissingExp }) }
+      { key: 'img', label: 'Has image', on: s.fHasImage, onClick: () => this.setQFilter({ fHasImage: !s.fHasImage }) },
+      { key: 'exp', label: 'Missing explanation', on: s.fMissingExp, onClick: () => this.setQFilter({ fMissingExp: !s.fMissingExp }) }
     ].map(f => ({ label: f.label, onClick: f.onClick,
       style: { height: '32px', padding: '0 13px', borderRadius: '980px', border: f.on ? 'none' : '1px solid rgba(0,0,0,.14)', background: f.on ? '#0071e3' : '#fff', color: f.on ? '#fff' : 'rgba(0,0,0,.6)', fontSize: '12.5px', fontWeight: f.on ? '600' : '400', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' } }));
 
@@ -1394,12 +1409,16 @@ class Component extends DCLogic {
       subjectRail, subjectOptions,
       showBack: s.subjectFilter !== 'All',
       backLabel: s.topicFilter ? ('Back to ' + s.subjectFilter) : 'All subjects',
-      goBack: () => { if (this.state.topicFilter) this.setState({ topicFilter: null }); else this.setState({ subjectFilter: 'All' }); },
-      searchVal: s.search, onSearch: (e) => this.setState({ search: e.target.value }),
-      sortVal: s.sort, onSort: (e) => this.setState({ sort: e.target.value }),
+      goBack: () => { if (this.state.topicFilter) this.setQFilter({ topicFilter: null }); else this.setQFilter({ subjectFilter: 'All' }); },
+      searchVal: s.search, onSearch: (e) => this.setQFilter({ search: e.target.value }),
+      sortVal: s.sort, onSort: (e) => this.setQFilter({ sort: e.target.value }),
       filterChips,
       toggleSelectAll: () => this.selectAllVisible(visibleIds), selectAllLabel: allSelected ? 'Clear selection' : 'Select all',
       groups, hasGroups: groups.length > 0, noGroups: groups.length === 0,
+      hasMore: moreCount > 0,
+      showingLabel: 'Showing ' + shown.length + ' of ' + filtered.length,
+      moreLabel: 'Show ' + Math.min(this.QPAGE, moreCount) + ' more',
+      showMore: () => this.setState({ qLimit: this.state.qLimit + this.QPAGE }),
       openNewQ: () => this.openNewQ(),
 
       // bulk bar

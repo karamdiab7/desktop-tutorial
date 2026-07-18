@@ -40,7 +40,9 @@ Make the owner console solid and organized, not "hazardous".
 - 🔴 Create/rename/delete **topics** from the console (not only implicitly on save)
 - 🔴 Dashboard information architecture: clearer tabs, consistent headers,
   loading/empty/error states everywhere, no dead demo controls
-- 🔴 Questions list: pagination or virtualization (400+ rows), sticky filters
+- 🟡 Questions list: paginated — first 60 rows mount, "Show more" reveals the
+  next 60, page window resets on any filter/search/sort/rail change (2026-07-18).
+  Sticky filters still to do; virtualization not needed at this scale
 - 🔴 Publish workflow: Draft → In review → Published visible & filterable per subject
 
 ## M3 — Real data across the whole site ✅ (essentially done — big PC-session push)
