@@ -227,30 +227,37 @@
       </div>
     </sc-if>
 
-    <!-- ===== PRICING TAB ===== -->
+    <!-- ===== COURSES TAB (formerly Pricing) ===== -->
     <sc-if value="{{ tabPricing }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap">
         <div>
-          <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">Pricing</h1>
-          <p style="margin:6px 0 0;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Per-subject subscription prices. These drive checkout across the site.</p>
+          <h1 style="margin:0;font-size:28px;letter-spacing:-.6px;font-weight:600">Courses</h1>
+          <p style="margin:6px 0 0;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Each subject's details, pricing, and catalogue order. Drives Browse, Payment, Create Test, and the program funnel.</p>
         </div>
-        <button onClick="{{ addSubject }}" style="height:40px;padding:0 18px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:14px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px"><span style="font-size:17px;line-height:1;color:#0071e3">+</span>Add subject</button>
+        <button onClick="{{ addSubject }}" style="height:40px;padding:0 18px;border-radius:980px;border:1px solid rgba(0,0,0,.16);background:#fff;color:#1d1d1f;font-size:14px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px"><span style="font-size:17px;line-height:1;color:#0071e3">+</span>Add course</button>
       </div>
 
-      <div style="background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow:hidden;margin-bottom:18px">
-        <div class="prirow" style="padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">
-          <span>Subject</span><span class="prihide">Year</span><span>Monthly $</span><span class="prihide">Weekly $</span><span class="prihide">Status</span><span style="text-align:right">Remove</span>
-        </div>
+      <sc-if value="{{ coursesLoading }}" hint-placeholder-val="{{ false }}"><p style="font-size:14px;color:rgba(0,0,0,.5);margin:0 0 16px">Loading courses…</p></sc-if>
+      <sc-if value="{{ coursesEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:14px;color:rgba(0,0,0,.5);margin:0 0 16px">No courses yet — add one to start the catalogue.</p></sc-if>
+
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:18px">
         <sc-for list="{{ pricing }}" as="p" hint-placeholder-count="4">
-          <div class="prirow" style="padding:12px 18px;border-bottom:1px solid rgba(0,0,0,.05)">
-            <span style="min-width:0">
-              <input value="{{ p.name }}" onChange="{{ p.onName }}" class="fld" style="height:36px" placeholder="Subject name">
-            </span>
-            <input value="{{ p.year }}" onChange="{{ p.onYear }}" inputmode="numeric" class="fld prihide" style="height:36px" placeholder="Yr" title="Year (1-6)">
-            <input value="{{ p.monthly }}" onChange="{{ p.onMonthly }}" inputmode="decimal" class="fld" style="height:36px">
-            <input value="{{ p.weekly }}" onChange="{{ p.onWeekly }}" inputmode="decimal" class="fld prihide" style="height:36px">
-            <button class="prihide" onClick="{{ p.toggleActive }}" style="{{ p.activeStyle }}">{{ p.activeLabel }}</button>
-            <span style="display:flex;justify-content:flex-end"><button onClick="{{ p.remove }}" title="Remove" style="width:30px;height:30px;border-radius:8px;border:none;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg></button></span>
+          <div style="background:#fff;border-radius:16px;padding:16px 18px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+              <input value="{{ p.name }}" onChange="{{ p.onName }}" class="fld" placeholder="Course name" style="flex:1;min-width:0;font-weight:500">
+              <button onClick="{{ p.moveUp }}" title="Move up" style="{{ p.upStyle }}">↑</button>
+              <button onClick="{{ p.moveDown }}" title="Move down" style="{{ p.downStyle }}">↓</button>
+              <button onClick="{{ p.remove }}" title="Remove" style="flex:none;width:32px;height:32px;border-radius:8px;border:none;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path></svg></button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px">
+              <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Year</span><input value="{{ p.year }}" onChange="{{ p.onYear }}" inputmode="numeric" class="fld" style="height:36px" placeholder="1–6"></label>
+              <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Discipline</span><input value="{{ p.discipline }}" onChange="{{ p.onDiscipline }}" class="fld" style="height:36px" placeholder="e.g. Medicine"></label>
+              <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Monthly $</span><input value="{{ p.monthly }}" onChange="{{ p.onMonthly }}" inputmode="decimal" class="fld" style="height:36px"></label>
+              <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Weekly $</span><input value="{{ p.weekly }}" onChange="{{ p.onWeekly }}" inputmode="decimal" class="fld" style="height:36px"></label>
+              <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Status</span><button onClick="{{ p.toggleActive }}" style="{{ p.activeStyle }}">{{ p.activeLabel }}</button></label>
+            </div>
+            <label style="display:block;margin-bottom:10px"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Description</span><textarea value="{{ p.description }}" onChange="{{ p.onDescription }}" rows="2" class="fld" style="height:auto;padding:9px 12px;resize:vertical;line-height:1.5" placeholder="Short blurb shown on Browse and Payment"></textarea></label>
+            <div style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ p.countsLabel }}</div>
           </div>
         </sc-for>
       </div>
@@ -749,14 +756,17 @@ class Component extends DCLogic {
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/subjects?select=id,name,year,price_cents_monthly,price_cents_weekly,active&order=year,name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/topics?select=id,subject_id,name&order=name').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/rpc/admin_list_questions', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json())
-    ]).then(([subjects, topics, questions]) => {
+      RecallAuth.authedFetch('/rest/v1/rpc/admin_list_questions', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json()),
+      // subject_stats carries the editable fields + live counts for the Courses tab
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,discipline,description,year,sort_order,price_cents_monthly,price_cents_weekly,active,published_count,topic_count,lecture_count&order=sort_order,year,subject').then(r => r.json())
+    ]).then(([subjects, topics, questions, stats]) => {
       const subs = Array.isArray(subjects) ? subjects : [];
+      const st = Array.isArray(stats) ? stats : [];
       this.setState({
         subjects: subs,
         topics: Array.isArray(topics) ? topics : [],
         questions: Array.isArray(questions) && questions.length ? questions : (this.state.questions.length ? this.state.questions : this.SEED_Q.map((q, i) => ({ ...q, updated: Date.now() - i * 3600000 }))),
-        pricing: subs.length ? subs.map(sx => ({ id: sx.id, name: sx.name, year: sx.year != null ? String(sx.year) : '', monthly: sx.price_cents_monthly != null ? (sx.price_cents_monthly / 100).toString() : '', weekly: sx.price_cents_weekly != null ? (sx.price_cents_weekly / 100).toString() : '', active: !!sx.active, _new: false })) : this.state.pricing,
+        pricing: st.length ? st.map(sx => this.pricingRowFromStat(sx)) : this.state.pricing,
         loadingQ: false
       });
     }).catch(() => {
@@ -1103,9 +1113,25 @@ class Component extends DCLogic {
   // ---- Pricing (backed by public.subjects) ----
   // Rows carry an `id` (subjects.id) once persisted; `_new` rows have no id yet
   // and are INSERTed on save. Prices are edited in dollars, stored as cents.
+  // A Courses-tab row from a subject_stats record (editable fields + live counts).
+  pricingRowFromStat(sx) {
+    return {
+      id: sx.subject_id, name: sx.subject, discipline: sx.discipline || '', description: sx.description || '',
+      year: sx.year != null ? String(sx.year) : '',
+      monthly: sx.price_cents_monthly != null ? (sx.price_cents_monthly / 100).toString() : '',
+      weekly: sx.price_cents_weekly != null ? (sx.price_cents_weekly / 100).toString() : '',
+      active: !!sx.active,
+      publishedCount: sx.published_count || 0, topicCount: sx.topic_count || 0, lectureCount: sx.lecture_count || 0,
+      _new: false
+    };
+  }
   setPrice(i, field, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], [field]: val.replace(/[^0-9.]/g, '') }; return { pricing: p, pricingSaved: false }; }); }
   setSubjectName(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], name: val }; return { pricing: p, pricingSaved: false }; }); }
   setSubjectYear(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], year: val.replace(/[^0-9]/g, '').slice(0, 1) }; return { pricing: p, pricingSaved: false }; }); }
+  setSubjectDiscipline(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], discipline: val }; return { pricing: p, pricingSaved: false }; }); }
+  setSubjectDescription(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], description: val }; return { pricing: p, pricingSaved: false }; }); }
+  // Manual catalogue order: swap a row with its neighbour; array order is the order.
+  moveSubject(i, dir) { this.setState(s => { const p = s.pricing.slice(); const j = i + dir; if (j < 0 || j >= p.length) return null; const t = p[i]; p[i] = p[j]; p[j] = t; return { pricing: p, pricingSaved: false }; }); }
   toggleActive(i) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], active: !p[i].active }; return { pricing: p, pricingSaved: false }; }); }
   removeSubject(i) {
     const row = this.state.pricing[i];
@@ -1123,7 +1149,7 @@ class Component extends DCLogic {
       }
     });
   }
-  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { id: null, name: '', year: '', monthly: '', weekly: '', active: false, _new: true }], pricingSaved: false })); }
+  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { id: null, name: '', discipline: '', description: '', year: '', monthly: '', weekly: '', active: false, publishedCount: 0, topicCount: 0, lectureCount: 0, _new: true }], pricingSaved: false })); }
   dollarsToCents(v) { const n = parseFloat(v); return isNaN(n) ? 0 : Math.round(n * 100); }
   centsOrNull(v) { const t = String(v == null ? '' : v).trim(); if (!t) return null; const n = parseFloat(t); return isNaN(n) ? null : Math.round(n * 100); }
   yearOrNull(v) { const n = parseInt(v, 10); return (n >= 1 && n <= 6) ? n : null; }
@@ -1132,9 +1158,16 @@ class Component extends DCLogic {
     const rows = this.state.pricing;
     const bad = rows.find(p => !(p.name || '').trim());
     if (bad) { this.showToast('Give every subject a name before saving.', 'error'); return; }
-    const jobs = rows.map((p) => {
-      // year drives which funnel step a subject appears under; empty price stays NULL
-      const body = { price_cents_monthly: this.centsOrNull(p.monthly), price_cents_weekly: this.centsOrNull(p.weekly), active: !!p.active, year: this.yearOrNull(p.year) };
+    const jobs = rows.map((p, i) => {
+      // year drives which funnel step a subject appears under; empty price stays NULL.
+      // sort_order = the row's position, so the manual order the owner set persists
+      // and every student-facing list can honour it.
+      const body = {
+        price_cents_monthly: this.centsOrNull(p.monthly), price_cents_weekly: this.centsOrNull(p.weekly),
+        active: !!p.active, year: this.yearOrNull(p.year),
+        discipline: (p.discipline || '').trim() || null, description: (p.description || '').trim() || null,
+        sort_order: i
+      };
       if (p._new) {
         return RecallAuth.authedFetch('/rest/v1/subjects', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ ...body, name: p.name.trim() }) })
           .then(r => r.ok ? r.json() : Promise.reject()).then(rowsBack => { const nr = Array.isArray(rowsBack) ? rowsBack[0] : rowsBack; return { ...p, id: nr.id, _new: false }; });
@@ -1143,12 +1176,11 @@ class Component extends DCLogic {
         .then(r => r.ok ? p : Promise.reject());
     });
     Promise.all(jobs).then((saved) => {
-      // keep the list grouped by year, then name; refresh subjects for the question editor
-      saved.sort((a, b) => (this.yearOrNull(a.year) || 99) - (this.yearOrNull(b.year) || 99) || String(a.name).localeCompare(String(b.name)));
+      // preserve the manual order (saved is in row order); refresh subjects for the question editor
       const subs = saved.map(p => ({ id: p.id, name: p.name, year: this.yearOrNull(p.year), price_cents_monthly: this.centsOrNull(p.monthly), price_cents_weekly: this.centsOrNull(p.weekly), active: !!p.active }));
       this.setState({ pricing: saved, subjects: subs, pricingSaved: true });
-      this.showToast('Pricing saved.');
-    }).catch(() => this.showToast('Some subjects failed to save — check your connection.', 'error'));
+      this.showToast('Courses saved.');
+    }).catch(() => this.showToast('Some courses failed to save — check your connection.', 'error'));
   }
   setBundle(v) { this.setState({ bundle: v.replace(/[^0-9]/g, ''), pricingSaved: false }); }
 
@@ -1265,7 +1297,7 @@ class Component extends DCLogic {
     const subjectOptions = this.subjectNames();
     const QSTAT = { Published: ['#1a7f37', '#e5f5ea'], Draft: ['#b25000', '#fff4e5'] };
 
-    const tabs = [['overview', 'Overview'], ['questions', 'Questions'], ['pricing', 'Pricing'], ['lectures', 'Lectures'], ['accounts', 'Accounts']].map(([k, label]) => ({
+    const tabs = [['overview', 'Overview'], ['questions', 'Questions'], ['pricing', 'Courses'], ['lectures', 'Lectures'], ['accounts', 'Accounts']].map(([k, label]) => ({
       label, onClick: () => this.setState({ tab: k }),
       style: { border: 'none', background: k === s.tab ? 'rgba(255,255,255,.14)' : 'none', fontFamily: 'inherit', fontSize: '13.5px', fontWeight: k === s.tab ? '600' : '400', letterSpacing: '-.15px', color: k === s.tab ? '#f5f5f7' : 'rgba(245,245,247,.55)', padding: '6px 13px', borderRadius: '980px', cursor: 'pointer' }
     }));
@@ -1569,17 +1601,26 @@ class Component extends DCLogic {
       // pricing
       // rows carry their original index in the handler closures, so sorting the
       // rendered list by year then name doesn't break editing
+      // rendered in array order = the manual sort_order; reorder swaps neighbours
       pricing: s.pricing.map((p, i) => ({
-        name: p.name, year: p.year, monthly: p.monthly, weekly: p.weekly, isNew: !!p._new, notNew: !p._new,
-        _year: this.yearOrNull(p.year) || 99, _name: String(p.name || ''),
+        name: p.name, year: p.year, discipline: p.discipline || '', description: p.description || '',
+        monthly: p.monthly, weekly: p.weekly, isNew: !!p._new, notNew: !p._new,
         onName: (e) => this.setSubjectName(i, e.target.value),
         onYear: (e) => this.setSubjectYear(i, e.target.value),
+        onDiscipline: (e) => this.setSubjectDiscipline(i, e.target.value),
+        onDescription: (e) => this.setSubjectDescription(i, e.target.value),
         onMonthly: (e) => this.setPrice(i, 'monthly', e.target.value),
         onWeekly: (e) => this.setPrice(i, 'weekly', e.target.value),
         toggleActive: () => this.toggleActive(i), remove: () => this.removeSubject(i),
+        moveUp: () => this.moveSubject(i, -1), moveDown: () => this.moveSubject(i, 1),
+        canUp: i > 0, canDown: i < s.pricing.length - 1,
+        upStyle: { flex: 'none', width: '30px', height: '30px', borderRadius: '8px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: i > 0 ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)', cursor: i > 0 ? 'pointer' : 'not-allowed', fontFamily: 'inherit', fontSize: '14px' },
+        downStyle: { flex: 'none', width: '30px', height: '30px', borderRadius: '8px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: i < s.pricing.length - 1 ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)', cursor: i < s.pricing.length - 1 ? 'pointer' : 'not-allowed', fontFamily: 'inherit', fontSize: '14px' },
+        countsLabel: p._new ? 'New — save to create' : ((p.publishedCount || 0) + ' published · ' + (p.topicCount || 0) + ' topic' + ((p.topicCount || 0) === 1 ? '' : 's') + ' · ' + (p.lectureCount || 0) + ' lecture' + ((p.lectureCount || 0) === 1 ? '' : 's')),
         activeLabel: p.active ? 'Live' : 'Hidden',
-        activeStyle: { height: '30px', padding: '0 12px', borderRadius: '980px', border: 'none', background: p.active ? '#e5f5ea' : '#f0f0f4', color: p.active ? '#1a7f37' : 'rgba(0,0,0,.5)', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' }
-      })).sort((a, b) => a._year - b._year || a._name.localeCompare(b._name)),
+        activeStyle: { height: '36px', padding: '0 14px', borderRadius: '980px', border: 'none', background: p.active ? '#e5f5ea' : '#f0f0f4', color: p.active ? '#1a7f37' : 'rgba(0,0,0,.5)', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' }
+      })),
+      coursesLoading: s.loadingQ && !s.pricing.length, coursesEmpty: !s.loadingQ && !s.pricing.length,
       addSubject: () => this.addSubject(), savePricing: () => this.savePricing(), pricingSaved: s.pricingSaved,
       bundle: s.bundle != null ? s.bundle : '20', onBundle: (e) => this.setBundle(e.target.value),
 
