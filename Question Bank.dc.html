@@ -224,7 +224,7 @@
                 </sc-if>
 
                 <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid #ececf0">
-                  <a href="Saved.dc.html" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:980px;background:#0071e3;color:#fff;font-size:13.5px;font-weight:500;letter-spacing:-.15px"><i data-lucide="bookmark" style="width:15px;height:15px"></i>Save to my list</a>
+                  <button onClick="{{ toggleSave }}" style="{{ saveBtnStyle }}"><i data-lucide="bookmark" style="width:15px;height:15px"></i>{{ saveLabel }}</button>
                   <sc-if value="{{ hasLecture }}" hint-placeholder-val="{{ true }}">
                     <a href="Lectures.dc.html" title="{{ lectureBy }}" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:980px;background:#ededf2;color:#1d1d1f;font-size:13.5px;font-weight:500;letter-spacing:-.15px"><i data-lucide="play-circle" style="width:15px;height:15px"></i>{{ lectureLabel }}</a>
                   </sc-if>
@@ -305,7 +305,8 @@ class Component extends DCLogic {
     bootMsg: '',
     trialUsed: 0,
     needSignIn: false,
-    notes: ''
+    notes: '',
+    saved: {}           // qid -> true once written to saved_questions
   };
   TRIAL_LIMIT = 30;
   letterFor(i) { return 'ABCDE'[i]; }
@@ -378,6 +379,14 @@ class Component extends DCLogic {
     }
     RecallAuth.authedFetch('/rest/v1/trial_usage?user_id=eq.' + encodeURIComponent(uid) + '&subject=eq.' + encodeURIComponent(name || '') + '&select=questions_used').then(r => r.json())
       .then(rows => { const row = Array.isArray(rows) && rows[0]; if (row) this.setState({ trialUsed: row.questions_used || 0 }); }).catch(() => {});
+    this.loadSaved();
+  }
+  // Reflect which questions the user has already saved so the button shows the right state.
+  loadSaved() {
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const uid = RecallAuth.userId(); if (!uid) return;
+    RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json())
+      .then(rows => { const m = {}; (Array.isArray(rows) ? rows : []).forEach(r => { if (r.question_id) m[r.question_id] = true; }); this.setState({ saved: m }); }).catch(() => {});
   }
   isEnrolled() { return !!this.state.enrolled; }
 
@@ -420,8 +429,10 @@ class Component extends DCLogic {
   progressQids() { return (this.QUESTIONS || []).map(q => q.qid); }
   buildSnapshot() {
     const s = this.state;
-    return { v: 1, qids: this.progressQids(), idx: s.idx, answers: s.answers,
-      submittedMap: s.submittedMap, flags: s.flags, times: s.times, mode: s.mode, when: Date.now() };
+    // submittedInfo carries the server grading (correct letter, explanation, wrong-why);
+    // without it a resumed answered question renders blank/Incorrect.
+    return { v: 2, qids: this.progressQids(), idx: s.idx, answers: s.answers,
+      submittedMap: s.submittedMap, submittedInfo: s.submittedInfo, flags: s.flags, times: s.times, mode: s.mode, when: Date.now() };
   }
   queueSave() {
     if (!this.state.subject || !(this.QUESTIONS || []).length) return;
@@ -465,6 +476,7 @@ class Component extends DCLogic {
     const idx = Math.min(Math.max(0, snap.idx || 0), cur.length - 1);
     this.setState({
       idx, answers: snap.answers || {}, submittedMap: snap.submittedMap || {},
+      submittedInfo: snap.submittedInfo || {},
       flags: snap.flags || {}, times: snap.times || {}, mode: snap.mode || this.state.mode,
       selected: (snap.answers || {})[idx] || null, submitted: !!(snap.submittedMap || {})[idx],
       notes: this.loadNote(idx)
@@ -543,6 +555,25 @@ class Component extends DCLogic {
   next() { this.goTo(this.state.idx + 1); }
   prev() { this.goTo(this.state.idx - 1); }
   toggleFlag() { const i = this.state.idx; this.setState(st => ({ flags: { ...st.flags, [i]: !st.flags[i] } }), () => this.queueSave()); }
+  // Real write to saved_questions (was a dead <a href> to the Saved page).
+  toggleSave() {
+    const q = this.cur();
+    if (!q || !q.qid || q.qid === '—') return;
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) { this.setState({ needSignIn: true }); return; }
+    const uid = RecallAuth.userId(); if (!uid) { this.setState({ needSignIn: true }); return; }
+    const qid = q.qid, wasSaved = !!this.state.saved[qid];
+    // optimistic flip; roll back if the write fails
+    this.setState(st => { const m = { ...st.saved }; if (wasSaved) delete m[qid]; else m[qid] = true; return { saved: m }; });
+    const rollback = () => this.setState(st => { const m = { ...st.saved }; if (wasSaved) m[qid] = true; else delete m[qid]; return { saved: m }; });
+    const req = wasSaved
+      ? RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&question_id=eq.' + encodeURIComponent(qid), { method: 'DELETE' })
+      : RecallAuth.authedFetch('/rest/v1/saved_questions', {
+          method: 'POST',
+          headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify({ user_id: uid, question_id: qid, subject: this.state.subject || null })
+        });
+    req.then(r => { if (!r || !r.ok) rollback(); }).catch(rollback);
+  }
   toggleMode() { this.setState(s => ({ mode: s.mode === 'tutor' ? 'exam' : 'tutor' })); }
   toggleHighlighter() { this.setState(s => ({ highlighterOn: !s.highlighterOn })); }
   toggleNotes() { this.setState(s => ({ notesOpen: !s.notesOpen })); }
@@ -624,6 +655,9 @@ class Component extends DCLogic {
 
     const curFlagged = !!s.flags[s.idx];
     const flagBtnStyle = { display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 13px', borderRadius: '980px', cursor: 'pointer', fontFamily: 'inherit', letterSpacing: '-.1px', border: 'none', background: curFlagged ? accent : '#ededf2', color: curFlagged ? '#fff' : 'rgba(0,0,0,.7)' };
+
+    const curSaved = !!s.saved[q.qid];
+    const saveBtnStyle = { display: 'inline-flex', alignItems: 'center', gap: '7px', height: '38px', padding: '0 15px', borderRadius: '980px', border: curSaved ? ('1.5px solid ' + accent) : 'none', background: curSaved ? '#fff' : accent, color: curSaved ? accent : '#fff', fontSize: '13.5px', fontWeight: '500', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer' };
 
     const toolBase = { width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none', background: '#ededf2', color: 'rgba(0,0,0,.6)', cursor: 'pointer' };
     const hlBtnStyle = s.highlighterOn ? { ...toolBase, background: '#ffef9f', color: '#8a6d00' } : toolBase;
@@ -711,6 +745,7 @@ class Component extends DCLogic {
       refLabel: '', hasRef: false,
       lectureLabel: '', hasLecture: false, lectureBy: '',
       toggleFlag: () => this.toggleFlag(), flagBtnStyle, flagLabel: curFlagged ? 'Flagged' : 'Flag', isFlagged: curFlagged,
+      toggleSave: () => this.toggleSave(), saveBtnStyle, saveLabel: curSaved ? 'Saved' : 'Save to my list',
       toggleMode: () => this.toggleMode(), modeBtnStyle, modeDotStyle, modeLabel: modeTutor ? 'Tutor mode' : 'Exam mode',
       toggleHighlighter: () => this.toggleHighlighter(), hlBtnStyle,
       toggleNotes: () => this.toggleNotes(), notesBtnStyle, toolBtnStyle: toolBase,
