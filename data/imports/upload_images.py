@@ -41,10 +41,17 @@ PUBLIC_BASE = "%s/storage/v1/object/public/%s/" % (URL, BUCKET)
 
 KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
 if not KEY:
+    # same git-ignored file "Upload questions.bat" saves the key to
+    keyfile = os.path.join(os.path.dirname(os.path.abspath(__file__)), "keyfile.txt")
+    if os.path.isfile(keyfile):
+        with open(keyfile) as f:
+            KEY = f.read().strip()
+if not KEY:
     try: KEY = input("Paste your Supabase service_role key: ").strip()
     except EOFError: pass
 if not KEY:
-    sys.exit("No key. Set SUPABASE_SERVICE_KEY or paste it when asked.")
+    sys.exit("No key. Set SUPABASE_SERVICE_KEY, put it in data/imports/keyfile.txt, "
+             "or paste it when asked.")
 
 EXT_CT = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
           ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml"}
