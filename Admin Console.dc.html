@@ -166,7 +166,7 @@
           </sc-if>
           <div style="position:relative;margin-bottom:12px">
             <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(0,0,0,.35)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
-            <input value="{{ searchVal }}" onChange="{{ onSearch }}" placeholder="Search question text or topic…" style="width:100%;height:42px;border-radius:11px;border:1px solid rgba(0,0,0,.12);padding:0 14px 0 40px;font-size:14px;letter-spacing:-.15px;background:#fff">
+            <input value="{{ searchVal }}" onChange="{{ onSearch }}" placeholder="Search question text, topic, or ID…" style="width:100%;height:42px;border-radius:11px;border:1px solid rgba(0,0,0,.12);padding:0 14px 0 40px;font-size:14px;letter-spacing:-.15px;background:#fff">
           </div>
 
           <!-- Sort + filter toolbar -->
@@ -1273,7 +1273,7 @@ class Component extends DCLogic {
     let filtered = s.questions.map((qq, i) => ({ qq, i }));
     if (s.subjectFilter !== 'All') filtered = filtered.filter(x => x.qq.subject === s.subjectFilter);
     if (s.topicFilter) filtered = filtered.filter(x => x.qq.topic === s.topicFilter);
-    if (query) filtered = filtered.filter(x => (x.qq.stem + ' ' + x.qq.topic).toLowerCase().includes(query));
+    if (query) filtered = filtered.filter(x => (x.qq.stem + ' ' + x.qq.topic + ' ' + x.qq.id).toLowerCase().includes(query));
     if (s.fHasImage) filtered = filtered.filter(x => x.qq.image || (x.qq.explanationBlocks || []).some(b => b.type === 'image' && b.src));
     if (s.fMissingExp) filtered = filtered.filter(x => !(x.qq.explanationBlocks || []).some(b => b.type === 'text' && b.value && b.value.trim()));
     if (s.sort === 'topic') filtered.sort((a, b) => (a.qq.topic || '').localeCompare(b.qq.topic || ''));
