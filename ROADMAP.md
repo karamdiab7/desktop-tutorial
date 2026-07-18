@@ -144,11 +144,12 @@ A batch found by clicking through localhost — see the consolidated fix prompt.
   manually," but there's no admin tool to grant/revoke a subject on a user's
   account. Wire Accounts to real profiles; add grant/revoke via an
   `admin_set_enrollment` SECURITY DEFINER RPC. (M5 interim until real checkout.)
-- 🔴 **Question Bank — resume shows Incorrect/blank/hidden** — `buildSnapshot`
-  omits `submittedInfo` (the grading payload), so a resumed answered question
-  loses its correct answer + explanation. Persist & restore it.
-- 🔴 **Question Bank — "Save to my list" doesn't save** — it's an `<a href>` nav
-  link, not a real `saved_questions` write. Make it a real toggle.
+- ✅ **Question Bank — resume shows Incorrect/blank/hidden** — `buildSnapshot`
+  now persists `submittedInfo` (snapshot v2) and `loadProgress` restores it, so
+  a resumed answered question keeps its correct answer + explanation (2026-07-18).
+- ✅ **Question Bank — "Save to my list" doesn't save** — now a real
+  `saved_questions` toggle (POST merge-duplicates / DELETE by user+question),
+  optimistic with rollback, existing saves loaded on entry (2026-07-18).
 - 🔴 **Admin: full Course/Subject manager** — the "Pricing" tab only edits
   name/year/price/active. Add description + editable discipline, manual
   `sort_order` (migration, honored by Browse/Payment/Create Test/ProgramFunnel),
