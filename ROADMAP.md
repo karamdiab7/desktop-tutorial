@@ -160,7 +160,9 @@ A batch found by clicking through localhost — see the consolidated fix prompt.
   `--local` for offline), so convert→import carries photos in one step
   (2026-07-19). NOTE: the PDF extractors (`extract_mcq.py`/`split_extract.py`)
   still write local `assets/imported/` paths + need the `upload_images.py` pass.
-- 🔴 **7 legacy external figures still hot-linked** (live DB, 2026-07-19): 5
-  osmosis + 1 ahajournals are rehostable via `upload_images.py` (needs the
-  service key); **mcq-53232's fbcdn URL expired ~2026-05-21 and is dead — it
-  needs a replacement figure, not a rehost.**
+- 🟡 **Legacy external figures** (live DB, 2026-07-19): were 7; the 5 osmosis
+  ones are now on Storage (`upload_images.py` unwraps the `_next/image` proxy →
+  CloudFront). **2 remain and need a human-sourced replacement figure — the
+  sources are unreachable:** `mcq-8013` (ahajournals, 403 subscription-gated)
+  and `mcq-53232` (fbcdn URL expired ~2026-05-21). Live image srcs now: 206
+  Storage, 2 external, 0 relative.
