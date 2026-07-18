@@ -119,7 +119,25 @@ business/infra decisions (payment provider, video host). M7 not started.
 
 **Immediate open items:**
 1. Confirm the Preview renders correctly now (visual check on your end).
-2. Wire Account, My Courses, and Dashboard (the 3 pages still fully unwired).
-3. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
-4. Verify Cardiology question count (blocked on Supabase MCP re-auth in this session).
-5. M2 dashboard IA work: topics CRUD, pagination, publish-status workflow.
+2. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
+3. Verify Cardiology question count (blocked on Supabase MCP re-auth in this session).
+4. M2 dashboard IA work: topics CRUD, pagination, publish-status workflow.
+
+## Reported issues to fix (surfaced 2026-07-18, from live testing)
+A batch found by clicking through localhost — see the consolidated fix prompt.
+- 🔴 **Admin: manage student course access** — Payment page promises "we activate
+  manually," but there's no admin tool to grant/revoke a subject on a user's
+  account. Wire Accounts to real profiles; add grant/revoke via an
+  `admin_set_enrollment` SECURITY DEFINER RPC. (M5 interim until real checkout.)
+- 🔴 **Question Bank — resume shows Incorrect/blank/hidden** — `buildSnapshot`
+  omits `submittedInfo` (the grading payload), so a resumed answered question
+  loses its correct answer + explanation. Persist & restore it.
+- 🔴 **Question Bank — "Save to my list" doesn't save** — it's an `<a href>` nav
+  link, not a real `saved_questions` write. Make it a real toggle.
+- 🔴 **Admin: full Course/Subject manager** — the "Pricing" tab only edits
+  name/year/price/active. Add description + editable discipline, manual
+  `sort_order` (migration, honored by Browse/Payment/Create Test/ProgramFunnel),
+  and question/topic/lecture counts. Reframe the tab as "Courses". (Expands M2.)
+- 🟡 **Images one-step** — browser upload + migration done (`3081bbd`); remaining:
+  make the `mcqology_json_to_admin.py` converter emit Storage URLs so the
+  convert→upload flow carries photos in one step (REALDATA-PLAN §9).
