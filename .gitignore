@@ -7,6 +7,9 @@ data/imports/keyfile.txt
 # Node
 node_modules/
 
+# Python
+__pycache__/
+
 # OS
 .DS_Store
 

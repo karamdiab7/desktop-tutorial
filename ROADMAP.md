@@ -162,7 +162,11 @@ A batch found by clicking through localhost — see the consolidated fix prompt.
   still write local `assets/imported/` paths + need the `upload_images.py` pass.
 - 🟡 **Legacy external figures** (live DB, 2026-07-19): were 7; the 5 osmosis
   ones are now on Storage (`upload_images.py` unwraps the `_next/image` proxy →
-  CloudFront). **2 remain and need a human-sourced replacement figure — the
-  sources are unreachable:** `mcq-8013` (ahajournals, 403 subscription-gated)
-  and `mcq-53232` (fbcdn URL expired ~2026-05-21). Live image srcs now: 206
-  Storage, 2 external, 0 relative.
+  CloudFront). The last 2 got human-sourced replacements: `mcq-53232`
+  (Child-Pugh table) was re-uploaded via the admin console
+  (`admin/98e37a270e9d36d8.png`, live) and `mcq-8013` (SVT algorithm) now
+  points at `cardiology/8013-mcq-fig.jpeg` — the file is committed under
+  `assets/imported/` but **not yet uploaded: run
+  `python data/imports/upload_images.py` once (needs service key)** to make it
+  load. Live image srcs now: 208 Storage, 0 external, 0 relative; only that
+  one object missing from the bucket.
