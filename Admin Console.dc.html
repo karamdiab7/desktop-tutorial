@@ -304,14 +304,34 @@
       <p style="margin:0 0 20px;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Students and creators. Approve, suspend, or change roles.</p>
       <div style="background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow:hidden">
         <sc-for list="{{ accounts }}" as="a" hint-placeholder-count="5">
-          <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(0,0,0,.05)">
-            <span style="{{ a.avStyle }}">{{ a.initials }}</span>
-            <span style="flex:1;min-width:0">
-              <span style="display:block;font-size:14.5px;font-weight:500;letter-spacing:-.2px">{{ a.name }}</span>
-              <span style="display:block;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">{{ a.meta }}</span>
-            </span>
-            <span style="{{ a.roleStyle }}">{{ a.role }}</span>
-            <button onClick="{{ a.toggle }}" style="{{ a.btnStyle }}">{{ a.btnLabel }}</button>
+          <div style="border-bottom:1px solid rgba(0,0,0,.05)">
+            <div style="display:flex;align-items:center;gap:14px;padding:14px 18px">
+              <span style="{{ a.avStyle }}">{{ a.initials }}</span>
+              <span style="flex:1;min-width:0">
+                <span style="display:block;font-size:14.5px;font-weight:500;letter-spacing:-.2px">{{ a.name }}</span>
+                <span style="display:block;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">{{ a.meta }}</span>
+              </span>
+              <span style="{{ a.roleStyle }}">{{ a.role }}</span>
+              <sc-if value="{{ a.canManage }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ a.onManage }}" style="{{ a.manageBtnStyle }}">{{ a.manageLabel }}</button>
+              </sc-if>
+              <button onClick="{{ a.toggle }}" style="{{ a.btnStyle }}">{{ a.btnLabel }}</button>
+            </div>
+            <sc-if value="{{ a.expanded }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:2px 18px 16px 70px;background:#fafafa">
+                <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);padding:10px 0 6px">Question-bank access</div>
+                <sc-if value="{{ a.accessLoading }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0;font-size:13px;color:rgba(0,0,0,.5)">Loading access…</p></sc-if>
+                <sc-if value="{{ a.accessError }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0;font-size:13px;color:#d70015">Couldn’t load this student’s access.</p></sc-if>
+                <sc-if value="{{ a.accessEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0;font-size:13px;color:rgba(0,0,0,.5)">No subjects in the catalogue yet.</p></sc-if>
+                <sc-for list="{{ a.accessSubjects }}" as="cs" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(0,0,0,.05)">
+                    <span style="flex:1;min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f">{{ cs.name }} <span style="font-size:11.5px;color:rgba(0,0,0,.4)">{{ cs.yearLabel }}</span></span>
+                    <span style="{{ cs.stateStyle }}">{{ cs.stateLabel }}</span>
+                    <button onClick="{{ cs.onToggle }}" style="{{ cs.btnStyle }}">{{ cs.btnLabel }}</button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
           </div>
         </sc-for>
       </div>
@@ -572,7 +592,8 @@ class Component extends DCLogic {
     selectedIds: {}, bulkMoveVal: '',
     qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', qErrorMsg: '', qSaving: false, previewOn: false,
     lecEditorOpen: false, lecEditIndex: null, draftLec: null,
-    pricingSaved: false, toast: null, confirm: null
+    pricingSaved: false, toast: null, confirm: null,
+    expandAcct: null, acctEnroll: {}   // per-user course access: userId -> { loading, granted:{subjectId:true}, error }
   };
 
   LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -1196,6 +1217,40 @@ class Component extends DCLogic {
       .catch(() => { const rb = this.state.accounts.slice(); rb[i] = prev; this.setState({ accounts: rb }); this.showToast('Update failed — reverted.', 'error'); });
   }
 
+  // ---- Per-account course access (public.enrollments via admin_set_enrollment) ----
+  toggleAcctAccess(userId) {
+    if (this.state.expandAcct === userId) { this.setState({ expandAcct: null }); return; }
+    this.setState({ expandAcct: userId });
+    if (!this.state.acctEnroll[userId]) this.loadUserEnrollments(userId);
+  }
+  loadUserEnrollments(userId) {
+    this.setState(s => ({ acctEnroll: { ...s.acctEnroll, [userId]: { loading: true, granted: {}, error: false } } }));
+    RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(userId) + '&product=eq.qbank&select=subject_id,status')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(rows => {
+        const granted = {};
+        (Array.isArray(rows) ? rows : []).forEach(e => { if (e.status === 'active' && e.subject_id) granted[e.subject_id] = true; });
+        this.setState(s => ({ acctEnroll: { ...s.acctEnroll, [userId]: { loading: false, granted, error: false } } }));
+      })
+      .catch(() => this.setState(s => ({ acctEnroll: { ...s.acctEnroll, [userId]: { loading: false, granted: {}, error: true } } })));
+  }
+  setEnrollment(userId, subjectId, grant) {
+    const flip = (on) => this.setState(s => {
+      const rec = s.acctEnroll[userId] || { loading: false, granted: {}, error: false };
+      const granted = { ...rec.granted };
+      if (on) granted[subjectId] = true; else delete granted[subjectId];
+      return { acctEnroll: { ...s.acctEnroll, [userId]: { ...rec, granted } } };
+    });
+    flip(grant);   // optimistic
+    RecallAuth.authedFetch('/rest/v1/rpc/admin_set_enrollment', {
+      method: 'POST',
+      body: JSON.stringify({ p_user_id: userId, p_subject_id: subjectId, p_status: grant ? 'active' : 'revoked' })
+    }).then(r => {
+      if (r.ok) { this.showToast(grant ? 'Access granted.' : 'Access revoked.'); return; }
+      flip(!grant); this.showToast('Could not update access.', 'error');
+    }).catch(() => { flip(!grant); this.showToast('Could not update access.', 'error'); });
+  }
+
   timeAgo(ts) {
     if (!ts) return '';
     const d = Date.now() - ts, h = Math.floor(d / 3600000);
@@ -1375,12 +1430,36 @@ class Component extends DCLogic {
       const initials = a.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
       const pending = a.role === 'Pending';
       const roleColor = a.role === 'Creator' ? '#0071e3' : pending ? '#b25000' : 'rgba(0,0,0,.55)';
+      const expanded = !!a.id && s.expandAcct === a.id;
+      const enr = a.id ? s.acctEnroll[a.id] : null;
+      const accessReady = expanded && enr && !enr.loading && !enr.error;
+      const accessSubjects = accessReady
+        ? (s.subjects || []).slice()
+            .sort((x, y) => ((x.year || 99) - (y.year || 99)) || String(x.name).localeCompare(String(y.name)))
+            .map(sub => {
+              const granted = !!enr.granted[sub.id];
+              return { name: sub.name, yearLabel: sub.year ? ('Year ' + sub.year) : '', granted,
+                onToggle: () => this.setEnrollment(a.id, sub.id, !granted),
+                stateLabel: granted ? 'Granted' : 'Locked',
+                stateStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: granted ? '#1a7f37' : 'rgba(0,0,0,.45)', background: granted ? '#e5f5ea' : '#f0f0f4', padding: '2px 9px', borderRadius: '980px' },
+                btnLabel: granted ? 'Revoke' : 'Grant',
+                btnStyle: { flex: 'none', height: '30px', padding: '0 13px', borderRadius: '980px', border: granted ? '1px solid rgba(0,0,0,.16)' : 'none', background: granted ? '#fff' : '#0071e3', color: granted ? '#d70015' : '#fff', fontSize: '12px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' } };
+            })
+        : [];
       return { name: a.name, meta: a.meta, role: a.role, initials,
         avStyle: { flex: 'none', width: '38px', height: '38px', borderRadius: '50%', background: HUES[i % HUES.length] + '1a', color: HUES[i % HUES.length], display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: '600' },
         roleStyle: { flex: 'none', fontSize: '11.5px', fontWeight: '600', color: roleColor, background: pending ? '#fff4e5' : '#f0f0f4', padding: '3px 10px', borderRadius: '980px' },
         btnLabel: pending ? 'Approve' : (a.active ? 'Suspend' : 'Restore'),
         btnStyle: { flex: 'none', height: '32px', padding: '0 14px', borderRadius: '980px', border: pending ? 'none' : '1px solid rgba(0,0,0,.16)', background: pending ? '#0071e3' : '#fff', color: pending ? '#fff' : (a.active ? '#d70015' : '#1a7f37'), fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' },
-        toggle: () => this.toggleAccount(i) };
+        toggle: () => this.toggleAccount(i),
+        canManage: !!a.id, expanded,
+        onManage: () => this.toggleAcctAccess(a.id),
+        manageLabel: expanded ? 'Hide access' : 'Manage access',
+        manageBtnStyle: { flex: 'none', height: '32px', padding: '0 14px', borderRadius: '980px', border: '1px solid rgba(0,0,0,.16)', background: expanded ? '#eaf3ff' : '#fff', color: '#0071e3', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' },
+        accessLoading: expanded && (!enr || enr.loading),
+        accessError: !!(expanded && enr && enr.error),
+        accessEmpty: accessReady && (s.subjects || []).length === 0,
+        accessSubjects };
     });
 
     const editQ = s.qEditIndex != null;
