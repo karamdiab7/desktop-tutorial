@@ -160,13 +160,12 @@ A batch found by clicking through localhost — see the consolidated fix prompt.
   `--local` for offline), so convert→import carries photos in one step
   (2026-07-19). NOTE: the PDF extractors (`extract_mcq.py`/`split_extract.py`)
   still write local `assets/imported/` paths + need the `upload_images.py` pass.
-- 🟡 **Legacy external figures** (live DB, 2026-07-19): were 7; the 5 osmosis
-  ones are now on Storage (`upload_images.py` unwraps the `_next/image` proxy →
-  CloudFront). The last 2 got human-sourced replacements: `mcq-53232`
-  (Child-Pugh table) was re-uploaded via the admin console
-  (`admin/98e37a270e9d36d8.png`, live) and `mcq-8013` (SVT algorithm) now
-  points at `cardiology/8013-mcq-fig.jpeg` — the file is committed under
-  `assets/imported/` but **not yet uploaded: run
-  `python data/imports/upload_images.py` once (needs service key)** to make it
-  load. Live image srcs now: 208 Storage, 0 external, 0 relative; only that
-  one object missing from the bucket.
+- ✅ **Legacy external figures** (2026-07-19): all 7 resolved. The 5 osmosis
+  ones went to Storage via `upload_images.py` (unwraps the `_next/image` proxy
+  → CloudFront); the last 2 got human-sourced replacements — `mcq-53232`
+  (Child-Pugh table) via the admin console (`admin/98e37a270e9d36d8.png`) and
+  `mcq-8013` (SVT algorithm) as `cardiology/8013-mcq-fig.jpeg`, uploaded and
+  serving (HTTP 200). Live image srcs: 208 Storage, 0 external, 0 relative;
+  every referenced object verified present in the bucket.
+  (`upload_images.py` now also reads the key from `data/imports/keyfile.txt`,
+  like the .bat uploader.)
