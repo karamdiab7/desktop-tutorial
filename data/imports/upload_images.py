@@ -130,7 +130,7 @@ def main():
     print("4) rehosting remote images + rewriting srcs…")
     remote_cache, unresolved = {}, []
 
-    def new_url_for(src):
+    def new_url_for(src, qid=None):
         if not src:
             return None
         if src.startswith(PUBLIC_BASE):
@@ -142,14 +142,16 @@ def main():
             base = os.path.basename(tail)
             if base in by_base:
                 return PUBLIC_BASE + by_base[base]
-            unresolved.append(src); return None
+            unresolved.append((qid, src, "no local file")); return None
         if src.startswith("http"):
             if src in remote_cache:
                 return remote_cache[src]
             try:
                 raw = fetch(src)
             except Exception as e:
-                unresolved.append(src + "  (" + str(e) + ")"); return None
+                # a dead/expired remote (e.g. an fbcdn URL past its oe= token)
+                # can't be rehosted from source — flag it for a manual replace
+                unresolved.append((qid, src, str(e))); return None
             ext = os.path.splitext(src.split("?")[0])[1].lower()
             if ext not in EXT_CT:
                 ext = ".png" if raw[:4] == b"\x89PNG" else ".jpg"
@@ -164,13 +166,13 @@ def main():
         blocks = q.get("explanation_blocks") or []
         for b in blocks:
             if b.get("type") == "image":
-                nu = new_url_for(b.get("src"))
+                nu = new_url_for(b.get("src"), q["id"])
                 if nu:
                     b["src"] = nu; touched = True
         patch = {}
         if touched:
             patch["explanation_blocks"] = blocks
-        nu_img = new_url_for(q.get("image"))
+        nu_img = new_url_for(q.get("image"), q["id"])
         if nu_img:
             patch["image"] = nu_img
         if patch:
@@ -183,9 +185,10 @@ def main():
 
     print("   rewrote image URLs on %d questions" % changed)
     if unresolved:
-        print("\n%d image(s) could not be resolved (left as-is):" % len(unresolved))
-        for u in unresolved[:20]:
-            print("   -", u)
+        print("\n%d image(s) could not be resolved (left as-is) — these need a"
+              " manual fix (replace the figure) since the source is unreachable:" % len(unresolved))
+        for qid, src, why in unresolved[:30]:
+            print("   - [%s] %s  (%s)" % (qid or "?", src[:110], why))
     print("\nDone. Refresh the site — images should now load everywhere.")
 
 

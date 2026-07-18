@@ -16,6 +16,7 @@ Pass every page of a session (page=1, page=2, …) and they're concatenated in
 order. The correct answer is taken verbatim from is_correct — never guessed.
 """
 import argparse, json, re, sys, os, base64, hashlib
+import urllib.request, urllib.error
 import html as _html
 from html.parser import HTMLParser
 
@@ -142,10 +143,89 @@ DATAURI_RE = re.compile(r'^data:(image/[a-z0-9.+-]+);base64,(.*)$', re.I)
 EXT = {"image/png": ".png", "image/jpeg": ".jpg", "image/jpg": ".jpg",
        "image/gif": ".gif", "image/webp": ".webp", "image/svg+xml": ".svg"}
 
+# ---------------------------------------------------------------------------
+# Image hosting. By default the converter uploads each embedded figure straight
+# to the Supabase "question-images" Storage bucket and writes the permanent
+# public URL into the admin file, so a converted file's photos work as soon as
+# it's imported through the website — no separate upload_images.py run. Pass
+# --local to keep the old behaviour (decode to assets/imported/ + relative path)
+# for fully offline runs.
+# ---------------------------------------------------------------------------
+PROJECT_REF = "ylvioepdnlzkmhnsvnxs"
+SUPA_URL = "https://%s.supabase.co" % PROJECT_REF
+BUCKET = "question-images"
+PUBLIC_BASE = "%s/storage/v1/object/public/%s/" % (SUPA_URL, BUCKET)
+EXT_CT = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+          ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml"}
 
-def save_embedded_images(exp, images, assets_dir, asset_prefix, missing):
+
+def _supa_req(method, path, key, data=None, headers=None):
+    r = urllib.request.Request(SUPA_URL + path, data=data, method=method)
+    r.add_header("apikey", key)
+    r.add_header("Authorization", "Bearer " + key)
+    for k, v in (headers or {}).items():
+        r.add_header(k, v)
+    try:
+        with urllib.request.urlopen(r) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
+def _slug(s):
+    return re.sub(r'[^a-z0-9]+', '-', (s or '').lower()).strip('-') or 'misc'
+
+
+def make_storage_host(key, topic):
+    """Return host(raw, ext) -> permanent Storage URL. Content-addressed
+    (<topic-slug>/<sha1_16><ext>); skips the upload if the object already
+    exists. Ensures the bucket exists (public) up front."""
+    # ensure the bucket exists and is public (idempotent)
+    st, _ = _supa_req("POST", "/storage/v1/bucket", key,
+                      data=json.dumps({"id": BUCKET, "name": BUCKET, "public": True}).encode(),
+                      headers={"Content-Type": "application/json"})
+    if st not in (200, 201):
+        _supa_req("PUT", "/storage/v1/bucket/" + BUCKET, key,
+                  data=json.dumps({"public": True}).encode(),
+                  headers={"Content-Type": "application/json"})
+    slug = _slug(topic)
+    seen = set()
+
+    def host(raw, ext):
+        objkey = "%s/%s%s" % (slug, hashlib.sha1(raw).hexdigest()[:16], ext)
+        url = PUBLIC_BASE + objkey
+        if objkey in seen:
+            return url
+        seen.add(objkey)
+        # skip if already hosted (HEAD the public object)
+        hst, _ = _supa_req("HEAD", "/storage/v1/object/public/%s/%s" % (BUCKET, objkey), key)
+        if hst != 200:
+            ct = EXT_CT.get(ext.lower(), "application/octet-stream")
+            ust, body = _supa_req("POST", "/storage/v1/object/%s/%s" % (BUCKET, objkey), key,
+                                  data=raw, headers={"Content-Type": ct, "x-upsert": "true"})
+            if ust not in (200, 201):
+                raise RuntimeError("Storage upload failed for %s: %s %s" % (objkey, ust, body[:120]))
+        return url
+    return host
+
+
+def make_local_host(assets_dir, asset_prefix):
+    """Old behaviour: write the decoded bytes to a local file and return the
+    relative path stored in the admin file."""
+    def host(raw, ext):
+        name = hashlib.sha1(raw).hexdigest()[:16] + ext
+        if assets_dir:
+            os.makedirs(assets_dir, exist_ok=True)
+            with open(os.path.join(assets_dir, name), "wb") as f:
+                f.write(raw)
+        return (asset_prefix.rstrip("/") + "/" + name) if asset_prefix else name
+    return host
+
+
+def save_embedded_images(exp, images, missing, host):
     """Resolve each image block: if the browser embedded its bytes (base64),
-    write a real file and point the block at the local asset; else flag it."""
+    hand them to `host` (Storage upload or local write) and store the returned
+    src; else flag it as not embedded."""
     if not images:
         for b in exp:
             if b["type"] == "image":
@@ -160,12 +240,7 @@ def save_embedded_images(exp, images, assets_dir, asset_prefix, missing):
             missing.append(b["src"]); continue
         raw = base64.b64decode(m.group(2))
         ext = EXT.get(m.group(1).lower(), ".png")
-        name = hashlib.sha1(raw).hexdigest()[:16] + ext
-        if assets_dir:
-            os.makedirs(assets_dir, exist_ok=True)
-            with open(os.path.join(assets_dir, name), "wb") as f:
-                f.write(raw)
-        b["src"] = (asset_prefix.rstrip("/") + "/" + name) if asset_prefix else name
+        b["src"] = host(raw, ext)
 
 
 CORRECT_HDR_RE = re.compile(r'correct\s+answer', re.I)
@@ -203,7 +278,7 @@ def fallback_correct_from_explanation(explanation_html, ordered):
     return letter
 
 
-def convert(q, subject, topic, images, assets_dir, asset_prefix, missing):
+def convert(q, subject, topic, images, missing, host):
     opts = q.get("options", [])
     ordered = [{"letter": LETTERS[i], "text": html_to_text(o.get("text", ""))}
                for i, o in enumerate(opts)]
@@ -219,7 +294,7 @@ def convert(q, subject, topic, images, assets_dir, asset_prefix, missing):
     except Exception:
         pass
     exp = blocks.result() or [{"type": "text", "value": ""}]
-    save_embedded_images(exp, images, assets_dir, asset_prefix, missing)
+    save_embedded_images(exp, images, missing, host)
     return {
         "id": "mcq-" + str(q.get("id")),
         "subject": subject, "topic": topic, "status": "Draft",
@@ -236,9 +311,26 @@ def main():
     ap.add_argument("--subject", required=True)
     ap.add_argument("--topic", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--assets", default="", help="dir to write decoded figure files")
-    ap.add_argument("--asset-prefix", default="", help="path prefix stored in image blocks")
+    ap.add_argument("--assets", default="", help="[--local] dir to write decoded figure files")
+    ap.add_argument("--asset-prefix", default="", help="[--local] path prefix stored in image blocks")
+    ap.add_argument("--local", action="store_true",
+                    help="offline mode: write figures to --assets and store relative paths "
+                         "instead of uploading to Supabase Storage (the default)")
     args = ap.parse_args()
+
+    # Choose where embedded figures go. Default: upload to Supabase Storage and
+    # store the permanent public URL (one-step convert->import). --local keeps
+    # the old assets/imported/ behaviour for fully offline runs.
+    if args.local:
+        host = make_local_host(args.assets, args.asset_prefix)
+        where = "local files (%s)" % (args.assets or "not written")
+    else:
+        key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+        if not key:
+            sys.exit("SUPABASE_SERVICE_KEY not set. Export your service_role key to host "
+                     "figures on Storage, or pass --local for an offline run.")
+        host = make_storage_host(key, args.topic)
+        where = "Supabase Storage bucket '%s'" % BUCKET
 
     data, images, total = [], {}, None
     for p in args.pages:
@@ -248,7 +340,7 @@ def main():
         total = (j.get("meta") or {}).get("total", total)
 
     missing = []
-    out = [convert(q, args.subject, args.topic, images, args.assets, args.asset_prefix, missing)
+    out = [convert(q, args.subject, args.topic, images, missing, host)
            for q in data]
     # de-dupe by source id, preserve first-seen order, but when the same
     # question appears in multiple files (e.g. exported before vs after the
@@ -269,8 +361,9 @@ def main():
     n_img = sum(1 for r in uniq for b in r["explanationBlocks"] if b["type"] == "image")
     no_correct = [r["_src_id"] for r in uniq if not r["correct"]]
     print(f"questions: {len(uniq)}" + (f" / {total} in session" if total else ""))
+    print(f"figures hosted on: {where}")
     print(f"table blocks: {n_tab} | image blocks: {n_img} "
-          f"(figures embedded & saved: {n_img - len(missing)}, not embedded: {len(missing)})")
+          f"(figures embedded & hosted: {n_img - len(missing)}, not embedded: {len(missing)})")
     print(f"missing correct answer: {no_correct if no_correct else 'none'}")
     if missing:
         print("figures NOT embedded (need the browser export to include them):")
