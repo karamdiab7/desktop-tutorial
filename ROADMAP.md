@@ -155,6 +155,12 @@ A batch found by clicking through localhost — see the consolidated fix prompt.
   `sort_order` (migration 0022, honored by Browse/Payment/Create Test/
   ProgramFunnel), and shows live question/topic/lecture counts from
   `subject_stats` (2026-07-19).
-- 🟡 **Images one-step** — browser upload + migration done (`3081bbd`); remaining:
-  make the `mcqology_json_to_admin.py` converter emit Storage URLs so the
-  convert→upload flow carries photos in one step (REALDATA-PLAN §9).
+- ✅ **Images one-step** — `mcqology_json_to_admin.py` now uploads figures to
+  the question-images bucket and writes Storage URLs at convert time (default;
+  `--local` for offline), so convert→import carries photos in one step
+  (2026-07-19). NOTE: the PDF extractors (`extract_mcq.py`/`split_extract.py`)
+  still write local `assets/imported/` paths + need the `upload_images.py` pass.
+- 🔴 **7 legacy external figures still hot-linked** (live DB, 2026-07-19): 5
+  osmosis + 1 ahajournals are rehostable via `upload_images.py` (needs the
+  service key); **mcq-53232's fbcdn URL expired ~2026-05-21 and is dead — it
+  needs a replacement figure, not a rehost.**
