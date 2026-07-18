@@ -203,7 +203,7 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/universities?select=id,name,city&order=name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/majors?select=id,university_id,name&order=name').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,price_cents_monthly,price_cents_weekly,active&order=subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,price_cents_monthly,price_cents_weekly,active,sort_order&order=sort_order,year,subject').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json())
     ]).then(([profRows, unis, majors, stats, enrolls]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
