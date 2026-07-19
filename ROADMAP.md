@@ -24,26 +24,41 @@ The answer bank + the tools to fill and manage it.
 - ✅ Bulk import page (file → validate → map → publish) wired to DB
 - ✅ Reusable importers: `load_questions.py`, `Upload questions.bat`, `Question Import` page
 
-## M2 — Admin dashboard reliability & UX 🟡 (current focus, this session)
+## M2 — Admin dashboard reliability & UX 🟡 (operator-grade rebuild landed 2026-07-19)
 Make the owner console solid and organized, not "hazardous".
+The 5-phase plan in `prompts/admin-dashboard.md` shipped end-to-end
+(commits 6daa40b → 08098eb); needs your visual pass on localhost.
 - ✅ Fix Questions tab horizontal overflow (grid column `min-width:0`)
 - ✅ Harden question editor/preview against null-choice-text crash
 - ✅ Subject manager upgraded: Pricing tab now edits name/year/price/active,
   sorted by year — catalogue no longer needs a migration to add a subject
-  (landed as part of migration 0017's commit, folded in here)
+- ✅ **Shell**: left sidebar (9 sections, icons, mobile scroll strip), shared
+  page header (title/subtitle/actions) on every section — no more header tabs
+- ✅ **Overview = real home dashboard**: 6 live metric cards (students,
+  enrollments, attempts today, trial→paid, content gaps via
+  `admin_dashboard_stats` RPC, migration 0023), quick actions, attempts-30d
+  chart, accuracy-by-subject bars, most-missed list, merged activity feed
+  (edits + signups + enrollments)
+- ✅ **Publish workflow**: Draft → In review → Published — editor + bulk bar +
+  toolbar filter chips with live per-status counts
+- ✅ **Topics manager**: create/rename/merge/delete per subject with question
+  counts; renames/merges update every question (topic_id + legacy text rows);
+  "unlisted" question-only topics surfaced and registrable. Cross-subject
+  moves stay via the Questions tab's bulk Move
+- ✅ **Analytics section**: date-range control (7/30/90d), signups/day +
+  attempts/day charts, per-subject and per-topic tables, hardest questions by
+  miss rate (`admin_analytics` RPC, migration 0024)
+- ✅ **Monetization + Settings**: honest enrollment/list-price summary
+  (`admin_enrollment_summary`, migration 0025), "no revenue until checkout"
+  framing, payouts placeholder; Settings holds the owner profile card and the
+  bundle discount (moved out of Courses)
+- ✅ Students & Access: search, role/pending/suspended filter chips, honest
+  empty states (on top of the existing manage-access panel)
+- ✅ Lectures: honest "no lectures yet (M6)" empty state
 - 🟡 **Fix the question Preview** — crash guarded; needs your visual confirmation
   it now renders correctly (I can't render React in this sandbox)
-- 🔴 **"Publish & manage a subject/course" flow** — one place to create a
-  subject, set year/discipline/price/active, see its topics + question counts,
-  and publish (partially subsumed by the Pricing-tab upgrade above — reassess
-  what's left once you've used it)
-- 🔴 Create/rename/delete **topics** from the console (not only implicitly on save)
-- 🔴 Dashboard information architecture: clearer tabs, consistent headers,
-  loading/empty/error states everywhere, no dead demo controls
-- 🟡 Questions list: paginated — first 60 rows mount, "Show more" reveals the
-  next 60, page window resets on any filter/search/sort/rail change (2026-07-18).
-  Sticky filters still to do; virtualization not needed at this scale
-- 🔴 Publish workflow: Draft → In review → Published visible & filterable per subject
+- 🟡 Questions list pagination: first 60 rows + "Show more" (2026-07-18);
+  sticky filters still to do; virtualization not needed at this scale
 
 ## M3 — Real data across the whole site ✅ (essentially done — big PC-session push)
 Every page reads the DB, no demo arrays.
@@ -130,13 +145,12 @@ started, though two security fixes already landed: migration 0018 (suspended
 flag no longer self-editable) and 0019 (storage policies for question-images).
 
 **Immediate open items:**
-1. Re-host the last 9 question figures: `python data/imports/upload_images.py`
-   with `SUPABASE_SERVICE_KEY` set (REALDATA-PLAN §9) — the Facebook-CDN URL
-   has an expiry token, so soonest is best.
+1. **Click through the rebuilt Admin Console on localhost** (2026-07-19 push):
+   sidebar nav, Overview metrics/charts, status filter, Topics manager
+   (create/rename/merge/delete), Analytics ranges, Monetization, Settings —
+   I can't render React in this sandbox, so the visual pass is yours.
 2. Confirm the question Preview renders correctly now (visual check on your end).
-3. M2 dashboard work: topics CRUD, questions-list pagination, publish-status
-   workflow, IA cleanup.
-4. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
+3. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
 
 ## Reported issues to fix (surfaced 2026-07-18, from live testing)
 A batch found by clicking through localhost — see the consolidated fix prompt.
