@@ -320,16 +320,6 @@
         </sc-for>
       </div>
 
-      <div style="background:#fff;border-radius:16px;padding:20px 22px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-        <div style="flex:1;min-width:200px">
-          <div style="font-size:15px;font-weight:600;letter-spacing:-.2px">Full-year bundle discount</div>
-          <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-top:2px">Applied when a student subscribes to every subject in their year.</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <input value="{{ bundle }}" onChange="{{ onBundle }}" inputmode="numeric" class="fld" style="width:88px;height:38px;text-align:center">
-          <span style="font-size:15px;font-weight:600;color:rgba(0,0,0,.55)">%</span>
-        </div>
-      </div>
       <div style="display:flex;align-items:center;gap:12px;margin-top:18px">
         <button onClick="{{ savePricing }}" style="height:44px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Save pricing</button>
         <sc-if value="{{ pricingSaved }}" hint-placeholder-val="{{ false }}"><span style="font-size:13.5px;letter-spacing:-.15px;color:#1a7f37;font-weight:500">Saved ✓</span></sc-if>
@@ -587,12 +577,78 @@
       </div>
     </sc-if>
 
-    <!-- ===== SECTIONS BEING BUILT (Topics / Analytics / Monetization / Settings) ===== -->
-    <sc-if value="{{ tabStub }}" hint-placeholder-val="{{ false }}">
-      <div style="background:#fff;border-radius:16px;padding:56px 24px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
-        <div style="width:44px;height:44px;border-radius:12px;background:#f0f0f4;color:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
-        <div style="font-size:15px;font-weight:600;letter-spacing:-.2px;margin-bottom:6px">Nothing here yet</div>
-        <p style="margin:0 auto;max-width:420px;font-size:13.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ stubMsg }}</p>
+    <!-- ===== MONETIZATION TAB ===== -->
+    <sc-if value="{{ tabMonetization }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#eaf3ff;border:1px solid rgba(0,113,227,.25);border-radius:14px;padding:14px 16px;margin-bottom:16px">
+        <span style="flex:none;color:#0071e3;margin-top:1px"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span>
+        <p style="margin:0;font-size:13.5px;line-height:1.5;letter-spacing:-.15px;color:#1d1d1f">Online checkout is not live yet (M5) — access is granted manually from Students &amp; Access, and no payments are recorded. The numbers below are enrollment counts and list prices, not revenue.</p>
+      </div>
+
+      <sc-if value="{{ hasMoError }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 14px;font-size:13px;letter-spacing:-.12px;color:#d70015">{{ moErrorMsg }}</p></sc-if>
+
+      <div class="ovcards" style="margin-bottom:16px">
+        <sc-for list="{{ moStats }}" as="mos" hint-placeholder-count="3">
+          <div style="background:#fff;border-radius:14px;padding:16px 18px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <div style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ mos.label }}</div>
+            <div style="font-size:28px;font-weight:600;letter-spacing:-.8px;margin-top:6px">{{ mos.value }}</div>
+            <div style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:4px">{{ mos.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow-x:auto">
+        <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Enrollments by subject</h2>
+        <p style="margin:0 0 12px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Indicative value = active enrollments × monthly list price. Actual payments aren’t tracked until checkout ships.</p>
+        <sc-if value="{{ moHas }}" hint-placeholder-val="{{ true }}">
+          <div style="min-width:480px">
+            <div style="display:grid;grid-template-columns:minmax(0,1.8fr) 1fr 1fr 1.1fr;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">
+              <span>Subject</span><span style="text-align:right">Monthly price</span><span style="text-align:right">Active</span><span style="text-align:right">Indicative / mo</span>
+            </div>
+            <sc-for list="{{ moRows }}" as="mor" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:minmax(0,1.8fr) 1fr 1fr 1.1fr;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(0,0,0,.05);font-size:13.5px;letter-spacing:-.15px">
+                <span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ mor.name }}</span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums">{{ mor.price }}</span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums">{{ mor.active }}</span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums">{{ mor.value }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ moEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ moEmptyMsg }}</p></sc-if>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;margin-top:16px">
+        <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Creator payouts</h2>
+        <p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">No payout data exists yet — payouts arrive with online checkout (M5).</p>
+      </div>
+    </sc-if>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <sc-if value="{{ tabSettings }}" hint-placeholder-val="{{ false }}">
+      <div class="ovcols" style="grid-template-columns:1fr 1fr">
+        <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <h2 style="margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:-.3px">Owner profile</h2>
+          <div style="display:flex;align-items:center;gap:14px">
+            <span style="flex:none;width:46px;height:46px;border-radius:50%;background:#e8f1fd;color:#0071e3;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600">{{ ownerInitials }}</span>
+            <span style="flex:1;min-width:0">
+              <span style="display:block;font-size:15px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ownerName }}</span>
+              <span style="display:block;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ownerEmail }}</span>
+            </span>
+            <span style="flex:none;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:980px;background:#e5f5ea;color:#1a7f37;font-size:11.5px;font-weight:600;letter-spacing:-.05px">Owner access</span>
+          </div>
+          <p style="margin:14px 0 0;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Name, university, and password are edited on the <a href="Account.dc.html" style="color:#0071e3">Account page</a>.</p>
+        </div>
+
+        <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Full-year bundle discount</h2>
+          <p style="margin:0 0 14px;font-size:12.5px;line-height:1.5;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Applied when a student subscribes to every subject in their year. Saved in this console and picked up by checkout when it ships (M5) — students currently see per-subject prices only.</p>
+          <div style="display:flex;align-items:center;gap:10px">
+            <input value="{{ bundle }}" onChange="{{ onBundle }}" inputmode="numeric" class="fld" style="width:88px;height:38px;text-align:center">
+            <span style="font-size:15px;font-weight:600;color:rgba(0,0,0,.55)">%</span>
+            <button onClick="{{ saveBundle }}" style="height:38px;padding:0 18px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:13.5px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer">Save</button>
+            <sc-if value="{{ bundleSaved }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;letter-spacing:-.12px;color:#1a7f37;font-weight:500">Saved ✓</span></sc-if>
+          </div>
+        </div>
       </div>
     </sc-if>
 
@@ -860,6 +916,7 @@ class Component extends DCLogic {
     acctSearch: '', acctRole: 'All',
     topicAddVals: {}, topicRow: { key: null, mode: null, val: '' }, topicBusy: false,
     anDays: 30, analytics: null, anLoading: false, anError: '',
+    owner: null, monet: null, moError: '', bundleSaved: false,
   };
 
   LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -991,12 +1048,13 @@ class Component extends DCLogic {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (!signedIn) { this.setState({ role: 'guest', signedIn: false, checkingRole: false }); return; }
     const uid = RecallAuth.userId();
-    RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=role')
+    RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=role,name,email')
       .then(r => r.json())
       .then((rows) => {
-        const role = (Array.isArray(rows) && rows[0] && rows[0].role) || 'guest';
+        const row = (Array.isArray(rows) && rows[0]) || {};
+        const role = row.role || 'guest';
         try { localStorage.setItem('recall-role', role); } catch (e) {}
-        this.setState({ role, signedIn: true, checkingRole: false });
+        this.setState({ role, owner: { name: row.name || '', email: row.email || '' }, signedIn: true, checkingRole: false });
         if (role === 'admin') this.loadAdminData();
       })
       .catch(() => { this.setState({ role: 'guest', signedIn: true, checkingRole: false }); });
@@ -1259,6 +1317,21 @@ class Component extends DCLogic {
       if (row && row.id) this.setState(s => ({ topics: [...(s.topics || []), row] }));
       return row ? row.id : null;
     });
+  }
+
+  // ---- Monetization (admin_enrollment_summary RPC, migration 0025) ----
+  loadMonetization() {
+    this.setState({ moError: '' });
+    RecallAuth.authedFetch('/rest/v1/rpc/admin_enrollment_summary', { method: 'POST', body: JSON.stringify({}) })
+      .then(r => { if (!r.ok) throw new Error('monet ' + r.status); return r.json(); })
+      .then(m => { if (m && typeof m === 'object') this.setState({ monet: m }); else throw new Error('bad payload'); })
+      .catch(() => this.setState({ moError: 'Enrollment summary could not load — check your connection and admin session.' }));
+  }
+
+  saveBundle() {
+    this.persist('recall-admin-bundle', this.state.bundle || '20');
+    this.setState({ bundleSaved: true });
+    this.showToast('Bundle discount saved.');
   }
 
   // ---- Analytics (admin_analytics RPC, migration 0024; windowed by p_days) ----
@@ -1550,7 +1623,7 @@ class Component extends DCLogic {
       this.showToast('Courses saved.');
     }).catch(() => this.showToast('Some courses failed to save — check your connection.', 'error'));
   }
-  setBundle(v) { this.setState({ bundle: v.replace(/[^0-9]/g, ''), pricingSaved: false }); }
+  setBundle(v) { this.setState({ bundle: v.replace(/[^0-9]/g, ''), pricingSaved: false, bundleSaved: false }); }
 
   // ---- Lectures (backed by public.lectures) ----
   openNewLec() { this.setState({ lecEditorOpen: true, lecEditIndex: null, draftLec: { id: '', title: '', subject: this.subjectNames()[0] || '', topic: '', dur: '', url: '', status: 'Draft' } }); }
@@ -1683,6 +1756,7 @@ class Component extends DCLogic {
         onClick: () => {
           this.setState({ tab: k });
           if (k === 'analytics' && !this.state.analytics && !this.state.anLoading) this.loadAnalytics(this.state.anDays);
+          if (k === 'monetization' && !this.state.monet) this.loadMonetization();
         },
         style: { display: 'flex', alignItems: 'center', gap: '11px', width: '100%', textAlign: 'left', border: 'none', borderRadius: '10px', padding: '9px 12px', fontFamily: 'inherit', fontSize: '13.5px', letterSpacing: '-.15px', cursor: 'pointer',
           background: active ? '#fff' : 'none', boxShadow: active ? 'rgba(0,0,0,.07) 0 1px 3px' : 'none',
@@ -1698,8 +1772,8 @@ class Component extends DCLogic {
       lectures: { title: 'Lectures', sub: '', primary: ['Add lecture', () => this.openNewLec()] },
       accounts: { title: 'Students & Access', sub: 'Students and creators. Approve, suspend, or manage question-bank access.' },
       analytics: { title: 'Analytics', sub: 'Student growth, attempts, accuracy, and the hardest questions — real data for the selected range.' },
-      monetization: { title: 'Monetization', sub: 'Enrollments and revenue. Online checkout is not live yet.', stub: 'Monetization is being built in this update — a real enrollment and revenue summary. Activation stays manual until online checkout ships.' },
-      settings: { title: 'Settings', sub: 'Owner profile and platform-wide options.', stub: 'Settings are being built in this update — owner profile and the bundle discount will move here.' }
+      monetization: { title: 'Monetization', sub: 'Enrollments and list prices. Online checkout is not live yet — no revenue is recorded.' },
+      settings: { title: 'Settings', sub: 'Owner profile and platform-wide options.' }
     };
 
     // ---- Overview ----
@@ -2037,6 +2111,32 @@ class Component extends DCLogic {
       return { stem: m.stem, meta: m.subject || '', badge: m.misses + '/' + m.answered + ' missed', onClick: idx >= 0 ? () => this.editQ(idx) : () => {} };
     });
 
+    // ---- Monetization ----
+    const mo = s.monet;
+    const moSrc = (mo && mo.by_subject) || [];
+    const moRows = moSrc.map(x => {
+      const pr = (s.pricing || []).find(p => p.id === x.subject_id);
+      const priceNum = pr && String(pr.monthly || '').trim() !== '' ? parseFloat(pr.monthly) : NaN;
+      const hasPrice = !isNaN(priceNum);
+      return {
+        name: x.subject,
+        price: hasPrice ? '$' + priceNum.toFixed(2) : '—',
+        active: String(x.active),
+        value: (hasPrice && x.active > 0) ? '$' + (priceNum * x.active).toFixed(2) : '—'
+      };
+    });
+    const moSubjWithEnr = moSrc.filter(x => x.active > 0).length;
+    const moStats = [
+      { label: 'Active enrollments', value: stEnr ? String(stEnr.active) : '—', sub: stEnr ? ('+' + stEnr.new_7d + ' this week') : pend },
+      { label: 'Subjects with enrollments', value: mo ? String(moSubjWithEnr) : '—', sub: mo ? ('of ' + moSrc.length + ' in the catalogue') : (s.moError ? 'unavailable' : 'loading…') },
+      { label: 'Recorded revenue', value: '$0.00', sub: 'no payments until checkout ships (M5)' }
+    ];
+    const moEmptyMsg = !mo ? (s.moError || 'Loading…') : 'No subjects in the catalogue yet.';
+
+    // ---- Settings ----
+    const ownerName = (s.owner && (s.owner.name || s.owner.email)) || 'Owner';
+    const ownerInitials = ownerName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
     // Students & Access: search + role/suspended filters. Rows keep their
     // ORIGINAL index into s.accounts (toggleAccount / avatar hue are by index).
     const roleMatch = (a) => s.acctRole === 'All' ? true
@@ -2115,8 +2215,11 @@ class Component extends DCLogic {
       pageTitle: page.title, pageSubtitle: pageSub,
       pagePrimaryShow: !!page.primary, pagePrimaryLabel: page.primary ? page.primary[0] : '', pagePrimaryClick: page.primary ? page.primary[1] : null,
       pageSecondaryShow: !!page.secondary, pageSecondaryLabel: page.secondary ? page.secondary[0] : '', pageSecondaryClick: page.secondary ? page.secondary[1] : null,
-      tabStub: !!page.stub, stubMsg: page.stub || '',
       tabOverview: s.tab === 'overview', tabQuestions: s.tab === 'questions', tabPricing: s.tab === 'pricing', tabLectures: s.tab === 'lectures', tabAccounts: s.tab === 'accounts',
+      tabMonetization: s.tab === 'monetization', moStats, moRows, moHas: moRows.length > 0, moEmpty: moRows.length === 0, moEmptyMsg,
+      hasMoError: !!s.moError && !mo, moErrorMsg: s.moError,
+      tabSettings: s.tab === 'settings', ownerName, ownerEmail: (s.owner && s.owner.email) || '', ownerInitials,
+      saveBundle: () => this.saveBundle(), bundleSaved: s.bundleSaved,
       tabTopics: s.tab === 'topics', topicSubjects, topicsNoSubjects: (s.subjects || []).length === 0,
       tabAnalytics: s.tab === 'analytics', anChips, anStats,
       hasAnError: !!s.anError && !an, anErrorMsg: s.anError,
