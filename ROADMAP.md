@@ -57,8 +57,10 @@ The 5-phase plan in `prompts/admin-dashboard.md` shipped end-to-end
 - ✅ Lectures: honest "no lectures yet (M6)" empty state
 - 🟡 **Fix the question Preview** — crash guarded; needs your visual confirmation
   it now renders correctly (I can't render React in this sandbox)
-- 🟡 Questions list pagination: first 60 rows + "Show more" (2026-07-18);
-  sticky filters still to do; virtualization not needed at this scale
+- ✅ Questions list pagination: first 60 rows + "Show more" (2026-07-18);
+  search + sort/status/filter toolbar now sticky under the header while the
+  list scrolls (2026-07-19, static on mobile to avoid stacking under the nav
+  strip); virtualization not needed at this scale
 
 ## M3 — Real data across the whole site ✅ (essentially done — big PC-session push)
 Every page reads the DB, no demo arrays.
