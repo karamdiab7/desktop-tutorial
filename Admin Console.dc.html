@@ -353,12 +353,25 @@
             </span>
           </div>
         </sc-for>
+        <sc-if value="{{ lecEmpty }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:26px 18px;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">No lectures yet — video lectures launch after the question bank (M6). Add one here to stage it for later.</p>
+        </sc-if>
       </div>
     </sc-if>
 
     <!-- ===== ACCOUNTS TAB ===== -->
     <sc-if value="{{ tabAccounts }}" hint-placeholder-val="{{ false }}">
+      <div style="position:relative;margin-bottom:12px;max-width:520px">
+        <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:rgba(0,0,0,.35)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span>
+        <input value="{{ acctSearchVal }}" onChange="{{ onAcctSearch }}" placeholder="Search by name or email…" style="width:100%;height:42px;border-radius:11px;border:1px solid rgba(0,0,0,.12);padding:0 14px 0 40px;font-size:14px;letter-spacing:-.15px;background:#fff">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <sc-for list="{{ acctChips }}" as="ac" hint-placeholder-count="5"><button onClick="{{ ac.onClick }}" style="{{ ac.style }}">{{ ac.label }}</button></sc-for>
+      </div>
       <div style="background:#fff;border-radius:16px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;overflow:hidden">
+        <sc-if value="{{ acctEmpty }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:26px 18px;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ acctEmptyMsg }}</p>
+        </sc-if>
         <sc-for list="{{ accounts }}" as="a" hint-placeholder-count="5">
           <div style="border-bottom:1px solid rgba(0,0,0,.05)">
             <div style="display:flex;align-items:center;gap:14px;padding:14px 18px">
@@ -662,7 +675,8 @@ class Component extends DCLogic {
     qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', qErrorMsg: '', qSaving: false, previewOn: false,
     lecEditorOpen: false, lecEditIndex: null, draftLec: null,
     pricingSaved: false, toast: null, confirm: null,
-    expandAcct: null, acctEnroll: {}   // per-user course access: userId -> { loading, granted:{subjectId:true}, error }
+    expandAcct: null, acctEnroll: {},  // per-user course access: userId -> { loading, granted:{subjectId:true}, error }
+    acctSearch: '', acctRole: 'All',
   };
 
   LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -1642,7 +1656,25 @@ class Component extends DCLogic {
     }));
 
     // accounts
-    const accounts = (s.accounts || []).map((a, i) => {
+    // Students & Access: search + role/suspended filters. Rows keep their
+    // ORIGINAL index into s.accounts (toggleAccount / avatar hue are by index).
+    const roleMatch = (a) => s.acctRole === 'All' ? true
+      : s.acctRole === 'Suspended' ? !a.active
+      : a.role === s.acctRole;
+    const aq = (s.acctSearch || '').trim().toLowerCase();
+    const acctPairs = (s.accounts || []).map((a, i) => ({ a, i }))
+      .filter(({ a }) => roleMatch(a) && (!aq || ((a.name || '') + ' ' + (a.meta || '')).toLowerCase().includes(aq)));
+    const acctCounts = { All: (s.accounts || []).length, Student: 0, Creator: 0, Pending: 0, Suspended: 0 };
+    (s.accounts || []).forEach(a => {
+      if (acctCounts[a.role] != null) acctCounts[a.role]++;
+      if (!a.active) acctCounts.Suspended++;
+    });
+    const acctChips = ['All', 'Student', 'Creator', 'Pending', 'Suspended'].map(k => ({
+      label: (k === 'All' ? 'All' : k === 'Pending' ? 'Pending creators' : k + 's') + ' · ' + acctCounts[k],
+      onClick: () => this.setState({ acctRole: k }),
+      style: chipStyle(s.acctRole === k)
+    }));
+    const accounts = acctPairs.map(({ a, i }) => {
       const initials = a.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
       const pending = a.role === 'Pending';
       const roleColor = a.role === 'Creator' ? '#0071e3' : pending ? '#b25000' : 'rgba(0,0,0,.55)';
@@ -1822,7 +1854,7 @@ class Component extends DCLogic {
       bundle: s.bundle != null ? s.bundle : '20', onBundle: (e) => this.setBundle(e.target.value),
 
       // lectures
-      lectures, openNewLec: () => this.openNewLec(),
+      lectures, lecEmpty: lectures.length === 0, openNewLec: () => this.openNewLec(),
       lecEditorOpen: s.lecEditorOpen, closeLec: () => this.closeLec(), saveLec: () => this.saveLec(),
       lecEditorTitle: editLec ? 'Edit lecture' : 'Add lecture', lecSaveLabel: editLec ? 'Save changes' : 'Add lecture',
       lTitle: ld.title, onLTitle: (e) => this.patchLec({ title: e.target.value }),
@@ -1833,6 +1865,9 @@ class Component extends DCLogic {
       statusOptions,
 
       accounts,
+      acctSearchVal: s.acctSearch, onAcctSearch: (e) => this.setState({ acctSearch: e.target.value }),
+      acctChips, acctEmpty: accounts.length === 0,
+      acctEmptyMsg: (s.accounts || []).length === 0 ? 'No accounts yet — they appear as students sign up.' : 'No accounts match this search or filter.',
 
       // toast
       toastOpen: !!s.toast, toastMsg: s.toast ? s.toast.message : '',
