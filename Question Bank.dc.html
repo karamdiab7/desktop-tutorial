@@ -297,6 +297,7 @@ class Component extends DCLogic {
     funnelOpen: false,
     subject: null,
     subjectId: null,
+    testId: null,       // custom_tests.id when launched from Practice/Create Test — progress written back
     program: null,
     signedIn: false,
     enrolled: false,
@@ -349,10 +350,14 @@ class Component extends DCLogic {
       const t = Array.isArray(rows) && rows[0];
       const pool = t && Array.isArray(t.pool) ? t.pool.filter(Boolean) : null;
       if (!pool || !pool.length) { this.loadBySubject(); return; }
-      this.fetchQuestions('id=in.(' + pool.map(encodeURIComponent).join(',') + ')&status=eq.Published').then(rowsQ => {
-        const byId = {}; (Array.isArray(rowsQ) ? rowsQ : []).forEach(q => { byId[q.id] = q; });
-        this.buildQuestions(pool.map(id => byId[id]).filter(Boolean));   // preserve pool order
-      }).catch(() => this.loadBySubject());
+      // keep the test id for the whole session: progress (done/completed_at) is
+      // written back to this custom_tests row, and the autosave key is per-test
+      this.setState({ testId }, () => {
+        this.fetchQuestions('id=in.(' + pool.map(encodeURIComponent).join(',') + ')&status=eq.Published').then(rowsQ => {
+          const byId = {}; (Array.isArray(rowsQ) ? rowsQ : []).forEach(q => { byId[q.id] = q; });
+          this.buildQuestions(pool.map(id => byId[id]).filter(Boolean));   // preserve pool order
+        }).catch(() => this.loadBySubject());
+      });
     }).catch(() => this.loadBySubject());
   }
   // Resolve subject_id (prefer the funnel/Create Test hand-off), then load questions + entitlement.
@@ -424,15 +429,20 @@ class Component extends DCLogic {
   fmt(s) { const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); }
 
   // ---------- continuous progress autosave / resume ----------
-  progressKey() { return 'qbank:' + (this.state.subject || ''); }
-  progressLocalKey() { return 'recall-progress:' + (this.state.subject || ''); }
+  // A custom test gets its own key so it never collides with the subject's
+  // free-practice session; both can be in progress at once.
+  progressKey() { return this.state.testId ? ('qbank:test:' + this.state.testId) : ('qbank:' + (this.state.subject || '')); }
+  progressLocalKey() { return 'recall-progress:' + (this.state.testId ? ('test:' + this.state.testId) : (this.state.subject || '')); }
   progressQids() { return (this.QUESTIONS || []).map(q => q.qid); }
   buildSnapshot() {
     const s = this.state;
     // submittedInfo carries the server grading (correct letter, explanation, wrong-why);
     // without it a resumed answered question renders blank/Incorrect.
-    return { v: 2, qids: this.progressQids(), idx: s.idx, answers: s.answers,
-      submittedMap: s.submittedMap, submittedInfo: s.submittedInfo, flags: s.flags, times: s.times, mode: s.mode, when: Date.now() };
+    // subject/subjectId/testId let Practice list every resumable session
+    // without string-parsing the set_key.
+    return { v: 3, qids: this.progressQids(), idx: s.idx, answers: s.answers,
+      submittedMap: s.submittedMap, submittedInfo: s.submittedInfo, flags: s.flags, times: s.times, mode: s.mode, when: Date.now(),
+      subject: s.subject || '', subjectId: s.subjectId || null, testId: s.testId || null };
   }
   queueSave() {
     if (!this.state.subject || !(this.QUESTIONS || []).length) return;
@@ -448,6 +458,18 @@ class Component extends DCLogic {
       method: 'POST',
       headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
       body: JSON.stringify({ user_id: uid, set_key: this.progressKey(), snapshot: snap })
+    }).catch(() => {});
+  }
+  // Keep the launched custom_tests row honest: `done` tracks submitted answers,
+  // `completed_at` is stamped on Finish — Practice's status chips read these.
+  pushTestProgress(finished) {
+    const id = this.state.testId;
+    if (!id || !(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const m = this.state.submittedMap;
+    const done = Object.keys(m).filter(k => m[k]).length;
+    const body = finished ? { done, completed_at: new Date().toISOString() } : { done };
+    RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + encodeURIComponent(id), {
+      method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: JSON.stringify(body)
     }).catch(() => {});
   }
   clearProgress() {
@@ -509,7 +531,7 @@ class Component extends DCLogic {
           submittedMap: { ...st.submittedMap, [i]: true },
           submittedInfo: { ...st.submittedInfo, [i]: info },
           trialUsed: this.isLocked() ? st.trialUsed + 1 : st.trialUsed
-        }), () => this.queueSave());
+        }), () => { this.queueSave(); this.pushTestProgress(false); });
       }).catch(() => this.setState({ grading: false }));
   }
   goSignIn() { try { localStorage.setItem('recall-return', 'Question Bank.dc.html'); } catch (e) {} window.location.href = 'Auth.dc.html'; }
@@ -522,7 +544,9 @@ class Component extends DCLogic {
       const info = s.submittedInfo[i];
       const done = !!s.submittedMap[i];
       let status = 'unanswered';
-      if (done && info) { answered++; if (info.correct) { correct++; status = 'correct'; } else status = 'wrong'; }
+      // 'incorrect' (not 'wrong') — attempt_items has a CHECK constraint on
+      // ('correct','incorrect','unanswered'); 'wrong' made the whole insert fail
+      if (done && info) { answered++; if (info.correct) { correct++; status = 'correct'; } else status = 'incorrect'; }
       time += s.times[i] || 0;
       return { question_id: q.qid, topic: q.topic, status, selected_letter: s.answers[i] || null, correct_letter: (info && info.correctLetter) || null, flagged: !!s.flags[i] };
     });
@@ -532,6 +556,7 @@ class Component extends DCLogic {
       items: perItem.map(it => ({ topic: it.topic, status: it.status, flagged: it.flagged })) };
     try { localStorage.removeItem('recall-last-attempt-id'); localStorage.setItem('recall-last-set', JSON.stringify(summary)); } catch (e) {}
     this.clearProgress();   // set is finished — drop the in-progress autosave
+    this.pushTestProgress(true);   // custom test: final done count + completed_at
 
     const go = () => { window.location.href = 'Results.dc.html'; };
     if (total === 0 || !(window.RecallAuth && RecallAuth.isSignedIn())) { go(); return; }
@@ -539,7 +564,7 @@ class Component extends DCLogic {
     // persist the attempt + its items so Results/Performance read live data
     RecallAuth.authedFetch('/rest/v1/attempts', {
       method: 'POST', headers: { 'Prefer': 'return=representation' },
-      body: JSON.stringify({ user_id: uid, subject_id: s.subjectId, subject: s.subject, mode: s.mode, total, answered, correct, flagged, duration_sec: time })
+      body: JSON.stringify({ user_id: uid, subject_id: s.subjectId, subject: s.subject, custom_test_id: s.testId || null, mode: s.mode, total, answered, correct, flagged, duration_sec: time })
     }).then(r => r.json()).then(rows => {
       const a = Array.isArray(rows) ? rows[0] : rows;
       if (!a || !a.id) { go(); return; }
@@ -585,7 +610,7 @@ class Component extends DCLogic {
     try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
     try { sid = localStorage.getItem('recall-subject-id') || null; } catch (e) {}
     this.QUESTIONS = [];
-    this.setState({ subject, subjectId: sid, program: prog, funnelOpen: false, loading: true, bootMsg: '', enrolled: false, trialUsed: 0,
+    this.setState({ subject, subjectId: sid, testId: null, program: prog, funnelOpen: false, loading: true, bootMsg: '', enrolled: false, trialUsed: 0,
       idx: 0, selected: null, submitted: false, answers: {}, submittedMap: {}, submittedInfo: {}, times: {}, flags: {} },
       () => { this.loadEntitlement(); this.loadQuestionSet(); });   // load the newly-picked subject live
   }

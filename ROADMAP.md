@@ -87,6 +87,22 @@ Every page reads the DB, no demo arrays.
 
 ## M4 — Student experience & progress 🟡 (started — bigger jump than planned)
 The core study loop that produces the "numbers".
+- ✅ **Student-experience plan Phase 1 — progress data correctness** (2026-07-19,
+  `prompts/student-experience-plan.md`): migration 0026 adds user-scoped
+  `user_topic_progress` / `user_subject_stats` / `user_daily_activity` views
+  (DISTINCT-question based, all history) + `custom_tests.completed_at`.
+  Question Bank now writes custom-test progress back (`done` per answer,
+  `completed_at` + `custom_test_id` on Finish) and keys test autosaves
+  separately (`qbank:test:<id>`), snapshot v3 carries subject/subjectId/testId.
+  Practice/Dashboard/Performance read the views — the last-50-attempts window,
+  topic double-counting, and cross-subject topic-name bleed are gone; Practice
+  lists ALL in-progress sessions (tests included), Dashboard's streak uses
+  full history and its resume card can relaunch a test.
+  **Bug found & fixed**: finished sets containing a wrong answer were NEVER
+  persisted — Question Bank wrote `status:'wrong'` but the attempt_items CHECK
+  constraint only allows 'incorrect', so the whole insert silently failed
+  (Results/Create Test readers normalized too; skipped questions no longer
+  count as attempted/incorrect in Create Test pools).
 - ✅ Question Bank wired to live `questions` + `submit_answer` RPC (grading,
   explanation blocks, wrong-why are now server-authoritative, not a local key)
 - ✅ Trial gate (30 questions/subject) enforced server-side via `submit_answer`

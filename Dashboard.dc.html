@@ -139,9 +139,10 @@
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 960 } }">
 class Component extends DCLogic {
   // Live dashboard: profiles (greeting) + enrollments/subject_stats (subjects)
-  // + attempts/attempt_items (stats, weak topics, recent blocks, streak)
-  // + saved_questions (flagged) + session_progress (resume card).
-  state = { loading: true, signedIn: false, profile: {}, subjects: [], attempts: [], items: [], flaggedCount: 0, resume: null };
+  // + the 0026 user progress views (stats, weak topics, streak — all history,
+  // DISTINCT-question based, no client-side attempt window)
+  // + attempts (recent sets only) + saved_questions + session_progress (resume).
+  state = { loading: true, signedIn: false, profile: {}, subjects: [], subjStats: [], topicProg: [], days: [], recentAttempts: [], flaggedCount: 0, resume: null };
 
   componentDidMount() { this.load(); }
 
@@ -153,10 +154,13 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=name,year').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,mode,total,answered,correct,duration_sec,created_at&order=created_at.desc').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/user_subject_stats?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,subject,sets_finished,total_time_sec,questions_done,items_answered,items_correct').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject,topic,items_answered,items_correct').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/user_daily_activity?user_id=eq.' + encodeURIComponent(uid) + '&select=day').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=subject,mode,total,answered,correct,created_at&order=created_at.desc&limit=4').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc&limit=1').then(r => r.json())
-    ]).then(([profRows, stats, enrolls, attempts, saved, progress]) => {
+      RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json())
+    ]).then(([profRows, stats, enrolls, subjStats, topicProg, days, recentAttempts, saved, progress]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
       const active = {};
@@ -165,49 +169,57 @@ class Component extends DCLogic {
       });
       const subjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false && active[x.subject_id])
         .map(x => ({ id: x.subject_id, name: x.subject, count: x.published_count || 0 }));
-      attempts = Array.isArray(attempts) ? attempts : [];
-      // weak topics need attempt_items; fetch only for the latest 20 attempts
-      const ids = attempts.slice(0, 20).map(a => a.id);
-      const itemsP = ids.length
-        ? RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=in.(' + ids.join(',') + ')&select=topic,status').then(r => r.json())
-        : Promise.resolve([]);
-      const prog = Array.isArray(progress) && progress[0] ? progress[0] : null;
+      // resume card = the newest incomplete session (subject or custom test)
       let resume = null;
-      if (prog && prog.snapshot && Array.isArray(prog.snapshot.qids) && prog.snapshot.qids.length) {
-        const sn = prog.snapshot;
-        const answered = Object.keys(sn.submittedMap || {}).length;
-        if (answered < sn.qids.length) {
-          resume = {
-            subject: String(prog.set_key || '').replace(/^qbank:/, ''),
-            idx: (sn.idx || 0) + 1, total: sn.qids.length,
-            answered, flagged: Object.keys(sn.flags || {}).filter(k => (sn.flags || {})[k]).length,
-            mode: sn.mode === 'exam' ? 'Exam' : 'Tutor'
-          };
-        }
+      for (const prog of (Array.isArray(progress) ? progress : [])) {
+        const sn = prog && prog.snapshot;
+        if (!sn || !Array.isArray(sn.qids) || !sn.qids.length) continue;
+        const m = sn.submittedMap || {};
+        const answered = Object.keys(m).filter(k => m[k]).length;
+        if (answered >= sn.qids.length) continue;
+        const key = String(prog.set_key || '');
+        const isTest = !!sn.testId || key.indexOf('qbank:test:') === 0;
+        const subject = sn.subject || (isTest ? '' : key.replace(/^qbank:/, ''));
+        if (!subject) continue;
+        resume = {
+          subject, subjectId: sn.subjectId || null, testId: sn.testId || null, isTest,
+          idx: (sn.idx || 0) + 1, total: sn.qids.length,
+          answered, flagged: Object.keys(sn.flags || {}).filter(k => (sn.flags || {})[k]).length,
+          mode: sn.mode === 'exam' ? 'Exam' : 'Tutor'
+        };
+        break;
       }
-      itemsP.then(items => this.setState({
-        loading: false, signedIn: true, profile: prof, subjects, attempts,
-        items: Array.isArray(items) ? items : [],
+      this.setState({
+        loading: false, signedIn: true, profile: prof, subjects,
+        subjStats: Array.isArray(subjStats) ? subjStats : [],
+        topicProg: Array.isArray(topicProg) ? topicProg : [],
+        days: Array.isArray(days) ? days : [],
+        recentAttempts: Array.isArray(recentAttempts) ? recentAttempts : [],
         flaggedCount: Array.isArray(saved) ? saved.length : 0, resume
-      }));
+      });
     }).catch(() => this.setState({ loading: false, signedIn: true }));
   }
 
   streakDays() {
-    const days = new Set(this.state.attempts.map(a => new Date(a.created_at).toDateString()));
+    // user_daily_activity has one row per UTC day with any finished set — the
+    // whole history, so the streak can't be cut short by an attempt window
+    const days = new Set((this.state.days || []).map(x => x.day));
+    const iso = (dt) => dt.toISOString().slice(0, 10);
     let streak = 0;
     const d = new Date();
-    if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1); // today not practised yet still counts yesterday's run
-    while (days.has(d.toDateString())) { streak++; d.setDate(d.getDate() - 1); }
+    if (!days.has(iso(d))) d.setUTCDate(d.getUTCDate() - 1); // today not practised yet still counts yesterday's run
+    while (days.has(iso(d))) { streak++; d.setUTCDate(d.getUTCDate() - 1); }
     return streak;
   }
 
   goResume() {
     const r = this.state.resume; if (!r) return;
-    const sub = this.state.subjects.find(x => x.name === r.subject);
+    const sub = this.state.subjects.find(x => x.id === r.subjectId) || this.state.subjects.find(x => x.name === r.subject);
     try {
       localStorage.setItem('recall-subject', r.subject);
-      if (sub) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
+      const sid = r.subjectId || (sub && sub.id);
+      if (sid) localStorage.setItem('recall-subject-id', sid); else localStorage.removeItem('recall-subject-id');
+      if (r.testId) localStorage.setItem('recall-test-id', r.testId); else localStorage.removeItem('recall-test-id');
       sessionStorage.setItem('recall-direct', '1');
     } catch (e) {}
     window.location.href = 'Question Bank.dc.html';
@@ -239,9 +251,11 @@ class Component extends DCLogic {
     const firstName = (s.profile.name || '').split(' ')[0];
     const greeting = 'Good ' + daypart + (firstName ? ', ' + firstName : '') + '.';
 
-    const answeredTotal = s.attempts.reduce((a, x) => a + (x.answered || 0), 0);
-    const correctTotal = s.attempts.reduce((a, x) => a + (x.correct || 0), 0);
-    const timeTotal = s.attempts.reduce((a, x) => a + (x.duration_sec || 0), 0);
+    // all-history totals from user_subject_stats (0026) — nothing windowed
+    const answeredTotal = s.subjStats.reduce((a, x) => a + (x.items_answered || 0), 0);
+    const correctTotal = s.subjStats.reduce((a, x) => a + (x.items_correct || 0), 0);
+    const timeTotal = s.subjStats.reduce((a, x) => a + (x.total_time_sec || 0), 0);
+    const setsTotal = s.subjStats.reduce((a, x) => a + (x.sets_finished || 0), 0);
     const acc = answeredTotal ? Math.round((correctTotal / answeredTotal) * 100) : 0;
     const heroSub = s.loading ? 'Loading your progress...'
       : !s.signedIn ? 'Sign in to see your progress.'
@@ -251,36 +265,30 @@ class Component extends DCLogic {
 
     const streak = this.streakDays();
 
-    // per-subject: answered count + accuracy from attempts
+    // per-subject: answered count + accuracy from user_subject_stats (all history)
     const bySubj = {};
-    s.attempts.forEach(a => {
-      const k = a.subject_id || a.subject;
-      if (!k) return;
-      const b = bySubj[k] || (bySubj[k] = { answered: 0, correct: 0 });
-      b.answered += a.answered || 0; b.correct += a.correct || 0;
+    s.subjStats.forEach(x => {
+      const row = { answered: x.items_answered || 0, correct: x.items_correct || 0, done: x.questions_done || 0 };
+      if (x.subject_id) bySubj[x.subject_id] = row;
+      if (x.subject) bySubj[x.subject] = row;
     });
     const subjects = s.subjects.map(x => {
-      const b = bySubj[x.id] || bySubj[x.name] || { answered: 0, correct: 0 };
+      const b = bySubj[x.id] || bySubj[x.name] || { answered: 0, correct: 0, done: 0 };
       const pct = b.answered ? Math.round((b.correct / b.answered) * 100) : 0;
       const c = b.answered === 0 ? blue : band(pct);
-      return { name: x.name, done: b.answered + ' done', pct: b.answered ? pct + '%' : '-', pctColor: c, barStyle: this.bar(b.answered ? pct : 0, c) };
+      return { name: x.name, done: b.done + ' done', pct: b.answered ? pct + '%' : '-', pctColor: c, barStyle: this.bar(b.answered ? pct : 0, c) };
     });
 
-    // weak topics from recent attempt_items (lowest accuracy, min 3 answered)
-    const byTopic = {};
-    s.items.forEach(it => {
-      if (!it.topic || it.status === 'unanswered') return;
-      const b = byTopic[it.topic] || (byTopic[it.topic] = { c: 0, n: 0 });
-      b.n++; if (it.status === 'correct') b.c++;
-    });
-    let weakAreas = Object.keys(byTopic)
-      .map(t => ({ name: t, n: byTopic[t].n, p: Math.round((byTopic[t].c / byTopic[t].n) * 100) }))
-      .filter(w => w.n >= 3 && w.p < 70)
+    // weak topics from user_topic_progress — lowest all-time accuracy, min 3 answered
+    let weakAreas = s.topicProg
+      .filter(t => t.topic && (t.items_answered || 0) >= 3)
+      .map(t => ({ name: t.topic, n: t.items_answered, p: Math.round(((t.items_correct || 0) / t.items_answered) * 100) }))
+      .filter(w => w.p < 70)
       .sort((a, b) => a.p - b.p).slice(0, 3)
       .map(w => ({ name: w.name, note: w.n + ' answered', score: w.p + '%' }));
     if (!weakAreas.length) weakAreas = [{ name: answeredTotal ? 'No weak topics yet' : 'Not enough data yet', note: 'Answer more questions to surface weak topics', score: '' }];
 
-    const recent = (s.attempts.slice(0, 4).length ? s.attempts.slice(0, 4).map(a => ({
+    const recent = (s.recentAttempts.length ? s.recentAttempts.map(a => ({
       name: (a.subject || 'Practice') + ' - ' + (a.mode === 'exam' ? 'Exam' : 'Tutor') + ' set',
       meta: (a.total || 0) + ' items · ' + this.ago(a.created_at),
       score: a.answered ? Math.round(((a.correct || 0) / a.answered) * 100) + '%' : '-',
@@ -306,7 +314,7 @@ class Component extends DCLogic {
       goResume: () => this.goResume(),
       goCreate: () => { window.location.href = 'Create Test.dc.html'; },
       stats: [
-        { label: 'Questions done', value: answeredTotal.toLocaleString(), delta: s.attempts.length + ' set' + (s.attempts.length === 1 ? '' : 's') + ' finished', deltaColor: 'rgba(0,0,0,.5)' },
+        { label: 'Questions done', value: answeredTotal.toLocaleString(), delta: setsTotal + ' set' + (setsTotal === 1 ? '' : 's') + ' finished', deltaColor: 'rgba(0,0,0,.5)' },
         { label: 'Overall correct', value: answeredTotal ? acc + '%' : '-', delta: answeredTotal ? (correctTotal + ' of ' + answeredTotal) : 'No answers yet', deltaColor: answeredTotal && acc >= 62 ? green : 'rgba(0,0,0,.5)' },
         { label: 'Avg time / item', value: answeredTotal ? this.fmt(timeTotal / answeredTotal) : '-', delta: answeredTotal ? 'across all sets' : 'No answers yet', deltaColor: 'rgba(0,0,0,.5)' },
         { label: 'Flagged', value: String(s.flaggedCount), delta: s.flaggedCount ? 'in Saved & flagged' : 'Nothing flagged yet', deltaColor: s.flaggedCount ? amber : 'rgba(0,0,0,.5)' }

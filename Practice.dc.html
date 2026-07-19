@@ -44,17 +44,19 @@
         <button onClick="{{ openBuild }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;border:none;font-family:inherit;cursor:pointer"><span style="font-size:18px;line-height:1">+</span>New test</button>
       </div>
 
-      <!-- Resume strip -->
+      <!-- Resume strip — every in-progress session, newest first -->
       <sc-if value="{{ hasResume }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ resume.onClick }}" style="{{ resumeStyle }}">
+        <sc-for list="{{ resumeList }}" as="rs" hint-placeholder-count="1">
+        <button onClick="{{ rs.onClick }}" style="{{ resumeStyle }}">
           <span style="flex:none;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
           <span style="flex:1;min-width:0;text-align:left">
-            <span style="display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#2997ff;margin-bottom:3px">Continue</span>
-            <span style="display:block;font-size:17px;font-weight:600;letter-spacing:-.3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ resume.title }}</span>
-            <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(255,255,255,.6);margin-top:2px">{{ resume.meta }}</span>
+            <span style="display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#2997ff;margin-bottom:3px">{{ rs.kicker }}</span>
+            <span style="display:block;font-size:17px;font-weight:600;letter-spacing:-.3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ rs.title }}</span>
+            <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(255,255,255,.6);margin-top:2px">{{ rs.meta }}</span>
           </span>
-          <span style="flex:none;display:flex;align-items:center;gap:8px"><span style="font-size:22px;font-weight:600;letter-spacing:-.5px;color:#fff;font-variant-numeric:tabular-nums">{{ resume.pct }}</span><span style="color:rgba(255,255,255,.4);font-size:20px">›</span></span>
+          <span style="flex:none;display:flex;align-items:center;gap:8px"><span style="font-size:22px;font-weight:600;letter-spacing:-.5px;color:#fff;font-variant-numeric:tabular-nums">{{ rs.pct }}</span><span style="color:rgba(255,255,255,.4);font-size:20px">›</span></span>
         </button>
+        </sc-for>
       </sc-if>
 
       <!-- Quick shortcuts -->
@@ -284,7 +286,7 @@ class Component extends DCLogic {
   // attempts/attempt_items (real per-topic progress), custom_tests (my tests),
   // session_progress (resume). Reset acts on the real tables.
   state = { loading: true, signedIn: false, view: 'library', subject: null, profile: {},
-    subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRow: null,
+    subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRows: [],
     resetOpen: false, resetProg: true, resetSaved: false, resetTests: false, resetDone: false, savedCount: 0 };
 
   META = {
@@ -306,11 +308,14 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/topic_stats?select=subject_id,topic_id,topic,published_count&order=topic').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id&order=created_at.desc&limit=50').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,topics,question_count,mode,done,created_at&order=created_at.desc').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc&limit=1').then(r => r.json()),
+      // user_topic_progress (migration 0026): DISTINCT questions per topic, all
+      // history — replaces the old last-50-attempts client-side join that both
+      // double-counted re-answers and forgot older activity
+      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,topic,questions_done,questions_correct').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,topics,question_count,mode,done,completed_at,created_at&order=created_at.desc').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject').then(r => r.json())
-    ]).then(([profRows, stats, enrolls, topicRows, attempts, tests, progress, saved]) => {
+    ]).then(([profRows, stats, enrolls, topicRows, topicProg, tests, progress, saved]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
       const active = {};
@@ -324,35 +329,39 @@ class Component extends DCLogic {
       (Array.isArray(topicRows) ? topicRows : []).forEach(t => {
         (topicsBySubject[t.subject_id] = topicsBySubject[t.subject_id] || []).push({ id: t.topic_id, name: t.topic, count: t.published_count || 0 });
       });
-      const ids = (Array.isArray(attempts) ? attempts : []).map(a => a.id);
-      const itemsP = ids.length
-        ? RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=in.(' + ids.join(',') + ')&select=topic,status').then(r => r.json())
-        : Promise.resolve([]);
-      const prog = Array.isArray(progress) && progress[0] ? progress[0] : null;
-      let resumeRow = null;
-      if (prog && prog.snapshot && Array.isArray(prog.snapshot.qids) && prog.snapshot.qids.length) {
-        const sn = prog.snapshot;
-        const answered = Object.keys(sn.submittedMap || {}).length;
-        if (answered < sn.qids.length) resumeRow = { subject: String(prog.set_key || '').replace(/^qbank:/, ''), answered, total: sn.qids.length };
-      }
-      itemsP.then(items => {
-        const doneByTopic = {};
-        (Array.isArray(items) ? items : []).forEach(it => {
-          if (!it.topic || it.status === 'unanswered') return;
-          doneByTopic[it.topic] = (doneByTopic[it.topic] || 0) + 1;
-        });
-        this.setState({
-          loading: false, signedIn: true, profile: prof, subjects, allSubjects, topicsBySubject, doneByTopic,
-          customTests: Array.isArray(tests) ? tests : [], resumeRow,
-          savedCount: Array.isArray(saved) ? saved.length : 0, savedBySubject: (Array.isArray(saved) ? saved : []).reduce((m, x) => { m[x.subject] = (m[x.subject] || 0) + 1; return m; }, {})
-        });
+      // per-topic DISTINCT-question progress, keyed by subject_id so identically
+      // named topics in different subjects can't bleed into each other
+      const doneByTopic = {};
+      (Array.isArray(topicProg) ? topicProg : []).forEach(tp => {
+        if (!tp.topic) return;
+        doneByTopic[(tp.subject_id || '') + '||' + tp.topic] = tp.questions_done || 0;
+      });
+      // every in-progress session (subject sessions AND custom tests), newest first
+      const resumeRows = [];
+      (Array.isArray(progress) ? progress : []).forEach(prog => {
+        const sn = prog && prog.snapshot;
+        if (!sn || !Array.isArray(sn.qids) || !sn.qids.length) return;
+        const m = sn.submittedMap || {};
+        const answered = Object.keys(m).filter(k => m[k]).length;
+        if (answered >= sn.qids.length) return;
+        // v3 snapshots carry subject/subjectId/testId; older ones only had the set_key
+        const key = String(prog.set_key || '');
+        const isTest = !!sn.testId || key.indexOf('qbank:test:') === 0;
+        const subject = sn.subject || (isTest ? '' : key.replace(/^qbank:/, ''));
+        if (!subject && !isTest) return;
+        resumeRows.push({ subject, subjectId: sn.subjectId || null, testId: sn.testId || null, isTest, answered, total: sn.qids.length });
+      });
+      this.setState({
+        loading: false, signedIn: true, profile: prof, subjects, allSubjects, topicsBySubject, doneByTopic,
+        customTests: Array.isArray(tests) ? tests : [], resumeRows,
+        savedCount: Array.isArray(saved) ? saved.length : 0, savedBySubject: (Array.isArray(saved) ? saved : []).reduce((m, x) => { m[x.subject] = (m[x.subject] || 0) + 1; return m; }, {})
       });
     }).catch(() => this.setState({ loading: false, signedIn: true }));
   }
 
   blocksFor(id) { return this.state.topicsBySubject[id] || []; }
-  topicDone(t) { return Math.min(t.count, this.state.doneByTopic[t.name] || 0); }
-  subjDone(id) { return this.blocksFor(id).reduce((a, t) => a + this.topicDone(t), 0); }
+  topicDone(t, sid) { return Math.min(t.count, this.state.doneByTopic[(sid || '') + '||' + t.name] || 0); }
+  subjDone(id) { return this.blocksFor(id).reduce((a, t) => a + this.topicDone(t, id), 0); }
   subjTotal(id) { return this.blocksFor(id).reduce((a, t) => a + t.count, 0); }
   subjPct(id) { const t = this.subjTotal(id); return t ? Math.round((this.subjDone(id) / t) * 100) : 0; }
   subjByName(name) { return this.state.subjects.find(x => x.name === name) || this.state.allSubjects.find(x => x.name === name) || null; }
@@ -405,10 +414,15 @@ class Component extends DCLogic {
     const jobs = [];
     if (st.resetProg) {
       jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=eq.' + encodeURIComponent('qbank:' + name), { method: 'DELETE' }));
-      try { localStorage.removeItem('recall-progress:' + name); } catch (e) {}
+      // custom-test sessions live under their own set_key; match them via the snapshot's subject
+      jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=like.' + encodeURIComponent('qbank:test:*') + '&snapshot->>subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
+      try {
+        localStorage.removeItem('recall-progress:' + name);
+        (this.state.customTests || []).forEach(t => { if (t.subject === name) localStorage.removeItem('recall-progress:test:' + t.id); });
+      } catch (e) {}
     }
     if (st.resetSaved) jobs.push(RecallAuth.authedFetch('/rest/v1/saved_questions?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
-    if (st.resetTests) jobs.push(RecallAuth.authedFetch('/rest/v1/custom_tests?subject=eq.' + encodeURIComponent(name), { method: 'PATCH', body: JSON.stringify({ done: 0 }) }));
+    if (st.resetTests) jobs.push(RecallAuth.authedFetch('/rest/v1/custom_tests?subject=eq.' + encodeURIComponent(name), { method: 'PATCH', body: JSON.stringify({ done: 0, completed_at: null }) }));
     Promise.all(jobs).then(() => this.setState({ resetDone: true }, () => this.load())).catch(() => this.setState({ resetDone: true }));
   }
 
@@ -421,7 +435,7 @@ class Component extends DCLogic {
       const m = this.META[sub.name] || { tag: sub.name.slice(0, 2).toUpperCase(), hue: '#0071e3' };
       const pct = this.subjPct(sub.id);
       const blocks = this.blocksFor(sub.id);
-      const started = blocks.filter(t => this.topicDone(t) > 0).length;
+      const started = blocks.filter(t => this.topicDone(t, sub.id) > 0).length;
       return {
         name: sub.name, tag: m.tag, pct: pct + '%',
         meta: this.subjTotal(sub.id).toLocaleString() + ' questions',
@@ -438,21 +452,28 @@ class Component extends DCLogic {
       .filter(x => !ownedIds.has(x.id) && (!s.profile.year || x.year === s.profile.year))
       .map(x => ({ name: x.name, buy: () => { try { localStorage.setItem('recall-pay-subject', x.name); localStorage.setItem('recall-pay-subject-id', x.id); } catch (e) {} } }));
 
-    // resume = the latest incomplete Question Bank session (server-side autosave)
-    const rr = s.resumeRow;
-    const resume = rr ? {
-      title: rr.subject,
-      meta: rr.answered + ' of ' + rr.total + ' questions answered',
-      pct: Math.round((rr.answered / rr.total) * 100) + '%',
-      onClick: () => this.launch(rr.subject)
-    } : null;
+    // resume = every incomplete Question Bank session (server-side autosave),
+    // newest first; custom-test sessions relaunch through their test id
+    const testById = {}; (s.customTests || []).forEach(t => { testById[t.id] = t; });
+    const resumeList = (s.resumeRows || []).map(rr => {
+      const t = rr.testId ? testById[rr.testId] : null;
+      if (rr.isTest && !t) return null;   // test was deleted — nothing to resume
+      const subject = rr.subject || (t && t.subject) || '';
+      return {
+        kicker: rr.isTest ? 'Continue test' : 'Continue',
+        title: rr.isTest ? (subject + ' — ' + rr.total + '-question test') : subject,
+        meta: rr.answered + ' of ' + rr.total + ' questions answered',
+        pct: Math.round((rr.answered / rr.total) * 100) + '%',
+        onClick: () => { if (t) this.launchTest(t); else this.launch(subject); }
+      };
+    }).filter(Boolean);
 
     // subject stage: real topic blocks with real per-topic progress
     const subjName = s.subject || '';
     const subRow = subjName ? this.subjByName(subjName) : null;
     const sid = subRow ? subRow.id : null;
     const blocks = sid ? this.blocksFor(sid).map(t => {
-      const done = this.topicDone(t);
+      const done = this.topicDone(t, sid);
       const total = t.count;
       const pct = total ? Math.round((done / total) * 100) : 0;
       const complete = total > 0 && done >= total, started = done > 0;
@@ -483,7 +504,9 @@ class Component extends DCLogic {
           const count = t.question_count || 0;
           const done = t.done || 0;
           const pct = count ? Math.round((done / count) * 100) : 0;
-          const complete = count > 0 && done >= count;
+          // completed_at is stamped by the Question Bank on Finish; the done>=count
+          // fallback covers sets finished with every question answered
+          const complete = !!t.completed_at || (count > 0 && done >= count);
           const topics = Array.isArray(t.topics) ? t.topics : [];
           return {
             title: count + '-question ' + (t.mode === 'exam' ? 'exam' : 'tutor') + ' test',
@@ -511,7 +534,7 @@ class Component extends DCLogic {
         });
       })(),
       hasTests: (s.customTests || []).length > 0,
-      hasResume: !!resume, resume: resume || { onClick: () => {} },
+      hasResume: resumeList.length > 0, resumeList,
       resumeStyle: { display: 'flex', alignItems: 'center', gap: '16px', width: '100%', background: '#0d0d0f', border: 'none', borderRadius: '16px', padding: '18px 22px', cursor: 'pointer', fontFamily: 'inherit', marginBottom: '14px', boxShadow: 'rgba(0,0,0,.22) 3px 5px 30px 0px' },
       savedMeta: s.savedCount ? (s.savedCount + ' marked question' + (s.savedCount === 1 ? '' : 's')) : 'Your marked & noted questions',
       backToLibrary: () => this.backToLibrary(),

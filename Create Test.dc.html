@@ -223,6 +223,8 @@ class Component extends DCLogic {
         const subjQ = (Array.isArray(qRows) ? qRows : []).map(q => ({ id: q.id, topic_id: q.topic_id }));
         const attempted = {}, incorrect = {};
         (Array.isArray(itemRows) ? itemRows : []).forEach(it => {
+          // a skipped question is still Unused, not attempted-and-wrong
+          if (!it.question_id || it.status === 'unanswered') return;
           attempted[it.question_id] = true;
           const wrong = it.status ? (it.status !== 'correct') : (it.selected_letter && it.correct_letter && it.selected_letter !== it.correct_letter);
           if (wrong) incorrect[it.question_id] = true;

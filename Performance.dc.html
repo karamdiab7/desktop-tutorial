@@ -113,7 +113,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 900 } }">
 class Component extends DCLogic {
-  state = { loading: true, signedIn: false, attempts: [], items: [] };
+  state = { loading: true, signedIn: false, attempts: [], topicProg: [] };
 
   componentDidMount() { this.load(); }
 
@@ -121,15 +121,16 @@ class Component extends DCLogic {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
     const uid = RecallAuth.userId();
-    RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=id,total,answered,correct,subject,duration_sec,created_at&order=created_at.asc').then(r => r.json())
-      .then(attempts => {
-        attempts = Array.isArray(attempts) ? attempts : [];
-        const ids = attempts.map(a => a.id);
-        const itemsP = ids.length
-          ? RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=in.(' + ids.join(',') + ')&select=topic,status').then(r => r.json())
-          : Promise.resolve([]);
-        return itemsP.then(items => this.setState({ loading: false, signedIn: true, attempts, items: Array.isArray(items) ? items : [] }));
-      }).catch(() => this.setState({ loading: false, signedIn: true, attempts: [], items: [] }));
+    Promise.all([
+      // per-set rows drive the accuracy trend; the per-topic table comes from
+      // user_topic_progress (migration 0026) — all history, aggregated in the DB
+      RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=total,answered,correct,subject,duration_sec,created_at&order=created_at.asc').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject,topic,items_answered,items_correct').then(r => r.json())
+    ]).then(([attempts, topicProg]) => {
+      this.setState({ loading: false, signedIn: true,
+        attempts: Array.isArray(attempts) ? attempts : [],
+        topicProg: Array.isArray(topicProg) ? topicProg : [] });
+    }).catch(() => this.setState({ loading: false, signedIn: true, attempts: [], topicProg: [] }));
   }
 
   nav(label) {
@@ -159,17 +160,11 @@ class Component extends DCLogic {
     const areaPoints = pts.length ? (x0 + ',' + y0 + ' ' + linePoints + ' ' + pts[pts.length - 1].x + ',' + y0) : '';
     const weeks = recent.map((a, i) => 'Set ' + (attempts.length - recent.length + i + 1));
 
-    // performance by system — real, from this user's attempt_items
-    const byTopic = {};
-    st.items.forEach(t => {
-      if (!t.topic || t.status === 'unanswered') return;
-      const b = byTopic[t.topic] || (byTopic[t.topic] = { c: 0, n: 0 });
-      b.n++; if (t.status === 'correct') b.c++;
-    });
-    const sysData = Object.keys(byTopic).map(name => {
-      const b = byTopic[name];
-      return { name, p: Math.round((b.c / b.n) * 100), done: b.n + ' done' };
-    }).sort((a, b) => a.p - b.p);
+    // performance by system — real, from user_topic_progress (all history)
+    const sysData = st.topicProg
+      .filter(t => t.topic && (t.items_answered || 0) > 0)
+      .map(t => ({ name: t.topic, p: Math.round(((t.items_correct || 0) / t.items_answered) * 100), done: t.items_answered + ' done' }))
+      .sort((a, b) => a.p - b.p);
     const colorFor = (p) => p < 50 ? red : p < 62 ? amber : p < 75 ? blue : green;
     const systems = sysData.map(s => ({
       name: s.name, pct: s.p + '%', done: s.done, color: colorFor(s.p),

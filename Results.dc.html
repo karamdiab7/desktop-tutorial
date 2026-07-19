@@ -272,7 +272,7 @@ class Component extends DCLogic {
     const tiles = [];
     if (items) {
       items.forEach((it, idx) => {
-        const bad = it.status === 'wrong', open = it.status === 'unanswered';
+        const bad = it.status === 'incorrect' || it.status === 'wrong', open = it.status === 'unanswered';
         const style = {
           position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
           height: '30px', borderRadius: '7px', fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.1px',
