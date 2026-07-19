@@ -243,6 +243,8 @@
               </select>
             </div>
             <span style="width:1px;height:20px;background:rgba(0,0,0,.1)"></span>
+            <sc-for list="{{ statusChips }}" as="stc" hint-placeholder-count="4"><button onClick="{{ stc.onClick }}" style="{{ stc.style }}">{{ stc.label }}</button></sc-for>
+            <span style="width:1px;height:20px;background:rgba(0,0,0,.1)"></span>
             <sc-for list="{{ filterChips }}" as="f" hint-placeholder-count="3"><button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
             <span style="flex:1"></span>
             <button onClick="{{ toggleSelectAll }}" style="border:none;background:none;font-family:inherit;font-size:12.5px;letter-spacing:-.12px;color:#0071e3;cursor:pointer">{{ selectAllLabel }}</button>
@@ -416,6 +418,7 @@
           <sc-for list="{{ moveTargets }}" as="m" hint-placeholder-count="4"><option value="{{ m.value }}">{{ m.label }}</option></sc-for>
         </select>
         <button onClick="{{ bulkPublish }}" style="height:34px;padding:0 14px;border-radius:9px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.12px;font-family:inherit;cursor:pointer">Publish</button>
+        <button onClick="{{ bulkReview }}" style="height:34px;padding:0 14px;border-radius:9px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.12px;font-family:inherit;cursor:pointer">In review</button>
         <button onClick="{{ bulkDraft }}" style="height:34px;padding:0 14px;border-radius:9px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.12px;font-family:inherit;cursor:pointer">Draft</button>
         <button onClick="{{ bulkDelete }}" style="height:34px;padding:0 14px;border-radius:9px;border:none;background:rgba(215,0,21,.9);color:#fff;font-size:13px;font-weight:500;letter-spacing:-.12px;font-family:inherit;cursor:pointer">Delete</button>
         <button onClick="{{ clearSel }}" title="Clear" style="width:34px;height:34px;border-radius:9px;border:none;background:none;color:rgba(255,255,255,.6);font-size:15px;cursor:pointer;font-family:inherit">✕</button>
@@ -653,7 +656,7 @@ class Component extends DCLogic {
     questions: [], subjects: [], topics: [], loadingQ: false, loadError: '',
     stats: null, statsError: '',   // admin_dashboard_stats RPC (migration 0023)
     pricing: [], lectures: [], accounts: [],
-    subjectFilter: 'All', topicFilter: null, search: '', sort: 'recent', fHasImage: false, fMissingExp: false,
+    subjectFilter: 'All', topicFilter: null, search: '', sort: 'recent', fHasImage: false, fMissingExp: false, fStatus: 'All',
     qLimit: 60,
     selectedIds: {}, bulkMoveVal: '',
     qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', qErrorMsg: '', qSaving: false, previewOn: false,
@@ -1366,7 +1369,7 @@ class Component extends DCLogic {
     const s = this.state;
     const isAdmin = s.role === 'admin';
     const subjectOptions = this.subjectNames();
-    const QSTAT = { Published: ['#1a7f37', '#e5f5ea'], Draft: ['#b25000', '#fff4e5'] };
+    const QSTAT = { Published: ['#1a7f37', '#e5f5ea'], 'In review': ['#b25000', '#fff4e5'], Draft: ['rgba(0,0,0,.55)', '#f0f0f4'] };
 
     // Sidebar navigation (icons are single-path stroke icons, feather-style)
     const NAV = [
@@ -1544,6 +1547,11 @@ class Component extends DCLogic {
     if (query) filtered = filtered.filter(x => (x.qq.stem + ' ' + x.qq.topic + ' ' + x.qq.id).toLowerCase().includes(query));
     if (s.fHasImage) filtered = filtered.filter(x => x.qq.image || (x.qq.explanationBlocks || []).some(b => b.type === 'image' && b.src));
     if (s.fMissingExp) filtered = filtered.filter(x => !(x.qq.explanationBlocks || []).some(b => b.type === 'text' && b.value && b.value.trim()));
+    // Per-status counts reflect every other active filter; the status chips
+    // themselves then narrow the list (Draft → In review → Published workflow).
+    const statusCounts = { All: filtered.length, Published: 0, 'In review': 0, Draft: 0 };
+    filtered.forEach(x => { if (statusCounts[x.qq.status] != null) statusCounts[x.qq.status]++; });
+    if (s.fStatus !== 'All') filtered = filtered.filter(x => x.qq.status === s.fStatus);
     if (s.sort === 'topic') filtered.sort((a, b) => (a.qq.topic || '').localeCompare(b.qq.topic || ''));
     else if (s.sort === 'id') filtered.sort((a, b) => (parseInt(b.qq.id, 10) || 0) - (parseInt(a.qq.id, 10) || 0));
     else filtered.sort((a, b) => (b.qq.updated || 0) - (a.qq.updated || 0));
@@ -1572,11 +1580,16 @@ class Component extends DCLogic {
       })
     }));
 
+    const chipStyle = (on) => ({ height: '32px', padding: '0 13px', borderRadius: '980px', border: on ? 'none' : '1px solid rgba(0,0,0,.14)', background: on ? '#0071e3' : '#fff', color: on ? '#fff' : 'rgba(0,0,0,.6)', fontSize: '12.5px', fontWeight: on ? '600' : '400', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' });
+    const statusChips = ['All', 'Published', 'In review', 'Draft'].map(k => ({
+      label: k + ' · ' + statusCounts[k],
+      onClick: () => this.setQFilter({ fStatus: k }),
+      style: chipStyle(s.fStatus === k)
+    }));
     const filterChips = [
       { key: 'img', label: 'Has image', on: s.fHasImage, onClick: () => this.setQFilter({ fHasImage: !s.fHasImage }) },
       { key: 'exp', label: 'Missing explanation', on: s.fMissingExp, onClick: () => this.setQFilter({ fMissingExp: !s.fMissingExp }) }
-    ].map(f => ({ label: f.label, onClick: f.onClick,
-      style: { height: '32px', padding: '0 13px', borderRadius: '980px', border: f.on ? 'none' : '1px solid rgba(0,0,0,.14)', background: f.on ? '#0071e3' : '#fff', color: f.on ? '#fff' : 'rgba(0,0,0,.6)', fontSize: '12.5px', fontWeight: f.on ? '600' : '400', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' } }));
+    ].map(f => ({ label: f.label, onClick: f.onClick, style: chipStyle(f.on) }));
 
     const allSelected = visibleIds.length && visibleIds.every(id => s.selectedIds[id]);
     const selCount = Object.keys(s.selectedIds).filter(k => s.selectedIds[k]).length;
@@ -1599,9 +1612,9 @@ class Component extends DCLogic {
       letter: c.letter, choiceText: c.text, why: (d.wrongWhy || {})[c.letter] || '',
       onWhy: (e) => this.setWrongWhy(c.letter, e.target.value)
     }));
-    const qStatusOptions = ['Published', 'Draft'].map(st => ({
+    const qStatusOptions = ['Draft', 'In review', 'Published'].map(st => ({
       label: st, onClick: () => this.patchQ({ status: st }),
-      style: { flex: 1, height: '38px', borderRadius: '980px', border: st === d.status ? 'none' : '1px solid rgba(0,0,0,.16)', background: st === d.status ? (st === 'Published' ? '#1a7f37' : '#b25000') : '#fff', color: st === d.status ? '#fff' : '#1d1d1f', fontSize: '13.5px', fontWeight: st === d.status ? '600' : '400', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer' }
+      style: { flex: 1, height: '38px', borderRadius: '980px', border: st === d.status ? 'none' : '1px solid rgba(0,0,0,.16)', background: st === d.status ? (st === 'Published' ? '#1a7f37' : st === 'In review' ? '#b25000' : 'rgba(0,0,0,.55)') : '#fff', color: st === d.status ? '#fff' : '#1d1d1f', fontSize: '13.5px', fontWeight: st === d.status ? '600' : '400', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer' }
     }));
 
     // preview
@@ -1707,7 +1720,7 @@ class Component extends DCLogic {
       goBack: () => { if (this.state.topicFilter) this.setQFilter({ topicFilter: null }); else this.setQFilter({ subjectFilter: 'All' }); },
       searchVal: s.search, onSearch: (e) => this.setQFilter({ search: e.target.value }),
       sortVal: s.sort, onSort: (e) => this.setQFilter({ sort: e.target.value }),
-      filterChips,
+      statusChips, filterChips,
       toggleSelectAll: () => this.selectAllVisible(visibleIds), selectAllLabel: allSelected ? 'Clear selection' : 'Select all',
       groups, hasGroups: groups.length > 0, noGroups: groups.length === 0,
       hasMore: moreCount > 0,
@@ -1719,7 +1732,7 @@ class Component extends DCLogic {
       // bulk bar
       bulkOpen: selCount > 0, bulkCount: selCount,
       bulkMoveVal: s.bulkMoveVal, onBulkMove: (e) => this.bulkMove(e.target.value),
-      moveTargets, bulkPublish: () => this.bulkStatus('Published'), bulkDraft: () => this.bulkStatus('Draft'), bulkDelete: () => this.bulkDelete(), clearSel: () => this.clearSel(),
+      moveTargets, bulkPublish: () => this.bulkStatus('Published'), bulkReview: () => this.bulkStatus('In review'), bulkDraft: () => this.bulkStatus('Draft'), bulkDelete: () => this.bulkDelete(), clearSel: () => this.clearSel(),
 
       // question editor
       qEditorOpen: s.qEditorOpen, closeQ: () => this.closeQ(), saveQ: () => this.saveQ(),
