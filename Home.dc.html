@@ -46,8 +46,8 @@
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "./assets/vendor/three/build/three.module.js",
+  "three/addons/": "./assets/vendor/three/examples/jsm/"
 }}
 </script>
 <script type="module">
@@ -465,11 +465,22 @@ class Component extends DCLogic {
     this.initCounters();
     // Defer heavy WebGL setup to the next frame so the priming above paints first.
     requestAnimationFrame(() => {
-      this.initThree();
-      this.initShowcase();
+      try { this.initThree(); } catch (e) { console.error('hero 3D init failed', e); }
+      try { this.initShowcase(); } catch (e) { console.error('showcase 3D init failed', e); }
     });
+    // If WebGL/three never comes up (no GPU, blocked module, import failure),
+    // don't strand the hero on an infinite spinner — fade the loaders out.
+    this._loaderGuard = setTimeout(() => {
+      [this.loaderRef.current, this.showcaseLoaderRef.current].forEach((l) => {
+        if (l && l.style.display !== 'none') {
+          l.style.opacity = '0';
+          setTimeout(() => { if (l) l.style.display = 'none'; }, 600);
+        }
+      });
+    }, 8000);
   }
   componentWillUnmount() {
+    clearTimeout(this._loaderGuard);
     cancelAnimationFrame(this._raf);
     cancelAnimationFrame(this._rafScroll);
     cancelAnimationFrame(this._rafShow);
@@ -491,8 +502,12 @@ class Component extends DCLogic {
     const scroll = this.showcaseRef.current;
     if (!canvas || !scroll) return;
 
-    const BRAIN_URL = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/b1dccf1c-ad15-4047-82f6-2c63caad2973.glb';
-    const DNA_URL = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/06fca826-2ba6-4506-8532-b0d611c8f609.glb';
+    // Local copies first (assets/3d/ — see ROADMAP: model-rescue); the original
+    // CloudFront URLs stay as fallback so the exact assets render from either source.
+    const BRAIN_URL = './assets/3d/brain.glb';
+    const BRAIN_URL_REMOTE = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/b1dccf1c-ad15-4047-82f6-2c63caad2973.glb';
+    const DNA_URL = './assets/3d/dna.glb';
+    const DNA_URL_REMOTE = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/06fca826-2ba6-4506-8532-b0d611c8f609.glb';
 
     const start = () => {
       const THREE = window.THREE;
@@ -514,11 +529,19 @@ class Component extends DCLogic {
       const fill = new THREE.PointLight(0xffffff, 8, 30); fill.position.set(0, 2, 6); scene.add(fill);
 
       const loader = new window.GLTFLoader();
-      const mkModel = (url, targetSize, done) => {
+      // try each URL in order (local copy, then the original CDN) — same asset either way
+      const loadGLB = (urls, onOk, label) => {
+        const next = (i) => loader.load(urls[i], onOk, undefined, (err) => {
+          if (i + 1 < urls.length) next(i + 1);
+          else console.error(label + ' GLB error', err);
+        });
+        next(0);
+      };
+      const mkModel = (urls, targetSize, done) => {
         const group = new THREE.Group();
         scene.add(group);
         const holder = { group, mats: [], ready: false, baseScale: 1 };
-        loader.load(url, (gltf) => {
+        loadGLB(urls, (gltf) => {
           const m = gltf.scene;
           const box = new THREE.Box3().setFromObject(m);
           const c = box.getCenter(new THREE.Vector3());
@@ -536,7 +559,7 @@ class Component extends DCLogic {
           group.scale.setScalar(holder.baseScale);
           holder.ready = true;
           done();
-        }, undefined, (err) => { console.error('showcase GLB error', err); });
+        }, 'showcase');
         return holder;
       };
 
@@ -598,7 +621,7 @@ class Component extends DCLogic {
 
       let loaded = 0;
       const done = () => { loaded++; };
-      this._brain = mkModel(BRAIN_URL, 3.0, done);
+      this._brain = mkModel([BRAIN_URL, BRAIN_URL_REMOTE], 3.0, done);
       this._dna = makeDNA(3.6);
 
       const resize = () => {
@@ -735,9 +758,10 @@ class Component extends DCLogic {
     const scroll = this.scrollRef.current;
     if (!canvas || !scroll) return;
 
-    const GLB_URL = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/cbc70580-7c76-45bc-9ee8-abb51ecad57a.glb';
-    const ANATOMY_URL = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/238c19b3-b1b2-4b27-a33c-a31e495150c4.glb';
-    const BRAIN_URL = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/b1dccf1c-ad15-4047-82f6-2c63caad2973.glb';
+    const GLB_URL = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/cbc70580-7c76-45bc-9ee8-abb51ecad57a.glb';           // unused (kept for provenance)
+    const ANATOMY_URL = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/238c19b3-b1b2-4b27-a33c-a31e495150c4.glb';       // unused (kept for provenance)
+    const BRAIN_URL = './assets/3d/brain.glb';
+    const BRAIN_URL_REMOTE = 'https://d3u0tzju9qaucj.cloudfront.net/7d051b5a-7bfe-49fe-a484-24e7b3a9458a/b1dccf1c-ad15-4047-82f6-2c63caad2973.glb';
 
     const start = () => {
       const THREE = window.THREE;
@@ -785,7 +809,12 @@ class Component extends DCLogic {
       const planeR = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0.02);  // keep world x > -0.02 (tracks right half)
       this._planeL = planeL; this._planeR = planeR;
       const brainLoader = new window.GLTFLoader();
-      brainLoader.load(BRAIN_URL, (gltf) => {
+      // local copy first, original CDN second — identical asset either way
+      const brainTry = (i, urls, onOk) => brainLoader.load(urls[i], onOk, undefined, (e) => {
+        if (i + 1 < urls.length) brainTry(i + 1, urls, onOk);
+        else console.error('brain GLB error', e);
+      });
+      brainTry(0, [BRAIN_URL, BRAIN_URL_REMOTE], (gltf) => {
         const srcBox = new THREE.Box3().setFromObject(gltf.scene);
         const ctr = srcBox.getCenter(new THREE.Vector3());
         const size = srcBox.getSize(new THREE.Vector3());
@@ -823,7 +852,7 @@ class Component extends DCLogic {
         this._brainL.mats.concat(this._brainR.mats).forEach((m) => { m.opacity = 0; });
         this._brainReadyAt = performance.now();
         this._brainReady = true;
-      }, undefined, (e) => { console.error('brain GLB error', e); });
+      });
 
       // dim inner axon core (wakes up when the brain opens)
       const coreMat = new THREE.MeshStandardMaterial({ color: 0x0c2a56, emissive: 0x0a1e40, emissiveIntensity: 0.18, roughness: 0.5, metalness: 0.25, transparent: true, opacity: 0.92 });

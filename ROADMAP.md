@@ -170,6 +170,29 @@ flag no longer self-editable) and 0019 (storage policies for question-images).
 2. Confirm the question Preview renders correctly now (visual check on your end).
 3. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
 
+## Home page 3D models — rescue status (2026-07-19)
+The Higgsfield 3D CDN (`d3u0tzju9qaucj.cloudfront.net`) now returns 403 for
+every GLB (images from the same day still serve; even Higgsfield's own
+`media_import_url` backend gets 403 — bucket lockdown or lifecycle deletion).
+Per file:
+- **brain (`b1dccf1c…`) — LOST locally, recoverable only via your Higgsfield
+  account.** It is the ONLY model the page actually loads (both hero and
+  showcase). Direct download 403; Chrome/Edge/Opera HTTP+SW caches scanned —
+  no GLB payloads (caches predate July or evicted); whole-disk `.glb` sweep
+  (C:, E:) empty; no alternative URL in git history. **To restore: log into
+  higgsfield.ai → your 3D generations (job `aa6079df-67d9-4a49-b44f-68657833cba4`,
+  "Image to 3D", 2026-07-03) → download the GLB → save as `assets/3d/brain.glb`.**
+  The page already tries that path first and falls back to the original CDN URL.
+- dna (`06fca826…`), hero (`cbc70580…`), anatomy (`238c19b3…`) — referenced in
+  code but **never loaded** (DNA is built procedurally; the other two are dead
+  constants), so nothing visible was lost with them. Their Higgsfield job ids:
+  dna `9a2c5688…`, hero `7b429e58…`, anatomy `15a08abf…`.
+- three.js 0.160 + all used addons are now vendored at `assets/vendor/three/`
+  (importmap rewritten; all 13 files verified serving on localhost) — the page
+  has zero external JS dependencies.
+- Loader fallback added: if WebGL/three/model init fails, the hero spinner
+  fades out after 8s instead of spinning forever.
+
 ## Reported issues to fix (surfaced 2026-07-18, from live testing)
 A batch found by clicking through localhost — see the consolidated fix prompt.
 - ✅ **Admin: manage student course access** — Accounts (already on real
