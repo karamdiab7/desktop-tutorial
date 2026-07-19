@@ -122,15 +122,77 @@ Same design language as the admin rebuild (clean, one hierarchy, honest data):
 - Every number on both pages must trace to a Phase-1 view — no client-side
   re-derivation, no windows, no double counting.
 
+### Phase 5 — Site-wide "big-company" experience & smoothness pass
+Goal: the whole site (every student-facing page) feels like a product from a
+major company — instant, smooth, consistent, and impossible to break casually.
+This phase is an AUDIT → FIX loop, not a rewrite.
+
+**5a. Evaluate first — page-by-page scorecard.** Audit every student-facing
+page (Home, Auth, Browse, Search, ProgramFunnel, Payment, Paywall, Question
+Bank, Practice, Create Test, Results, Performance, Saved, My Courses,
+Dashboard, Account) against the rubric below. Produce a table: page × criterion
+× pass/fail with a one-line note. Fix the worst pages first. Re-run the audit
+at the end and include the before/after table in the commit.
+
+**The rubric (what "big-company" concretely means here):**
+1. **No blank moments.** Every page renders a meaningful skeleton (shaped like
+   the real content — cards, bars, rows) within the first paint. No spinners on
+   a white page, no content popping in from nothing.
+2. **Instant on repeat visits.** Cache the last-known data per user in
+   localStorage and render it immediately, then revalidate against Supabase and
+   patch in changes (stale-while-revalidate). A returning student should see
+   their dashboard in ~0ms perceived, not wait on the network every time.
+3. **Zero layout shift.** Images get width/height or aspect-ratio reserved
+   space + lazy loading; skeletons match final dimensions; fonts preloaded so
+   text doesn't reflow. Nothing on the page jumps after load.
+4. **Smooth page-to-page.** These are separate .dc.html pages (full reloads),
+   so: keep the header visually identical across pages so it reads as a fixed
+   shell; adopt the View Transitions API for cross-fade between pages
+   (progressive enhancement — a few lines, Chrome gets smooth, others get
+   normal); `<link rel="prefetch">` likely-next pages on hover/idle;
+   `<link rel="preconnect">` to the Supabase origin in every page head.
+5. **Optimistic, responsive interactions.** Saves/flags/notes/answer-picks
+   update the UI instantly and reconcile with the server after (rollback +
+   toast on failure). Every button has hover/active/disabled/loading states —
+   a click always visibly does something within 100ms.
+6. **Motion with restraint.** 150–250ms ease-out transitions on
+   appear/expand/press; one consistent easing everywhere; honor
+   `prefers-reduced-motion`. No bouncy gimmicks.
+7. **Never a dead end.** Every error state has a retry button; offline shows a
+   friendly banner, not a broken page; empty states say exactly what to do
+   next; failed writes never silently lose data (queue or prompt).
+8. **Mobile feels native.** 44px+ touch targets, no horizontal scroll, sticky
+   primary actions within thumb reach, safe-area insets, inputs that don't
+   zoom-jump the viewport.
+9. **Accessible by default.** Visible focus rings (:focus-visible), full
+   keyboard paths through every flow, aria labels on icon buttons, WCAG AA
+   contrast. Test the whole answer-a-question flow keyboard-only.
+10. **Consistent vocabulary.** One shared set of buttons, cards, chips, toasts,
+    skeletons, empty/error blocks across all pages (extract into shared CSS /
+    support.js helpers rather than per-page copies that drift).
+
+**5b. Performance floor.** Run Lighthouse on the 5 most-used pages (Dashboard,
+Question Bank, Practice, Browse, Payment): target 90+ performance and 95+
+accessibility on desktop, and report the scores. Cheap wins that likely matter
+in this stack: preconnect, font-display swap + preload, image lazy-loading,
+deferring non-critical scripts, and trimming any render-blocking work in
+support.js. Do NOT rearchitect the .dc.html/Babel runtime in this phase — if
+runtime compilation shows up as the dominant cost, report the numbers and
+propose a precompile build step as a separate decision, don't just do it.
+
 ---
 
 ## Sequencing & coordination
 - **Run after the current admin-dashboard build finishes** (Phase 2 extends its
   Students & Access panel; Phase 3 adds a sidebar section to its new shell).
-- Order: 1 → 2 → 3 → 4. Each phase = migrations + wiring + verify on
-  localhost + commit/push before the next.
+- Order: 1 → 2 → 3 → 4 → 5. Each phase = migrations + wiring + verify on
+  localhost + commit/push before the next. Phase 5's scorecard tells us
+  honestly how far from "big-company" each page is before and after.
 - Decisions already embedded (defaults chosen, change if wanted):
   (a) subjects link to majors via nullable `major_id`, shared-by-default;
   (b) duration presets = 1 week / 1 month / custom date / lifetime;
   (c) redesign keeps the current visual style, upgraded hierarchy — not a
-  literal Facebook/YouTube skin.
+  literal Facebook/YouTube skin;
+  (d) smoothness is achieved within the current .dc.html architecture
+  (skeletons, SWR caching, View Transitions, prefetch) — a precompile build
+  step is proposed separately only if measurements prove it's needed.
