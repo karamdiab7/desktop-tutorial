@@ -29,7 +29,7 @@
   .qcols{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
   .prirow{display:grid;grid-template-columns:1.6fr 64px 1fr 1fr 1fr 96px;gap:12px;align-items:center}
   .lecrow{display:grid;grid-template-columns:2.2fr 1fr 1fr 90px;gap:12px;align-items:center}
-  .ovcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .ovcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:14px}
   .ovcols{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
   .fld{width:100%;height:40px;border-radius:10px;border:1px solid rgba(0,0,0,.14);padding:0 12px;font-size:14px;letter-spacing:-.15px;color:#1d1d1f;background:#fff}
   .fld:focus{outline:2px solid #0071e3;border-color:transparent}
@@ -96,31 +96,84 @@
 
     <!-- ===== OVERVIEW TAB ===== -->
     <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
-      <div class="ovcards" style="margin-bottom:20px">
-        <sc-for list="{{ ovStats }}" as="c" hint-placeholder-count="4">
-          <div style="background:#fff;border-radius:14px;padding:18px 20px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+      <sc-if value="{{ hasStatsErr }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 14px;font-size:13px;letter-spacing:-.12px;color:#b25000">{{ statsErrMsg }}</p></sc-if>
+
+      <div class="ovcards" style="margin-bottom:14px">
+        <sc-for list="{{ ovStats }}" as="c" hint-placeholder-count="6">
+          <div style="background:#fff;border-radius:14px;padding:16px 18px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
             <div style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ c.label }}</div>
-            <div style="font-size:30px;font-weight:600;letter-spacing:-.8px;margin-top:6px;font-variant-numeric:tabular-nums">{{ c.value }}</div>
+            <div style="font-size:28px;font-weight:600;letter-spacing:-.8px;margin-top:6px">{{ c.value }}</div>
             <div style="font-size:12px;letter-spacing:-.1px;color:{{ c.subColor }};margin-top:4px">{{ c.sub }}</div>
           </div>
         </sc-for>
       </div>
 
+      <!-- Quick actions -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+        <sc-for list="{{ ovQuick }}" as="qa" hint-placeholder-count="4">
+          <button onClick="{{ qa.onClick }}" style="{{ qa.style }}">{{ qa.label }}</button>
+        </sc-for>
+      </div>
+
       <div class="ovcols">
-        <!-- Questions per subject -->
+        <!-- Attempts, last 30 days -->
         <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px">
-            <h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-.3px">Questions per subject</h2>
-            <button onClick="{{ goQuestions }}" style="border:none;background:none;font-family:inherit;font-size:13px;letter-spacing:-.12px;color:#0071e3;cursor:pointer">Manage ›</button>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px">
+            <h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-.3px">Attempts — last 30 days</h2>
+            <span style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">{{ atSummary }}</span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:14px">
-            <sc-for list="{{ ovBars }}" as="b" hint-placeholder-count="4">
-              <div>
-                <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px"><span style="font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f">{{ b.name }}</span><span style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);font-variant-numeric:tabular-nums">{{ b.count }}</span></div>
-                <div style="height:8px;border-radius:4px;background:#f0f0f4;overflow:hidden"><span style="{{ b.barStyle }}"></span></div>
-              </div>
-            </sc-for>
-          </div>
+          <sc-if value="{{ atHasData }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:flex-end;gap:2px;height:132px;margin-top:14px">
+              <sc-for list="{{ atBars }}" as="ab" hint-placeholder-count="30">
+                <div title="{{ ab.tip }}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0">
+                  <span style="flex:none;height:15px;line-height:15px;font-size:10.5px;letter-spacing:-.05px;color:rgba(0,0,0,.55);white-space:nowrap">{{ ab.topLabel }}</span>
+                  <span style="{{ ab.barStyle }}"></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="height:1px;background:rgba(0,0,0,.08)"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px"><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ atFirstDay }}</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ atLastDay }}</span></div>
+          </sc-if>
+          <sc-if value="{{ atEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:18px 0 6px;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ atEmptyMsg }}</p></sc-if>
+        </div>
+
+        <!-- Accuracy by subject -->
+        <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Accuracy by subject</h2>
+          <p style="margin:0 0 14px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Correct answers as a share of answered, all-time.</p>
+          <sc-if value="{{ accHas }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:13px">
+              <sc-for list="{{ accRows }}" as="ar" hint-placeholder-count="5">
+                <div>
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px">
+                    <span style="min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ar.name }}</span>
+                    <span style="flex:none;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.55);font-variant-numeric:tabular-nums">{{ ar.valueLabel }}</span>
+                  </div>
+                  <div style="height:8px;border-radius:4px;background:#f0f0f4;overflow:hidden"><span style="{{ ar.barStyle }}"></span></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ accEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ accEmptyMsg }}</p></sc-if>
+        </div>
+      </div>
+
+      <div class="ovcols" style="margin-top:16px">
+        <!-- Most-missed questions -->
+        <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Most-missed questions</h2>
+          <p style="margin:0 0 12px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Across all attempts — click one to open it in the editor.</p>
+          <sc-if value="{{ mmHas }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <sc-for list="{{ mmRows }}" as="mm" hint-placeholder-count="5">
+                <button onClick="{{ mm.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;padding:9px 4px;cursor:pointer;font-family:inherit;border-bottom:1px solid rgba(0,0,0,.05)">
+                  <span style="flex:1;min-width:0"><span style="display:block;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ mm.stem }}</span><span style="display:block;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ mm.meta }}</span></span>
+                  <span style="flex:none;font-size:11.5px;font-weight:600;letter-spacing:-.05px;color:#b25000;background:#fff4e5;padding:3px 10px;border-radius:980px;font-variant-numeric:tabular-nums">{{ mm.badge }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ mmEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ mmEmptyMsg }}</p></sc-if>
         </div>
 
         <!-- Coverage: thin topics -->
@@ -142,18 +195,21 @@
         </div>
       </div>
 
-      <!-- Recent activity -->
+      <!-- Recent activity: question edits + signups + enrollments, merged -->
       <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;margin-top:16px">
-        <h2 style="margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:-.3px">Recently edited</h2>
-        <div style="display:flex;flex-direction:column;gap:2px">
-          <sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
-            <button onClick="{{ r.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;padding:9px 4px;cursor:pointer;font-family:inherit;border-bottom:1px solid rgba(0,0,0,.05)">
-              <span style="{{ r.statusDot }}"></span>
-              <span style="flex:1;min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.stem }}</span>
-              <span style="flex:none;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">{{ r.meta }}</span>
-            </button>
-          </sc-for>
-        </div>
+        <h2 style="margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:-.3px">Recent activity</h2>
+        <sc-if value="{{ feedHas }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ feed }}" as="fe" hint-placeholder-count="6">
+              <button onClick="{{ fe.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;padding:9px 4px;cursor:pointer;font-family:inherit;border-bottom:1px solid rgba(0,0,0,.05)">
+                <span style="{{ fe.badgeStyle }}">{{ fe.badge }}</span>
+                <span style="flex:1;min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ fe.label }}</span>
+                <span style="flex:none;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">{{ fe.meta }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ feedEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">No activity yet — edits, signups, and enrollments will show up here.</p></sc-if>
       </div>
     </sc-if>
 
@@ -595,6 +651,7 @@ class Component extends DCLogic {
   state = {
     role: 'guest', signedIn: false, checkingRole: true, tab: 'overview',
     questions: [], subjects: [], topics: [], loadingQ: false, loadError: '',
+    stats: null, statsError: '',   // admin_dashboard_stats RPC (migration 0023)
     pricing: [], lectures: [], accounts: [],
     subjectFilter: 'All', topicFilter: null, search: '', sort: 'recent', fHasImage: false, fMissingExp: false,
     qLimit: 60,
@@ -776,6 +833,18 @@ class Component extends DCLogic {
     });
     this.loadLectures();
     this.loadAccounts();
+    this.loadStats();
+  }
+
+  // Cross-user platform metrics for the Overview (students, enrollments,
+  // attempts, trial conversion, activity). RLS hides other users' rows from
+  // the admin's session, so this goes through the admin_dashboard_stats
+  // SECURITY DEFINER RPC (migration 0023).
+  loadStats() {
+    RecallAuth.authedFetch('/rest/v1/rpc/admin_dashboard_stats', { method: 'POST', body: JSON.stringify({}) })
+      .then(r => { if (!r.ok) throw new Error('stats ' + r.status); return r.json(); })
+      .then(st => { if (st && typeof st === 'object') this.setState({ stats: st, statsError: '' }); })
+      .catch(() => this.setState({ statsError: 'Live platform metrics could not load — showing question-bank data only.' }));
   }
 
   // Lectures live in public.lectures. DB status enum is lowercase
@@ -1338,18 +1407,97 @@ class Component extends DCLogic {
     const drafts = total - published;
     const counts = {};
     s.questions.forEach(q => { counts[q.subject] = (counts[q.subject] || 0) + 1; });
-    const maxCount = Math.max(1, ...Object.values(counts));
     const HUES = ['#0071e3', '#1a7f37', '#b25000', '#7856ff', '#d70015', '#2997ff'];
+
+    // Live platform metrics (admin_dashboard_stats RPC). Every card is a real
+    // query; while loading (or on error) values show '—' with an honest sub.
+    const stats = s.stats;
+    const pend = s.statsError ? 'unavailable' : 'loading…';
+    const stStudents = stats && stats.students, stEnr = stats && stats.enrollments,
+      stAtt = stats && stats.attempts, stTrial = stats && stats.trial, stContent = stats && stats.content;
+    const gapCount = stContent ? (stContent.no_explanation + stContent.no_correct) : 0;
     const ovStats = [
-      { label: 'Total questions', value: String(total), sub: published + ' live · ' + drafts + ' draft', subColor: 'rgba(0,0,0,.45)' },
-      { label: 'Subjects', value: String(subjectOptions.length), sub: 'across the catalogue', subColor: 'rgba(0,0,0,.45)' },
-      { label: 'Lectures', value: String(s.lectures.length), sub: s.lectures.filter(l => l.status === 'Published').length + ' published', subColor: 'rgba(0,0,0,.45)' },
-      { label: 'Accounts', value: String(s.accounts.length), sub: s.accounts.filter(a => a.role === 'Pending').length + ' pending review', subColor: s.accounts.some(a => a.role === 'Pending') ? '#b25000' : 'rgba(0,0,0,.45)' }
+      { label: 'Questions', value: String(total), sub: published + ' live · ' + drafts + ' draft', subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Students', value: stStudents ? String(stStudents.total) : '—',
+        sub: stStudents ? ('+' + stStudents.new_7d + ' this week' + (stStudents.suspended ? ' · ' + stStudents.suspended + ' suspended' : '')) : pend,
+        subColor: stStudents && stStudents.suspended ? '#b25000' : 'rgba(0,0,0,.45)' },
+      { label: 'Active enrollments', value: stEnr ? String(stEnr.active) : '—',
+        sub: stEnr ? ('+' + stEnr.new_7d + ' this week') : pend, subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Attempts today', value: stAtt ? String(stAtt.today) : '—',
+        sub: stAtt ? (stAtt.week + ' this week · ' + stAtt.total + ' all-time') : pend, subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Trial → paid', value: stTrial ? (stTrial.trial_users > 0 ? Math.round(stTrial.converted_users / stTrial.trial_users * 100) + '%' : '—') : '—',
+        sub: stTrial ? (stTrial.trial_users > 0 ? (stTrial.converted_users + ' of ' + stTrial.trial_users + ' trial users enrolled') : 'no trial users yet') : pend,
+        subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Content gaps', value: stContent ? String(gapCount) : '—',
+        sub: stContent ? (gapCount > 0 ? (stContent.no_explanation + ' without explanation · ' + stContent.no_correct + ' without answer') : 'every question is complete') : pend,
+        subColor: stContent && gapCount > 0 ? '#b25000' : 'rgba(0,0,0,.45)' }
     ];
-    const ovBars = subjectOptions.map((n, i) => ({
-      name: n, count: counts[n] || 0,
-      barStyle: { display: 'block', height: '100%', width: ((counts[n] || 0) / maxCount * 100) + '%', background: HUES[i % HUES.length], borderRadius: '4px' }
+
+    // Quick actions
+    const qaBase = { border: 'none', borderRadius: '980px', height: '38px', padding: '0 16px', fontFamily: 'inherit', fontSize: '13.5px', fontWeight: '500', letterSpacing: '-.15px', cursor: 'pointer' };
+    const qaWhite = { ...qaBase, background: '#fff', color: '#1d1d1f', border: '1px solid rgba(0,0,0,.16)' };
+    const ovQuick = [
+      { label: '+ New question', onClick: () => this.openNewQ(), style: { ...qaBase, background: '#0071e3', color: '#fff' } },
+      { label: 'Bulk import', onClick: () => { location.href = 'Question Import.dc.html'; }, style: qaWhite },
+      { label: 'Manage access', onClick: () => this.setState({ tab: 'accounts' }), style: qaWhite },
+      { label: 'Add course', onClick: () => { this.setState({ tab: 'pricing' }); this.addSubject(); }, style: qaWhite }
+    ];
+
+    // Attempts, last 30 days (single series — one hue, thin columns, 2px gaps)
+    const atDays = (stats && stats.attempts_by_day) || [];
+    const maxAtt = atDays.reduce((m, d) => Math.max(m, d.attempts), 0);
+    const maxIdx = atDays.reduce((mi, d, i) => (d.attempts >= atDays[mi].attempts ? i : mi), 0);
+    const fmtDay = (iso) => { const d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
+    const atHasData = atDays.length > 0 && maxAtt > 0;
+    const atBars = atDays.map((d, i) => ({
+      tip: fmtDay(d.day) + ' — ' + d.attempts + (d.attempts === 1 ? ' attempt' : ' attempts'),
+      topLabel: (atHasData && i === maxIdx) ? String(d.attempts) : '',
+      barStyle: { display: 'block', width: '100%', maxWidth: '24px', height: (d.attempts > 0 ? Math.max(Math.round(d.attempts / maxAtt * 108), 3) : 0) + 'px', background: '#0071e3', borderRadius: '4px 4px 0 0' }
     }));
+    const atSummary = stAtt ? (stAtt.week + ' this week') : '';
+    const atFirstDay = atDays.length ? fmtDay(atDays[0].day) : '';
+    const atLastDay = atDays.length ? fmtDay(atDays[atDays.length - 1].day) : '';
+    const atEmptyMsg = !stats ? (s.statsError || 'Loading activity…') : 'No attempts in the last 30 days — the chart fills in once students start answering.';
+
+    // Accuracy by subject (magnitude on one hue; identity is the row label)
+    const accSrc = (stats && stats.accuracy_by_subject) || [];
+    const accRows = accSrc.slice(0, 8).map(x => {
+      const p = x.answered > 0 ? Math.round(x.correct / x.answered * 100) : 0;
+      return { name: x.subject, valueLabel: p + '% · ' + x.answered + ' answered',
+        barStyle: { display: 'block', height: '100%', width: p + '%', background: '#0071e3', borderRadius: '4px' } };
+    });
+    const accEmptyMsg = !stats ? (s.statsError || 'Loading…') : 'No answered questions yet — accuracy appears once attempts come in.';
+
+    // Most-missed questions
+    const mmSrc = (stats && stats.most_missed) || [];
+    const mmRows = mmSrc.map(m => {
+      const idx = s.questions.findIndex(q => q.id === m.question_id);
+      return { stem: m.stem, meta: m.subject || '', badge: m.misses + '/' + m.answered + ' missed',
+        onClick: idx >= 0 ? () => this.editQ(idx) : () => {} };
+    });
+    const mmEmptyMsg = !stats ? (s.statsError || 'Loading…') : 'No misses recorded yet.';
+
+    // Recent activity: local question edits + signups + enrollments, by time
+    const feedItems = [];
+    s.questions.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 5).forEach(q => {
+      const idx = s.questions.indexOf(q);
+      feedItems.push({ t: q.updated || 0, badge: 'Question', badgeBg: '#e8f1fd', badgeColor: '#0071e3',
+        label: q.stem, meta: (q.topic || q.subject || '') + ' · ' + this.timeAgo(q.updated), onClick: () => this.editQ(idx) });
+    });
+    ((stats && stats.recent_signups) || []).forEach(x => {
+      const t = Date.parse(x.at) || 0;
+      feedItems.push({ t, badge: 'Signup', badgeBg: '#e5f5ea', badgeColor: '#1a7f37',
+        label: x.name + (x.role && x.role !== 'student' ? ' (' + x.role + ')' : ''), meta: this.timeAgo(t), onClick: () => this.setState({ tab: 'accounts' }) });
+    });
+    ((stats && stats.recent_enrollments) || []).forEach(x => {
+      const t = Date.parse(x.at) || 0;
+      feedItems.push({ t, badge: 'Enrolled', badgeBg: '#ede9fe', badgeColor: '#7856ff',
+        label: x.name + ' → ' + x.subject, meta: this.timeAgo(t), onClick: () => this.setState({ tab: 'accounts' }) });
+    });
+    feedItems.sort((a, b) => b.t - a.t);
+    const feed = feedItems.slice(0, 9).map(f => ({ ...f,
+      badgeStyle: { flex: 'none', width: '72px', textAlign: 'center', fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: f.badgeColor, background: f.badgeBg, padding: '3px 0', borderRadius: '980px' } }));
+
     // thin topics (coverage gaps)
     const topicCounts = {};
     s.questions.forEach(q => { const key = q.subject + '||' + q.topic; topicCounts[key] = (topicCounts[key] || 0) + 1; });
@@ -1362,13 +1510,6 @@ class Component extends DCLogic {
       dotStyle: { flex: 'none', width: '9px', height: '9px', borderRadius: '50%', background: t.count === 0 ? '#d70015' : '#b25000' },
       countStyle: { flex: 'none', fontSize: '11.5px', fontWeight: '600', color: t.count === 0 ? '#d70015' : '#b25000', background: t.count === 0 ? '#fdecec' : '#fff4e5', padding: '2px 9px', borderRadius: '980px', fontVariantNumeric: 'tabular-nums' }
     }));
-    const recent = s.questions.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 6).map(q => {
-      const idx = s.questions.indexOf(q); const st = QSTAT[q.status] || QSTAT.Published;
-      return { stem: q.stem, meta: q.topic + ' · ' + this.timeAgo(q.updated),
-        statusDot: { flex: 'none', width: '8px', height: '8px', borderRadius: '50%', background: st[0] },
-        onClick: () => this.editQ(idx) };
-    });
-
     // ---- Questions: folder rail (subjects → nested topics) ----
     const folderSvg = '📁'; const openFolderSvg = '📂'; const fileSvg = '›';
     const rail = [];
@@ -1552,8 +1693,12 @@ class Component extends DCLogic {
       tabOverview: s.tab === 'overview', tabQuestions: s.tab === 'questions', tabPricing: s.tab === 'pricing', tabLectures: s.tab === 'lectures', tabAccounts: s.tab === 'accounts',
 
       // overview
-      ovStats, ovBars, thinTopics, hasThin: thinTopics.length > 0, noThin: thinTopics.length === 0, recent,
-      goQuestions: () => this.setState({ tab: 'questions' }),
+      ovStats, ovQuick, thinTopics, hasThin: thinTopics.length > 0, noThin: thinTopics.length === 0,
+      hasStatsErr: !!s.statsError && !stats, statsErrMsg: s.statsError,
+      atHasData, atEmpty: !atHasData, atBars, atSummary, atFirstDay, atLastDay, atEmptyMsg,
+      accRows, accHas: accRows.length > 0, accEmpty: accRows.length === 0, accEmptyMsg,
+      mmRows, mmHas: mmRows.length > 0, mmEmpty: mmRows.length === 0, mmEmptyMsg,
+      feed, feedHas: feed.length > 0, feedEmpty: feed.length === 0,
 
       hasLoadError: !!s.loadError, loadErrorMsg: s.loadError,
       subjectRail, subjectOptions,
