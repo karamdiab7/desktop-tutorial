@@ -406,6 +406,65 @@
       </div>
     </sc-if>
 
+    <!-- ===== TOPICS TAB ===== -->
+    <sc-if value="{{ tabTopics }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ topicsNoSubjects }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border-radius:16px;padding:26px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">No subjects in the catalogue yet — add a course first, then organize its topics here.</p></div>
+      </sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start">
+        <sc-for list="{{ topicSubjects }}" as="tsj" hint-placeholder-count="4">
+          <div style="background:#fff;border-radius:16px;padding:20px 22px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+              <h2 style="margin:0;font-size:16px;font-weight:600;letter-spacing:-.25px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tsj.name }}</h2>
+              <span style="flex:none;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ tsj.meta }}</span>
+            </div>
+
+            <div style="display:flex;gap:8px;margin:12px 0">
+              <input value="{{ tsj.addVal }}" onChange="{{ tsj.onAddVal }}" placeholder="New topic name…" style="flex:1;min-width:0;height:34px;border-radius:9px;border:1px solid rgba(0,0,0,.12);padding:0 11px;font-size:13px;letter-spacing:-.12px;background:#fff">
+              <button onClick="{{ tsj.onAdd }}" style="{{ tsj.addBtnStyle }}">Add</button>
+            </div>
+
+            <sc-if value="{{ tsj.hasTopics }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ tsj.rows }}" as="tpr" hint-placeholder-count="5">
+                  <div style="border-top:1px solid rgba(0,0,0,.05);padding:8px 0">
+                    <sc-if value="{{ tpr.editing }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:8px;align-items:center">
+                        <input value="{{ tpr.editVal }}" onChange="{{ tpr.onEditVal }}" style="flex:1;min-width:0;height:32px;border-radius:9px;border:1px solid #0071e3;padding:0 10px;font-size:13px;letter-spacing:-.12px;background:#fff">
+                        <button onClick="{{ tpr.onSave }}" style="flex:none;height:30px;padding:0 13px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:12px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Save</button>
+                        <button onClick="{{ tpr.onCancel }}" style="flex:none;height:30px;padding:0 11px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:rgba(0,0,0,.6);font-size:12px;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Cancel</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ tpr.merging }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        <span style="flex:1;min-width:120px;font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Merge “{{ tpr.name }}” into</span>
+                        <select value="{{ tpr.mergeVal }}" onChange="{{ tpr.onMergeVal }}" style="height:30px;border-radius:9px;border:1px solid rgba(0,0,0,.14);padding:0 8px;font-size:12.5px;letter-spacing:-.12px;background:#fff;color:#1d1d1f;max-width:170px">
+                          <option value="">Choose topic…</option>
+                          <sc-for list="{{ tpr.mergeTargets }}" as="mt" hint-placeholder-count="4"><option value="{{ mt.value }}">{{ mt.label }}</option></sc-for>
+                        </select>
+                        <button onClick="{{ tpr.onMergeGo }}" style="flex:none;height:30px;padding:0 13px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:12px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Merge</button>
+                        <button onClick="{{ tpr.onCancel }}" style="flex:none;height:30px;padding:0 11px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:rgba(0,0,0,.6);font-size:12px;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Cancel</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ tpr.idle }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span style="flex:1;min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tpr.name }}<sc-if value="{{ tpr.unlisted }}" hint-placeholder-val="{{ false }}"><span title="Exists only on questions — renaming or merging registers it in the topics table." style="margin-left:7px;font-size:10.5px;font-weight:600;color:#b25000;background:#fff4e5;padding:1px 7px;border-radius:980px;vertical-align:1px">unlisted</span></sc-if></span>
+                        <span style="{{ tpr.countStyle }}">{{ tpr.count }}</span>
+                        <button onClick="{{ tpr.onRename }}" style="{{ tpr.renameBtnStyle }}">Rename</button>
+                        <button onClick="{{ tpr.onMerge }}" style="{{ tpr.mergeBtnStyle }}">Merge</button>
+                        <button onClick="{{ tpr.onDelete }}" title="{{ tpr.delTitle }}" style="{{ tpr.delBtnStyle }}">Delete</button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ tsj.noTopics }}" hint-placeholder-val="{{ false }}"><p style="margin:4px 0 0;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">No topics yet — add the first one above.</p></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
     <!-- ===== SECTIONS BEING BUILT (Topics / Analytics / Monetization / Settings) ===== -->
     <sc-if value="{{ tabStub }}" hint-placeholder-val="{{ false }}">
       <div style="background:#fff;border-radius:16px;padding:56px 24px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
@@ -677,6 +736,7 @@ class Component extends DCLogic {
     pricingSaved: false, toast: null, confirm: null,
     expandAcct: null, acctEnroll: {},  // per-user course access: userId -> { loading, granted:{subjectId:true}, error }
     acctSearch: '', acctRole: 'All',
+    topicAddVals: {}, topicRow: { key: null, mode: null, val: '' }, topicBusy: false,
   };
 
   LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -1078,6 +1138,89 @@ class Component extends DCLogic {
     });
   }
 
+  // ---- Topics manager (M2: create / rename / merge / delete from the console) ----
+  setTopicAdd(sid, val) { this.setState(st => ({ topicAddVals: { ...st.topicAddVals, [sid]: val } })); }
+  startTopicEdit(sid, name, mode) { this.setState({ topicRow: { key: sid + '||' + name, mode, val: mode === 'rename' ? name : '' } }); }
+  cancelTopicEdit() { this.setState({ topicRow: { key: null, mode: null, val: '' } }); }
+
+  addTopic(subj) {
+    const name = ((this.state.topicAddVals || {})[subj.id] || '').trim();
+    if (!name) return;
+    if (this.topicsForSubject(subj.name).some(t => t.toLowerCase() === name.toLowerCase())) {
+      this.showToast('“' + name + '” already exists in ' + subj.name + '.', 'error'); return;
+    }
+    this.ensureTopicId(subj.id, name)
+      .then((id) => { if (id) { this.setTopicAdd(subj.id, ''); this.showToast('Topic added.'); } else this.showToast('Could not add the topic.', 'error'); })
+      .catch(() => this.showToast('Could not add the topic.', 'error'));
+  }
+
+  // PATCH every question under (subjectName, topicName): rows linked by
+  // topic_id, plus legacy rows that only carry the topic text.
+  patchTopicQuestions(subjName, topicName, topicId, patch) {
+    const enc = encodeURIComponent;
+    const calls = [
+      RecallAuth.authedFetch('/rest/v1/questions?subject=eq.' + enc(subjName) + '&topic=eq.' + enc(topicName) + '&topic_id=is.null', { method: 'PATCH', body: JSON.stringify(patch) })
+    ];
+    if (topicId) calls.push(RecallAuth.authedFetch('/rest/v1/questions?topic_id=eq.' + enc(topicId), { method: 'PATCH', body: JSON.stringify(patch) }));
+    return Promise.all(calls).then(rs => { if (rs.some(r => !r.ok)) throw new Error('question update failed'); });
+  }
+
+  renameTopic(subj, t) {
+    const newName = (this.state.topicRow.val || '').trim();
+    if (!newName || newName === t.name) { this.cancelTopicEdit(); return; }
+    if (this.topicsForSubject(subj.name).some(x => x.toLowerCase() === newName.toLowerCase())) {
+      this.showToast('“' + newName + '” already exists in ' + subj.name + ' — use Merge instead.', 'error'); return;
+    }
+    this.setState({ topicBusy: true });
+    const ensure = t.id
+      ? RecallAuth.authedFetch('/rest/v1/topics?id=eq.' + encodeURIComponent(t.id), { method: 'PATCH', body: JSON.stringify({ name: newName }) }).then(r => { if (!r.ok) throw new Error('topic rename failed'); return t.id; })
+      : this.ensureTopicId(subj.id, newName);
+    ensure
+      .then((tid) => this.patchTopicQuestions(subj.name, t.name, t.id, { topic: newName, topic_id: tid || null }))
+      .then(() => {
+        this.setState(st => ({
+          topicBusy: false,
+          topics: t.id ? (st.topics || []).map(x => x.id === t.id ? { ...x, name: newName } : x) : st.topics,
+          questions: st.questions.map(q => (q.subject === subj.name && q.topic === t.name) ? { ...q, topic: newName } : q),
+          topicFilter: st.topicFilter === t.name ? newName : st.topicFilter
+        }));
+        this.cancelTopicEdit(); this.showToast('Topic renamed.');
+      })
+      .catch(() => { this.setState({ topicBusy: false }); this.showToast('Rename failed — reloading to stay in sync.', 'error'); this.loadAdminData(); });
+  }
+
+  mergeTopic(subj, t) {
+    const targetName = (this.state.topicRow.val || '').trim();
+    if (!targetName || targetName === t.name) { this.cancelTopicEdit(); return; }
+    this.setState({ topicBusy: true });
+    this.ensureTopicId(subj.id, targetName)
+      .then((tid) => this.patchTopicQuestions(subj.name, t.name, t.id, { topic: targetName, topic_id: tid || null }))
+      .then(() => t.id ? RecallAuth.authedFetch('/rest/v1/topics?id=eq.' + encodeURIComponent(t.id), { method: 'DELETE' }) : null)
+      .then(() => {
+        this.setState(st => ({
+          topicBusy: false,
+          topics: (st.topics || []).filter(x => x.id !== t.id),
+          questions: st.questions.map(q => (q.subject === subj.name && q.topic === t.name) ? { ...q, topic: targetName } : q),
+          topicFilter: st.topicFilter === t.name ? null : st.topicFilter
+        }));
+        this.cancelTopicEdit(); this.showToast('Merged “' + t.name + '” into “' + targetName + '”.');
+      })
+      .catch(() => { this.setState({ topicBusy: false }); this.showToast('Merge failed — reloading to stay in sync.', 'error'); this.loadAdminData(); });
+  }
+
+  deleteTopic(subj, t) {
+    this.askConfirm({
+      title: 'Delete topic “' + t.name + '”?',
+      body: 'It has no questions, so nothing else is affected.',
+      confirmLabel: 'Delete topic',
+      onYes: () => {
+        RecallAuth.authedFetch('/rest/v1/topics?id=eq.' + encodeURIComponent(t.id), { method: 'DELETE' })
+          .then((r) => { if (!r.ok) throw new Error('delete failed'); this.setState(st => ({ topics: (st.topics || []).filter(x => x.id !== t.id) })); this.showToast('Topic deleted.'); })
+          .catch(() => this.showToast('Delete failed — nothing changed.', 'error'));
+      }
+    });
+  }
+
   saveQ() {
     const s = this.state, d = s.draftQ;
     if (s.qSaving) return;
@@ -1410,7 +1553,7 @@ class Component extends DCLogic {
       overview: { title: 'Overview', sub: '' /* filled below once totals exist */ },
       questions: { title: 'Questions', sub: '', primary: ['New question', () => this.openNewQ()], secondary: ['Bulk import', () => { location.href = 'Question Import.dc.html'; }] },
       pricing: { title: 'Courses', sub: "Each subject's details, pricing, and catalogue order. Drives Browse, Payment, Create Test, and the program funnel.", primary: ['Add course', () => this.addSubject()] },
-      topics: { title: 'Topics', sub: 'Create, rename, merge, and move topics per subject.', stub: 'Topic management is being built in this update — create, rename, merge, and move topics, with per-topic question counts.' },
+      topics: { title: 'Topics', sub: 'Create, rename, merge, and clean up topics per subject. Renames and merges update every question in the topic.' },
       lectures: { title: 'Lectures', sub: '', primary: ['Add lecture', () => this.openNewLec()] },
       accounts: { title: 'Students & Access', sub: 'Students and creators. Approve, suspend, or manage question-bank access.' },
       analytics: { title: 'Analytics', sub: 'Attempts, accuracy, and performance across the platform.', stub: 'Analytics is being built in this update — student growth, attempt and accuracy trends, per-subject performance, and hardest questions.' },
@@ -1656,6 +1799,59 @@ class Component extends DCLogic {
     }));
 
     // accounts
+    // ---- Topics manager ----
+    const rowState = s.topicRow || {};
+    const tSmallBtn = (danger, disabled) => ({ flex: 'none', height: '28px', padding: '0 11px', borderRadius: '980px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: disabled ? 'rgba(0,0,0,.25)' : (danger ? '#d70015' : '#0071e3'), fontSize: '12px', fontWeight: '500', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: disabled ? 'not-allowed' : 'pointer' });
+    const topicSubjects = (s.subjects || []).slice()
+      .sort((a, b) => ((a.year || 99) - (b.year || 99)) || String(a.name).localeCompare(String(b.name)))
+      .map(subj => {
+        const dbRows = (s.topics || []).filter(t => t.subject_id === subj.id);
+        const dbNames = new Set(dbRows.map(t => t.name));
+        // Topics that exist only as question text (no topics row yet) still show
+        // up, flagged "unlisted" — renaming/merging registers them properly.
+        const qNames = Array.from(new Set(s.questions.filter(q => q.subject === subj.name).map(q => q.topic).filter(Boolean)));
+        const allRows = [
+          ...dbRows.map(t => ({ id: t.id, name: t.name })),
+          ...qNames.filter(n => !dbNames.has(n)).map(n => ({ id: null, name: n }))
+        ].sort((a, b) => a.name.localeCompare(b.name));
+        const totalQ = s.questions.filter(q => q.subject === subj.name).length;
+        const rows = allRows.map(t => {
+          const count = s.questions.filter(q => q.subject === subj.name && q.topic === t.name).length;
+          const key = subj.id + '||' + t.name;
+          const mode = rowState.key === key ? rowState.mode : null;
+          const canDelete = !!t.id && count === 0;
+          return {
+            name: t.name, count: count + (count === 1 ? ' question' : ' questions'), unlisted: !t.id,
+            idle: !mode, editing: mode === 'rename', merging: mode === 'merge',
+            editVal: rowState.key === key ? rowState.val : '',
+            onEditVal: (e) => this.setState({ topicRow: { ...this.state.topicRow, val: e.target.value } }),
+            mergeVal: rowState.key === key ? rowState.val : '',
+            onMergeVal: (e) => this.setState({ topicRow: { ...this.state.topicRow, val: e.target.value } }),
+            mergeTargets: allRows.filter(x => x.name !== t.name).map(x => ({ value: x.name, label: x.name })),
+            onRename: () => this.startTopicEdit(subj.id, t.name, 'rename'),
+            onMerge: allRows.length > 1 ? () => this.startTopicEdit(subj.id, t.name, 'merge') : () => {},
+            onSave: () => this.renameTopic(subj, t),
+            onMergeGo: () => this.mergeTopic(subj, t),
+            onCancel: () => this.cancelTopicEdit(),
+            onDelete: canDelete ? () => this.deleteTopic(subj, t) : () => {},
+            delTitle: canDelete ? 'Delete this empty topic' : (t.id ? 'Only empty topics can be deleted — merge its questions first' : 'Unlisted topics disappear when their last question moves'),
+            renameBtnStyle: tSmallBtn(false, s.topicBusy),
+            mergeBtnStyle: tSmallBtn(false, s.topicBusy || allRows.length < 2),
+            delBtnStyle: tSmallBtn(true, !canDelete || s.topicBusy),
+            countStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', color: 'rgba(0,0,0,.45)', background: '#f0f0f4', padding: '2px 9px', borderRadius: '980px', fontVariantNumeric: 'tabular-nums' }
+          };
+        });
+        return {
+          name: subj.name,
+          meta: (subj.year ? 'Year ' + subj.year + ' · ' : '') + allRows.length + (allRows.length === 1 ? ' topic' : ' topics') + ' · ' + totalQ + (totalQ === 1 ? ' question' : ' questions'),
+          addVal: (s.topicAddVals || {})[subj.id] || '',
+          onAddVal: (e) => this.setTopicAdd(subj.id, e.target.value),
+          onAdd: () => this.addTopic(subj),
+          addBtnStyle: { flex: 'none', height: '34px', padding: '0 15px', borderRadius: '980px', border: 'none', background: '#0071e3', color: '#fff', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' },
+          rows, hasTopics: rows.length > 0, noTopics: rows.length === 0
+        };
+      });
+
     // Students & Access: search + role/suspended filters. Rows keep their
     // ORIGINAL index into s.accounts (toggleAccount / avatar hue are by index).
     const roleMatch = (a) => s.acctRole === 'All' ? true
@@ -1736,6 +1932,7 @@ class Component extends DCLogic {
       pageSecondaryShow: !!page.secondary, pageSecondaryLabel: page.secondary ? page.secondary[0] : '', pageSecondaryClick: page.secondary ? page.secondary[1] : null,
       tabStub: !!page.stub, stubMsg: page.stub || '',
       tabOverview: s.tab === 'overview', tabQuestions: s.tab === 'questions', tabPricing: s.tab === 'pricing', tabLectures: s.tab === 'lectures', tabAccounts: s.tab === 'accounts',
+      tabTopics: s.tab === 'topics', topicSubjects, topicsNoSubjects: (s.subjects || []).length === 0,
 
       // overview
       ovStats, ovQuick, thinTopics, hasThin: thinTopics.length > 0, noThin: thinTopics.length === 0,
