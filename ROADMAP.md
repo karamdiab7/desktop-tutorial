@@ -103,6 +103,19 @@ The core study loop that produces the "numbers".
   constraint only allows 'incorrect', so the whole insert silently failed
   (Results/Create Test readers normalized too; skipped questions no longer
   count as attempted/incorrect in Create Test pools).
+- ✅ **Student-experience plan Phase 2 — subscription-driven access**
+  (2026-07-19): migration 0027 gives `admin_set_enrollment` an optional
+  `p_expires_at` (null = lifetime; old calls unchanged) + a new
+  `admin_expiring_enrollments` RPC. Admin Manage-access panel: grant-length
+  picker (1 week / 1 month / custom date / lifetime), per-subject state chips
+  (Locked / Lifetime / "Nd left · date", amber ≤7d / Expired in red), Extend
+  stacks on remaining time, expired rows stay as history with one-click
+  Renew. Overview gains an "Access expiring soon" radar (±7 days, click-through
+  to the student's panel). Students: My Courses shows countdowns, flips the
+  card CTA to "Renew access" at ≤7 days, and keeps expired subjects visible
+  as red Expired cards ("progress is saved") routing to Payment; Account's
+  access list shows Until/Expires-in/Expired per subject. Gating needed no
+  work — RLS has enforced `expires_at` everywhere since 0004.
 - ✅ Question Bank wired to live `questions` + `submit_answer` RPC (grading,
   explanation blocks, wrong-why are now server-authoritative, not a local key)
 - ✅ Trial gate (30 questions/subject) enforced server-side via `submit_answer`

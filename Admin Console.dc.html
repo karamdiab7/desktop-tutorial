@@ -196,6 +196,23 @@
         </div>
       </div>
 
+      <!-- Access expiring soon: manual-renewal radar (admin_expiring_enrollments) -->
+      <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;margin-top:16px">
+        <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Access expiring soon</h2>
+        <p style="margin:0 0 12px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Grants ending within 7 days (or just expired) — click one to renew from Students &amp; Access.</p>
+        <sc-if value="{{ expWatchHas }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ expWatchRows }}" as="ew" hint-placeholder-count="3">
+              <button onClick="{{ ew.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;padding:9px 4px;cursor:pointer;font-family:inherit;border-bottom:1px solid rgba(0,0,0,.05)">
+                <span style="flex:1;min-width:0"><span style="display:block;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ew.name }}</span><span style="display:block;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ ew.meta }}</span></span>
+                <span style="{{ ew.badgeStyle }}">{{ ew.badge }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ expWatchEmpty }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:{{ expWatchEmptyColor }}">{{ expWatchEmptyMsg }}</p></sc-if>
+      </div>
+
       <!-- Recent activity: question edits + signups + enrollments, merged -->
       <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;margin-top:16px">
         <h2 style="margin:0 0 14px;font-size:17px;font-weight:600;letter-spacing:-.3px">Recent activity</h2>
@@ -383,6 +400,13 @@
             <sc-if value="{{ a.expanded }}" hint-placeholder-val="{{ false }}">
               <div style="padding:2px 18px 16px 70px;background:#fafafa">
                 <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);padding:10px 0 6px">Question-bank access</div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 10px">
+                  <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Grant length</span>
+                  <sc-for list="{{ accessDurChips }}" as="dc" hint-placeholder-count="4"><button onClick="{{ dc.onClick }}" style="{{ dc.style }}">{{ dc.label }}</button></sc-for>
+                  <sc-if value="{{ accessDurCustom }}" hint-placeholder-val="{{ false }}">
+                    <input type="date" value="{{ accessDateVal }}" onChange="{{ onAccessDate }}" style="height:26px;border-radius:8px;border:1px solid rgba(0,0,0,.14);padding:0 8px;font-size:12px;font-family:inherit;background:#fff;color:#1d1d1f">
+                  </sc-if>
+                </div>
                 <sc-if value="{{ a.accessLoading }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0;font-size:13px;color:rgba(0,0,0,.5)">Loading access…</p></sc-if>
                 <sc-if value="{{ a.accessError }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0;font-size:13px;color:#d70015">Couldn’t load this student’s access.</p></sc-if>
                 <sc-if value="{{ a.accessEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0;font-size:13px;color:rgba(0,0,0,.5)">No subjects in the catalogue yet.</p></sc-if>
@@ -391,6 +415,7 @@
                     <span style="flex:1;min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f">{{ cs.name }} <span style="font-size:11.5px;color:rgba(0,0,0,.4)">{{ cs.yearLabel }}</span></span>
                     <span style="{{ cs.stateStyle }}">{{ cs.stateLabel }}</span>
                     <button onClick="{{ cs.onToggle }}" style="{{ cs.btnStyle }}">{{ cs.btnLabel }}</button>
+                    <sc-if value="{{ cs.hasSecond }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cs.onSecond }}" style="{{ cs.secondStyle }}">{{ cs.secondLabel }}</button></sc-if>
                   </div>
                 </sc-for>
               </div>
@@ -916,7 +941,9 @@ class Component extends DCLogic {
     qEditorOpen: false, qEditIndex: null, draftQ: null, draftSnapshot: '', qErrorMsg: '', qSaving: false, previewOn: false,
     lecEditorOpen: false, lecEditIndex: null, draftLec: null,
     pricingSaved: false, toast: null, confirm: null,
-    expandAcct: null, acctEnroll: {},  // per-user course access: userId -> { loading, granted:{subjectId:true}, error }
+    expandAcct: null, acctEnroll: {},  // per-user course access: userId -> { loading, granted:{subjectId:{expiresAt}}, error }
+    accessDur: 'month', accessDate: '',   // grant-length picker: week | month | custom | life
+    expiring: null,                        // admin_expiring_enrollments rows (Overview)
     acctSearch: '', acctRole: 'All',
     topicAddVals: {}, topicRow: { key: null, mode: null, val: '' }, topicBusy: false,
     anDays: 30, analytics: null, anLoading: false, anError: '',
@@ -1107,6 +1134,11 @@ class Component extends DCLogic {
       .then(r => { if (!r.ok) throw new Error('stats ' + r.status); return r.json(); })
       .then(st => { if (st && typeof st === 'object') this.setState({ stats: st, statsError: '' }); })
       .catch(() => this.setState({ statsError: 'Live platform metrics could not load — showing question-bank data only.' }));
+    // manual-renewal radar: grants expiring within 7 days (or just expired)
+    RecallAuth.authedFetch('/rest/v1/rpc/admin_expiring_enrollments', { method: 'POST', body: JSON.stringify({}) })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(rows => this.setState({ expiring: Array.isArray(rows) ? rows : [] }))
+      .catch(() => this.setState({ expiring: [] }));
   }
 
   // Lectures live in public.lectures. DB status enum is lowercase
@@ -1702,30 +1734,49 @@ class Component extends DCLogic {
   }
   loadUserEnrollments(userId) {
     this.setState(s => ({ acctEnroll: { ...s.acctEnroll, [userId]: { loading: true, granted: {}, error: false } } }));
-    RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(userId) + '&product=eq.qbank&select=subject_id,status')
+    RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(userId) + '&product=eq.qbank&select=subject_id,status,expires_at')
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(rows => {
+        // keep expired rows: "Expired" is a distinct state (history + one-click renew), not "Locked"
         const granted = {};
-        (Array.isArray(rows) ? rows : []).forEach(e => { if (e.status === 'active' && e.subject_id) granted[e.subject_id] = true; });
+        (Array.isArray(rows) ? rows : []).forEach(e => { if (e.status === 'active' && e.subject_id) granted[e.subject_id] = { expiresAt: e.expires_at || null }; });
         this.setState(s => ({ acctEnroll: { ...s.acctEnroll, [userId]: { loading: false, granted, error: false } } }));
       })
       .catch(() => this.setState(s => ({ acctEnroll: { ...s.acctEnroll, [userId]: { loading: false, granted: {}, error: true } } })));
   }
-  setEnrollment(userId, subjectId, grant) {
-    const flip = (on) => this.setState(s => {
-      const rec = s.acctEnroll[userId] || { loading: false, granted: {}, error: false };
-      const granted = { ...rec.granted };
-      if (on) granted[subjectId] = true; else delete granted[subjectId];
-      return { acctEnroll: { ...s.acctEnroll, [userId]: { ...rec, granted } } };
+  // Expiry for a new grant/extend from the picker. `fromTs` = current expiry
+  // when extending (extension stacks on remaining time, never shortens it).
+  accessExpiry(fromTs) {
+    const d = this.state.accessDur;
+    if (d === 'life') return null;
+    if (d === 'custom') {
+      const v = this.state.accessDate;
+      if (!v) return undefined;                       // caller shows "pick a date"
+      return new Date(v + 'T23:59:59').toISOString();
+    }
+    const base = Math.max(Date.now(), fromTs || 0);
+    return new Date(base + (d === 'week' ? 7 : 30) * 86400000).toISOString();
+  }
+  setEnrollment(userId, subjectId, grant, expiresAt) {
+    if (grant && expiresAt === undefined) { this.showToast('Pick a custom end date first.', 'error'); return; }
+    const before = (this.state.acctEnroll[userId] || { granted: {} }).granted[subjectId];
+    const flip = (rec) => this.setState(s => {
+      const cur = s.acctEnroll[userId] || { loading: false, granted: {}, error: false };
+      const granted = { ...cur.granted };
+      if (rec) granted[subjectId] = rec; else delete granted[subjectId];
+      return { acctEnroll: { ...s.acctEnroll, [userId]: { ...cur, granted } } };
     });
-    flip(grant);   // optimistic
+    flip(grant ? { expiresAt: expiresAt || null } : null);   // optimistic
     RecallAuth.authedFetch('/rest/v1/rpc/admin_set_enrollment', {
       method: 'POST',
-      body: JSON.stringify({ p_user_id: userId, p_subject_id: subjectId, p_status: grant ? 'active' : 'revoked' })
+      body: JSON.stringify({ p_user_id: userId, p_subject_id: subjectId, p_status: grant ? 'active' : 'revoked', p_expires_at: grant ? (expiresAt || null) : null })
     }).then(r => {
-      if (r.ok) { this.showToast(grant ? 'Access granted.' : 'Access revoked.'); return; }
-      flip(!grant); this.showToast('Could not update access.', 'error');
-    }).catch(() => { flip(!grant); this.showToast('Could not update access.', 'error'); });
+      if (r.ok) {
+        this.showToast(grant ? (expiresAt ? ('Access until ' + new Date(expiresAt).toLocaleDateString() + '.') : 'Lifetime access granted.') : 'Access revoked.');
+        return;
+      }
+      flip(before || null); this.showToast('Could not update access.', 'error');
+    }).catch(() => { flip(before || null); this.showToast('Could not update access.', 'error'); });
   }
 
   timeAgo(ts) {
@@ -2170,13 +2221,36 @@ class Component extends DCLogic {
         ? (s.subjects || []).slice()
             .sort((x, y) => ((x.year || 99) - (y.year || 99)) || String(x.name).localeCompare(String(y.name)))
             .map(sub => {
-              const granted = !!enr.granted[sub.id];
-              return { name: sub.name, yearLabel: sub.year ? ('Year ' + sub.year) : '', granted,
-                onToggle: () => this.setEnrollment(a.id, sub.id, !granted),
-                stateLabel: granted ? 'Granted' : 'Locked',
-                stateStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: granted ? '#1a7f37' : 'rgba(0,0,0,.45)', background: granted ? '#e5f5ea' : '#f0f0f4', padding: '2px 9px', borderRadius: '980px' },
-                btnLabel: granted ? 'Revoke' : 'Grant',
-                btnStyle: { flex: 'none', height: '30px', padding: '0 13px', borderRadius: '980px', border: granted ? '1px solid rgba(0,0,0,.16)' : 'none', background: granted ? '#fff' : '#0071e3', color: granted ? '#d70015' : '#fff', fontSize: '12px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' } };
+              const rec = enr.granted[sub.id];              // undefined | { expiresAt }
+              const granted = !!rec;
+              const exp = rec && rec.expiresAt ? new Date(rec.expiresAt).getTime() : null;
+              const expired = exp != null && exp <= Date.now();
+              const daysLeft = exp != null ? Math.max(0, Math.ceil((exp - Date.now()) / 86400000)) : null;
+              const expShort = exp != null ? new Date(exp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+              // Locked / Lifetime / timed ("Nd left · Jul 26", amber ≤7d) / Expired
+              const stateLabel = !granted ? 'Locked'
+                : expired ? ('Expired ' + expShort)
+                : exp == null ? 'Lifetime'
+                : (daysLeft + 'd left · ' + expShort);
+              const sc = !granted ? ['rgba(0,0,0,.45)', '#f0f0f4']
+                : expired ? ['#d70015', '#fdecec']
+                : exp == null ? ['#1a7f37', '#e5f5ea']
+                : daysLeft <= 7 ? ['#b25000', '#fff4e5'] : ['#0071e3', '#eaf3ff'];
+              const blueBtn = { flex: 'none', height: '30px', padding: '0 13px', borderRadius: '980px', border: 'none', background: '#0071e3', color: '#fff', fontSize: '12px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' };
+              const redBtn = { flex: 'none', height: '30px', padding: '0 13px', borderRadius: '980px', border: '1px solid rgba(0,0,0,.16)', background: '#fff', color: '#d70015', fontSize: '12px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' };
+              const primary = !granted
+                ? { label: 'Grant',  act: () => this.setEnrollment(a.id, sub.id, true, this.accessExpiry(null)), style: blueBtn }
+                : expired
+                ? { label: 'Renew',  act: () => this.setEnrollment(a.id, sub.id, true, this.accessExpiry(null)), style: blueBtn }
+                : exp != null
+                ? { label: 'Extend', act: () => this.setEnrollment(a.id, sub.id, true, this.accessExpiry(exp)), style: blueBtn }
+                : { label: 'Revoke', act: () => this.setEnrollment(a.id, sub.id, false), style: redBtn };
+              const hasSecond = granted && (expired || exp != null);
+              return { name: sub.name, yearLabel: sub.year ? ('Year ' + sub.year) : '',
+                stateLabel,
+                stateStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: sc[0], background: sc[1], padding: '2px 9px', borderRadius: '980px' },
+                btnLabel: primary.label, onToggle: primary.act, btnStyle: primary.style,
+                hasSecond, secondLabel: 'Revoke', onSecond: () => this.setEnrollment(a.id, sub.id, false), secondStyle: redBtn };
             })
         : [];
       return { name: a.name, meta: a.meta, role: a.role, initials,
@@ -2363,8 +2437,35 @@ class Component extends DCLogic {
       lUrl: ld.url, onLUrl: (e) => this.patchLec({ url: e.target.value }),
       statusOptions,
 
+      // Overview: expiring-access radar
+      expWatchHas: !!(s.expiring && s.expiring.length),
+      expWatchRows: (s.expiring || []).map(ew => {
+        const exp = ew.expires_at ? new Date(ew.expires_at) : null;
+        const daysLeft = exp ? Math.max(0, Math.ceil((exp.getTime() - Date.now()) / 86400000)) : 0;
+        const short = exp ? exp.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+        return {
+          name: ew.name || ew.email || 'Student',
+          meta: (ew.subject || 'Subject') + ' · ' + (ew.expired ? ('expired ' + short) : ('ends ' + short)),
+          badge: ew.expired ? 'Expired' : (daysLeft + 'd left'),
+          badgeStyle: { flex: 'none', fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.05px', color: ew.expired ? '#d70015' : '#b25000', background: ew.expired ? '#fdecec' : '#fff4e5', padding: '3px 10px', borderRadius: '980px', fontVariantNumeric: 'tabular-nums' },
+          onClick: () => {
+            this.setState({ tab: 'accounts', acctSearch: ew.email || ew.name || '', acctRole: 'All', expandAcct: ew.user_id });
+            if (!this.state.acctEnroll[ew.user_id]) this.loadUserEnrollments(ew.user_id);
+          }
+        };
+      }),
+      expWatchEmpty: !(s.expiring && s.expiring.length),
+      expWatchEmptyMsg: s.expiring == null ? 'Checking expiring grants…' : 'Nothing expires in the next 7 days.',
+      expWatchEmptyColor: s.expiring == null ? 'rgba(0,0,0,.5)' : '#1a7f37',
       accounts,
       acctSearchVal: s.acctSearch, onAcctSearch: (e) => this.setState({ acctSearch: e.target.value }),
+      // grant-length picker (applies to Grant / Renew / Extend in the open panel)
+      accessDurChips: [['week', '1 week'], ['month', '1 month'], ['custom', 'Custom date'], ['life', 'Lifetime']].map(([k, label]) => ({
+        label, onClick: () => this.setState({ accessDur: k }),
+        style: { height: '26px', padding: '0 11px', borderRadius: '980px', border: s.accessDur === k ? 'none' : '1px solid rgba(0,0,0,.14)', background: s.accessDur === k ? '#0071e3' : '#fff', color: s.accessDur === k ? '#fff' : 'rgba(0,0,0,.65)', fontSize: '11.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' }
+      })),
+      accessDurCustom: s.accessDur === 'custom',
+      accessDateVal: s.accessDate, onAccessDate: (e) => this.setState({ accessDate: e.target.value }),
       acctChips, acctEmpty: accounts.length === 0,
       acctEmptyMsg: (s.accounts || []).length === 0 ? 'No accounts yet — they appear as students sign up.' : 'No accounts match this search or filter.',
 

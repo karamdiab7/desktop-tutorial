@@ -95,7 +95,7 @@
             <sc-for list="{{ courses }}" as="c" hint-placeholder-count="2">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
                 <span style="font-size:14px;letter-spacing:-.2px;color:rgba(255,255,255,.85);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span>
-                <span style="flex:none;font-size:12px;letter-spacing:-.12px;color:rgba(255,255,255,.45)">{{ c.expiry }}</span>
+                <span style="{{ c.expiryStyle }}">{{ c.expiry }}</span>
               </div>
             </sc-for>
           </div>
@@ -139,9 +139,26 @@ class Component extends DCLogic {
       const nameById = {}; (Array.isArray(stats) ? stats : []).forEach(x => nameById[x.subject_id] = x.subject);
       const now = Date.now();
       const fmt = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+      // active rows show a live countdown when close; expired rows stay listed
+      // (distinct "Expired" state) so the renew path is obvious
       const courses = (Array.isArray(enrolls) ? enrolls : [])
-        .filter(e => e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now))
-        .map(e => ({ name: nameById[e.subject_id] || 'Subject', expiry: e.expires_at ? ('Renews ' + fmt(e.expires_at)) : 'No expiry' }));
+        .filter(e => e.status === 'active')
+        .map(e => {
+          const exp = e.expires_at ? new Date(e.expires_at).getTime() : null;
+          const expired = exp != null && exp <= now;
+          const daysLeft = exp != null ? Math.max(0, Math.ceil((exp - now) / 86400000)) : null;
+          return {
+            name: nameById[e.subject_id] || 'Subject',
+            expiry: expired ? ('Expired ' + fmt(e.expires_at) + ' — renew below')
+              : exp == null ? 'No expiry'
+              : daysLeft <= 7 ? ('Expires in ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's'))
+              : ('Until ' + fmt(e.expires_at)),
+            expiryStyle: { flex: 'none', fontSize: '12px', letterSpacing: '-.12px',
+              color: expired ? '#ff6961' : (daysLeft != null && daysLeft <= 7 ? '#ffb340' : 'rgba(255,255,255,.45)'),
+              fontWeight: (expired || (daysLeft != null && daysLeft <= 7)) ? '600' : '400' },
+            active: !expired
+          };
+        });
       const uniName = ((Array.isArray(unis) ? unis : []).find(u => u.id === prof.university_id) || {}).name || '';
       const majorName = ((Array.isArray(majors) ? majors : []).find(m => m.id === prof.major_id) || {}).name || '';
       this.setState({ loading: false, signedIn: true, profile: prof, fullName: prof.name || '', email: prof.email || '', uniName, majorName, courses });
@@ -201,7 +218,7 @@ class Component extends DCLogic {
       onName: (e) => this.onName(e),
       onEmail: () => {},   // email comes from the auth account; not editable here
       save: () => this.save(), saved: s.saved,
-      courses: s.courses, courseCount: s.courses.length,
+      courses: s.courses, courseCount: s.courses.filter(c => c.active).length,
       devices, deviceCount: devices.length,
       invoices: [], noop: () => {}, signOut: () => this.signOut()
     };

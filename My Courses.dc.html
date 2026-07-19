@@ -102,11 +102,11 @@
             <div style="height:8px;border-radius:4px;background:#ececf0;overflow:hidden"><span style="{{ c.barStyle }}"></span></div>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
-            <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ c.expiry }}</span>
+            <span style="{{ c.expiryStyle }}">{{ c.expiry }}</span>
             <a href="Account.dc.html" style="font-size:12px;letter-spacing:-.1px;color:#0066cc">Manage ›</a>
           </div>
           <div style="display:flex;gap:8px;margin-top:12px">
-            <a href="Practice.dc.html" onClick="{{ c.open }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:10px;background:#1d1d1f;color:#fff;font-size:13.5px;font-weight:500;letter-spacing:-.15px">Practise</a>
+            <a href="{{ c.actionHref }}" onClick="{{ c.open }}" style="{{ c.actionStyle }}">{{ c.actionLabel }}</a>
           </div>
           <div style="display:flex;gap:16px;margin-top:12px">
             <a href="Saved.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc">Saved &amp; flagged ›</a>
@@ -149,7 +149,7 @@ class Component extends DCLogic {
   // Live: enrollments (owned) + subject_stats (names/counts/prices) + attempts
   // (real "answered" progress) + profiles (program line). No lecture products
   // exist yet — that section is an honest "coming soon" empty state.
-  state = { loading: true, signedIn: false, profile: {}, uniName: '', majorName: '', owned: [], allSubjects: [], answeredBySubject: {}, expiresBySubject: {} };
+  state = { loading: true, signedIn: false, profile: {}, uniName: '', majorName: '', owned: [], lapsed: [], allSubjects: [], answeredBySubject: {}, expiresBySubject: {}, expiredBySubject: {} };
 
   componentDidMount() { this.load(); }
 
@@ -167,11 +167,15 @@ class Component extends DCLogic {
     ]).then(([profRows, stats, enrolls, attempts, unis, majors]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
-      const expiresBySubject = {}, active = {};
+      const expiresBySubject = {}, active = {}, expiredBySubject = {};
       (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
-        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) {
+        if (e.status !== 'active') return;
+        if (!e.expires_at || new Date(e.expires_at).getTime() > now) {
           active[e.subject_id] = true;
           expiresBySubject[e.subject_id] = e.expires_at || null;
+        } else {
+          // lapsed grant: keep it visible with a renew CTA instead of silently vanishing
+          expiredBySubject[e.subject_id] = e.expires_at;
         }
       });
       const answeredBySubject = {};
@@ -181,9 +185,10 @@ class Component extends DCLogic {
       const allSubjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false)
         .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, count: x.published_count || 0, monthly: x.price_cents_monthly }));
       const owned = allSubjects.filter(x => active[x.id]);
+      const lapsed = allSubjects.filter(x => expiredBySubject[x.id]);
       const uniName = ((Array.isArray(unis) ? unis : []).find(u => u.id === prof.university_id) || {}).name || '';
       const majorName = ((Array.isArray(majors) ? majors : []).find(m => m.id === prof.major_id) || {}).name || '';
-      this.setState({ loading: false, signedIn: true, profile: prof, uniName, majorName, owned, allSubjects, answeredBySubject, expiresBySubject });
+      this.setState({ loading: false, signedIn: true, profile: prof, uniName, majorName, owned, lapsed, allSubjects, answeredBySubject, expiresBySubject, expiredBySubject });
     }).catch(() => this.setState({ loading: false, signedIn: true }));
   }
 
@@ -206,25 +211,51 @@ class Component extends DCLogic {
       : [s.uniName, s.majorName, prof.year ? ('Year ' + prof.year) : ''].filter(Boolean).join(' · ') || 'Set your program in Browse to personalise this.';
 
     const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+    const actionBase = { flex: '1', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', height: '38px', borderRadius: '10px', color: '#fff', fontSize: '13.5px', fontWeight: '500', letterSpacing: '-.15px' };
     const qCourses = s.owned.map(c => {
       const answered = s.answeredBySubject[c.id] || 0;
       const pct = c.count ? Math.min(100, Math.round((answered / c.count) * 100)) : 0;
       const started = answered > 0;
       const exp = s.expiresBySubject[c.id];
+      const daysLeft = exp ? Math.max(0, Math.ceil((new Date(exp).getTime() - Date.now()) / 86400000)) : null;
+      const soon = daysLeft != null && daysLeft <= 7;
       return {
         name: c.name,
         meta: c.count.toLocaleString() + ' exam questions',
         badge: started ? 'In progress' : 'Not started',
         badgeStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', padding: '4px 9px', borderRadius: '980px', color: started ? '#0071e3' : 'rgba(0,0,0,.45)', background: started ? '#e8f1fd' : '#ededf2' },
         pct: pct + '%',
-        expiry: exp ? ('Renews ' + fmtDate(exp)) : 'Active — no expiry',
+        expiry: !exp ? 'Active — no expiry'
+          : soon ? ('Expires in ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's') + ' — renew to keep access')
+          : ('Access until ' + fmtDate(exp)),
+        expiryStyle: { fontSize: '12px', letterSpacing: '-.1px', color: soon ? '#b25000' : 'rgba(0,0,0,.45)', fontWeight: soon ? '600' : '400' },
         barStyle: { display: 'block', height: '100%', width: pct + '%', background: '#1a7f37', borderRadius: '4px' },
-        open: () => this.go(c.id, c.name)
+        actionHref: soon ? 'Payment.dc.html' : 'Practice.dc.html',
+        actionLabel: soon ? 'Renew access' : 'Practise',
+        actionStyle: { ...actionBase, background: soon ? '#0071e3' : '#1d1d1f' },
+        open: () => { if (soon) this.buy(c.id, c.name); else this.go(c.id, c.name); }
       };
-    });
+    }).concat((s.lapsed || []).map(c => {
+      const answered = s.answeredBySubject[c.id] || 0;
+      const pct = c.count ? Math.min(100, Math.round((answered / c.count) * 100)) : 0;
+      return {
+        name: c.name,
+        meta: c.count.toLocaleString() + ' exam questions',
+        badge: 'Expired',
+        badgeStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', padding: '4px 9px', borderRadius: '980px', color: '#d70015', background: '#fdecec' },
+        pct: pct + '%',
+        expiry: 'Expired ' + fmtDate(s.expiredBySubject[c.id]) + ' — your progress is saved',
+        expiryStyle: { fontSize: '12px', letterSpacing: '-.1px', color: '#d70015', fontWeight: '600' },
+        barStyle: { display: 'block', height: '100%', width: pct + '%', background: 'rgba(0,0,0,.25)', borderRadius: '4px' },
+        actionHref: 'Payment.dc.html',
+        actionLabel: 'Renew access',
+        actionStyle: { ...actionBase, background: '#0071e3' },
+        open: () => this.buy(c.id, c.name)
+      };
+    }));
 
     // recommendations: same-year subjects not yet unlocked, real catalogue prices
-    const ownedIds = new Set(s.owned.map(c => c.id));
+    const ownedIds = new Set(s.owned.map(c => c.id).concat((s.lapsed || []).map(c => c.id)));
     const recommended = s.allSubjects
       .filter(c => !ownedIds.has(c.id) && (!prof.year || c.year === prof.year))
       .slice(0, 3)
