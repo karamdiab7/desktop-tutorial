@@ -465,6 +465,128 @@
       </div>
     </sc-if>
 
+    <!-- ===== ANALYTICS TAB ===== -->
+    <sc-if value="{{ tabAnalytics }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ hasAnError }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 14px;font-size:13px;letter-spacing:-.12px;color:#d70015">{{ anErrorMsg }}</p></sc-if>
+
+      <!-- One filter row scoping everything below -->
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px">
+        <sc-for list="{{ anChips }}" as="anc" hint-placeholder-count="3"><button onClick="{{ anc.onClick }}" style="{{ anc.style }}">{{ anc.label }}</button></sc-for>
+        <sc-if value="{{ anUpdating }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">Updating…</span></sc-if>
+      </div>
+
+      <div style="{{ anBodyStyle }}">
+        <div class="ovcards" style="margin-bottom:16px">
+          <sc-for list="{{ anStats }}" as="ast" hint-placeholder-count="4">
+            <div style="background:#fff;border-radius:14px;padding:16px 18px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+              <div style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ ast.label }}</div>
+              <div style="font-size:28px;font-weight:600;letter-spacing:-.8px;margin-top:6px">{{ ast.value }}</div>
+              <div style="font-size:12px;letter-spacing:-.1px;color:{{ ast.subColor }};margin-top:4px">{{ ast.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div class="ovcols" style="grid-template-columns:1fr 1fr">
+          <!-- Student signups per day -->
+          <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">New students per day</h2>
+            <sc-if value="{{ anSignHas }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;align-items:flex-end;gap:2px;height:132px;margin-top:14px">
+                <sc-for list="{{ anSignBars }}" as="sb" hint-placeholder-count="30">
+                  <div title="{{ sb.tip }}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0">
+                    <span style="flex:none;height:15px;line-height:15px;font-size:10.5px;letter-spacing:-.05px;color:rgba(0,0,0,.55);white-space:nowrap">{{ sb.topLabel }}</span>
+                    <span style="{{ sb.barStyle }}"></span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="height:1px;background:rgba(0,0,0,.08)"></div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px"><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ anSignFirst }}</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ anSignLast }}</span></div>
+            </sc-if>
+            <sc-if value="{{ anSignEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:18px 0 6px;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ anEmptyMsg }}</p></sc-if>
+          </div>
+
+          <!-- Attempts per day -->
+          <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Attempts per day</h2>
+            <sc-if value="{{ anAttHas }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;align-items:flex-end;gap:2px;height:132px;margin-top:14px">
+                <sc-for list="{{ anAttBars }}" as="ab2" hint-placeholder-count="30">
+                  <div title="{{ ab2.tip }}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0">
+                    <span style="flex:none;height:15px;line-height:15px;font-size:10.5px;letter-spacing:-.05px;color:rgba(0,0,0,.55);white-space:nowrap">{{ ab2.topLabel }}</span>
+                    <span style="{{ ab2.barStyle }}"></span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="height:1px;background:rgba(0,0,0,.08)"></div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px"><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ anAttFirst }}</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ anAttLast }}</span></div>
+            </sc-if>
+            <sc-if value="{{ anAttEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:18px 0 6px;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ anEmptyMsg }}</p></sc-if>
+          </div>
+        </div>
+
+        <!-- Per-subject performance table -->
+        <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;margin-top:16px;overflow-x:auto">
+          <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Per-subject performance</h2>
+          <p style="margin:0 0 12px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Attempt stats for the selected range; enrollments are current totals.</p>
+          <sc-if value="{{ anSubjHas }}" hint-placeholder-val="{{ true }}">
+            <div style="min-width:560px">
+              <div style="display:grid;grid-template-columns:minmax(0,1.7fr) .8fr .9fr .7fr 1fr;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">
+                <span>Subject</span><span style="text-align:right">Attempts</span><span style="text-align:right">Answered</span><span style="text-align:right">Accuracy</span><span style="text-align:right">Enrollments</span>
+              </div>
+              <sc-for list="{{ anSubjRows }}" as="sr" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:minmax(0,1.7fr) .8fr .9fr .7fr 1fr;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(0,0,0,.05);font-size:13.5px;letter-spacing:-.15px">
+                  <span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sr.name }}</span>
+                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ sr.attempts }}</span>
+                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ sr.answered }}</span>
+                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ sr.acc }}</span>
+                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ sr.enr }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ anSubjEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ anEmptyMsg }}</p></sc-if>
+        </div>
+
+        <div class="ovcols" style="margin-top:16px">
+          <!-- Per-topic performance -->
+          <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Per-topic performance</h2>
+            <p style="margin:0 0 12px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Top topics by questions answered in the range.</p>
+            <sc-if value="{{ anTopicHas }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:minmax(0,2fr) .8fr .7fr;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(0,0,0,.07);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">
+                <span>Topic</span><span style="text-align:right">Answered</span><span style="text-align:right">Accuracy</span>
+              </div>
+              <sc-for list="{{ anTopicRows }}" as="tr2" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:minmax(0,2fr) .8fr .7fr;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(0,0,0,.05);font-size:13.5px;letter-spacing:-.15px">
+                  <span style="min-width:0"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tr2.name }}</span><span style="display:block;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ tr2.sub }}</span></span>
+                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ tr2.answered }}</span>
+                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ tr2.acc }}</span>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ anTopicEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ anEmptyMsg }}</p></sc-if>
+          </div>
+
+          <!-- Hardest questions -->
+          <div style="background:#fff;border-radius:16px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <h2 style="margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.3px">Hardest questions</h2>
+            <p style="margin:0 0 12px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">Highest miss rate in the range — click to open in the editor.</p>
+            <sc-if value="{{ anHardHas }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ anHardRows }}" as="hr2" hint-placeholder-count="5">
+                  <button onClick="{{ hr2.onClick }}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;padding:9px 4px;cursor:pointer;font-family:inherit;border-bottom:1px solid rgba(0,0,0,.05)">
+                    <span style="flex:1;min-width:0"><span style="display:block;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hr2.stem }}</span><span style="display:block;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ hr2.meta }}</span></span>
+                    <span style="flex:none;font-size:11.5px;font-weight:600;letter-spacing:-.05px;color:#b25000;background:#fff4e5;padding:3px 10px;border-radius:980px;font-variant-numeric:tabular-nums">{{ hr2.badge }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ anHardEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ anEmptyMsg }}</p></sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
     <!-- ===== SECTIONS BEING BUILT (Topics / Analytics / Monetization / Settings) ===== -->
     <sc-if value="{{ tabStub }}" hint-placeholder-val="{{ false }}">
       <div style="background:#fff;border-radius:16px;padding:56px 24px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
@@ -737,6 +859,7 @@ class Component extends DCLogic {
     expandAcct: null, acctEnroll: {},  // per-user course access: userId -> { loading, granted:{subjectId:true}, error }
     acctSearch: '', acctRole: 'All',
     topicAddVals: {}, topicRow: { key: null, mode: null, val: '' }, topicBusy: false,
+    anDays: 30, analytics: null, anLoading: false, anError: '',
   };
 
   LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -1136,6 +1259,20 @@ class Component extends DCLogic {
       if (row && row.id) this.setState(s => ({ topics: [...(s.topics || []), row] }));
       return row ? row.id : null;
     });
+  }
+
+  // ---- Analytics (admin_analytics RPC, migration 0024; windowed by p_days) ----
+  loadAnalytics(days) {
+    this.setState({ anLoading: true, anError: '' });
+    RecallAuth.authedFetch('/rest/v1/rpc/admin_analytics', { method: 'POST', body: JSON.stringify({ p_days: days }) })
+      .then(r => { if (!r.ok) throw new Error('analytics ' + r.status); return r.json(); })
+      .then(a => { if (a && typeof a === 'object') this.setState({ analytics: a, anLoading: false }); else throw new Error('bad payload'); })
+      .catch(() => this.setState({ anLoading: false, anError: 'Analytics could not load — check your connection and admin session.' }));
+  }
+  setAnalyticsRange(d) {
+    if (this.state.anDays === d && this.state.analytics) return;
+    this.setState({ anDays: d });
+    this.loadAnalytics(d);
   }
 
   // ---- Topics manager (M2: create / rename / merge / delete from the console) ----
@@ -1542,7 +1679,11 @@ class Component extends DCLogic {
     ];
     const navItems = NAV.map(([k, label, icon]) => {
       const active = k === s.tab;
-      return { label, icon, onClick: () => this.setState({ tab: k }),
+      return { label, icon,
+        onClick: () => {
+          this.setState({ tab: k });
+          if (k === 'analytics' && !this.state.analytics && !this.state.anLoading) this.loadAnalytics(this.state.anDays);
+        },
         style: { display: 'flex', alignItems: 'center', gap: '11px', width: '100%', textAlign: 'left', border: 'none', borderRadius: '10px', padding: '9px 12px', fontFamily: 'inherit', fontSize: '13.5px', letterSpacing: '-.15px', cursor: 'pointer',
           background: active ? '#fff' : 'none', boxShadow: active ? 'rgba(0,0,0,.07) 0 1px 3px' : 'none',
           color: active ? '#0071e3' : 'rgba(0,0,0,.62)', fontWeight: active ? '600' : '450' } };
@@ -1556,7 +1697,7 @@ class Component extends DCLogic {
       topics: { title: 'Topics', sub: 'Create, rename, merge, and clean up topics per subject. Renames and merges update every question in the topic.' },
       lectures: { title: 'Lectures', sub: '', primary: ['Add lecture', () => this.openNewLec()] },
       accounts: { title: 'Students & Access', sub: 'Students and creators. Approve, suspend, or manage question-bank access.' },
-      analytics: { title: 'Analytics', sub: 'Attempts, accuracy, and performance across the platform.', stub: 'Analytics is being built in this update — student growth, attempt and accuracy trends, per-subject performance, and hardest questions.' },
+      analytics: { title: 'Analytics', sub: 'Student growth, attempts, accuracy, and the hardest questions — real data for the selected range.' },
       monetization: { title: 'Monetization', sub: 'Enrollments and revenue. Online checkout is not live yet.', stub: 'Monetization is being built in this update — a real enrollment and revenue summary. Activation stays manual until online checkout ships.' },
       settings: { title: 'Settings', sub: 'Owner profile and platform-wide options.', stub: 'Settings are being built in this update — owner profile and the bundle discount will move here.' }
     };
@@ -1852,6 +1993,50 @@ class Component extends DCLogic {
         };
       });
 
+    // ---- Analytics ----
+    const an = s.analytics;
+    const anT = an && an.totals;
+    const anChips = [7, 30, 90].map(dd => ({
+      label: 'Last ' + dd + ' days', onClick: () => this.setAnalyticsRange(dd), style: chipStyle(s.anDays === dd)
+    }));
+    const anPend = s.anError ? 'unavailable' : 'loading…';
+    const anStats = [
+      { label: 'New students', value: anT ? String(anT.new_students) : '—', sub: anT ? (anT.students_total + ' total on the platform') : anPend, subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Attempts', value: anT ? String(anT.attempts) : '—', sub: 'question sets in range', subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Questions answered', value: anT ? String(anT.answered) : '—', sub: anT ? (anT.correct + ' correct') : anPend, subColor: 'rgba(0,0,0,.45)' },
+      { label: 'Accuracy', value: anT && anT.answered > 0 ? Math.round(anT.correct / anT.answered * 100) + '%' : '—', sub: 'share of answered in range', subColor: 'rgba(0,0,0,.45)' }
+    ];
+    const mkBars = (series, key, noun) => {
+      const arr = series || [];
+      const maxV = arr.reduce((m, dd) => Math.max(m, dd[key]), 0);
+      const mIdx = arr.reduce((mi, dd, i) => (dd[key] >= arr[mi][key] ? i : mi), 0);
+      return {
+        has: arr.length > 0 && maxV > 0,
+        first: arr.length ? fmtDay(arr[0].day) : '', last: arr.length ? fmtDay(arr[arr.length - 1].day) : '',
+        bars: arr.map((dd, i) => ({
+          tip: fmtDay(dd.day) + ' — ' + dd[key] + ' ' + (dd[key] === 1 ? noun : noun + 's'),
+          topLabel: (maxV > 0 && i === mIdx) ? String(dd[key]) : '',
+          barStyle: { display: 'block', width: '100%', maxWidth: '24px', height: (dd[key] > 0 ? Math.max(Math.round(dd[key] / maxV * 108), 3) : 0) + 'px', background: '#0071e3', borderRadius: '4px 4px 0 0' }
+        }))
+      };
+    };
+    const anSign = mkBars(an && an.signups_by_day, 'n', 'signup');
+    const anAtt2 = mkBars(an && an.attempts_by_day, 'attempts', 'attempt');
+    const anEmptyMsg = !an ? (s.anError || 'Loading…') : 'Nothing in this range yet.';
+    const anSubjRows = ((an && an.per_subject) || []).map(x => ({
+      name: x.subject, attempts: String(x.attempts), answered: String(x.answered),
+      acc: x.answered > 0 ? Math.round(x.correct / x.answered * 100) + '%' : '—',
+      enr: String(x.active_enrollments)
+    }));
+    const anTopicRows = ((an && an.per_topic) || []).map(x => ({
+      name: x.topic, sub: x.subject, answered: String(x.answered),
+      acc: x.answered > 0 ? Math.round(x.correct / x.answered * 100) + '%' : '—'
+    }));
+    const anHardRows = ((an && an.hardest) || []).map(m => {
+      const idx = s.questions.findIndex(q => q.id === m.question_id);
+      return { stem: m.stem, meta: m.subject || '', badge: m.misses + '/' + m.answered + ' missed', onClick: idx >= 0 ? () => this.editQ(idx) : () => {} };
+    });
+
     // Students & Access: search + role/suspended filters. Rows keep their
     // ORIGINAL index into s.accounts (toggleAccount / avatar hue are by index).
     const roleMatch = (a) => s.acctRole === 'All' ? true
@@ -1933,6 +2118,16 @@ class Component extends DCLogic {
       tabStub: !!page.stub, stubMsg: page.stub || '',
       tabOverview: s.tab === 'overview', tabQuestions: s.tab === 'questions', tabPricing: s.tab === 'pricing', tabLectures: s.tab === 'lectures', tabAccounts: s.tab === 'accounts',
       tabTopics: s.tab === 'topics', topicSubjects, topicsNoSubjects: (s.subjects || []).length === 0,
+      tabAnalytics: s.tab === 'analytics', anChips, anStats,
+      hasAnError: !!s.anError && !an, anErrorMsg: s.anError,
+      anUpdating: s.anLoading && !!an,
+      anBodyStyle: { opacity: (s.anLoading && an) ? 0.55 : 1, transition: 'opacity .15s' },
+      anSignHas: anSign.has, anSignEmpty: !anSign.has, anSignBars: anSign.bars, anSignFirst: anSign.first, anSignLast: anSign.last,
+      anAttHas: anAtt2.has, anAttEmpty: !anAtt2.has, anAttBars: anAtt2.bars, anAttFirst: anAtt2.first, anAttLast: anAtt2.last,
+      anEmptyMsg,
+      anSubjRows, anSubjHas: anSubjRows.length > 0, anSubjEmpty: anSubjRows.length === 0,
+      anTopicRows, anTopicHas: anTopicRows.length > 0, anTopicEmpty: anTopicRows.length === 0,
+      anHardRows, anHardHas: anHardRows.length > 0, anHardEmpty: anHardRows.length === 0,
 
       // overview
       ovStats, ovQuick, thinTopics, hasThin: thinTopics.length > 0, noThin: thinTopics.length === 0,
