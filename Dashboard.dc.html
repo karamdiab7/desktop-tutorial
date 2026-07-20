@@ -21,7 +21,31 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#f5f5f7}
   a{text-decoration:none;color:inherit}
-  @media(max-width:900px){ .dcols{grid-template-columns:1fr !important} .stat4{grid-template-columns:1fr 1fr !important} }
+  /* sidebar shell — same vocabulary as the Admin Console (.adminlayout/.sidenav) */
+  .dashwrap{max-width:1400px;margin:0 auto;padding:24px 22px 90px}
+  .dashlayout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}
+  .sidenav{position:sticky;top:76px;display:flex;flex-direction:column;gap:16px}
+  .navgroup{display:flex;flex-direction:column;gap:2px}
+  .navlabel{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(0,0,0,.38);padding:0 12px 6px}
+  .navbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:none;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13.5px;letter-spacing:-.15px;cursor:pointer;background:none;color:rgba(0,0,0,.62);font-weight:450;transition:background .16s,color .16s}
+  .navbtn:hover{background:rgba(0,0,0,.045);color:#1d1d1f}
+  .navbtn.on{background:#fff;box-shadow:rgba(0,0,0,.07) 0 1px 3px;color:#0071e3;font-weight:600}
+  .navbtn.on:hover{background:#fff}
+  .navcount{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:-.05px;color:rgba(0,0,0,.4);background:#ececf0;padding:1px 7px;border-radius:980px}
+  .dcols{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+  .stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:1080px){ .dcols{grid-template-columns:1fr !important} }
+  @media(max-width:980px){
+    .dashlayout{grid-template-columns:1fr !important;gap:18px}
+    /* the rail becomes one horizontal, thumb-reachable strip under the header */
+    .sidenav{position:sticky;top:52px;z-index:40;flex-direction:row !important;overflow-x:auto;background:#f5f5f7;margin:0 -22px;padding:10px 22px;gap:6px;-webkit-overflow-scrolling:touch}
+    .navgroup{flex-direction:row !important;gap:6px}
+    .navlabel{display:none}
+    /* 44px minimum touch target once the rail is the primary mobile nav */
+    .navbtn{flex:none;white-space:nowrap;background:#fff;box-shadow:rgba(0,0,0,.05) 0 1px 2px;min-height:44px;padding:0 14px}
+    .navcount{display:none}
+  }
+  @media(max-width:900px){ .stat4{grid-template-columns:1fr 1fr !important} }
   @media(max-width:480px){ .stat4{grid-template-columns:1fr 1fr !important;gap:10px !important} }
 </style>
 </helmet>
@@ -29,12 +53,31 @@
 
   <dc-import name="AppHeader" hint-size="100%,48px"></dc-import>
 
-  <div style="max-width:980px;margin:0 auto;padding:34px 22px 70px">
+  <div class="dashwrap">
+  <div class="dashlayout">
+
+    <!-- ===== SIDEBAR — study tools, always one click away ===== -->
+    <aside class="sidenav">
+      <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+        <div class="navgroup">
+          <div class="navlabel">{{ g.label }}</div>
+          <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="4">
+            <button onClick="{{ n.onClick }}" class="{{ n.cls }}" title="{{ n.title }}">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{{ n.icon }}"></path></svg>
+              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.label }}</span>
+              <sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span class="navcount">{{ n.count }}</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </aside>
+
+    <main style="min-width:0">
 
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap">
       <div>
-        <h1 style="margin:0;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">{{ greeting }}</h1>
-        <p style="margin:6px 0 0;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">{{ heroSub }}</p>
+        <h1 style="margin:0;font-size:30px;line-height:1.1;letter-spacing:-.7px;font-weight:600;font-family:var(--font-display,sans-serif)">{{ greeting }}</h1>
+        <p style="margin:6px 0 0;font-size:16px;letter-spacing:-.3px;color:rgba(0,0,0,.56)">{{ heroSub }}</p>
       </div>
       <sc-if value="{{ hasStreak }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;align-items:center;gap:8px;background:#1d1d1f;color:#fff;padding:9px 15px;border-radius:980px">
@@ -83,9 +126,11 @@
       </sc-for>
     </div>
 
-    <div class="dcols" style="display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px">
+    <div class="dcols" style="margin-top:14px">
 
-      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" style="{{ fullH }}" hint-size="100%,auto">
+      <!-- left column: what you are studying, then what you have finished -->
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px">
           <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Your subjects</h2>
           <a href="Performance.dc.html" style="font-size:14px;letter-spacing:-.22px;color:#0066cc">Full analytics ›</a>
@@ -103,7 +148,27 @@
         </div>
       </x-import>
 
-      <div style="display:flex;flex-direction:column;gap:14px">
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px">
+          <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Recent blocks</h2>
+          <a href="Saved.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc">Saved &amp; flagged ›</a>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
+            <div style="{{ r.rowStyle }}">
+              <div style="flex:1;min-width:0">
+                <div style="font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ r.name }}</div>
+                <div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ r.meta }}</div>
+              </div>
+              <span style="{{ r.scoreStyle }}">{{ r.score }}</span>
+              <a href="Performance.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc;flex:none">Review ›</a>
+            </div>
+          </sc-for>
+        </div>
+      </x-import>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
         <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
           <h2 style="margin:0 0 4px;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Build a test</h2>
           <p style="margin:0 0 16px;font-size:14px;line-height:1.45;letter-spacing:-.2px;color:rgba(0,0,0,.6)">Choose subjects, years, mode and length — then start a custom block.</p>
@@ -132,28 +197,10 @@
       </div>
     </div>
 
-    <div style="margin-top:14px">
-      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px">
-          <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Recent blocks</h2>
-          <a href="Saved.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc">Saved &amp; flagged ›</a>
-        </div>
-        <div style="display:flex;flex-direction:column">
-          <sc-for list="{{ recent }}" as="r" hint-placeholder-count="4">
-            <div style="{{ r.rowStyle }}">
-              <div style="flex:1;min-width:0">
-                <div style="font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ r.name }}</div>
-                <div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ r.meta }}</div>
-              </div>
-              <span style="{{ r.scoreStyle }}">{{ r.score }}</span>
-              <a href="Performance.dc.html" style="font-size:13px;letter-spacing:-.12px;color:#0066cc;flex:none">Review ›</a>
-            </div>
-          </sc-for>
-        </div>
-      </x-import>
-    </div>
     </sc-if>
 
+    </main>
+  </div>
   </div>
 </div>
 </x-dc>
@@ -282,6 +329,79 @@ class Component extends DCLogic {
     return { display: 'block', height: '100%', width: pct + '%', background: color, borderRadius: '4px' };
   }
 
+  // ---- sidebar: study tools + a direct launcher per unlocked subject ----
+  ICON = {
+    home:    'M4 11l8-7 8 7M6 10v9h12v-9',
+    bank:    'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+    practice:'M20.59 13.41 12 22l-9-9V4h9l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01',
+    build:   'M12 5v14M5 12h14',
+    play:    'M3 5.5h18v13H3zM10 9.5l5 2.5-5 2.5z',
+    chart:   'M4 19V5M4 19h16M8 15l3-4 3 2 4-6',
+    flag:    'M5 21V4M5 4h11l-2 4 2 4H5',
+    trophy:  'M7 4h10v4a5 5 0 0 1-10 0zM12 13v4M9 20h6',
+    courses: 'M3 8l9-4 9 4-9 4zM7 11v5c0 1 2 2 5 2s5-1 5-2v-5',
+    user:    'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0',
+    subject: 'M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15l-6-3-6 3z'
+  };
+  go(href) { window.location.href = href; }
+
+  // "Question bank" should open questions, not another menu: send the student
+  // straight into the subject they were last working on.
+  launchQuestionBank() {
+    const s = this.state;
+    if (!s.subjects.length) { this.go('Browse.dc.html'); return; }
+    if (s.resume) { this.goResume(); return; }
+    const recent = s.subjStats.slice().sort((a, b) => new Date(b.last_activity || 0) - new Date(a.last_activity || 0))[0];
+    const target = (recent && s.subjects.find(x => x.id === recent.subject_id || x.name === recent.subject)) || s.subjects[0];
+    this.goPractise(target);
+  }
+
+  buildNav() {
+    const s = this.state;
+    const here = 'Dashboard.dc.html';
+    const link = (label, href, icon, title) => ({
+      label, icon: this.ICON[icon], title: title || label,
+      cls: 'navbtn' + (href === here ? ' on' : ''),
+      hasCount: false, count: '',
+      onClick: () => this.go(href)
+    });
+    const groups = [
+      { label: 'Study', items: [
+        { label: 'Question bank', icon: this.ICON.bank, cls: 'navbtn', hasCount: false, count: '',
+          title: s.subjects.length ? 'Jump straight into questions' : 'Unlock a subject first',
+          onClick: () => this.launchQuestionBank() },
+        link('Practice', 'Practice.dc.html', 'practice', 'Subjects, topic blocks and your tests'),
+        link('Create a test', 'Create Test.dc.html', 'build', 'Build a custom set'),
+        link('Lectures', 'Lectures.dc.html', 'play', 'Video library')
+      ]}
+    ];
+    // launch a subject's questions straight from the rail, with real progress counts
+    if (s.subjects.length) {
+      const byId = {};
+      s.subjStats.forEach(x => { if (x.subject_id) byId[x.subject_id] = x; });
+      groups.push({ label: 'Your subjects', items: s.subjects.map(sub => {
+        const st = byId[sub.id] || {};
+        const done = st.questions_done || 0;
+        return {
+          label: sub.name, icon: this.ICON.subject, title: 'Start questions in ' + sub.name,
+          cls: 'navbtn', hasCount: done > 0, count: String(done),
+          onClick: () => this.goPractise(sub)
+        };
+      })});
+    }
+    groups.push({ label: 'Progress', items: [
+      link('Dashboard', 'Dashboard.dc.html', 'home'),
+      link('Performance', 'Performance.dc.html', 'chart', 'Accuracy, trends and weak topics'),
+      link('Saved & flagged', 'Saved.dc.html', 'flag'),
+      link('Results', 'Results.dc.html', 'trophy', 'Your latest score report')
+    ]});
+    groups.push({ label: 'Account', items: [
+      link('My courses', 'My Courses.dc.html', 'courses'),
+      link('Account', 'Account.dc.html', 'user')
+    ]});
+    return groups;
+  }
+
   fmt(sec) { const m = Math.floor(sec / 60); return m + ':' + String(Math.round(sec % 60)).padStart(2, '0'); }
   ago(iso) {
     const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
@@ -387,6 +507,7 @@ class Component extends DCLogic {
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       greeting, heroSub,
+      navGroups: this.buildNav(),
       hasStreak: streak > 0, streakLabel: streak + '-day streak',
       // first visit with nothing cached paints content-shaped skeletons (.sk)
       skCls: (s.loading && !s.hasData) ? 'sk' : '',
