@@ -297,6 +297,7 @@ class Component extends DCLogic {
     funnelOpen: false,
     subject: null,
     subjectId: null,
+    topic: null,        // set when launched from a Practice topic block — the set is just that topic
     testId: null,       // custom_tests.id when launched from Practice/Create Test — progress written back
     program: null,
     signedIn: false,
@@ -329,7 +330,7 @@ class Component extends DCLogic {
       choices: this.normChoices(r.choices), image: r.image || ''
     }));
     this.QUESTIONS = qs;
-    this.setState({ loading: false, bootMsg: qs.length ? '' : ('No published questions for ' + (this.state.subject || 'this subject') + ' yet.') },
+    this.setState({ loading: false, bootMsg: qs.length ? '' : ('No published questions for ' + (this.state.topic || this.state.subject || 'this subject') + ' yet.') },
       () => this.loadProgress());
   }
   fetchQuestions(filter) {
@@ -337,8 +338,10 @@ class Component extends DCLogic {
   }
   loadBySubject() {
     const sid = this.state.subjectId, name = this.state.subject;
-    const filter = sid ? ('subject_id=eq.' + sid + '&status=eq.Published')
-                       : ('subject=eq.' + encodeURIComponent(name || '') + '&status=eq.Published');
+    let filter = sid ? ('subject_id=eq.' + sid + '&status=eq.Published')
+                     : ('subject=eq.' + encodeURIComponent(name || '') + '&status=eq.Published');
+    // a Practice topic block hands off just that topic — the set is topic-scoped
+    if (this.state.topic) filter += '&topic=eq.' + encodeURIComponent(this.state.topic);
     this.fetchQuestions(filter).then(rows => this.buildQuestions(rows)).catch(() => this.buildQuestions([]));
   }
   // Honor a custom-test pool (exact ids/order) from Create Test; else all Published for the subject.
@@ -352,7 +355,8 @@ class Component extends DCLogic {
       if (!pool || !pool.length) { this.loadBySubject(); return; }
       // keep the test id for the whole session: progress (done/completed_at) is
       // written back to this custom_tests row, and the autosave key is per-test
-      this.setState({ testId }, () => {
+      // (a test carries its own pool, so any topic hand-off is moot)
+      this.setState({ testId, topic: null }, () => {
         this.fetchQuestions('id=in.(' + pool.map(encodeURIComponent).join(',') + ')&status=eq.Published').then(rowsQ => {
           const byId = {}; (Array.isArray(rowsQ) ? rowsQ : []).forEach(q => { byId[q.id] = q; });
           this.buildQuestions(pool.map(id => byId[id]).filter(Boolean));   // preserve pool order
@@ -396,14 +400,16 @@ class Component extends DCLogic {
   isEnrolled() { return !!this.state.enrolled; }
 
   componentDidMount() {
-    let subj = null, prog = null;
+    let subj = null, prog = null, topic = null;
     try { subj = localStorage.getItem('recall-subject'); prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
+    // one-shot topic hand-off from a Practice topic block (consumed like recall-test-id)
+    try { topic = localStorage.getItem('recall-topic') || null; localStorage.removeItem('recall-topic'); } catch (e) {}
     try { if (sessionStorage.getItem('recall-direct') === '1') sessionStorage.removeItem('recall-direct'); } catch (e) {}
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     // The Question Bank is a pure runtime — subjects/topics are chosen in Practice / Create Test.
     // If someone lands here with nothing selected, send them to Practice instead of showing a picker.
     if (!subj) { window.location.href = 'Practice.dc.html'; return; }
-    this.setState({ subject: subj, program: prog, funnelOpen: false, signedIn, notes: this.loadNote(0) },
+    this.setState({ subject: subj, topic, program: prog, funnelOpen: false, signedIn, notes: this.loadNote(0) },
       () => this.resolveAndLoad());   // resolve subject_id, load questions + entitlement, then resume progress
     this._timer = setInterval(() => {
       this._sec++;
@@ -431,8 +437,16 @@ class Component extends DCLogic {
   // ---------- continuous progress autosave / resume ----------
   // A custom test gets its own key so it never collides with the subject's
   // free-practice session; both can be in progress at once.
-  progressKey() { return this.state.testId ? ('qbank:test:' + this.state.testId) : ('qbank:' + (this.state.subject || '')); }
-  progressLocalKey() { return 'recall-progress:' + (this.state.testId ? ('test:' + this.state.testId) : (this.state.subject || '')); }
+  // topic sessions get their own key too, so a topic block and the subject's
+  // full session can both be in progress without clobbering each other
+  progressKey() {
+    if (this.state.testId) return 'qbank:test:' + this.state.testId;
+    return 'qbank:' + (this.state.subject || '') + (this.state.topic ? (':topic:' + this.state.topic) : '');
+  }
+  progressLocalKey() {
+    if (this.state.testId) return 'recall-progress:test:' + this.state.testId;
+    return 'recall-progress:' + (this.state.subject || '') + (this.state.topic ? (':topic:' + this.state.topic) : '');
+  }
   progressQids() { return (this.QUESTIONS || []).map(q => q.qid); }
   buildSnapshot() {
     const s = this.state;
@@ -442,7 +456,7 @@ class Component extends DCLogic {
     // without string-parsing the set_key.
     return { v: 3, qids: this.progressQids(), idx: s.idx, answers: s.answers,
       submittedMap: s.submittedMap, submittedInfo: s.submittedInfo, flags: s.flags, times: s.times, mode: s.mode, when: Date.now(),
-      subject: s.subject || '', subjectId: s.subjectId || null, testId: s.testId || null };
+      subject: s.subject || '', subjectId: s.subjectId || null, testId: s.testId || null, topic: s.topic || null };
   }
   queueSave() {
     if (!this.state.subject || !(this.QUESTIONS || []).length) return;
@@ -610,7 +624,7 @@ class Component extends DCLogic {
     try { prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
     try { sid = localStorage.getItem('recall-subject-id') || null; } catch (e) {}
     this.QUESTIONS = [];
-    this.setState({ subject, subjectId: sid, testId: null, program: prog, funnelOpen: false, loading: true, bootMsg: '', enrolled: false, trialUsed: 0,
+    this.setState({ subject, subjectId: sid, topic: null, testId: null, program: prog, funnelOpen: false, loading: true, bootMsg: '', enrolled: false, trialUsed: 0,
       idx: 0, selected: null, submitted: false, answers: {}, submittedMap: {}, submittedInfo: {}, times: {}, flags: {} },
       () => { this.loadEntitlement(); this.loadQuestionSet(); });   // load the newly-picked subject live
   }
@@ -639,7 +653,7 @@ class Component extends DCLogic {
     const accent = this.props.accentColor || '#0071e3';
     const subjName = s.subject || 'Cardiovascular system';
     const prog = s.program || {};
-    const subjectContext = [prog.year, subjName].filter(Boolean).join(' · ') || subjName;
+    const subjectContext = [prog.year, subjName, this.state.topic].filter(Boolean).join(' · ') || subjName;
     const q = this.cur();
     const info = s.submittedInfo[s.idx] || {};
     const correct = String(info.correctLetter || '');      // known only after submit_answer

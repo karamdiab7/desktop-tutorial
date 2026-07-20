@@ -73,6 +73,40 @@
         </a>
       </div>
 
+      <sc-if value="{{ hasSubjects }}" hint-placeholder-val="{{ true }}">
+        <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:13px">Your subjects</div>
+        <div class="subgrid" style="margin-bottom:28px">
+          <sc-for list="{{ libSubjects }}" as="c" hint-placeholder-count="2">
+            <button onClick="{{ c.onClick }}" style="{{ c.cardStyle }}">
+              <span style="display:flex;align-items:flex-start;gap:14px">
+                <span style="{{ c.iconStyle }}">{{ c.tag }}</span>
+                <span style="flex:1;min-width:0;text-align:left">
+                  <span style="display:block;font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</span>
+                  <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.meta }}</span>
+                </span>
+                <span style="flex:none;position:relative;width:44px;height:44px">
+                  <svg viewBox="0 0 44 44" style="width:44px;height:44px;transform:rotate(-90deg)"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="4"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="#0071e3" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="{{ c.ringOffset }}"></circle></svg>
+                  <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">{{ c.pct }}</span>
+                </span>
+              </span>
+              <span style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,0,0,.07)">
+                <span style="font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ c.blocksMeta }}</span>
+                <span style="display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:500;letter-spacing:-.2px;color:#0071e3">Open blocks<span style="color:rgba(0,113,227,.5)">›</span></span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- Empty state: a new (or signed-out) student gets one clear next step -->
+      <sc-if value="{{ libEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border-radius:16px;padding:38px 26px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;margin-bottom:28px;text-align:center">
+          <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-.35px">{{ emptyTitle }}</h2>
+          <p style="margin:8px auto 20px;max-width:400px;font-size:14.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ emptyBody }}</p>
+          <button onClick="{{ emptyGo }}" style="height:44px;padding:0 24px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">{{ emptyCta }} ›</button>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ hasTests }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px">
           <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">Your tests · made by you</div>
@@ -90,7 +124,7 @@
                 <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="2">
                   <button onClick="{{ t.onClick }}" style="display:block;width:100%;text-align:left;background:#fff;border:none;border-radius:14px;padding:16px 17px;cursor:pointer;font-family:inherit;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
                     <span style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-                      <span style="font-size:11px;font-weight:600;letter-spacing:.02em;color:#8a5a00;background:#fdf3e0;padding:3px 9px;border-radius:980px">Custom</span>
+                      <span style="{{ t.chipStyle }}">{{ t.status }}</span>
                       <span onClick="{{ t.onDelete }}" title="Delete this test" style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.35);padding:2px 6px">✕</span>
                     </span>
                     <span style="display:block;font-size:16px;font-weight:600;letter-spacing:-.25px;color:#1d1d1f;line-height:1.28">{{ t.title }}</span>
@@ -104,29 +138,6 @@
           </sc-for>
         </div>
       </sc-if>
-
-      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:13px">Your subjects</div>
-      <div class="subgrid">
-        <sc-for list="{{ libSubjects }}" as="c" hint-placeholder-count="2">
-          <button onClick="{{ c.onClick }}" style="{{ c.cardStyle }}">
-            <span style="display:flex;align-items:flex-start;gap:14px">
-              <span style="{{ c.iconStyle }}">{{ c.tag }}</span>
-              <span style="flex:1;min-width:0;text-align:left">
-                <span style="display:block;font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</span>
-                <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.meta }}</span>
-              </span>
-              <span style="flex:none;position:relative;width:44px;height:44px">
-                <svg viewBox="0 0 44 44" style="width:44px;height:44px;transform:rotate(-90deg)"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="4"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="#0071e3" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="{{ c.ringOffset }}"></circle></svg>
-                <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">{{ c.pct }}</span>
-              </span>
-            </span>
-            <span style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,0,0,.07)">
-              <span style="font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ c.blocksMeta }}</span>
-              <span style="display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:500;letter-spacing:-.2px;color:#0071e3">Open blocks<span style="color:rgba(0,113,227,.5)">›</span></span>
-            </span>
-          </button>
-        </sc-for>
-      </div>
 
       <sc-if value="{{ hasLocked }}" hint-placeholder-val="{{ false }}">
         <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin:30px 0 13px">Not unlocked · {{ progYear }}</div>
@@ -349,7 +360,7 @@ class Component extends DCLogic {
         const isTest = !!sn.testId || key.indexOf('qbank:test:') === 0;
         const subject = sn.subject || (isTest ? '' : key.replace(/^qbank:/, ''));
         if (!subject && !isTest) return;
-        resumeRows.push({ subject, subjectId: sn.subjectId || null, testId: sn.testId || null, isTest, answered, total: sn.qids.length });
+        resumeRows.push({ subject, subjectId: sn.subjectId || null, testId: sn.testId || null, topic: sn.topic || null, isTest, answered, total: sn.qids.length });
       });
       this.setState({
         loading: false, signedIn: true, profile: prof, subjects, allSubjects, topicsBySubject, doneByTopic,
@@ -369,16 +380,18 @@ class Component extends DCLogic {
   enterSubject(name) { this.setState({ subject: name, view: 'subject' }); }
   backToLibrary() { this.setState({ view: 'library' }); }
 
-  handoff(sub) {
+  handoff(sub, topic) {
     try {
       localStorage.setItem('recall-subject', sub.name);
       if (sub.id) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
+      // a topic block launches just that topic; anything else clears the hand-off
+      if (topic) localStorage.setItem('recall-topic', topic); else localStorage.removeItem('recall-topic');
       sessionStorage.setItem('recall-direct', '1');
     } catch (e) {}
   }
-  launch(name) {
+  launch(name, topic) {
     const sub = this.subjByName(name); if (!sub) return;
-    this.handoff(sub);
+    this.handoff(sub, topic || null);
     window.location.href = 'Question Bank.dc.html';
   }
   startAll(name) { this.launch(name); }
@@ -414,10 +427,14 @@ class Component extends DCLogic {
     const jobs = [];
     if (st.resetProg) {
       jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=eq.' + encodeURIComponent('qbank:' + name), { method: 'DELETE' }));
+      // topic-block sessions live under qbank:<subject>:topic:<topic>
+      jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=like.' + encodeURIComponent('qbank:' + name + ':topic:*'), { method: 'DELETE' }));
       // custom-test sessions live under their own set_key; match them via the snapshot's subject
       jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=like.' + encodeURIComponent('qbank:test:*') + '&snapshot->>subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
       try {
         localStorage.removeItem('recall-progress:' + name);
+        const topicPrefix = 'recall-progress:' + name + ':topic:';
+        for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf(topicPrefix) === 0) localStorage.removeItem(k); }
         (this.state.customTests || []).forEach(t => { if (t.subject === name) localStorage.removeItem('recall-progress:test:' + t.id); });
       } catch (e) {}
     }
@@ -463,10 +480,10 @@ class Component extends DCLogic {
       const subject = rr.subject || (t && t.subject) || '';
       return {
         kicker: rr.isTest ? 'Continue test' : 'Continue',
-        title: rr.isTest ? (subject + ' — ' + rr.total + '-question test') : subject,
+        title: rr.isTest ? (subject + ' — ' + rr.total + '-question test') : (subject + (rr.topic ? ' — ' + rr.topic : '')),
         meta: rr.answered + ' of ' + rr.total + ' questions answered',
         pct: Math.round((rr.answered / rr.total) * 100) + '%',
-        onClick: () => { if (t) this.launchTest(t); else this.launch(subject); }
+        onClick: () => { if (t) this.launchTest(t); else this.launch(subject, rr.topic); }
       };
     }).filter(Boolean);
 
@@ -485,8 +502,8 @@ class Component extends DCLogic {
       return {
         name: t.name, sub: '', count: total.toLocaleString() + ' Qs',
         status, progress: complete ? 'All done' : started ? (done + ' / ' + total) : 'Ready',
-        action: complete ? 'Review' : started ? 'Resume' : 'Start',
-        onClick: () => this.launch(subjName),
+        action: complete ? 'Review' : started ? 'Continue' : 'Start',
+        onClick: () => this.launch(subjName, t.name),
         badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', color: badgeColor, background: badgeBg, padding: '3px 9px', borderRadius: '980px' },
         barStyle: { display: 'block', height: '100%', width: pct + '%', background: complete ? '#1a7f37' : '#0071e3', borderRadius: '3px' },
         cardStyle: { display: 'block', width: '100%', textAlign: 'left', background: '#fff', border: 'none', borderRadius: '14px', padding: '16px 17px', cursor: 'pointer', fontFamily: 'inherit', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px' }
@@ -501,6 +518,12 @@ class Component extends DCLogic {
         : !s.signedIn ? 'Sign in to practise'
         : s.subjects.length + ' subject' + (s.subjects.length === 1 ? '' : 's') + ' unlocked · practise by topic block',
       libSubjects, lockedSubjects, hasLocked: lockedSubjects.length > 0, progYear: year,
+      hasSubjects: s.subjects.length > 0,
+      libEmpty: !s.loading && s.subjects.length === 0,
+      emptyTitle: !s.signedIn ? 'Sign in to practise' : 'No subjects unlocked yet',
+      emptyBody: !s.signedIn ? 'Your subjects, tests and progress live behind your account.' : 'Unlock your first subject and your topic blocks, tests and progress all show up here.',
+      emptyCta: !s.signedIn ? 'Sign in' : 'Browse subjects',
+      emptyGo: () => { window.location.href = !s.signedIn ? 'Auth.dc.html' : 'Browse.dc.html'; },
       myTestGroups: (() => {
         const mapTest = (t) => {
           const count = t.question_count || 0;
@@ -510,9 +533,14 @@ class Component extends DCLogic {
           // fallback covers sets finished with every question answered
           const complete = !!t.completed_at || (count > 0 && done >= count);
           const topics = Array.isArray(t.topics) ? t.topics : [];
+          // status chip mirrors the topic blocks: the same three states, same colors
+          const status = complete ? 'Completed' : done > 0 ? 'In progress' : 'Not started';
+          const chipColor = complete ? '#1a7f37' : done > 0 ? '#0071e3' : 'rgba(0,0,0,.4)';
+          const chipBg = complete ? '#e5f5ea' : done > 0 ? '#eaf3ff' : '#ededf2';
           return {
             title: count + '-question ' + (t.mode === 'exam' ? 'exam' : 'tutor') + ' test',
             topics: topics.slice(0, 3).join(', ') + (topics.length > 3 ? ' +' + (topics.length - 3) : '') + (t.created_at ? ' · ' + fmtDate(t.created_at) : ''),
+            status, chipStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', color: chipColor, background: chipBg, padding: '3px 9px', borderRadius: '980px' },
             progress: complete ? 'Completed' : done > 0 ? (done + ' / ' + count + ' answered') : 'Not started',
             action: complete ? 'Review' : (done > 0 ? 'Resume' : 'Start'),
             onClick: () => this.launchTest(t),

@@ -42,17 +42,20 @@
       </sc-if>
     </div>
 
-    <sc-if value="{{ hasResume }}" hint-placeholder-val="{{ true }}">
+    <!-- One primary action, always: resume an open session, jump back in, or get started -->
+    <sc-if value="{{ hasAction }}" hint-placeholder-val="{{ true }}">
     <div style="margin-bottom:14px">
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="26px 28px" hint-size="100%,auto">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
           <div style="max-width:520px">
-            <div style="font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#2997ff;margin-bottom:8px">Continue where you left off</div>
-            <div style="font-size:24px;font-weight:600;letter-spacing:-.4px;color:#fff">{{ resumeTitle }}</div>
-            <div style="font-size:15px;letter-spacing:-.2px;color:rgba(255,255,255,.62);margin-top:6px">{{ resumeMeta }}</div>
+            <div style="font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#2997ff;margin-bottom:8px">{{ actionKicker }}</div>
+            <div style="font-size:24px;font-weight:600;letter-spacing:-.4px;color:#fff">{{ actionTitle }}</div>
+            <div style="font-size:15px;letter-spacing:-.2px;color:rgba(255,255,255,.62);margin-top:6px">{{ actionMeta }}</div>
+            <sc-if value="{{ actionHasBar }}" hint-placeholder-val="{{ true }}">
             <div style="margin-top:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;width:280px;max-width:100%"><span style="{{ resumeBarStyle }}"></span></div>
+            </sc-if>
           </div>
-          <button onClick="{{ goResume }}" style="flex:none;height:48px;padding:0 26px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:16px;font-weight:500;letter-spacing:-.3px;font-family:inherit;cursor:pointer">Resume block ›</button>
+          <button onClick="{{ goAction }}" style="flex:none;height:48px;padding:0 26px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:16px;font-weight:500;letter-spacing:-.3px;font-family:inherit;cursor:pointer">{{ actionLabel }}</button>
         </div>
       </x-import>
     </div>
@@ -104,7 +107,12 @@
                   <div style="font-size:14px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ w.name }}</div>
                   <div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ w.note }}</div>
                 </div>
-                <span style="font-size:15px;font-weight:600;letter-spacing:-.2px;color:#d70015">{{ w.score }}</span>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none">
+                  <span style="font-size:15px;font-weight:600;letter-spacing:-.2px;color:#d70015">{{ w.score }}</span>
+                  <sc-if value="{{ w.hasGo }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ w.go }}" style="border:none;background:none;padding:0;font-family:inherit;font-size:12.5px;letter-spacing:-.1px;color:#0066cc;cursor:pointer">Practise ›</button>
+                  </sc-if>
+                </div>
               </div>
             </sc-for>
           </div>
@@ -154,8 +162,8 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=name,year').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/user_subject_stats?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,subject,sets_finished,total_time_sec,questions_done,items_answered,items_correct').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject,topic,items_answered,items_correct').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/user_subject_stats?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,subject,sets_finished,total_time_sec,questions_done,items_answered,items_correct,last_activity').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,subject,topic,questions_done,questions_correct').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/user_daily_activity?user_id=eq.' + encodeURIComponent(uid) + '&select=day').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=subject,mode,total,answered,correct,created_at&order=created_at.desc&limit=4').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id').then(r => r.json()),
@@ -182,7 +190,7 @@ class Component extends DCLogic {
         const subject = sn.subject || (isTest ? '' : key.replace(/^qbank:/, ''));
         if (!subject) continue;
         resume = {
-          subject, subjectId: sn.subjectId || null, testId: sn.testId || null, isTest,
+          subject, subjectId: sn.subjectId || null, testId: sn.testId || null, topic: sn.topic || null, isTest,
           idx: (sn.idx || 0) + 1, total: sn.qids.length,
           answered, flagged: Object.keys(sn.flags || {}).filter(k => (sn.flags || {})[k]).length,
           mode: sn.mode === 'exam' ? 'Exam' : 'Tutor'
@@ -220,6 +228,21 @@ class Component extends DCLogic {
       const sid = r.subjectId || (sub && sub.id);
       if (sid) localStorage.setItem('recall-subject-id', sid); else localStorage.removeItem('recall-subject-id');
       if (r.testId) localStorage.setItem('recall-test-id', r.testId); else localStorage.removeItem('recall-test-id');
+      if (r.topic) localStorage.setItem('recall-topic', r.topic); else localStorage.removeItem('recall-topic');
+      sessionStorage.setItem('recall-direct', '1');
+    } catch (e) {}
+    window.location.href = 'Question Bank.dc.html';
+  }
+
+  // fresh Question Bank launch (hero action / weak-topic Practise) — same
+  // hand-off keys Practice uses; topic scopes the set to that topic block
+  goPractise(sub, topic) {
+    if (!sub || !sub.name) return;
+    try {
+      localStorage.setItem('recall-subject', sub.name);
+      if (sub.id) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
+      if (topic) localStorage.setItem('recall-topic', topic); else localStorage.removeItem('recall-topic');
+      localStorage.removeItem('recall-test-id');
       sessionStorage.setItem('recall-direct', '1');
     } catch (e) {}
     window.location.href = 'Question Bank.dc.html';
@@ -279,14 +302,18 @@ class Component extends DCLogic {
       return { name: x.name, done: b.done + ' done', pct: b.answered ? pct + '%' : '-', pctColor: c, barStyle: this.bar(b.answered ? pct : 0, c) };
     });
 
-    // weak topics from user_topic_progress — lowest all-time accuracy, min 3 answered
+    // weak topics from user_topic_progress — DISTINCT-question accuracy (re-answers
+    // can't skew it), lowest first, only topics with at least 3 questions tried
     let weakAreas = s.topicProg
-      .filter(t => t.topic && (t.items_answered || 0) >= 3)
-      .map(t => ({ name: t.topic, n: t.items_answered, p: Math.round(((t.items_correct || 0) / t.items_answered) * 100) }))
+      .filter(t => t.topic && (t.questions_done || 0) >= 3)
+      .map(t => ({ name: t.topic, subject: t.subject, subjectId: t.subject_id, n: t.questions_done, p: Math.round(((t.questions_correct || 0) / t.questions_done) * 100) }))
       .filter(w => w.p < 70)
       .sort((a, b) => a.p - b.p).slice(0, 3)
-      .map(w => ({ name: w.name, note: w.n + ' answered', score: w.p + '%' }));
-    if (!weakAreas.length) weakAreas = [{ name: answeredTotal ? 'No weak topics yet' : 'Not enough data yet', note: 'Answer more questions to surface weak topics', score: '' }];
+      .map(w => ({
+        name: w.name, note: w.n + ' questions tried · ' + (w.subject || ''), score: w.p + '%',
+        hasGo: true, go: () => this.goPractise({ id: w.subjectId, name: w.subject }, w.name)
+      }));
+    if (!weakAreas.length) weakAreas = [{ name: answeredTotal ? 'No weak topics yet' : 'Not enough data yet', note: 'Answer more questions to surface weak topics', score: '', hasGo: false, go: () => {} }];
 
     const recent = (s.recentAttempts.length ? s.recentAttempts.map(a => ({
       name: (a.subject || 'Practice') + ' - ' + (a.mode === 'exam' ? 'Exam' : 'Tutor') + ' set',
@@ -300,18 +327,43 @@ class Component extends DCLogic {
         scoreStyle: { fontSize: '15px', fontWeight: '600', letterSpacing: '-.2px', color: r.good ? green : red, flex: 'none', width: '46px', textAlign: 'right' }
       }));
 
+    // the hero card always offers exactly one next step:
+    // open session → resume it; subjects → jump back in; nothing → unlock / sign in
     const r = s.resume;
+    let action = null;
+    if (r) {
+      action = {
+        kicker: 'Continue where you left off',
+        title: r.subject + (r.topic ? ' — ' + r.topic : ''),
+        meta: 'Item ' + r.idx + ' of ' + r.total + ' · ' + r.mode + ' mode · ' + r.answered + ' answered, ' + r.flagged + ' flagged',
+        label: 'Resume block ›', bar: true, go: () => this.goResume()
+      };
+    } else if (!s.signedIn) {
+      if (!s.loading) action = { kicker: 'Welcome', title: 'Sign in to see your dashboard', meta: 'Your progress, streak and subjects live behind your account.', label: 'Sign in ›', bar: false, go: () => { window.location.href = 'Auth.dc.html'; } };
+    } else if (s.subjects.length) {
+      // most recently practised subject first; a brand-new student gets their first one
+      const recentStat = s.subjStats.slice().sort((a, b) => new Date(b.last_activity || 0) - new Date(a.last_activity || 0))[0];
+      const target = (recentStat && s.subjects.find(x => x.id === recentStat.subject_id || x.name === recentStat.subject)) || s.subjects[0];
+      action = answeredTotal
+        ? { kicker: 'Jump back in', title: target.name, meta: 'Start a fresh set of questions', label: 'Start questions ›', bar: false, go: () => this.goPractise(target) }
+        : { kicker: 'Get started', title: 'Answer your first questions', meta: target.name + ' is unlocked and ready — your progress starts tracking from question one.', label: 'Start questions ›', bar: false, go: () => this.goPractise(target) };
+    } else if (!s.loading) {
+      action = { kicker: 'Get started', title: 'Unlock your first subject', meta: 'Pick your program in Browse and unlock a subject to start practising.', label: 'Browse subjects ›', bar: false, go: () => { window.location.href = 'Browse.dc.html'; } };
+    }
     return {
       yes: true, n12: 12, fullH: { height: '100%' }, fullBtn: { width: '100%', textAlign: 'center', borderRadius: '11px' },
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       greeting, heroSub,
       hasStreak: streak > 0, streakLabel: streak + '-day streak',
-      hasResume: !!r,
-      resumeTitle: r ? r.subject : '',
-      resumeMeta: r ? ('Item ' + r.idx + ' of ' + r.total + ' · ' + r.mode + ' mode · ' + r.answered + ' answered, ' + r.flagged + ' flagged') : '',
+      hasAction: !!action,
+      actionKicker: action ? action.kicker : '',
+      actionTitle: action ? action.title : '',
+      actionMeta: action ? action.meta : '',
+      actionLabel: action ? action.label : '',
+      actionHasBar: !!(action && action.bar),
+      goAction: action ? action.go : () => {},
       resumeBarStyle: r ? { display: 'block', height: '100%', width: Math.round((r.answered / r.total) * 100) + '%', background: '#0071e3', borderRadius: '3px' } : {},
-      goResume: () => this.goResume(),
       goCreate: () => { window.location.href = 'Create Test.dc.html'; },
       stats: [
         { label: 'Questions done', value: answeredTotal.toLocaleString(), delta: setsTotal + ' set' + (setsTotal === 1 ? '' : 's') + ' finished', deltaColor: 'rgba(0,0,0,.5)' },
