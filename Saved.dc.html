@@ -354,6 +354,9 @@ class Component extends DCLogic {
       libraryEmpty: !s.loading && !s.err && subjectCards.length === 0, subjectCards,
       goPractice: () => { window.location.href = 'Practice.dc.html'; },
       backToLibrary: () => this.backToLibrary(),
+      // the reader view is currently disabled (isReader is hard-coded false above),
+      // but its back button was bound to nothing — keep the binding honest
+      backToSubject: () => this.setState({ view: 'subject' }),
       subjName, subjMeta: subjLive.length + ' flagged',
       filters, items, visibleCount: subjLive.length, isEmpty: subjLive.length === 0,
       studyAll: () => this.studySubject(subjName)

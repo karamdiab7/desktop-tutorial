@@ -328,8 +328,8 @@ class Component extends DCLogic {
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       programLine,
-      showError: s.err, retry: () => this.retry(), retrying: s.retrying,
-      retryLabel: s.retrying ? 'Retrying…' : 'Try again',
+      showError: st.err, retry: () => this.retry(), retrying: st.retrying,
+      retryLabel: st.retrying ? 'Retrying…' : 'Try again',
       errMsg: navigator.onLine
         ? 'Your subjects are unaffected — this was a problem loading them. Try again in a moment.'
         : 'You appear to be offline. Reconnect and try again.',

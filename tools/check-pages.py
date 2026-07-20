@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Static sanity check for the .dc.html pages.
+
+Catches the mistakes that are easy to make when hand-editing these files and
+that only surface as a blank/《renderVals(): x is not defined》 card in the
+browser:
+
+  1. unbalanced sc-if / sc-for / div / x-import in the template
+  2. an sc-if whose region wraps an unbalanced set of elements (a misplaced
+     </sc-if> silently swallows or orphans markup)
+  3. unbalanced brackets in the x-dc script (real lexer: strings, template
+     literals and comments are understood, so an apostrophe in a comment
+     does not produce a false alarm)
+  4. a {{ binding }} the script never produces
+  5. this.foo() with no such method
+  6. a state alias used in a method that never declared it — e.g. writing
+     `s.err` inside a renderVals() whose local is `st` (this exact bug shipped
+     once; it renders the whole page as an error card)
+
+Usage:  python tools/check-pages.py [page.dc.html ...]     (default: all)
+Exit code 1 if anything is wrong, so it can gate a commit.
+"""
+import glob
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def lex_brackets(src):
+    """Bracket balance with correct string/comment handling. -> list of problems."""
+    i, n, line = 0, len(src), 1
+    stack, problems, state = [], [], None
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ''
+        if ch == '\n':
+            line += 1
+            if state == '//':
+                state = None
+            i += 1
+            continue
+        if state in ("'", '"', '`'):
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == state:
+                state = None
+            i += 1
+            continue
+        if state == '//':
+            i += 1
+            continue
+        if state == '/*':
+            if ch == '*' and nxt == '/':
+                state = None
+                i += 2
+                continue
+            i += 1
+            continue
+        if ch == '/' and nxt == '/':
+            state = '//'
+            i += 2
+            continue
+        if ch == '/' and nxt == '*':
+            state = '/*'
+            i += 2
+            continue
+        if ch in ('"', "'", '`'):
+            state = ch
+            i += 1
+            continue
+        if ch in '({[':
+            stack.append((ch, line))
+        elif ch in ')}]':
+            want = {')': '(', '}': '{', ']': '['}[ch]
+            if not stack:
+                problems.append(f'line {line}: stray {ch}')
+            elif stack[-1][0] != want:
+                problems.append(f'line {line}: {ch} closes {stack[-1][0]} from line {stack[-1][1]}')
+                stack.pop()
+            else:
+                stack.pop()
+        i += 1
+    problems += [f'line {ln}: unclosed {c}' for c, ln in stack]
+    return problems
+
+
+def method_bodies(src):
+    """Yield (name, body) for each top-level class method, by brace matching."""
+    for m in re.finditer(r'^  (?:async\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*\([^)]*\)\s*\{', src, re.M):
+        name, start = m.group(1), m.end() - 1
+        depth, i, state = 0, start, None
+        while i < len(src):
+            ch, nxt = src[i], src[i + 1] if i + 1 < len(src) else ''
+            if state in ("'", '"', '`'):
+                if ch == '\\':
+                    i += 2
+                    continue
+                if ch == state:
+                    state = None
+            elif state == '//':
+                if ch == '\n':
+                    state = None
+            elif state == '/*':
+                if ch == '*' and nxt == '/':
+                    state = None
+                    i += 2
+                    continue
+            elif ch == '/' and nxt == '//'[0] and nxt == '/':
+                state = '//'
+            elif ch == '/' and nxt == '*':
+                state = '/*'
+            elif ch in ('"', "'", '`'):
+                state = ch
+            elif ch == '{':
+                depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0:
+                    yield name, src[start:i + 1]
+                    break
+            i += 1
+
+
+def check(page):
+    problems = []
+    html = open(page, encoding='utf-8').read()
+    m = re.search(r'<script type="text/x-dc"[^>]*>([\s\S]*?)</script>', html)
+    if not m:
+        return [f'{page}: no x-dc script block']
+    tpl = html[:m.start()].split('</x-dc>')[0]
+    src = m.group(1)
+    rel = os.path.basename(page)
+
+    # 1. template tag balance
+    for t in ('sc-if', 'sc-for', 'div', 'x-import'):
+        o = len(re.findall('<' + t + r'[\s>]', tpl))
+        c = tpl.count('</' + t + '>')
+        if o != c:
+            problems.append(f'{rel}: <{t}> unbalanced ({o} open / {c} close)')
+
+    # 2. each sc-if region wraps balanced elements
+    lines = tpl.split('\n')
+    for i, line in enumerate(lines):
+        if not re.search(r'<sc-if[\s>]', line):
+            continue
+        depth, end = 0, None
+        for j in range(i, len(lines)):
+            depth += len(re.findall(r'<sc-if[\s>]', lines[j]))
+            depth -= lines[j].count('</sc-if>')
+            if depth == 0:
+                end = j
+                break
+        if end is None:
+            problems.append(f'{rel}:{i+1}: sc-if never closed')
+            continue
+        region = '\n'.join(lines[i + 1:end])
+        for t in ('div', 'x-import'):
+            o = len(re.findall('<' + t + r'[\s>]', region))
+            c = region.count('</' + t + '>')
+            if o != c:
+                problems.append(f'{rel}:{i+1}: sc-if region unbalanced <{t}> ({o}/{c})')
+
+    # 3. script brackets
+    problems += [f'{rel}: script {p}' for p in lex_brackets(src)]
+
+    # 4. bindings exist (sc-for/sc-if loop vars are template-local)
+    loopvars = set(re.findall(r'<sc-(?:for|if)[^>]*\bas="([A-Za-z_][A-Za-z0-9_]*)"', tpl))
+    literals = {'true', 'false', 'null', 'undefined'}
+    for b in sorted(set(re.findall(r'\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}', tpl)) - loopvars - literals):
+        if not re.search(r'\b' + re.escape(b) + r'\b', src):
+            problems.append(f'{rel}: template binds "{b}" but the script never produces it')
+
+    # 5. this.foo() resolves
+    defined = set(re.findall(r'^\s{2}(?:async\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*[\(=]', src, re.M))
+    for fn in sorted(set(re.findall(r'this\.([A-Za-z_][A-Za-z0-9_]*)\s*\(', src))
+                     - defined - {'setState', 'forceUpdate', 'render'}):
+        problems.append(f'{rel}: calls this.{fn}() but no such method is defined')
+
+    # 6. a method must dereference state through the alias it actually bound to
+    #    this.state. Writing `s.err` in a renderVals() whose local is `st`
+    #    throws "s is not defined" and renders the page as one error card.
+    #    (An inner callback param can also be named `s`, which is why this
+    #    compares against the bound alias rather than merely "is it declared".)
+    STATE_PROPS = r'(?:err|retrying|hasData|loading|signedIn)'
+    for name, body in method_bodies(src):
+        bound = set(re.findall(r'\b(?:const|let|var)\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*this\.state\b', body))
+        if not bound:
+            continue
+        for alias in ({'s', 'st'} - bound):
+            if re.search(r'(?<![\w.$])' + alias + r'\.' + STATE_PROPS + r'\b', body):
+                problems.append(
+                    f'{rel}: {name}() reads "{alias}.<state>" but this.state is bound to '
+                    f'"{"/".join(sorted(bound))}" here — {alias} is not the state alias')
+    return problems
+
+
+def main():
+    pages = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, '*.dc.html')))
+    allp = []
+    for p in pages:
+        allp += check(p)
+    if allp:
+        print('FAIL')
+        for p in allp:
+            print('  ' + p)
+        return 1
+    print(f'OK — {len(pages)} pages pass all 6 checks')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
