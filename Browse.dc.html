@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <script src="./supabase-client.js"></script>
+<script src="./shell.js"></script>
 </head>
 <body>
 <x-dc>
@@ -110,6 +111,10 @@ class Component extends DCLogic {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
     const uid = RecallAuth.userId();
+    // stale-while-revalidate: paint the last visit's data instantly, then the
+    // fetch below patches in whatever changed (shell.js cache, per-user key)
+    const cached = window.RecallCache && RecallCache.get('browse');
+    if (cached) this.setState({ loading: false, signedIn: true, ...cached });
     // profile (year + university/major ids), the catalogue with real counts, and this student's enrollments
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
@@ -130,7 +135,9 @@ class Component extends DCLogic {
       const forYear = prof.year ? subs.filter(s => s.year === prof.year) : [];
       if (forYear.length) subs = forYear;
       const subjects = subs.map(s => ({ id: s.subject_id, name: s.subject, count: s.published_count || 0, unlocked: !!unlocked[s.subject_id] }));
-      this.setState({ loading: false, signedIn: true, hasProgram, program: prof, subjects });
+      const fresh = { hasProgram, program: prof, subjects };
+      if (window.RecallCache) RecallCache.put('browse', fresh);
+      this.setState({ loading: false, signedIn: true, ...fresh });
     }).catch(() => this.setState({ loading: false, signedIn: true, hasProgram: true, subjects: [] }));
   }
 

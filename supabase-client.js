@@ -34,6 +34,14 @@
   function clearSession() {
     del(K.access); del(K.refresh); del(K.uid); del(K.exp);
     del('recall-signed-in'); del('recall-role'); del('recall-profile');
+    // stale-while-revalidate page caches (shell.js) are per-user data — never
+    // leave them behind for the next account on this device
+    try {
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('recall-cache:') === 0) localStorage.removeItem(k);
+      }
+    } catch (e) {}
     if (timer) { clearTimeout(timer); timer = null; }
   }
 

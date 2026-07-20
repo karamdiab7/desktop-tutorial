@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <script src="./supabase-client.js"></script>
+<script src="./shell.js"></script>
 </head>
 <body>
 <x-dc>
@@ -158,6 +159,10 @@ class Component extends DCLogic {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
     const uid = RecallAuth.userId();
+    // stale-while-revalidate: paint the last visit's data instantly, then the
+    // fetch below patches in whatever changed (shell.js cache, per-user key)
+    const cached = window.RecallCache && RecallCache.get('dashboard');
+    if (cached) this.setState({ loading: false, signedIn: true, ...cached });
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=name,year').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active').then(r => r.json()),
@@ -197,14 +202,16 @@ class Component extends DCLogic {
         };
         break;
       }
-      this.setState({
-        loading: false, signedIn: true, profile: prof, subjects,
+      const fresh = {
+        profile: prof, subjects,
         subjStats: Array.isArray(subjStats) ? subjStats : [],
         topicProg: Array.isArray(topicProg) ? topicProg : [],
         days: Array.isArray(days) ? days : [],
         recentAttempts: Array.isArray(recentAttempts) ? recentAttempts : [],
         flaggedCount: Array.isArray(saved) ? saved.length : 0, resume
-      });
+      };
+      if (window.RecallCache) RecallCache.put('dashboard', fresh);
+      this.setState({ loading: false, signedIn: true, ...fresh });
     }).catch(() => this.setState({ loading: false, signedIn: true }));
   }
 
