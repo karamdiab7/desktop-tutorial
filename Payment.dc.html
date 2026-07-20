@@ -203,7 +203,7 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/universities?select=id,name,city&order=name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/majors?select=id,university_id,name&order=name').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,price_cents_monthly,price_cents_weekly,active,sort_order&order=sort_order,year,subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,price_cents_monthly,price_cents_weekly,active,sort_order,major_id&order=sort_order,year,subject').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json())
     ]).then(([profRows, unis, majors, stats, enrolls]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
@@ -214,8 +214,6 @@ class Component extends DCLogic {
       (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
         if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) enrolled[e.subject_id] = true;
       });
-      const subjects = (Array.isArray(stats) ? stats : []).filter(s => s.active !== false)
-        .map(s => ({ id: s.subject_id, name: s.subject, year: s.year, count: s.published_count || 0, monthly: s.price_cents_monthly, weekly: s.price_cents_weekly }));
       const unisArr = Array.isArray(unis) ? unis : [];
       // resume: profile (canonical) first, then the localStorage cache
       let saved = null; try { saved = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
@@ -224,6 +222,10 @@ class Component extends DCLogic {
       let major = prof.major_id || (saved && saved.major_id) || null;
       if (!(uni && (majorsByUni[uni] || []).some(m => m.id === major))) major = null;
       let year = prof.year || (saved && saved.year_num) || null;
+      // major-assigned subjects only sell to that major; unassigned = shared (0028)
+      const subjects = (Array.isArray(stats) ? stats : [])
+        .filter(s => s.active !== false && (!s.major_id || s.major_id === major))
+        .map(s => ({ id: s.subject_id, name: s.subject, year: s.year, count: s.published_count || 0, monthly: s.price_cents_monthly, weekly: s.price_cents_weekly }));
       // Browse/Search/Paywall hand off a specific subject to unlock - preselect it
       let payId = null, payName = null;
       try { payId = localStorage.getItem('recall-pay-subject-id'); payName = localStorage.getItem('recall-pay-subject'); } catch (e) {}

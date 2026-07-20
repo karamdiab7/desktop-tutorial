@@ -113,7 +113,7 @@ class Component extends DCLogic {
     // profile (year + university/major ids), the catalogue with real counts, and this student's enrollments
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,sort_order&order=sort_order,year,subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,sort_order,major_id&order=sort_order,year,subject').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json())
     ]).then(([profRows, stats, enrolls]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
@@ -124,6 +124,8 @@ class Component extends DCLogic {
         if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) unlocked[e.subject_id] = true;
       });
       let subs = (Array.isArray(stats) ? stats : []).filter(s => s.active !== false);
+      // major-assigned subjects only show for that major; unassigned = shared (0028)
+      subs = subs.filter(s => !s.major_id || s.major_id === prof.major_id);
       // show the student's year when it's set and matches; otherwise fall back to all active subjects
       const forYear = prof.year ? subs.filter(s => s.year === prof.year) : [];
       if (forYear.length) subs = forYear;

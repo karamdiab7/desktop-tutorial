@@ -159,7 +159,7 @@ class Component extends DCLogic {
     const uid = RecallAuth.userId();
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,price_cents_monthly,active&order=subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,price_cents_monthly,active,major_id&order=subject').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,answered').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/universities?select=id,name').then(r => r.json()),
@@ -183,7 +183,7 @@ class Component extends DCLogic {
         if (a.subject_id) answeredBySubject[a.subject_id] = (answeredBySubject[a.subject_id] || 0) + (a.answered || 0);
       });
       const allSubjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false)
-        .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, count: x.published_count || 0, monthly: x.price_cents_monthly }));
+        .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, majorId: x.major_id || null, count: x.published_count || 0, monthly: x.price_cents_monthly }));
       const owned = allSubjects.filter(x => active[x.id]);
       const lapsed = allSubjects.filter(x => expiredBySubject[x.id]);
       const uniName = ((Array.isArray(unis) ? unis : []).find(u => u.id === prof.university_id) || {}).name || '';
@@ -257,7 +257,7 @@ class Component extends DCLogic {
     // recommendations: same-year subjects not yet unlocked, real catalogue prices
     const ownedIds = new Set(s.owned.map(c => c.id).concat((s.lapsed || []).map(c => c.id)));
     const recommended = s.allSubjects
-      .filter(c => !ownedIds.has(c.id) && (!prof.year || c.year === prof.year))
+      .filter(c => !ownedIds.has(c.id) && (!prof.year || c.year === prof.year) && (!c.majorId || c.majorId === prof.major_id))
       .slice(0, 3)
       .map(c => ({
         name: c.name,

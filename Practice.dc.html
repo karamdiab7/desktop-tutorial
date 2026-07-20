@@ -304,8 +304,8 @@ class Component extends DCLogic {
     if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
     const uid = RecallAuth.userId();
     Promise.all([
-      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,major_id').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,major_id').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/topic_stats?select=subject_id,topic_id,topic,published_count&order=topic').then(r => r.json()),
       // user_topic_progress (migration 0026): DISTINCT questions per topic, all
@@ -323,7 +323,7 @@ class Component extends DCLogic {
         if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) active[e.subject_id] = true;
       });
       const allSubjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false)
-        .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, count: x.published_count || 0 }));
+        .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, majorId: x.major_id || null, count: x.published_count || 0 }));
       const subjects = allSubjects.filter(x => active[x.id]);
       const topicsBySubject = {};
       (Array.isArray(topicRows) ? topicRows : []).forEach(t => {
@@ -448,8 +448,10 @@ class Component extends DCLogic {
     });
 
     const ownedIds = new Set(s.subjects.map(x => x.id));
+    // upsell only subjects the student's program can actually buy (owned ones
+    // are never filtered — a manual cross-major grant must keep working)
     const lockedSubjects = s.allSubjects
-      .filter(x => !ownedIds.has(x.id) && (!s.profile.year || x.year === s.profile.year))
+      .filter(x => !ownedIds.has(x.id) && (!s.profile.year || x.year === s.profile.year) && (!x.majorId || x.majorId === s.profile.major_id))
       .map(x => ({ name: x.name, buy: () => { try { localStorage.setItem('recall-pay-subject', x.name); localStorage.setItem('recall-pay-subject-id', x.id); } catch (e) {} } }));
 
     // resume = every incomplete Question Bank session (server-side autosave),

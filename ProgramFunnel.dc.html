@@ -115,7 +115,7 @@ class Component extends DCLogic {
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/universities?select=id,name,city&order=name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/majors?select=id,university_id,name&order=name').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,sort_order&order=sort_order,year,subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,sort_order,major_id&order=sort_order,year,subject').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json())
     ]).then(([unis, majors, stats, enrolls]) => {
       const majorsByUni = {};
@@ -127,7 +127,7 @@ class Component extends DCLogic {
       });
       const subjects = (Array.isArray(stats) ? stats : [])
         .filter(s => s.active !== false)
-        .map(s => ({ id: s.subject_id, name: s.subject, year: s.year, count: s.published_count || 0, unlocked: !!unlocked[s.subject_id] }));
+        .map(s => ({ id: s.subject_id, name: s.subject, year: s.year, majorId: s.major_id || null, count: s.published_count || 0, unlocked: !!unlocked[s.subject_id] }));
       const enrolled = subjects.filter(s => s.unlocked);
       // resume the student's prior selection from recall-program (ids), unless
       // registered-only mode always re-picks the year/subject.
@@ -234,7 +234,8 @@ class Component extends DCLogic {
       options = years.map(y => ({ name: 'Year ' + y, meta: majorName || '', onClick: () => this.pick('year', y), style: optBase }));
     } else {
       stepLabel = regOnly ? 'Choose a registered subject' : 'Choose your subject';
-      let subs = s.subjects.filter(x => x.year === s.year);
+      // major-assigned subjects only show for that major; unassigned = shared (0028)
+      let subs = s.subjects.filter(x => x.year === s.year && (!x.majorId || x.majorId === s.major));
       if (regOnly) subs = subs.filter(x => x.unlocked);
       options = subs.map(sub => ({
         name: sub.name, meta: sub.count ? (sub.count + (sub.count === 1 ? ' question' : ' questions')) : 'No questions yet',
