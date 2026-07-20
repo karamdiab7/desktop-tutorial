@@ -69,6 +69,9 @@
       <sc-if value="{{ notice }}" hint-placeholder-val="{{ false }}">
         <div style="padding:8px 24px 30px;text-align:center">
           <div style="font-size:15px;line-height:1.5;letter-spacing:-.2px;color:rgba(0,0,0,.55)">{{ noticeText }}</div>
+          <sc-if value="{{ showRetry }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}" style="margin-top:16px">{{ retryLabel }}</button>
+          </sc-if>
         </div>
       </sc-if>
 
@@ -99,13 +102,15 @@ class Component extends DCLogic {
 
   // Live data replaces the old hard-coded DATA/YEARS/COURSES objects.
   state = {
-    loading: true, signedIn: false, err: false,
+    loading: true, signedIn: false, err: false, retrying: false,
     unis: [], majorsByUni: {}, subjects: [], enrolled: [],
     // selections are stored as ids (uni/major) + int year, resolved to names for display
     uni: null, major: null, year: null
   };
 
   componentDidMount() { this.load(); }
+
+  retry() { this.setState({ retrying: true, err: false, loading: true }, () => this.load()); }
 
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
@@ -137,8 +142,8 @@ class Component extends DCLogic {
       const uni = saved && saved.university_id && unisArr.some(u => u.id === saved.university_id) ? saved.university_id : null;
       const major = uni && saved && saved.major_id && (majorsByUni[uni] || []).some(m => m.id === saved.major_id) ? saved.major_id : null;
       const year = (!regOnly && saved && saved.year_num) ? saved.year_num : null;
-      this.setState({ loading: false, signedIn: true, unis: unisArr, majorsByUni, subjects, enrolled, uni, major, year });
-    }).catch(() => this.setState({ loading: false, signedIn: true, err: true }));
+      this.setState({ loading: false, signedIn: true, err: false, retrying: false, unis: unisArr, majorsByUni, subjects, enrolled, uni, major, year });
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   uniName(id) { const u = this.state.unis.find(x => x.id === id); return u ? u.name : null; }
@@ -252,7 +257,7 @@ class Component extends DCLogic {
     let notice = false, noticeText = '';
     if (s.loading) { notice = true; noticeText = 'Loading your programs…'; }
     else if (!s.signedIn) { notice = true; noticeText = 'Please sign in to pick a subject.'; }
-    else if (s.err) { notice = true; noticeText = "Couldn't load programs. Please try again."; }
+    else if (s.err) { notice = true; noticeText = navigator.onLine ? "Couldn't load programs." : "You appear to be offline."; }
     else if (step === 'uni' && s.unis.length === 0) { notice = true; noticeText = 'No universities available yet.'; }
 
     const showSteps = !notice && !noneRegistered;
@@ -266,6 +271,8 @@ class Component extends DCLogic {
       stop: (e) => { e.stopPropagation(); },
       crumbs, options, stepLabel,
       notice, noticeText,
+      showRetry: !!s.err, retry: () => this.retry(), retrying: !!s.retrying,
+      retryLabel: s.retrying ? 'Retrying…' : 'Try again',
       noneRegistered: !notice && noneRegistered, showSteps,
       registered: showSteps ? registered : [], hasRegistered: showSteps && registered.length > 0
     };

@@ -28,12 +28,40 @@
     '.sk{position:relative;overflow:hidden;background:rgba(0,0,0,.07) !important;border-radius:8px;color:transparent !important;pointer-events:none}',
     '.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:skSlide 1.3s infinite}',
     '@keyframes skSlide{to{transform:translateX(100%)}}',
+    // shared "couldn't load / retry" card — every page states the same thing the same way
+    '.errcard{background:#fff;border-radius:16px;padding:30px 26px;margin-bottom:16px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;text-align:center}',
+    '.errcard h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.35px;color:#1d1d1f}',
+    '.errcard p{margin:8px auto 18px;max-width:400px;font-size:14.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.55)}',
+    '.errbtn{height:42px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer;transition:filter .16s}',
+    '.errbtn:hover{filter:brightness(1.08)}',
+    '.errbtn:active{filter:brightness(.94)}',
+    '.errbtn[disabled]{opacity:.6;cursor:progress}',
+    // offline banner (injected below, so no page template has to carry it)
+    '#rc-offline{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:none;align-items:center;justify-content:center;gap:8px;padding:11px 16px;background:#1d1d1f;color:#fff;font-size:13.5px;letter-spacing:-.15px;font-family:inherit;box-shadow:0 -4px 24px rgba(0,0,0,.2)}',
+    'body.rc-off #rc-offline{display:flex}',
     '@media (prefers-reduced-motion: reduce){',
     '  @view-transition{navigation:none}',
     '  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}',
     '}'
   ].join('\n');
   document.head.appendChild(st);
+
+  // ---- offline banner: a dropped connection reads as "we know", not a broken page ----
+  function mountOffline() {
+    if (document.getElementById('rc-offline')) return;
+    var bar = document.createElement('div');
+    bar.id = 'rc-offline';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span style="width:7px;height:7px;border-radius:50%;background:#ff9f0a;flex:none"></span>'
+      + '<span>You’re offline — showing the last data we loaded. Changes will save when you reconnect.</span>';
+    document.body.appendChild(bar);
+    var sync = function () { document.body.classList.toggle('rc-off', !navigator.onLine); };
+    window.addEventListener('online', sync);
+    window.addEventListener('offline', sync);
+    sync();
+  }
+  if (document.body) mountOffline();
+  else document.addEventListener('DOMContentLoaded', mountOffline);
 
   // ---- prefetch likely-next pages on hover / first touch ----
   var prefetched = {};

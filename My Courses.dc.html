@@ -41,6 +41,16 @@
       </div>
     </div>
 
+    <!-- Load failed: never let a network error read as "your courses are gone" -->
+    <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+      <div class="errcard">
+        <h2>Couldn’t load your courses</h2>
+        <p>{{ errMsg }}</p>
+        <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}">{{ retryLabel }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showContent }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
       <span style="width:24px;height:24px;border-radius:7px;background:#eaf3ff;color:#0071e3;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
       <span style="font-size:14px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f">Lecture courses · {{ lecCount }}</span>
@@ -141,6 +151,7 @@
       </sc-for>
     </div>
     </sc-if>
+    </sc-if>
 
   </div>
 </div>
@@ -150,7 +161,10 @@ class Component extends DCLogic {
   // Live: enrollments (owned) + subject_stats (names/counts/prices) + attempts
   // (real "answered" progress) + profiles (program line). No lecture products
   // exist yet — that section is an honest "coming soon" empty state.
-  state = { loading: true, signedIn: false, profile: {}, uniName: '', majorName: '', owned: [], lapsed: [], allSubjects: [], answeredBySubject: {}, expiresBySubject: {}, expiredBySubject: {} };
+  state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
+    profile: {}, uniName: '', majorName: '', owned: [], lapsed: [], allSubjects: [], answeredBySubject: {}, expiresBySubject: {}, expiredBySubject: {} };
+
+  retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
   componentDidMount() { this.load(); }
 
@@ -189,8 +203,8 @@ class Component extends DCLogic {
       const lapsed = allSubjects.filter(x => expiredBySubject[x.id]);
       const uniName = ((Array.isArray(unis) ? unis : []).find(u => u.id === prof.university_id) || {}).name || '';
       const majorName = ((Array.isArray(majors) ? majors : []).find(m => m.id === prof.major_id) || {}).name || '';
-      this.setState({ loading: false, signedIn: true, profile: prof, uniName, majorName, owned, lapsed, allSubjects, answeredBySubject, expiresBySubject, expiredBySubject });
-    }).catch(() => this.setState({ loading: false, signedIn: true }));
+      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, profile: prof, uniName, majorName, owned, lapsed, allSubjects, answeredBySubject, expiresBySubject, expiredBySubject });
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   go(id, name) {
@@ -207,7 +221,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const prof = s.profile || {};
-    const programLine = s.loading ? 'Loading your courses…'
+    const showError = s.err && !s.hasData;
+    const programLine = showError ? 'We couldn’t reach the server just now.'
+      : s.loading ? 'Loading your courses…'
       : !s.signedIn ? 'Sign in to see your courses.'
       : [s.uniName, s.majorName, prof.year ? ('Year ' + prof.year) : ''].filter(Boolean).join(' · ') || 'Set your program in Browse to personalise this.';
 
@@ -275,6 +291,12 @@ class Component extends DCLogic {
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       programLine, courseCount: qCourses.length,
+      showError, showContent: !showError,
+      retry: () => this.retry(), retrying: s.retrying,
+      retryLabel: s.retrying ? 'Retrying…' : 'Try again',
+      errMsg: navigator.onLine
+        ? 'Your subscriptions are unaffected — this was a problem loading them. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and try again — your access is unchanged.',
       lecCourses: [], qCourses,
       lecCount: 'coming soon', qCount: qCourses.length,
       noLec: true, noQ: !s.loading && qCourses.length === 0,

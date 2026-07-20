@@ -43,6 +43,16 @@
       </sc-if>
     </div>
 
+    <!-- Load failed with nothing cached to fall back on: say so and offer a retry,
+         never the "unlock your first subject" empty state (that reads as data loss) -->
+    <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+      <div class="errcard">
+        <h2>Couldn’t load your dashboard</h2>
+        <p>{{ errMsg }}</p>
+        <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}">{{ retryLabel }}</button>
+      </div>
+    </sc-if>
+
     <!-- One primary action, always: resume an open session, jump back in, or get started -->
     <sc-if value="{{ hasAction }}" hint-placeholder-val="{{ true }}">
     <div style="margin-bottom:14px">
@@ -62,12 +72,13 @@
     </div>
     </sc-if>
 
+    <sc-if value="{{ showContent }}" hint-placeholder-val="{{ true }}">
     <div class="stat4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0">
       <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
         <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="18px 20px" style="{{ fullH }}" hint-size="100%,auto">
           <div style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ s.label }}</div>
-          <div style="font-size:30px;font-weight:600;letter-spacing:-.6px;color:#1d1d1f;margin-top:4px">{{ s.value }}</div>
-          <div style="font-size:12px;letter-spacing:-.12px;color:{{ s.deltaColor }};margin-top:2px">{{ s.delta }}</div>
+          <div class="{{ skCls }}" style="font-size:30px;font-weight:600;letter-spacing:-.6px;color:#1d1d1f;margin-top:4px">{{ s.value }}</div>
+          <div class="{{ skCls }}" style="font-size:12px;letter-spacing:-.12px;color:{{ s.deltaColor }};margin-top:2px">{{ s.delta }}</div>
         </x-import>
       </sc-for>
     </div>
@@ -83,8 +94,8 @@
           <sc-for list="{{ subjects }}" as="sub" hint-placeholder-count="6">
             <div>
               <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px">
-                <span style="font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ sub.name }}</span>
-                <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ sub.done }} · <span style="color:{{ sub.pctColor }};font-weight:600">{{ sub.pct }}</span></span>
+                <span class="{{ skCls }}" style="font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ sub.name }}</span>
+                <span class="{{ skCls }}" style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ sub.done }} · <span style="color:{{ sub.pctColor }};font-weight:600">{{ sub.pct }}</span></span>
               </div>
               <div style="height:7px;border-radius:4px;background:#ececf0;overflow:hidden"><span style="{{ sub.barStyle }}"></span></div>
             </div>
@@ -141,6 +152,7 @@
         </div>
       </x-import>
     </div>
+    </sc-if>
 
   </div>
 </div>
@@ -151,9 +163,14 @@ class Component extends DCLogic {
   // + the 0026 user progress views (stats, weak topics, streak — all history,
   // DISTINCT-question based, no client-side attempt window)
   // + attempts (recent sets only) + saved_questions + session_progress (resume).
-  state = { loading: true, signedIn: false, profile: {}, subjects: [], subjStats: [], topicProg: [], days: [], recentAttempts: [], flaggedCount: 0, resume: null };
+  // hasData = we have something real on screen (fresh or cached), so a later
+  // failure degrades to a toast-free "stale" page instead of an error wall
+  state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
+    profile: {}, subjects: [], subjStats: [], topicProg: [], days: [], recentAttempts: [], flaggedCount: 0, resume: null };
 
   componentDidMount() { this.load(); }
+
+  retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
@@ -162,7 +179,7 @@ class Component extends DCLogic {
     // stale-while-revalidate: paint the last visit's data instantly, then the
     // fetch below patches in whatever changed (shell.js cache, per-user key)
     const cached = window.RecallCache && RecallCache.get('dashboard');
-    if (cached) this.setState({ loading: false, signedIn: true, ...cached });
+    if (cached) this.setState({ loading: false, signedIn: true, hasData: true, ...cached });
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=name,year').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active').then(r => r.json()),
@@ -211,8 +228,8 @@ class Component extends DCLogic {
         flaggedCount: Array.isArray(saved) ? saved.length : 0, resume
       };
       if (window.RecallCache) RecallCache.put('dashboard', fresh);
-      this.setState({ loading: false, signedIn: true, ...fresh });
-    }).catch(() => this.setState({ loading: false, signedIn: true }));
+      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh });
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   streakDays() {
@@ -287,7 +304,9 @@ class Component extends DCLogic {
     const timeTotal = s.subjStats.reduce((a, x) => a + (x.total_time_sec || 0), 0);
     const setsTotal = s.subjStats.reduce((a, x) => a + (x.sets_finished || 0), 0);
     const acc = answeredTotal ? Math.round((correctTotal / answeredTotal) * 100) : 0;
-    const heroSub = s.loading ? 'Loading your progress...'
+    const showError = s.err && !s.hasData;
+    const heroSub = showError ? 'We couldn’t reach the server just now.'
+      : s.loading ? 'Loading your progress...'
       : !s.signedIn ? 'Sign in to see your progress.'
       : answeredTotal ? ('You have answered ' + answeredTotal.toLocaleString() + ' questions at ' + acc + '% accuracy. Keep the momentum.')
       : s.subjects.length ? 'Your subjects are ready - answer your first questions to start tracking progress.'
@@ -338,7 +357,9 @@ class Component extends DCLogic {
     // open session → resume it; subjects → jump back in; nothing → unlock / sign in
     const r = s.resume;
     let action = null;
-    if (r) {
+    if (showError) {
+      action = null;   // the retry card above is the only action worth offering
+    } else if (r) {
       action = {
         kicker: 'Continue where you left off',
         title: r.subject + (r.topic ? ' — ' + r.topic : ''),
@@ -363,6 +384,13 @@ class Component extends DCLogic {
       onNav: (l) => this.nav(l),
       greeting, heroSub,
       hasStreak: streak > 0, streakLabel: streak + '-day streak',
+      // first visit with nothing cached paints content-shaped skeletons (.sk)
+      skCls: (s.loading && !s.hasData) ? 'sk' : '',
+      showError, showContent: !showError,
+      errMsg: navigator.onLine
+        ? 'Your progress is safe — this was a problem loading it, not saving it. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and try again — nothing has been lost.',
+      retry: () => this.retry(), retrying: s.retrying, retryLabel: s.retrying ? 'Retrying…' : 'Try again',
       hasAction: !!action,
       actionKicker: action ? action.kicker : '',
       actionTitle: action ? action.title : '',
@@ -378,7 +406,12 @@ class Component extends DCLogic {
         { label: 'Avg time / item', value: answeredTotal ? this.fmt(timeTotal / answeredTotal) : '-', delta: answeredTotal ? 'across all sets' : 'No answers yet', deltaColor: 'rgba(0,0,0,.5)' },
         { label: 'Flagged', value: String(s.flaggedCount), delta: s.flaggedCount ? 'in Saved & flagged' : 'Nothing flagged yet', deltaColor: s.flaggedCount ? amber : 'rgba(0,0,0,.5)' }
       ],
-      subjects: subjects.length ? subjects : [{ name: s.loading ? 'Loading...' : 'No subjects unlocked yet', done: '', pct: '', pctColor: 'rgba(0,0,0,.4)', barStyle: this.bar(0, blue) }],
+      // while the first load is in flight, render skeleton-shaped rows (the .sk
+      // class above blanks the text) so the card doesn't pop in from nothing
+      subjects: subjects.length ? subjects
+        : (s.loading && !s.hasData)
+          ? [1, 2, 3].map(i => ({ name: 'Subject placeholder', done: '000 done', pct: '00%', pctColor: 'rgba(0,0,0,.4)', barStyle: this.bar(0, blue) }))
+          : [{ name: 'No subjects unlocked yet', done: '', pct: '', pctColor: 'rgba(0,0,0,.4)', barStyle: this.bar(0, blue) }],
       weakAreas,
       recent
     };

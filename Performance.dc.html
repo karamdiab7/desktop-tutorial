@@ -37,6 +37,16 @@
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" onClick="{{ goCreate }}" hint-size="auto,40px">Drill weak areas</x-import>
     </div>
 
+    <!-- Load failed: zeroed-out analytics look like lost history, so say what happened -->
+    <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+      <div class="errcard">
+        <h2>Couldn’t load your analytics</h2>
+        <p>{{ errMsg }}</p>
+        <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}">{{ retryLabel }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showContent }}" hint-placeholder-val="{{ true }}">
     <div class="stat4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px">
       <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
         <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="18px 20px" style="{{ fullH }}" hint-size="100%,auto">
@@ -109,14 +119,17 @@
       </x-import>
 
     </div>
+    </sc-if>
   </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 900 } }">
 class Component extends DCLogic {
-  state = { loading: true, signedIn: false, attempts: [], topicProg: [] };
+  state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false, attempts: [], topicProg: [] };
 
   componentDidMount() { this.load(); }
+
+  retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
@@ -128,10 +141,10 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=total,answered,correct,subject,duration_sec,created_at&order=created_at.asc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject,topic,items_answered,items_correct').then(r => r.json())
     ]).then(([attempts, topicProg]) => {
-      this.setState({ loading: false, signedIn: true,
+      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false,
         attempts: Array.isArray(attempts) ? attempts : [],
         topicProg: Array.isArray(topicProg) ? topicProg : [] });
-    }).catch(() => this.setState({ loading: false, signedIn: true, attempts: [], topicProg: [] }));
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   nav(label) {
@@ -143,6 +156,7 @@ class Component extends DCLogic {
   renderVals() {
     const green = '#1a7f37', blue = '#0071e3', amber = '#b25000', red = '#d70015';
     const st = this.state;
+    const showErr = st.err && !st.hasData;
     const attempts = st.attempts;
     const answered = attempts.reduce((a, h) => a + (h.answered || 0), 0);
     const correct = attempts.reduce((a, h) => a + (h.correct || 0), 0);
@@ -180,7 +194,16 @@ class Component extends DCLogic {
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       goCreate: () => { window.location.href = 'Create Test.dc.html'; },
-      subtitle: st.loading ? 'Loading…'
+      // st.hasData = a load has succeeded; the local `hasData` above = this
+      // student has actually answered something
+      showError: showErr, showContent: !showErr,
+      retry: () => this.retry(), retrying: st.retrying,
+      retryLabel: st.retrying ? 'Retrying…' : 'Try again',
+      errMsg: navigator.onLine
+        ? 'Your history is intact — this was a problem loading it. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and try again — nothing has been lost.',
+      subtitle: showErr ? 'We couldn’t reach the server just now.'
+        : st.loading ? 'Loading…'
         : !st.signedIn ? 'Sign in to see your performance'
         : hasData ? ('Across ' + answered.toLocaleString() + ' answered question' + (answered === 1 ? '' : 's') + ' · ' + attempts.length + ' set' + (attempts.length === 1 ? '' : 's'))
         : 'No questions answered yet — finish a set to see your stats',

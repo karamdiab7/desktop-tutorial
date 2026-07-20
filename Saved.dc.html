@@ -43,6 +43,15 @@
         </div>
       </div>
 
+      <!-- "nothing saved" and "couldn't load" must never look the same -->
+      <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+        <div class="errcard">
+          <h2>Couldn’t load your saved questions</h2>
+          <p>{{ errMsg }}</p>
+          <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ libraryEmpty }}" hint-placeholder-val="{{ false }}">
         <div style="background:#fff;border-radius:12px;padding:54px 24px;text-align:center;box-shadow:rgba(0,0,0,.05) 0 1px 6px">
           <div style="font-size:17px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Nothing saved yet</div>
@@ -204,7 +213,9 @@ class Component extends DCLogic {
   // readable question columns (stem/topic). Answer + explanation are protected
   // columns a student can't SELECT, so review happens in the Question Bank
   // (via submit_answer), not inline here.
-  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, err: false };
+  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, err: false, retrying: false };
+
+  retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
   META = {
     'Cardiovascular System': { tag: 'CV', hue: '#ff453a' },
@@ -239,9 +250,9 @@ class Component extends DCLogic {
               note: r.note || ''
             };
           });
-          this.setState({ loading: false, signedIn: true, saved });
+          this.setState({ loading: false, signedIn: true, err: false, retrying: false, saved });
         });
-      }).catch(() => this.setState({ loading: false, signedIn: true, err: true }));
+      }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   enterSubject(name) { this.setState({ subject: name, view: 'subject' }); }
@@ -335,7 +346,12 @@ class Component extends DCLogic {
       onNav: (l) => this.nav(l),
       isLibrary: s.view === 'library', isSubject: s.view === 'subject',
       librarySub,
-      libraryEmpty: !s.loading && subjectCards.length === 0, subjectCards,
+      showError: s.err, retry: () => this.retry(), retrying: s.retrying,
+      retryLabel: s.retrying ? 'Retrying…' : 'Try again',
+      errMsg: navigator.onLine
+        ? 'Your saved questions are safe — this was a problem loading them. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and try again — nothing has been lost.',
+      libraryEmpty: !s.loading && !s.err && subjectCards.length === 0, subjectCards,
       goPractice: () => { window.location.href = 'Practice.dc.html'; },
       backToLibrary: () => this.backToLibrary(),
       subjName, subjMeta: subjLive.length + ' flagged',

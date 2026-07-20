@@ -56,6 +56,15 @@
       <div style="font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.45);padding:20px 2px">Loading your courses…</div>
     </sc-if>
 
+    <!-- Load failed: an empty catalogue and an unreachable server are not the same thing -->
+    <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+      <div class="errcard">
+        <h2>Couldn’t load the catalogue</h2>
+        <p>{{ errMsg }}</p>
+        <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}">{{ retryLabel }}</button>
+      </div>
+    </sc-if>
+
     <!-- Courses -->
     <sc-if value="{{ showCourses }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
@@ -103,7 +112,10 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { loading: true, signedIn: false, hasProgram: false, program: {}, subjects: [], funnelOpen: false };
+  state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
+    hasProgram: false, program: {}, subjects: [], funnelOpen: false };
+
+  retry() { this.setState({ retrying: true, err: false, loading: true }, () => this.load()); }
 
   componentDidMount() { this.load(); }
 
@@ -114,7 +126,7 @@ class Component extends DCLogic {
     // stale-while-revalidate: paint the last visit's data instantly, then the
     // fetch below patches in whatever changed (shell.js cache, per-user key)
     const cached = window.RecallCache && RecallCache.get('browse');
-    if (cached) this.setState({ loading: false, signedIn: true, ...cached });
+    if (cached) this.setState({ loading: false, signedIn: true, hasData: true, ...cached });
     // profile (year + university/major ids), the catalogue with real counts, and this student's enrollments
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
@@ -137,8 +149,8 @@ class Component extends DCLogic {
       const subjects = subs.map(s => ({ id: s.subject_id, name: s.subject, count: s.published_count || 0, unlocked: !!unlocked[s.subject_id] }));
       const fresh = { hasProgram, program: prof, subjects };
       if (window.RecallCache) RecallCache.put('browse', fresh);
-      this.setState({ loading: false, signedIn: true, ...fresh });
-    }).catch(() => this.setState({ loading: false, signedIn: true, hasProgram: true, subjects: [] }));
+      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh });
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   // write id + name together so Question Bank never pairs this name with a
@@ -153,15 +165,21 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
-    const showCourses = !s.loading && s.signedIn && s.hasProgram;
+    const showError = s.err && !s.hasData;
+    const showCourses = !s.loading && !showError && s.signedIn && s.hasProgram;
     return {
+      showError, retry: () => this.retry(), retrying: s.retrying,
+      retryLabel: s.retrying ? 'Retrying…' : 'Try again',
+      errMsg: navigator.onLine
+        ? 'This was a problem reaching the catalogue, not a change to your access. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and try again.',
       yes: true, n12: 12,
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       subtitle: showCourses ? 'Past-paper question banks for your year.' : 'Your subjects, matched to your program.',
       loading: s.loading,
-      showSignedOut: !s.loading && !s.signedIn,
-      showNoProgram: !s.loading && s.signedIn && !s.hasProgram,
+      showSignedOut: !s.loading && !showError && !s.signedIn,
+      showNoProgram: !s.loading && !showError && s.signedIn && !s.hasProgram,
       showCourses,
       hasSubjects: s.subjects.length > 0, noSubjects: showCourses && s.subjects.length === 0,
       subjects: s.subjects.map(c => ({

@@ -45,6 +45,16 @@
         <button onClick="{{ openBuild }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;border:none;font-family:inherit;cursor:pointer"><span style="font-size:18px;line-height:1">+</span>New test</button>
       </div>
 
+      <!-- Load failed with nothing cached: say so and offer a retry, rather than
+           the "no subjects unlocked" empty state (which reads as lost access) -->
+      <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+        <div class="errcard">
+          <h2>Couldn’t load your practice</h2>
+          <p>{{ errMsg }}</p>
+          <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}">{{ retryLabel }}</button>
+        </div>
+      </sc-if>
+
       <!-- Resume strip — every in-progress session, newest first -->
       <sc-if value="{{ hasResume }}" hint-placeholder-val="{{ false }}">
         <sc-for list="{{ resumeList }}" as="rs" hint-placeholder-count="1">
@@ -297,7 +307,10 @@ class Component extends DCLogic {
   // Live: enrollments + subject_stats (library), topic_stats (topic blocks),
   // attempts/attempt_items (real per-topic progress), custom_tests (my tests),
   // session_progress (resume). Reset acts on the real tables.
-  state = { loading: true, signedIn: false, view: 'library', subject: null, profile: {},
+  // hasData = something real is on screen (fresh or cached), so a failed reload
+  // never replaces a working page with an error wall
+  state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
+    view: 'library', subject: null, profile: {},
     subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRows: [],
     resetOpen: false, resetProg: true, resetSaved: false, resetTests: false, resetDone: false, savedCount: 0 };
 
@@ -311,6 +324,8 @@ class Component extends DCLogic {
 
   componentDidMount() { this.load(); }
 
+  retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
+
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
@@ -318,7 +333,7 @@ class Component extends DCLogic {
     // stale-while-revalidate: paint the last visit's data instantly, then the
     // fetch below patches in whatever changed (shell.js cache, per-user key)
     const cached = window.RecallCache && RecallCache.get('practice');
-    if (cached) this.setState({ loading: false, signedIn: true, ...cached });
+    if (cached) this.setState({ loading: false, signedIn: true, hasData: true, ...cached });
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,major_id').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,major_id').then(r => r.json()),
@@ -373,8 +388,8 @@ class Component extends DCLogic {
         savedCount: Array.isArray(saved) ? saved.length : 0, savedBySubject: (Array.isArray(saved) ? saved : []).reduce((m, x) => { m[x.subject] = (m[x.subject] || 0) + 1; return m; }, {})
       };
       if (window.RecallCache) RecallCache.put('practice', fresh);
-      this.setState({ loading: false, signedIn: true, ...fresh });
-    }).catch(() => this.setState({ loading: false, signedIn: true }));
+      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh });
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   blocksFor(id) { return this.state.topicsBySubject[id] || []; }
@@ -453,6 +468,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const RING = 113.1;
+    const showError = s.err && !s.hasData;
     const year = s.profile && s.profile.year ? ('Year ' + s.profile.year) : '';
 
     const libSubjects = s.subjects.map(sub => {
@@ -521,12 +537,18 @@ class Component extends DCLogic {
 
     return {
       isLibrary: s.view === 'library', isSubject: s.view === 'subject',
-      libSub: s.loading ? 'Loading your subjects...'
+      libSub: showError ? 'We couldn’t reach the server just now.'
+        : s.loading ? 'Loading your subjects...'
         : !s.signedIn ? 'Sign in to practise'
         : s.subjects.length + ' subject' + (s.subjects.length === 1 ? '' : 's') + ' unlocked · practise by topic block',
       libSubjects, lockedSubjects, hasLocked: lockedSubjects.length > 0, progYear: year,
       hasSubjects: s.subjects.length > 0,
-      libEmpty: !s.loading && s.subjects.length === 0,
+      showError, retry: () => this.retry(), retrying: s.retrying,
+      retryLabel: s.retrying ? 'Retrying…' : 'Try again',
+      errMsg: navigator.onLine
+        ? 'Your subjects and progress are safe — this was a problem loading them. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and try again — nothing has been lost.',
+      libEmpty: !s.loading && !showError && s.subjects.length === 0,
       emptyTitle: !s.signedIn ? 'Sign in to practise' : 'No subjects unlocked yet',
       emptyBody: !s.signedIn ? 'Your subjects, tests and progress live behind your account.' : 'Unlock your first subject and your topic blocks, tests and progress all show up here.',
       emptyCta: !s.signedIn ? 'Sign in' : 'Browse subjects',

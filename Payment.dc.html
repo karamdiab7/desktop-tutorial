@@ -187,7 +187,7 @@ class Component extends DCLogic {
   YEARS = [1, 2, 3, 4, 5, 6];
 
   state = {
-    loading: true, signedIn: false, err: false,
+    loading: true, signedIn: false, err: false, retrying: false,
     unis: [], majorsByUni: {}, subjects: [], enrolled: {},
     uni: null, major: null, year: null,      // ids + int year
     sel: {},                                  // subject_id -> true
@@ -195,6 +195,8 @@ class Component extends DCLogic {
   };
 
   componentDidMount() { this.load(); }
+
+  retry() { this.setState({ retrying: true, err: false, loading: true }, () => this.load()); }
 
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
@@ -233,8 +235,8 @@ class Component extends DCLogic {
       const target = subjects.find(x => x.id === payId) || subjects.find(x => x.name === payName) || null;
       const sel = {};
       if (target && !enrolled[target.id]) { sel[target.id] = true; year = target.year || year; }
-      this.setState({ loading: false, signedIn: true, unis: unisArr, majorsByUni, subjects, enrolled, uni, major, year, sel });
-    }).catch(() => this.setState({ loading: false, signedIn: true, err: true }));
+      this.setState({ loading: false, signedIn: true, err: false, retrying: false, unis: unisArr, majorsByUni, subjects, enrolled, uni, major, year, sel });
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   uniName(id) { const u = this.state.unis.find(x => x.id === id); return u ? u.name : null; }
@@ -322,7 +324,13 @@ class Component extends DCLogic {
       stepLabel = 'Sign in to unlock subjects'; showOptions = true;
       options = [{ name: 'Sign in', meta: 'Your subjects are matched to your account', onClick: () => { window.location.href = 'Auth.dc.html'; } }];
     } else if (s.err) {
-      stepLabel = "Couldn't load the catalogue. Refresh to retry."; showOptions = true;
+      // reuse the option-row list as the retry affordance (was: "Refresh to retry")
+      stepLabel = navigator.onLine ? "Couldn't load the catalogue" : 'You appear to be offline'; showOptions = true;
+      options = [{
+        name: s.retrying ? 'Retrying…' : 'Try again',
+        meta: 'Your subscriptions are unchanged — this was a problem loading the catalogue',
+        onClick: () => this.retry()
+      }];
     } else if (step === 'uni') {
       stepLabel = s.unis.length ? 'Choose your university' : 'No universities available yet'; showOptions = true;
       options = s.unis.map(u => ({ name: u.name, meta: u.city || '', onClick: () => this.pick('uni', u.id) }));

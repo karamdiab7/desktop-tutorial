@@ -35,6 +35,15 @@
     <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Create a test</h1>
     <p style="margin:0 0 26px;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">Pick a subject, choose the topics, then the questions you want to be tested on.</p>
 
+    <!-- the catalogue failed to load: an empty subject list would look like "you own nothing" -->
+    <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+      <div class="errcard">
+        <h2>Couldn’t load your subjects</h2>
+        <p>{{ errMsg }}</p>
+        <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}">{{ retryLabel }}</button>
+      </div>
+    </sc-if>
+
     <div class="ccols" style="display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start">
 
       <div style="display:flex;flex-direction:column;gap:16px">
@@ -163,7 +172,7 @@ class Component extends DCLogic {
   ];
 
   state = {
-    loading: true, signedIn: false, err: false,
+    loading: true, signedIn: false, err: false, retrying: false,
     profile: {}, subjects: [], locked: [],
     // selected subject + its lazily-loaded topics/questions/history
     subject: null, subjectName: '',
@@ -173,6 +182,8 @@ class Component extends DCLogic {
   };
 
   componentDidMount() { this.load(); }
+
+  retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
@@ -195,12 +206,12 @@ class Component extends DCLogic {
       if (prof.year) { const fy = subs.filter(s => s.year === prof.year); if (fy.length) subs = fy; }
       const subjects = subs.filter(s => unlocked[s.subject_id]).map(s => ({ id: s.subject_id, name: s.subject, count: s.published_count || 0 }));
       const locked = subs.filter(s => !unlocked[s.subject_id]).map(s => ({ id: s.subject_id, name: s.subject }));
-      this.setState({ loading: false, signedIn: true, profile: prof, subjects, locked });
+      this.setState({ loading: false, signedIn: true, err: false, retrying: false, profile: prof, subjects, locked });
       // auto-select the subject handed off from the funnel/Browse, else the first unlocked one
       let want = null; try { want = localStorage.getItem('recall-subject-id') || null; } catch (e) {}
       const pick = subjects.find(s => s.id === want) || subjects[0] || null;
       if (pick) this.selectSubject(pick.id, pick.name);
-    }).catch(() => this.setState({ loading: false, signedIn: true, err: true }));
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
   selectSubject(id, name) {
@@ -317,6 +328,11 @@ class Component extends DCLogic {
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       programLine,
+      showError: s.err, retry: () => this.retry(), retrying: s.retrying,
+      retryLabel: s.retrying ? 'Retrying…' : 'Try again',
+      errMsg: navigator.onLine
+        ? 'Your subjects are unaffected — this was a problem loading them. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and try again.',
       subjects, locked, hasLocked: locked.length > 0,
       topics, topicsHint,
       toggleAllTopics: () => this.toggleAllTopics(),
