@@ -298,7 +298,11 @@ class Component extends DCLogic {
     const firstName = (s.profile.name || '').split(' ')[0];
     const greeting = 'Good ' + daypart + (firstName ? ', ' + firstName : '') + '.';
 
-    // all-history totals from user_subject_stats (0026) — nothing windowed
+    // all-history totals from user_subject_stats — nothing windowed.
+    // questionsDone counts DISTINCT questions (0030's question_responses), so
+    // re-answering never inflates it; answeredTotal counts submissions and is
+    // only the denominator for accuracy.
+    const questionsDone = s.subjStats.reduce((a, x) => a + (x.questions_done || 0), 0);
     const answeredTotal = s.subjStats.reduce((a, x) => a + (x.items_answered || 0), 0);
     const correctTotal = s.subjStats.reduce((a, x) => a + (x.items_correct || 0), 0);
     const timeTotal = s.subjStats.reduce((a, x) => a + (x.total_time_sec || 0), 0);
@@ -308,7 +312,7 @@ class Component extends DCLogic {
     const heroSub = showError ? 'We couldn’t reach the server just now.'
       : s.loading ? 'Loading your progress...'
       : !s.signedIn ? 'Sign in to see your progress.'
-      : answeredTotal ? ('You have answered ' + answeredTotal.toLocaleString() + ' questions at ' + acc + '% accuracy. Keep the momentum.')
+      : questionsDone ? ('You have answered ' + questionsDone.toLocaleString() + ' question' + (questionsDone === 1 ? '' : 's') + ' at ' + acc + '% accuracy. Keep the momentum.')
       : s.subjects.length ? 'Your subjects are ready - answer your first questions to start tracking progress.'
       : 'Unlock a subject in Browse to start practising.';
 
@@ -401,9 +405,11 @@ class Component extends DCLogic {
       resumeBarStyle: r ? { display: 'block', height: '100%', width: Math.round((r.answered / r.total) * 100) + '%', background: '#0071e3', borderRadius: '3px' } : {},
       goCreate: () => { window.location.href = 'Create Test.dc.html'; },
       stats: [
-        { label: 'Questions done', value: answeredTotal.toLocaleString(), delta: setsTotal + ' set' + (setsTotal === 1 ? '' : 's') + ' finished', deltaColor: 'rgba(0,0,0,.5)' },
+        { label: 'Questions done', value: questionsDone.toLocaleString(), delta: setsTotal + ' set' + (setsTotal === 1 ? '' : 's') + ' finished', deltaColor: 'rgba(0,0,0,.5)' },
         { label: 'Overall correct', value: answeredTotal ? acc + '%' : '-', delta: answeredTotal ? (correctTotal + ' of ' + answeredTotal) : 'No answers yet', deltaColor: answeredTotal && acc >= 62 ? green : 'rgba(0,0,0,.5)' },
-        { label: 'Avg time / item', value: answeredTotal ? this.fmt(timeTotal / answeredTotal) : '-', delta: answeredTotal ? 'across all sets' : 'No answers yet', deltaColor: 'rgba(0,0,0,.5)' },
+        // duration_sec is only recorded for finished sets, so without one this
+        // would read a meaningless 0:00
+        { label: 'Avg time / item', value: setsTotal ? this.fmt(timeTotal / Math.max(1, answeredTotal)) : '-', delta: setsTotal ? 'across all sets' : 'Timed once you finish a set', deltaColor: 'rgba(0,0,0,.5)' },
         { label: 'Flagged', value: String(s.flaggedCount), delta: s.flaggedCount ? 'in Saved & flagged' : 'Nothing flagged yet', deltaColor: s.flaggedCount ? amber : 'rgba(0,0,0,.5)' }
       ],
       // while the first load is in flight, render skeleton-shaped rows (the .sk
