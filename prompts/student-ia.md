@@ -44,10 +44,10 @@ university link); `enrollments` key on `subject_id`.
    - Replace the global `unique(name)` with `unique(university_id, name)` so two
      universities can both have "Internal Medicine".
    - **Backfill**: attach ALL existing subjects (and therefore the 404
-     questions + all enrollments, which follow `subject_id`) to ONE primary
-     university. Use `University of Jordan` as the default constant BUT print a
-     loud notice so the owner can confirm/repoint if the content actually
-     belongs to JUST. Do not guess silently.
+     questions + all enrollments, which follow `subject_id`) to **Jordan
+     University of Science and Technology (JUST)** — the owner confirmed the
+     current content belongs to JUST. Match the university by name; if the JUST
+     row isn't found, stop and report rather than guessing.
    - Update `subject_stats` / `topic_stats` views to carry `university_id`.
 2. Admin **Programs** section (new sidebar item in the operator dashboard):
    CRUD universities (name, city, **logo upload** → Storage), CRUD majors per
