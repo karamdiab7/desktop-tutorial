@@ -35,7 +35,25 @@
 
   <!-- ===== STAGE 1 · LIBRARY ===== -->
   <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ true }}">
-    <div class="wrap">
+    <div class="dashwrap">
+    <div class="dashlayout">
+      <!-- shared study rail (shell.js) — same on every study page -->
+      <aside class="sidenav">
+        <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+          <div class="navgroup">
+            <div class="navlabel">{{ g.label }}</div>
+            <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="4">
+              <button onClick="{{ n.onClick }}" class="{{ n.cls }}" title="{{ n.title }}">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{{ n.icon }}"></path></svg>
+                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.label }}</span>
+                <sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span class="navcount">{{ n.count }}</span></sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </aside>
+
+      <main style="min-width:0">
       <div class="phead" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px">
         <div>
           <div style="display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#0071e3;margin-bottom:8px"><span style="width:6px;height:6px;border-radius:50%;background:#0071e3"></span>Your practice</div>
@@ -162,6 +180,8 @@
           </sc-for>
         </div>
       </sc-if>
+      </main>
+    </div>
     </div>
   </sc-if>
 
@@ -312,7 +332,7 @@ class Component extends DCLogic {
   state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
     view: 'library', subject: null, profile: {},
     subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRows: [],
-    resetOpen: false, resetProg: true, resetSaved: false, resetTests: false, resetDone: false, savedCount: 0 };
+    resetOpen: false, resetProg: true, resetSaved: false, resetTests: false, resetDone: false, savedCount: 0, navCtx: null };
 
   META = {
     'Cardiovascular System': { tag: 'CV', hue: '#ff453a' },
@@ -322,7 +342,12 @@ class Component extends DCLogic {
     'Nervous System': { tag: 'NS', hue: '#bf5af2' }
   };
 
-  componentDidMount() { this.load(); }
+  componentDidMount() {
+    this.load();
+    const cached = RecallNav.cached();
+    if (cached) this.setState({ navCtx: cached });
+    RecallNav.load().then(ctx => this.setState({ navCtx: ctx }));
+  }
 
   retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
@@ -536,6 +561,7 @@ class Component extends DCLogic {
     const fmtDate = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
 
     return {
+      navGroups: RecallNav.build({ activePage: 'Practice.dc.html', ...(s.navCtx || {}) }),
       isLibrary: s.view === 'library', isSubject: s.view === 'subject',
       libSub: showError ? 'We couldn’t reach the server just now.'
         : s.loading ? 'Loading your subjects...'

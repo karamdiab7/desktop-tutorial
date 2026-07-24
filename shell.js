@@ -39,6 +39,28 @@
     // offline banner (injected below, so no page template has to carry it)
     '#rc-offline{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:none;align-items:center;justify-content:center;gap:8px;padding:11px 16px;background:#1d1d1f;color:#fff;font-size:13.5px;letter-spacing:-.15px;font-family:inherit;box-shadow:0 -4px 24px rgba(0,0,0,.2)}',
     'body.rc-off #rc-offline{display:flex}',
+    // ---- shared study-page shell: left rail + main column (one system across
+    //      Dashboard/Practice/Performance/Saved/My Courses). Defined here so
+    //      there is a single source of truth and no per-page drift; loads in
+    //      <head> before first paint, so no layout flash. ----
+    '.dashwrap{max-width:1400px;margin:0 auto;padding:24px 22px 90px}',
+    '.dashlayout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;align-items:start}',
+    '.sidenav{position:sticky;top:76px;display:flex;flex-direction:column;gap:16px}',
+    '.navgroup{display:flex;flex-direction:column;gap:2px}',
+    '.navlabel{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(0,0,0,.38);padding:0 12px 6px}',
+    '.navbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:none;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13.5px;letter-spacing:-.15px;cursor:pointer;background:none;color:rgba(0,0,0,.62);font-weight:450;transition:background .16s,color .16s}',
+    '.navbtn:hover{background:rgba(0,0,0,.045);color:#1d1d1f}',
+    '.navbtn.on{background:#fff;box-shadow:rgba(0,0,0,.07) 0 1px 3px;color:#0071e3;font-weight:600}',
+    '.navbtn.on:hover{background:#fff}',
+    '.navcount{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:-.05px;color:rgba(0,0,0,.4);background:#ececf0;padding:1px 7px;border-radius:980px}',
+    '@media(max-width:980px){',
+    '  .dashlayout{grid-template-columns:1fr !important;gap:18px}',
+    '  .sidenav{position:sticky;top:52px;z-index:40;flex-direction:row !important;overflow-x:auto;background:#f5f5f7;margin:0 -22px;padding:10px 22px;gap:6px;-webkit-overflow-scrolling:touch}',
+    '  .navgroup{flex-direction:row !important;gap:6px}',
+    '  .navlabel{display:none}',
+    '  .navbtn{flex:none;white-space:nowrap;background:#fff;box-shadow:rgba(0,0,0,.05) 0 1px 2px;min-height:44px;padding:0 14px}',
+    '  .navcount{display:none}',
+    '}',
     '@media (prefers-reduced-motion: reduce){',
     '  @view-transition{navigation:none}',
     '  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}',
@@ -114,5 +136,162 @@
         }
       } catch (e) {}
     }
+  };
+
+  // ---- shared study-page sidebar: structure, launch behaviour and the data it
+  //      needs, in ONE place so all five pages render an identical rail. Pages
+  //      supply { activePage, subjects, subjStats, resume } to build(); the ones
+  //      that don't already load that data call load() first. ----
+  var ICONS = {
+    home:    'M4 11l8-7 8 7M6 10v9h12v-9',
+    bank:    'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+    practice:'M20.59 13.41 12 22l-9-9V4h9l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01',
+    build:   'M12 5v14M5 12h14',
+    play:    'M3 5.5h18v13H3zM10 9.5l5 2.5-5 2.5z',
+    chart:   'M4 19V5M4 19h16M8 15l3-4 3 2 4-6',
+    flag:    'M5 21V4M5 4h11l-2 4 2 4H5',
+    trophy:  'M7 4h10v4a5 5 0 0 1-10 0zM12 13v4M9 20h6',
+    courses: 'M3 8l9-4 9 4-9 4zM7 11v5c0 1 2 2 5 2s5-1 5-2v-5',
+    user:    'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0',
+    subject: 'M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15l-6-3-6 3z'
+  };
+
+  function go(href) { window.location.href = href; }
+
+  // fresh Question Bank launch — the exact hand-off keys Practice/Dashboard use;
+  // topic (optional) scopes the set to a single topic block
+  function goPractise(sub, topic) {
+    if (!sub || !sub.name) return;
+    try {
+      localStorage.setItem('recall-subject', sub.name);
+      if (sub.id) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
+      if (topic) localStorage.setItem('recall-topic', topic); else localStorage.removeItem('recall-topic');
+      localStorage.removeItem('recall-test-id');
+      sessionStorage.setItem('recall-direct', '1');
+    } catch (e) {}
+    go('Question Bank.dc.html');
+  }
+
+  function goResume(r) {
+    if (!r) return;
+    try {
+      localStorage.setItem('recall-subject', r.subject);
+      if (r.subjectId) localStorage.setItem('recall-subject-id', r.subjectId); else localStorage.removeItem('recall-subject-id');
+      if (r.testId) localStorage.setItem('recall-test-id', r.testId); else localStorage.removeItem('recall-test-id');
+      if (r.topic) localStorage.setItem('recall-topic', r.topic); else localStorage.removeItem('recall-topic');
+      sessionStorage.setItem('recall-direct', '1');
+    } catch (e) {}
+    go('Question Bank.dc.html');
+  }
+
+  // "Question bank" opens questions, not another menu: resume an open session,
+  // else the most recently practised subject, else route to Browse.
+  function launchQuestionBank(ctx) {
+    ctx = ctx || {};
+    var subjects = ctx.subjects || [];
+    if (!subjects.length) { go('Browse.dc.html'); return; }
+    if (ctx.resume) { goResume(ctx.resume); return; }
+    var stats = (ctx.subjStats || []).slice().sort(function (a, b) {
+      return new Date(b.last_activity || 0) - new Date(a.last_activity || 0);
+    });
+    var recent = stats[0];
+    var target = (recent && subjects.filter(function (x) { return x.id === recent.subject_id || x.name === recent.subject; })[0]) || subjects[0];
+    goPractise(target);
+  }
+
+  function build(opts) {
+    opts = opts || {};
+    var here = opts.activePage || '';
+    var subjects = opts.subjects || [];
+    var subjStats = opts.subjStats || [];
+    var resume = opts.resume || null;
+    function link(label, href, icon, title) {
+      return { label: label, icon: ICONS[icon], title: title || label,
+        cls: 'navbtn' + (href === here ? ' on' : ''), hasCount: false, count: '',
+        onClick: (function (h) { return function () { go(h); }; })(href) };
+    }
+    var groups = [
+      { label: 'Study', items: [
+        { label: 'Question bank', icon: ICONS.bank, cls: 'navbtn', hasCount: false, count: '',
+          title: subjects.length ? 'Jump straight into questions' : 'Unlock a subject first',
+          onClick: function () { launchQuestionBank({ subjects: subjects, subjStats: subjStats, resume: resume }); } },
+        link('Practice', 'Practice.dc.html', 'practice', 'Subjects, topic blocks and your tests'),
+        link('Create a test', 'Create Test.dc.html', 'build', 'Build a custom set'),
+        link('Lectures', 'Lectures.dc.html', 'play', 'Video library')
+      ]}
+    ];
+    if (subjects.length) {
+      var byId = {};
+      subjStats.forEach(function (x) { if (x.subject_id) byId[x.subject_id] = x; });
+      groups.push({ label: 'Your subjects', items: subjects.map(function (sub) {
+        var stat = byId[sub.id] || {};
+        var done = stat.questions_done || 0;
+        return { label: sub.name, icon: ICONS.subject, title: 'Start questions in ' + sub.name,
+          cls: 'navbtn', hasCount: done > 0, count: String(done),
+          onClick: (function (s) { return function () { goPractise(s); }; })(sub) };
+      }) });
+    }
+    groups.push({ label: 'Progress', items: [
+      link('Dashboard', 'Dashboard.dc.html', 'home'),
+      link('Performance', 'Performance.dc.html', 'chart', 'Accuracy, trends and weak topics'),
+      link('Saved & flagged', 'Saved.dc.html', 'flag'),
+      link('Results', 'Results.dc.html', 'trophy', 'Your latest score report')
+    ] });
+    groups.push({ label: 'Account', items: [
+      link('My courses', 'My Courses.dc.html', 'courses'),
+      link('Account', 'Account.dc.html', 'user')
+    ] });
+    return groups;
+  }
+
+  // load the rail's data (unlocked subjects + progress counts + resume) for pages
+  // that don't already have it. SWR-cached under 'nav' so repeat visits are instant.
+  function load() {
+    var A = window.RecallAuth;
+    if (!A || !A.isSignedIn()) return Promise.resolve({ subjects: [], subjStats: [], resume: null });
+    var uid = A.userId();
+    var enc = encodeURIComponent(uid);
+    return Promise.all([
+      A.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,active&order=sort_order,year,subject').then(function (r) { return r.json(); }),
+      A.authedFetch('/rest/v1/enrollments?user_id=eq.' + enc + '&product=eq.qbank&select=subject_id,status,expires_at').then(function (r) { return r.json(); }),
+      A.authedFetch('/rest/v1/user_subject_stats?user_id=eq.' + enc + '&select=subject_id,subject,questions_done,last_activity').then(function (r) { return r.json(); }),
+      A.authedFetch('/rest/v1/session_progress?user_id=eq.' + enc + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      var stats = Array.isArray(res[0]) ? res[0] : [];
+      var enrolls = Array.isArray(res[1]) ? res[1] : [];
+      var subjStats = Array.isArray(res[2]) ? res[2] : [];
+      var progress = Array.isArray(res[3]) ? res[3] : [];
+      var now = Date.now(), active = {};
+      enrolls.forEach(function (e) {
+        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) active[e.subject_id] = true;
+      });
+      var subjects = stats.filter(function (x) { return x.active !== false && active[x.subject_id]; })
+        .map(function (x) { return { id: x.subject_id, name: x.subject }; });
+      var resume = null;
+      for (var i = 0; i < progress.length; i++) {
+        var sn = progress[i] && progress[i].snapshot;
+        if (!sn || !Array.isArray(sn.qids) || !sn.qids.length) continue;
+        var m = sn.submittedMap || {};
+        var answered = Object.keys(m).filter(function (k) { return m[k]; }).length;
+        if (answered >= sn.qids.length) continue;
+        var key = String(progress[i].set_key || '');
+        var isTest = !!sn.testId || key.indexOf('qbank:test:') === 0;
+        var subject = sn.subject || (isTest ? '' : key.replace(/^qbank:/, ''));
+        if (!subject) continue;
+        resume = { subject: subject, subjectId: sn.subjectId || null, testId: sn.testId || null, topic: sn.topic || null };
+        break;
+      }
+      var ctx = { subjects: subjects, subjStats: subjStats, resume: resume };
+      if (window.RecallCache) RecallCache.put('nav', ctx);
+      return ctx;
+    }).catch(function () {
+      return (window.RecallCache && RecallCache.get('nav')) || { subjects: [], subjStats: [], resume: null };
+    });
+  }
+
+  window.RecallNav = {
+    build: build, load: load,
+    go: go, goPractise: goPractise, goResume: goResume, launchQuestionBank: launchQuestionBank,
+    cached: function () { return (window.RecallCache && RecallCache.get('nav')) || null; }
   };
 })();

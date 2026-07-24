@@ -35,7 +35,25 @@
 
   <!-- ===== STAGE 1 · LIBRARY (funnel by subject) ===== -->
   <sc-if value="{{ isLibrary }}" hint-placeholder-val="{{ true }}">
-    <div class="wrap">
+    <div class="dashwrap">
+    <div class="dashlayout">
+      <!-- shared study rail (shell.js) — same on every study page -->
+      <aside class="sidenav">
+        <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+          <div class="navgroup">
+            <div class="navlabel">{{ g.label }}</div>
+            <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="4">
+              <button onClick="{{ n.onClick }}" class="{{ n.cls }}" title="{{ n.title }}">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{{ n.icon }}"></path></svg>
+                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.label }}</span>
+                <sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span class="navcount">{{ n.count }}</span></sc-if>
+              </button>
+            </sc-for>
+          </div>
+        </sc-for>
+      </aside>
+
+      <main style="min-width:0">
       <div class="savehead">
         <div>
           <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Saved & flagged</h1>
@@ -79,6 +97,8 @@
           </button>
         </sc-for>
       </div>
+      </main>
+    </div>
     </div>
   </sc-if>
 
@@ -213,7 +233,7 @@ class Component extends DCLogic {
   // readable question columns (stem/topic). Answer + explanation are protected
   // columns a student can't SELECT, so review happens in the Question Bank
   // (via submit_answer), not inline here.
-  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, err: false, retrying: false };
+  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, err: false, retrying: false, navCtx: null };
 
   retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
@@ -225,7 +245,12 @@ class Component extends DCLogic {
     'Neurology': { tag: 'NE', hue: '#bf5af2' }
   };
 
-  componentDidMount() { this.load(); }
+  componentDidMount() {
+    this.load();
+    const cached = RecallNav.cached();
+    if (cached) this.setState({ navCtx: cached });
+    RecallNav.load().then(ctx => this.setState({ navCtx: ctx }));
+  }
 
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
@@ -341,6 +366,7 @@ class Component extends DCLogic {
 
     return {
       yes: true, n12: 12,
+      navGroups: RecallNav.build({ activePage: 'Saved.dc.html', ...(s.navCtx || {}) }),
       isReader: false, rd: { choices: [], explanation: [], noteStyle: {}, badgeStyle: {}, prevStyle: {}, nextStyle: {} },
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Practice', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
