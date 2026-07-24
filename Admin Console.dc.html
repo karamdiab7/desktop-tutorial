@@ -334,10 +334,16 @@
               <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Monthly $</span><input value="{{ p.monthly }}" onChange="{{ p.onMonthly }}" inputmode="decimal" class="fld" style="height:36px"></label>
               <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Weekly $</span><input value="{{ p.weekly }}" onChange="{{ p.onWeekly }}" inputmode="decimal" class="fld" style="height:36px"></label>
               <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Status</span><button onClick="{{ p.toggleActive }}" style="{{ p.activeStyle }}">{{ p.activeLabel }}</button></label>
+              <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">University</span>
+                <select value="{{ p.universityId }}" onChange="{{ p.onUniversity }}" class="fld" style="height:36px">
+                  <option value="">Select university…</option>
+                  <sc-for list="{{ universityOptions }}" as="uo" hint-placeholder-count="2"><option value="{{ uo.value }}">{{ uo.label }}</option></sc-for>
+                </select>
+              </label>
               <label style="display:block"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Program</span>
                 <select value="{{ p.majorId }}" onChange="{{ p.onMajor }}" class="fld" style="height:36px">
                   <option value="">All majors (shared)</option>
-                  <sc-for list="{{ majorOptions }}" as="mo" hint-placeholder-count="2"><option value="{{ mo.value }}">{{ mo.label }}</option></sc-for>
+                  <sc-for list="{{ p.majorOptions }}" as="mo" hint-placeholder-count="2"><option value="{{ mo.value }}">{{ mo.label }}</option></sc-for>
                 </select>
               </label>
             </div>
@@ -353,8 +359,9 @@
       </div>
     </sc-if>
 
-    <!-- ===== PROGRAMS TAB (universities / majors, migration 0028) ===== -->
+    <!-- ===== PROGRAMS TAB (universities / majors 0028 · logos + per-uni courses 0031) ===== -->
     <sc-if value="{{ tabPrograms }}" hint-placeholder-val="{{ false }}">
+      <input type="file" ref="{{ logoFileRef }}" accept="image/*" onChange="{{ onLogoFile }}" style="display:none">
       <sc-if value="{{ progEmpty }}" hint-placeholder-val="{{ false }}">
         <div style="background:#fff;border-radius:16px;padding:26px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;margin-bottom:16px"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">No universities yet — add the first one below. Majors live inside a university; the funnel shows them to students in that order.</p></div>
       </sc-if>
@@ -372,6 +379,18 @@
                 <button onClick="{{ pu.save }}" style="flex:none;height:28px;padding:0 11px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer">Save</button>
                 <button onClick="{{ pu.cancel }}" style="flex:none;height:28px;padding:0 11px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:rgba(0,0,0,.6);font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer">Cancel</button>
               </sc-if>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <sc-if value="{{ pu.hasLogo }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ pu.logoUrl }}" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,0,0,.08);background:#fafafc;flex:none">
+              </sc-if>
+              <sc-if value="{{ pu.noLogo }}" hint-placeholder-val="{{ true }}">
+                <div style="width:48px;height:48px;border-radius:10px;border:1px dashed rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.3);font-size:11px;flex:none">Logo</div>
+              </sc-if>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ pu.courseCountLabel }}</div>
+                <button onClick="{{ pu.uploadLogo }}" style="margin-top:5px;height:28px;padding:0 12px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#0071e3;font-size:11.5px;font-weight:600;font-family:inherit;cursor:pointer">{{ pu.logoBtnLabel }}</button>
+              </div>
             </div>
             <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Majors</div>
             <sc-if value="{{ pu.noMajors }}" hint-placeholder-val="{{ false }}"><p style="margin:6px 0;font-size:13px;color:rgba(0,0,0,.5)">No majors yet.</p></sc-if>
@@ -990,6 +1009,7 @@
 class Component extends DCLogic {
   qFileRef = React.createRef();
   expFileRef = React.createRef();
+  logoFileRef = React.createRef();   // shared file picker for university logo uploads
   state = {
     role: 'guest', signedIn: false, checkingRole: true, tab: 'overview',
     questions: [], subjects: [], topics: [], loadingQ: false, loadError: '',
@@ -1168,8 +1188,8 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/topics?select=id,subject_id,name&order=name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/rpc/admin_list_questions', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json()),
       // subject_stats carries the editable fields + live counts for the Courses tab
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,discipline,description,year,sort_order,price_cents_monthly,price_cents_weekly,active,published_count,topic_count,lecture_count,major_id&order=sort_order,year,subject').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/universities?select=id,name&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,discipline,description,year,sort_order,price_cents_monthly,price_cents_weekly,active,published_count,topic_count,lecture_count,major_id,university_id&order=sort_order,year,subject').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/universities?select=id,name,logo_url&order=name').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/majors?select=id,university_id,name&order=name').then(r => r.json())
     ]).then(([subjects, topics, questions, stats, unis, majors]) => {
       const subs = Array.isArray(subjects) ? subjects : [];
@@ -1665,11 +1685,15 @@ class Component extends DCLogic {
       weekly: sx.price_cents_weekly != null ? (sx.price_cents_weekly / 100).toString() : '',
       active: !!sx.active,
       majorId: sx.major_id || '',
+      universityId: sx.university_id || '',
       publishedCount: sx.published_count || 0, topicCount: sx.topic_count || 0, lectureCount: sx.lecture_count || 0,
       _new: false
     };
   }
   setSubjectMajor(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], majorId: val }; return { pricing: p, pricingSaved: false }; }); }
+  // Assign a course to a university. If the row's major belongs to a different
+  // university, clear it — a course's major must live inside its university.
+  setSubjectUniversity(i, val) { this.setState(s => { const p = s.pricing.slice(); const row = { ...p[i], universityId: val }; const m = (s.majors || []).find(mm => mm.id === row.majorId); if (m && m.university_id !== val) row.majorId = ''; p[i] = row; return { pricing: p, pricingSaved: false }; }); }
   setPrice(i, field, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], [field]: val.replace(/[^0-9.]/g, '') }; return { pricing: p, pricingSaved: false }; }); }
   setSubjectName(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], name: val }; return { pricing: p, pricingSaved: false }; }); }
   setSubjectYear(i, val) { this.setState(s => { const p = s.pricing.slice(); p[i] = { ...p[i], year: val.replace(/[^0-9]/g, '').slice(0, 1) }; return { pricing: p, pricingSaved: false }; }); }
@@ -1694,7 +1718,7 @@ class Component extends DCLogic {
       }
     });
   }
-  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { id: null, name: '', discipline: '', description: '', year: '', monthly: '', weekly: '', active: false, majorId: '', publishedCount: 0, topicCount: 0, lectureCount: 0, _new: true }], pricingSaved: false })); }
+  addSubject() { this.setState(s => ({ pricing: [...s.pricing, { id: null, name: '', discipline: '', description: '', year: '', monthly: '', weekly: '', active: false, majorId: '', universityId: '', publishedCount: 0, topicCount: 0, lectureCount: 0, _new: true }], pricingSaved: false })); }
   dollarsToCents(v) { const n = parseFloat(v); return isNaN(n) ? 0 : Math.round(n * 100); }
   centsOrNull(v) { const t = String(v == null ? '' : v).trim(); if (!t) return null; const n = parseFloat(t); return isNaN(n) ? null : Math.round(n * 100); }
   yearOrNull(v) { const n = parseInt(v, 10); return (n >= 1 && n <= 6) ? n : null; }
@@ -1703,6 +1727,9 @@ class Component extends DCLogic {
     const rows = this.state.pricing;
     const bad = rows.find(p => !(p.name || '').trim());
     if (bad) { this.showToast('Give every subject a name before saving.', 'error'); return; }
+    // Each course belongs to one university (Phase A). Require it before saving.
+    const noUni = rows.find(p => !(p.universityId || '').trim());
+    if (noUni) { this.showToast('Assign every course to a university before saving.', 'error'); return; }
     const jobs = rows.map((p, i) => {
       // year drives which funnel step a subject appears under; empty price stays NULL.
       // sort_order = the row's position, so the manual order the owner set persists
@@ -1712,6 +1739,7 @@ class Component extends DCLogic {
         active: !!p.active, year: this.yearOrNull(p.year),
         discipline: (p.discipline || '').trim() || null, description: (p.description || '').trim() || null,
         major_id: p.majorId || null,   // null = shared across all majors
+        university_id: p.universityId || null,   // the course's owning university (Phase A)
         sort_order: i
       };
       if (p._new) {
@@ -1875,6 +1903,22 @@ class Component extends DCLogic {
       })
       .catch(() => { this.setState({ progBusy: false }); this.showToast('Could not add the major.', 'error'); });
   }
+  // Logo upload: one hidden picker, targeted at the card the admin clicked.
+  // Reuses the shipped uploadImage helper (public 'question-images' bucket,
+  // admin-write, SHA-named) under a 'universities/' prefix — no new bucket.
+  openLogoFile(uniId) { this._logoTargetUni = uniId; if (this.logoFileRef.current) this.logoFileRef.current.click(); }
+  onLogoFile(e) {
+    const f = e.target.files && e.target.files[0];
+    const uniId = this._logoTargetUni;
+    e.target.value = '';
+    if (!f || !uniId) return;
+    this.setState({ progBusy: true });
+    RecallAuth.uploadImage(f, 'universities')
+      .then(url => RecallAuth.authedFetch('/rest/v1/universities?id=eq.' + encodeURIComponent(uniId), { method: 'PATCH', body: JSON.stringify({ logo_url: url }) })
+        .then(r => { if (!r.ok) throw new Error('Could not save the logo — are you signed in as an admin?'); return url; }))
+      .then(url => { this.setState(s => ({ universities: s.universities.map(u => u.id === uniId ? { ...u, logo_url: url } : u), progBusy: false })); this.showToast('Logo updated.'); })
+      .catch(err => { this.setState({ progBusy: false }); this.showToast((err && err.message) || 'Could not upload the logo.', 'error'); });
+  }
   startProgEdit(kind, id, val) { this.setState({ progRow: { kind, id, val } }); }
   cancelProgEdit() { this.setState({ progRow: { kind: null, id: null, val: '' } }); }
   saveProgEdit() {
@@ -1897,6 +1941,10 @@ class Component extends DCLogic {
       .catch(() => { this.setState({ progBusy: false }); this.showToast('Rename failed.', 'error'); });
   }
   deleteUniversity(u) {
+    // A university that still owns courses can't be deleted (FK on delete
+    // restrict) — tell the admin to reassign them first rather than fail raw.
+    const courseCount = (this.state.pricing || []).filter(p => p.universityId === u.id).length;
+    if (courseCount) { this.showToast('“' + u.name + '” still owns ' + courseCount + ' course' + (courseCount === 1 ? '' : 's') + '. Reassign them to another university first.', 'error'); return; }
     const majorCount = (this.state.majors || []).filter(m => m.university_id === u.id).length;
     this.askConfirm({
       title: 'Delete “' + u.name + '”?',
@@ -2481,18 +2529,25 @@ class Component extends DCLogic {
             del: () => this.deleteMajor(m)
           };
         });
+        const courseCount = (s.pricing || []).filter(p => p.universityId === u.id).length;
         return {
           name: u.name, editing: editingUni, notEditing: !editingUni,
           editVal: editingUni ? er.val : '', onEditVal: (e) => this.setState({ progRow: { ...this.state.progRow, val: e.target.value } }),
           startEdit: () => this.startProgEdit('uni', u.id, u.name),
           save: () => this.saveProgEdit(), cancel: () => this.cancelProgEdit(),
           del: () => this.deleteUniversity(u),
+          // logo
+          logoUrl: u.logo_url || '', hasLogo: !!u.logo_url, noLogo: !u.logo_url,
+          logoBtnLabel: u.logo_url ? 'Replace logo' : 'Upload logo',
+          uploadLogo: () => this.openLogoFile(u.id),
+          courseCountLabel: courseCount + ' course' + (courseCount === 1 ? '' : 's'),
           majors, noMajors: majors.length === 0,
           newMajorVal: (s.progNewMajor || {})[u.id] || '',
           onNewMajor: (e) => { const v = e.target.value; this.setState(st => ({ progNewMajor: { ...st.progNewMajor, [u.id]: v } })); },
           addMajor: () => this.addMajor(u.id)
         };
       }),
+      logoFileRef: this.logoFileRef, onLogoFile: (e) => this.onLogoFile(e),
       progEmpty: !s.loadingQ && (s.universities || []).length === 0,
       progNewUniVal: s.progNewUni, onProgNewUni: (e) => this.setState({ progNewUni: e.target.value }),
       addUniversity: () => this.addUniversity(),
@@ -2601,14 +2656,16 @@ class Component extends DCLogic {
       // rows carry their original index in the handler closures, so sorting the
       // rendered list by year then name doesn't break editing
       // rendered in array order = the manual sort_order; reorder swaps neighbours
-      // "University — Major" options for the per-course Program select
-      majorOptions: (s.majors || []).map(m => {
-        const uni = (s.universities || []).find(u => u.id === m.university_id);
-        return { value: m.id, label: (uni ? uni.name + ' — ' : '') + m.name };
-      }),
+      // Universities for the per-course "University" select (Phase A)
+      universityOptions: (s.universities || []).map(u => ({ value: u.id, label: u.name })),
       pricing: s.pricing.map((p, i) => ({
         name: p.name, year: p.year, discipline: p.discipline || '', description: p.description || '',
         monthly: p.monthly, weekly: p.weekly, isNew: !!p._new, notNew: !p._new,
+        universityId: p.universityId || '',
+        onUniversity: (e) => this.setSubjectUniversity(i, e.target.value),
+        // Majors are scoped to the course's university — you can't assign a
+        // major from a different university's program list.
+        majorOptions: (s.majors || []).filter(m => p.universityId && m.university_id === p.universityId).map(m => ({ value: m.id, label: m.name })),
         majorId: p.majorId || '',
         onMajor: (e) => this.setSubjectMajor(i, e.target.value),
         onName: (e) => this.setSubjectName(i, e.target.value),
