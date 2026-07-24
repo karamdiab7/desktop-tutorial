@@ -21,7 +21,14 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#f5f5f7}
   a{text-decoration:none;color:inherit}
-  @media(max-width:760px){ .coursegrid{grid-template-columns:1fr !important} }
+  button{font-family:inherit}
+  .unigrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .coursegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .yeartabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-bottom:18px}
+  .skln{background:linear-gradient(90deg,#ececf0 25%,#f4f4f7 37%,#ececf0 63%);background-size:400% 100%;animation:skln 1.4s ease infinite;border-radius:8px}
+  @keyframes skln{0%{background-position:100% 50%}100%{background-position:0 50%}}
+  @media(prefers-reduced-motion:reduce){ .skln{animation:none} }
+  @media(max-width:760px){ .unigrid,.coursegrid{grid-template-columns:1fr !important} }
 </style>
 </helmet>
 <div style="min-height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
@@ -30,30 +37,22 @@
 
   <div style="max-width:980px;margin:0 auto;padding:34px 22px 80px">
 
-    <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Your courses</h1>
+    <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Browse courses</h1>
     <p style="margin:0 0 22px;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">{{ subtitle }}</p>
 
-    <!-- Not signed in -->
-    <sc-if value="{{ showSignedOut }}" hint-placeholder-val="{{ false }}">
-      <div style="background:#fff;border-radius:16px;padding:40px 26px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px;max-width:520px">
-        <h2 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-.3px">Sign in to see your courses</h2>
-        <p style="margin:0 auto 20px;max-width:360px;font-size:15px;line-height:1.5;color:rgba(0,0,0,.55)">Your subjects are matched to your university, major, and year.</p>
-        <a href="Auth.dc.html" style="height:44px;padding:0 22px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;display:inline-flex;align-items:center">Sign in</a>
+    <!-- Loading: a skeleton shaped like the university grid, no spinner on white -->
+    <sc-if value="{{ showLoading }}" hint-placeholder-val="{{ true }}">
+      <div class="unigrid">
+        <sc-for list="{{ skeletons }}" as="k" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <div class="skln" style="width:46px;height:46px;border-radius:11px;flex:none"></div>
+            <div style="flex:1">
+              <div class="skln" style="height:15px;width:62%;margin-bottom:8px"></div>
+              <div class="skln" style="height:12px;width:38%"></div>
+            </div>
+          </div>
+        </sc-for>
       </div>
-    </sc-if>
-
-    <!-- Signed in but no program set on the profile -->
-    <sc-if value="{{ showNoProgram }}" hint-placeholder-val="{{ false }}">
-      <div style="background:#fff;border-radius:16px;padding:40px 26px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px;max-width:520px">
-        <h2 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-.3px">Finish setting up your profile</h2>
-        <p style="margin:0 auto 20px;max-width:380px;font-size:15px;line-height:1.5;color:rgba(0,0,0,.55)">Pick your university, major, and year so we can show the right subjects.</p>
-        <button onClick="{{ openFunnel }}" style="height:44px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center">Set my program</button>
-      </div>
-    </sc-if>
-
-    <!-- Loading -->
-    <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
-      <div style="font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.45);padding:20px 2px">Loading your courses…</div>
     </sc-if>
 
     <!-- Load failed: an empty catalogue and an unreachable server are not the same thing -->
@@ -65,40 +64,75 @@
       </div>
     </sc-if>
 
-    <!-- Courses -->
+    <!-- Universities grid (the store front) -->
+    <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ hasUnis }}" hint-placeholder-val="{{ true }}">
+        <div class="unigrid">
+          <sc-for list="{{ unis }}" as="u" hint-placeholder-count="2">
+            <button onClick="{{ u.onClick }}" disabled="{{ u.disabled }}" style="{{ u.cardStyle }}">
+              <sc-if value="{{ u.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ u.logoUrl }}" alt="" width="46" height="46" style="width:46px;height:46px;border-radius:11px;object-fit:cover;border:1px solid rgba(0,0,0,.08);background:#fafafc;flex:none"></sc-if>
+              <sc-if value="{{ u.noLogo }}" hint-placeholder-val="{{ true }}"><span style="width:46px;height:46px;border-radius:11px;background:#eef1f6;display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:none">🎓</span></sc-if>
+              <span style="flex:1;min-width:0">
+                <span style="display:block;font-size:17px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ u.name }}</span>
+                <span style="{{ u.countStyle }}">{{ u.countLabel }}</span>
+              </span>
+              <span style="flex:none;color:rgba(0,0,0,.3);font-size:18px">{{ u.chevron }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noUnis }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border-radius:14px;padding:34px 22px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+          <p style="margin:0;font-size:15px;letter-spacing:-.2px;color:rgba(0,0,0,.5)">No universities are available yet. Check back soon.</p>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- A university's courses: year tabs + course cards -->
     <sc-if value="{{ showCourses }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <sc-if value="{{ selUniHasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ selUniLogo }}" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid rgba(0,0,0,.08);background:#fafafc;flex:none"></sc-if>
+        <sc-if value="{{ selUniNoLogo }}" hint-placeholder-val="{{ true }}"><span style="width:40px;height:40px;border-radius:10px;background:#eef1f6;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none">🎓</span></sc-if>
+        <span style="flex:1;min-width:0;font-size:20px;font-weight:600;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ selUniName }}</span>
+        <button onClick="{{ changeProgram }}" style="flex:none;height:34px;padding:0 14px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#0071e3;font-size:13px;font-weight:600;letter-spacing:-.1px;cursor:pointer">Change university</button>
+      </div>
+
+      <div class="yeartabs">
+        <sc-for list="{{ years }}" as="y" hint-placeholder-count="6"><button onClick="{{ y.onClick }}" style="{{ y.style }}">{{ y.label }}</button></sc-for>
+      </div>
+
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
         <span style="width:24px;height:24px;border-radius:7px;background:#e5f5ea;color:#1a7f37;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"></path></svg></span>
-        <span style="font-size:14px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f">Question banks</span>
+        <span style="font-size:14px;font-weight:600;letter-spacing:-.15px;color:#1d1d1f">{{ yearHeading }}</span>
         <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">· past-paper questions with explanations</span>
       </div>
 
-      <sc-if value="{{ hasSubjects }}" hint-placeholder-val="{{ true }}">
-        <div class="coursegrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <sc-for list="{{ subjects }}" as="co" hint-placeholder-count="4">
-            <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="20px 22px" hint-size="100%,auto">
+      <sc-if value="{{ hasCourses }}" hint-placeholder-val="{{ true }}">
+        <div class="coursegrid">
+          <sc-for list="{{ courses }}" as="co" hint-placeholder-count="4">
+            <div style="background:#fff;border-radius:12px;padding:20px 22px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
               <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
                 <span style="font-size:17px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">{{ co.name }}</span>
                 <span style="{{ co.badgeStyle }}">{{ co.badge }}</span>
               </div>
               <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.55);margin-top:4px">{{ co.meta }}</div>
               <div style="display:flex;gap:14px;margin-top:14px;align-items:center;flex-wrap:wrap">
-                <a href="Question Bank.dc.html" onClick="{{ co.pickGo }}" style="font-size:14px;letter-spacing:-.22px;color:#0066cc">{{ co.actionLabel }} ›</a>
+                <sc-if value="{{ co.unlocked }}" hint-placeholder-val="{{ false }}"><a href="Question Bank.dc.html" onClick="{{ co.openGo }}" style="font-size:14px;font-weight:600;letter-spacing:-.22px;color:#0066cc">Open ›</a></sc-if>
+                <sc-if value="{{ co.locked }}" hint-placeholder-val="{{ true }}"><a href="Question Bank.dc.html" onClick="{{ co.previewGo }}" style="font-size:14px;letter-spacing:-.22px;color:#0066cc">Preview free ›</a></sc-if>
                 <span style="flex:1"></span>
-                <sc-if value="{{ co.locked }}" hint-placeholder-val="{{ false }}"><a href="Payment.dc.html" onClick="{{ co.pickPay }}" style="display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1a7f37;background:#e5f5ea;padding:5px 11px;border-radius:980px">Unlock</a></sc-if>
                 <sc-if value="{{ co.unlocked }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1a7f37">✓ Unlocked</span></sc-if>
+                <sc-if value="{{ co.locked }}" hint-placeholder-val="{{ true }}"><a href="Payment.dc.html" onClick="{{ co.unlockPay }}" style="display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1a7f37;background:#e5f5ea;padding:6px 12px;border-radius:980px">{{ co.unlockLabel }}</a></sc-if>
               </div>
-            </x-import>
+            </div>
           </sc-for>
         </div>
       </sc-if>
-      <sc-if value="{{ noSubjects }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ noCourses }}" hint-placeholder-val="{{ false }}">
         <div style="background:#fff;border-radius:14px;padding:34px 22px;text-align:center;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
-          <p style="margin:0;font-size:15px;letter-spacing:-.2px;color:rgba(0,0,0,.5)">No subjects are published for your year yet. Check back soon.</p>
+          <p style="margin:0;font-size:15px;letter-spacing:-.2px;color:rgba(0,0,0,.5)">{{ noCoursesMsg }}</p>
         </div>
       </sc-if>
 
-      <!-- Lectures deferred -->
       <div style="display:flex;align-items:center;gap:10px;margin-top:24px;background:#fff;border-radius:12px;padding:14px 18px;box-shadow:rgba(0,0,0,.06) 0 1px 6px">
         <span style="width:24px;height:24px;border-radius:7px;background:#eaf3ff;color:#0071e3;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
         <span style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.62)">Video lectures are coming soon — the question bank is fully available now.</span>
@@ -106,97 +140,183 @@
     </sc-if>
 
   </div>
-
-  <dc-import name="ProgramFunnel" open="{{ funnelOpen }}" title="Set up your program" dismissible="true" on-pick="{{ onFunnelPick }}" on-close="{{ closeFunnel }}" hint-size="0,0"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
-    hasProgram: false, program: {}, subjects: [], funnelOpen: false };
-
-  retry() { this.setState({ retrying: true, err: false, loading: true }, () => this.load()); }
+  // Browse is the store: universities (with logos) -> year tabs -> that
+  // university's courses (subject_stats filtered by university_id + year).
+  // It replaces the old profile-gated list AND the ProgramFunnel modal — the
+  // first selection writes profile.university_id + year, and a quiet "Change
+  // university" returns to the grid.
+  state = { loading: true, err: false, hasData: false, retrying: false, signedIn: false,
+    unis: [], subjects: [], profile: {}, selUni: null, selYear: null };
 
   componentDidMount() { this.load(); }
 
+  retry() { this.setState({ retrying: true, err: false, loading: true }, () => this.load()); }
+
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
-    if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
-    const uid = RecallAuth.userId();
-    // stale-while-revalidate: paint the last visit's data instantly, then the
-    // fetch below patches in whatever changed (shell.js cache, per-user key)
-    const cached = window.RecallCache && RecallCache.get('browse');
-    if (cached) this.setState({ loading: false, signedIn: true, hasData: true, ...cached });
-    // profile (year + university/major ids), the catalogue with real counts, and this student's enrollments
-    Promise.all([
-      RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,sort_order,major_id&order=sort_order,year,subject').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json())
-    ]).then(([profRows, stats, enrolls]) => {
-      const prof = (Array.isArray(profRows) && profRows[0]) || {};
-      const hasProgram = !!(prof.year || prof.university_id || prof.major_id);
+    // stale-while-revalidate: paint the last visit instantly, then patch in
+    // whatever changed (per-user cache key via RecallCache).
+    const cached = window.RecallCache && RecallCache.get('browse-store');
+    if (cached) this.setState({ loading: false, hasData: true, signedIn, ...cached }, () => this.applyDefaults());
+
+    const jobs = [
+      RecallAuth.authedFetch('/rest/v1/universities?select=id,name,logo_url&order=name').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,sort_order,university_id,price_cents_monthly,price_cents_weekly&order=sort_order,year,subject').then(r => r.json())
+    ];
+    if (signedIn) {
+      const uid = RecallAuth.userId();
+      jobs.push(RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()));
+      jobs.push(RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()));
+    }
+    Promise.all(jobs).then(([unis, stats, profRows, enrolls]) => {
       const now = Date.now();
       const unlocked = {};
       (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
         if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) unlocked[e.subject_id] = true;
       });
-      let subs = (Array.isArray(stats) ? stats : []).filter(s => s.active !== false);
-      // major-assigned subjects only show for that major; unassigned = shared (0028)
-      subs = subs.filter(s => !s.major_id || s.major_id === prof.major_id);
-      // show the student's year when it's set and matches; otherwise fall back to all active subjects
-      const forYear = prof.year ? subs.filter(s => s.year === prof.year) : [];
-      if (forYear.length) subs = forYear;
-      const subjects = subs.map(s => ({ id: s.subject_id, name: s.subject, count: s.published_count || 0, unlocked: !!unlocked[s.subject_id] }));
-      const fresh = { hasProgram, program: prof, subjects };
-      if (window.RecallCache) RecallCache.put('browse', fresh);
-      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh });
-    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
+      const subjects = (Array.isArray(stats) ? stats : []).filter(s => s.active !== false).map(s => ({
+        id: s.subject_id, name: s.subject, year: s.year, universityId: s.university_id || null,
+        count: s.published_count || 0, priceM: s.price_cents_monthly, priceW: s.price_cents_weekly,
+        unlocked: !!unlocked[s.subject_id]
+      }));
+      const countByUni = {};
+      subjects.forEach(s => { if (s.universityId) countByUni[s.universityId] = (countByUni[s.universityId] || 0) + 1; });
+      const unisArr = (Array.isArray(unis) ? unis : []).map(u => ({ id: u.id, name: u.name, logo_url: u.logo_url || null, courseCount: countByUni[u.id] || 0 }));
+      const prof = (Array.isArray(profRows) && profRows[0]) || {};
+      const fresh = { unis: unisArr, subjects, profile: prof };
+      if (window.RecallCache) RecallCache.put('browse-store', fresh);
+      this.setState({ loading: false, hasData: true, err: false, retrying: false, signedIn, ...fresh }, () => this.applyDefaults());
+    }).catch(() => {
+      if (!(window.RecallCache && RecallCache.get('browse-store'))) this.setState({ loading: false, err: true, retrying: false, signedIn });
+    });
+  }
+
+  // A returning student lands straight in their program; new visitors see the
+  // grid. Only fires while nothing is selected, so it never fights in-session
+  // navigation or the revalidation pass.
+  applyDefaults() {
+    if (this.state.selUni != null) return;
+    const prof = this.state.profile || {};
+    const unis = this.state.unis || [];
+    if (prof.university_id && unis.some(u => u.id === prof.university_id && u.courseCount > 0)) {
+      this.setState({ selUni: prof.university_id, selYear: this.defaultYear(prof.university_id, prof.year) });
+    }
+  }
+
+  defaultYear(uniId, profYear) {
+    const yearsWith = new Set((this.state.subjects || []).filter(s => s.universityId === uniId && s.year).map(s => s.year));
+    if (profYear && yearsWith.has(profYear)) return profYear;
+    for (let y = 1; y <= 6; y++) if (yearsWith.has(y)) return y;
+    return profYear || 1;
+  }
+
+  selectUni(id) {
+    const uni = (this.state.unis || []).find(u => u.id === id);
+    if (!uni || uni.courseCount === 0) return;   // "coming soon" universities aren't selectable
+    const prof = this.state.profile || {};
+    const yr = this.defaultYear(id, prof.year);
+    const patch = { university_id: id };
+    if (!prof.year) patch.year = yr;             // first run: seed the year too
+    this.setState(s => ({ selUni: id, selYear: yr, profile: { ...s.profile, university_id: id, year: s.profile.year || yr } }));
+    this.persistProgram(patch);
+  }
+
+  selectYear(y) {
+    this.setState(s => ({ selYear: y, profile: { ...s.profile, year: y } }));
+    this.persistProgram({ year: y });
+  }
+
+  changeProgram() { this.setState({ selUni: null }); }
+
+  // profiles is the source of truth (RLS lets a student update their own
+  // year/university_id); recall-program localStorage stays in sync for pages
+  // that still read the display strings.
+  persistProgram(patch) {
+    try {
+      let prev = {}; try { prev = JSON.parse(localStorage.getItem('recall-program') || '{}') || {}; } catch (e) {}
+      const set = Object.assign({}, prev);
+      if (patch.university_id) { const u = (this.state.unis || []).find(x => x.id === patch.university_id); set.university_id = patch.university_id; if (u) set.uni = u.name; }
+      if (patch.year) { set.year_num = patch.year; set.year = 'Year ' + patch.year; }
+      localStorage.setItem('recall-program', JSON.stringify(set));
+    } catch (e) {}
+    if (!this.state.signedIn) return;
+    const uid = RecallAuth.userId(); if (!uid) return;
+    RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid), { method: 'PATCH', body: JSON.stringify(patch) }).catch(() => {});
   }
 
   // write id + name together so Question Bank never pairs this name with a
-  // stale recall-subject-id from an earlier funnel pick
+  // stale recall-subject-id from an earlier pick
   go(id, name) { try { localStorage.setItem('recall-subject', name); localStorage.setItem('recall-subject-id', id); sessionStorage.setItem('recall-direct', '1'); } catch (e) {} }
   pay(id, name) { try { localStorage.setItem('recall-pay-subject', name); localStorage.setItem('recall-pay-subject-id', id); } catch (e) {} }
 
-  nav(label) {
-    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
-    const dest = map[label]; if (dest) window.location.href = dest;
+  priceLabel(pm, pw) {
+    const f = (c) => { const d = c / 100; return '$' + (Number.isInteger(d) ? d : d.toFixed(2)); };
+    if (pm != null) return f(pm) + '/mo';
+    if (pw != null) return f(pw) + '/wk';
+    return '';
   }
 
   renderVals() {
     const s = this.state;
     const showError = s.err && !s.hasData;
-    const showCourses = !s.loading && !showError && s.signedIn && s.hasProgram;
-    return {
-      showError, retry: () => this.retry(), retrying: s.retrying,
-      retryLabel: s.retrying ? 'Retrying…' : 'Try again',
-      errMsg: navigator.onLine
-        ? 'This was a problem reaching the catalogue, not a change to your access. Try again in a moment.'
-        : 'You appear to be offline. Reconnect and try again.',
-      yes: true, n12: 12,
-      navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
-      onNav: (l) => this.nav(l),
-      subtitle: showCourses ? 'Past-paper question banks for your year.' : 'Your subjects, matched to your program.',
-      loading: s.loading,
-      showSignedOut: !s.loading && !showError && !s.signedIn,
-      showNoProgram: !s.loading && !showError && s.signedIn && !s.hasProgram,
-      showCourses,
-      hasSubjects: s.subjects.length > 0, noSubjects: showCourses && s.subjects.length === 0,
-      subjects: s.subjects.map(c => ({
+    const showLoading = s.loading && !s.hasData && !showError;
+    const ready = !showLoading && !showError;
+    const showGrid = ready && s.selUni == null;
+    const showCourses = ready && s.selUni != null;
+    const selUni = (s.unis || []).find(u => u.id === s.selUni) || null;
+
+    const unis = (s.unis || []).map(u => {
+      const empty = u.courseCount === 0;
+      return {
+        name: u.name, logoUrl: u.logo_url || '', hasLogo: !!u.logo_url, noLogo: !u.logo_url,
+        countLabel: empty ? 'Coming soon' : (u.courseCount + (u.courseCount === 1 ? ' course' : ' courses')),
+        countStyle: { display: 'block', fontSize: '13px', letterSpacing: '-.12px', color: empty ? '#b25000' : 'rgba(0,0,0,.5)', marginTop: '2px', fontWeight: empty ? '600' : '400' },
+        chevron: empty ? '' : '›',
+        disabled: empty,
+        onClick: empty ? (() => {}) : (() => this.selectUni(u.id)),
+        cardStyle: { display: 'flex', alignItems: 'center', gap: '14px', width: '100%', textAlign: 'left', padding: '18px 20px', borderRadius: '16px', border: '1px solid rgba(0,0,0,.06)', background: '#fff', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px', cursor: empty ? 'default' : 'pointer', opacity: empty ? 0.72 : 1 }
+      };
+    });
+
+    const years = [1, 2, 3, 4, 5, 6].map(y => ({
+      label: 'Year ' + y, onClick: () => this.selectYear(y),
+      style: { flex: 'none', height: '38px', padding: '0 16px', borderRadius: '980px', border: y === s.selYear ? 'none' : '1px solid rgba(0,0,0,.14)', background: y === s.selYear ? '#0071e3' : '#fff', color: y === s.selYear ? '#fff' : '#1d1d1f', fontSize: '14px', fontWeight: y === s.selYear ? '600' : '500', letterSpacing: '-.2px', cursor: 'pointer', whiteSpace: 'nowrap' }
+    }));
+
+    const courses = (s.subjects || []).filter(x => x.universityId === s.selUni && x.year === s.selYear).map(c => {
+      const price = this.priceLabel(c.priceM, c.priceW);
+      return {
         name: c.name,
-        meta: c.count.toLocaleString() + ' past questions · worked explanations',
-        badge: c.unlocked ? 'Unlocked' : 'Preview',
-        badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: c.unlocked ? '#1a7f37' : 'rgba(0,0,0,.45)', background: c.unlocked ? '#e5f5ea' : '#f0f0f4', padding: '3px 9px', borderRadius: '980px', flex: 'none' },
-        actionLabel: c.unlocked ? 'Study questions' : 'Try free questions',
-        locked: !c.unlocked, unlocked: c.unlocked,
-        pickGo: () => this.go(c.id, c.name), pickPay: () => this.pay(c.id, c.name)
-      })),
-      funnelOpen: s.funnelOpen,
-      openFunnel: () => this.setState({ funnelOpen: true }),
-      // closing after a partial walk may still have persisted a program — re-check
-      closeFunnel: () => this.setState({ funnelOpen: false, loading: true }, () => this.load()),
-      // the funnel persisted the program to profiles — reload so the gate lifts
-      onFunnelPick: () => this.setState({ funnelOpen: false, loading: true }, () => this.load())
+        meta: (c.count ? c.count.toLocaleString() : '0') + (c.count === 1 ? ' past question' : ' past questions') + ' · worked explanations',
+        unlocked: c.unlocked, locked: !c.unlocked,
+        badge: c.unlocked ? 'Unlocked' : (price || 'Preview'),
+        badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: c.unlocked ? '#1a7f37' : 'rgba(0,0,0,.5)', background: c.unlocked ? '#e5f5ea' : '#f0f0f4', padding: '3px 9px', borderRadius: '980px', flex: 'none' },
+        unlockLabel: price ? (price + ' · Unlock') : 'Unlock',
+        openGo: () => this.go(c.id, c.name),
+        previewGo: () => this.go(c.id, c.name),
+        unlockPay: () => this.pay(c.id, c.name)
+      };
+    });
+
+    return {
+      subtitle: showCourses ? ((selUni ? selUni.name : '') + ' · past-paper question banks') : 'Pick your university to see its question banks.',
+      showLoading, showError, showGrid, showCourses,
+      retry: () => this.retry(), retrying: s.retrying, retryLabel: s.retrying ? 'Retrying…' : 'Try again',
+      errMsg: navigator.onLine
+        ? 'There was a problem reaching the catalogue, not a change to your access. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and try again.',
+      skeletons: [1, 2, 3, 4],
+      unis, hasUnis: unis.length > 0, noUnis: showGrid && unis.length === 0,
+      selUniName: selUni ? selUni.name : '', selUniLogo: selUni ? (selUni.logo_url || '') : '',
+      selUniHasLogo: !!(selUni && selUni.logo_url), selUniNoLogo: !(selUni && selUni.logo_url),
+      changeProgram: () => this.changeProgram(),
+      years, yearHeading: 'Year ' + (s.selYear || 1) + ' question banks',
+      courses, hasCourses: courses.length > 0, noCourses: showCourses && courses.length === 0,
+      noCoursesMsg: 'No courses published for Year ' + (s.selYear || 1) + ' yet. Try another year, or check back soon.'
     };
   }
 }

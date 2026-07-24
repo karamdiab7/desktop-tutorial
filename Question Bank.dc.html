@@ -265,7 +265,6 @@
     </div>
   </sc-if>
 
-  <dc-import name="ProgramFunnel" open="{{ funnelOpen }}" registered-only="true" title="Choose a subject to practise" dismissible="{{ funnelDismissible }}" on-pick="{{ onPickSubject }}" on-close="{{ closeFunnel }}" hint-size="0,0"></dc-import>
   <dc-import name="Paywall" locked="{{ subjectLocked }}" subject="{{ lockedSubject }}" on-switch="{{ goSwitch }}" hint-size="0,0"></dc-import>
 
 </div>
@@ -618,7 +617,9 @@ class Component extends DCLogic {
   toggleHighlighter() { this.setState(s => ({ highlighterOn: !s.highlighterOn })); }
   toggleNotes() { this.setState(s => ({ notesOpen: !s.notesOpen })); }
 
-  openFunnel() { this.setState({ funnelOpen: true }); }
+  // The ProgramFunnel modal is retired (Student-IA Phase B). Switching subjects
+  // now goes through Browse (the store) — the only place a course is chosen.
+  openFunnel() { window.location.href = 'Browse.dc.html'; }
   closeFunnel() { this.setState(s => ({ funnelOpen: s.subject ? false : s.funnelOpen })); }
   onPickSubject(subject) {
     let prog = null, sid = null;
