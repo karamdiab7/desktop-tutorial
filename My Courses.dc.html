@@ -187,6 +187,12 @@ class Component extends DCLogic {
   retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
   componentDidMount() {
+    // Retired page: its content (subscriptions, expiry countdowns, renew, and
+    // lapsed courses) now lives on the Dashboard. Old links and bookmarks land
+    // there instead of on a stale copy that would drift out of sync.
+    try { window.location.replace('Dashboard.dc.html'); } catch (e) { window.location.href = 'Dashboard.dc.html'; }
+    return;
+    /* eslint-disable no-unreachable */
     this.load();
     const cached = RecallNav.cached();
     if (cached) this.setState({ navCtx: cached });

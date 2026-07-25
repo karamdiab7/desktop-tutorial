@@ -29,7 +29,7 @@ start of this audit; "after" is the state now.
 | **Performance** | Y | **Y** *(new)* | Y | Y | – |
 | **Saved** | Y | **Y** *(new)* | Y | Y | – |
 | **Create Test** | Y | **Y** *(new)* | Y | Y | – |
-| My Courses | Y | – | Y | Y | – |
+| ~~My Courses~~ | — | — | — | — | — | *(retired → redirects to Dashboard)*
 | **Search** | Y | – | **Y** *(new)* | **Y** *(new)* | – |
 | Results | Y | – | – | – | – |
 | Account | Y | – | – | – | – |
