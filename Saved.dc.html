@@ -122,6 +122,10 @@
         </sc-for>
       </div>
 
+      <sc-if value="{{ hasRemoveErr }}" hint-placeholder-val="{{ false }}">
+        <p style="margin:0 0 14px;font-size:13.5px;letter-spacing:-.15px;color:#d70015">{{ removeErr }}</p>
+      </sc-if>
+
       <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
         <div style="background:#fff;border-radius:12px;padding:44px 24px;text-align:center;box-shadow:rgba(0,0,0,.05) 0 1px 6px">
           <div style="font-size:16px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Nothing in this filter</div>
@@ -147,6 +151,7 @@
                 <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px">
                   <span style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#0071e3">Your note</span>
                   <sc-if value="{{ q.savedTick }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">Saved</span></sc-if>
+                  <sc-if value="{{ q.noteFailed }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:#d70015">Not saved — check your connection</span></sc-if>
                 </div>
                 <textarea value="{{ q.note }}" onInput="{{ q.onNote }}" placeholder="Add a note — a mnemonic, why you missed it, a page reference…" style="{{ q.noteStyle }}"></textarea>
               </div>
@@ -233,7 +238,7 @@ class Component extends DCLogic {
   // readable question columns (stem/topic). Answer + explanation are protected
   // columns a student can't SELECT, so review happens in the Question Bank
   // (via submit_answer), not inline here.
-  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, err: false, retrying: false, navCtx: null,
+  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, noteErr: {}, removeErr: '', err: false, retrying: false, navCtx: null,
     // reader: the full question (answer + explanation) for a question this
     // student has earned — served by get_saved_question_full (0032).
     readerQid: null, readerData: null, readerLoading: false, readerErr: '' };
@@ -389,13 +394,22 @@ class Component extends DCLogic {
     this._noteTimers[rowId] = setTimeout(() => {
       RecallAuth.authedFetch('/rest/v1/saved_questions?id=eq.' + rowId, {
         method: 'PATCH', body: JSON.stringify({ note: val })
-      }).then(() => this.setState(s => ({ savedFlash: { ...s.savedFlash, [rowId]: true } }))).catch(() => {});
+      }).then(r => {
+        if (!r.ok) throw new Error('note save failed');
+        this.setState(s => ({ savedFlash: { ...s.savedFlash, [rowId]: true }, noteErr: { ...s.noteErr, [rowId]: false } }));
+      // a note is real study work — never let it fail silently and vanish on reload
+      }).catch(() => this.setState(s => ({ noteErr: { ...s.noteErr, [rowId]: true } })));
     }, 600);
   }
 
   remove(rowId) {
-    RecallAuth.authedFetch('/rest/v1/saved_questions?id=eq.' + rowId, { method: 'DELETE' }).catch(() => {});
+    // optimistic, but restored if the delete fails — otherwise the row vanishes
+    // from view and silently returns on the next load
+    const prev = this.state.saved;
     this.setState(s => ({ saved: s.saved.filter(q => q.rowId !== rowId) }));
+    RecallAuth.authedFetch('/rest/v1/saved_questions?id=eq.' + rowId, { method: 'DELETE' })
+      .then(r => { if (!r.ok) throw new Error('delete failed'); })
+      .catch(() => this.setState({ saved: prev, removeErr: 'Couldn’t remove that one — it’s back in your list.' }));
   }
 
   // "Practise these" builds a real block from the flagged questions rather than
@@ -461,7 +475,7 @@ class Component extends DCLogic {
       badge: 'Flagged',
       badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: '#0071e3', background: '#e8f1fd', padding: '3px 9px', borderRadius: '980px' },
       topic: q.topic || '—', source: 'Flagged', stem: q.stem, answer: 'Study to reveal the answer',
-      note: q.note, savedTick: !!s.savedFlash[q.rowId],
+      note: q.note, savedTick: !!s.savedFlash[q.rowId], noteFailed: !!(s.noteErr || {})[q.rowId],
       hasLecture: false, lectureLabel: '', lectureBy: '',
       onNote: (e) => this.onNote(q.rowId, e.target.value),
       remove: () => this.remove(q.rowId),
@@ -499,6 +513,7 @@ class Component extends DCLogic {
       backToSubject: () => this.setState({ view: 'subject', readerQid: null, readerData: null, readerErr: '' }),
       subjName, subjMeta: subjLive.length + ' flagged',
       filters, items, visibleCount: subjLive.length, isEmpty: subjLive.length === 0,
+      hasRemoveErr: !!s.removeErr, removeErr: s.removeErr,
       studyAll: () => this.studySubject(subjName)
     };
   }
