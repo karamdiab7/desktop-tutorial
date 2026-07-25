@@ -30,7 +30,7 @@ start of this audit; "after" is the state now.
 | Saved | Y | – | Y | Y | – |
 | Create Test | Y | – | Y | Y | – |
 | My Courses | Y | – | Y | Y | – |
-| Search | Y | – | – | – | – |
+| **Search** | Y | – | **Y** *(new)* | **Y** *(new)* | – |
 | Results | Y | – | – | – | – |
 | Account | Y | – | – | – | – |
 | Paywall | Y | – | – | – | – |
@@ -49,12 +49,18 @@ start of this audit; "after" is the state now.
   yet"*, so a dropped connection told a paying student the course was **empty**.
   It now distinguishes failure from emptiness, states the offline case
   separately, and offers a retry.
+- **Search had the same defect, arguably worse.** A failed search rendered as
+  *"No matches for X"* — an answer the student believes. Failure now says so and
+  offers a retry; "no matches" is reserved for a search that actually ran.
 
 ## Still open (honest)
 1. **SWR on 4 of 18 pages.** Infra exists (`RecallCache`); wiring it into
    Search, Results, Account, Payment, Paywall, Performance, Saved, Create Test
    and Question Bank is per-page work, not yet done.
-2. **retry / error≠empty missing** on Search, Results, Account, Paywall.
+2. **retry / error≠empty missing** on Results, Account, Paywall. (Results falls
+   back to a local set on failure, so it degrades rather than lying; Account and
+   Paywall are low-traffic. Search and Question Bank — the two that actively
+   misled — are fixed.)
 3. **Skeletons on 1 page** (Dashboard). Others render a spinner or blank first.
 4. **5b Lighthouse — not run, and I cannot run it here.** This sandbox has no
    browser rendering, so any score I reported would be invented. It needs a real
