@@ -111,23 +111,47 @@
 
       <!-- left column: what you are studying, then what you have finished -->
       <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <!-- HERO: your courses and their topics — the main object of the product -->
+      <sc-for list="{{ courses }}" as="c" hint-placeholder-count="2">
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px">
-          <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Your subjects</h2>
-          <a href="Performance.dc.html" style="font-size:14px;letter-spacing:-.22px;color:#0066cc">Full analytics ›</a>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+          <div style="min-width:0;flex:1">
+            <h2 style="margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:-.35px;font-family:var(--font-display,sans-serif)">{{ c.name }}</h2>
+            <p style="margin:0;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ c.coverageMeta }} · {{ c.topicCount }} · <span style="color:{{ c.accColor }};font-weight:600">{{ c.acc }}</span> correct</p>
+          </div>
+          <div style="display:flex;gap:8px;flex:none">
+            <button onClick="{{ c.buildTest }}" style="height:34px;padding:0 15px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:13.5px;font-weight:600;letter-spacing:-.15px;font-family:inherit;cursor:pointer">Build a test</button>
+            <button onClick="{{ c.openCourse }}" style="height:34px;padding:0 15px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#1d1d1f;font-size:13.5px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer">Open ›</button>
+          </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <sc-for list="{{ subjects }}" as="sub" hint-placeholder-count="6">
-            <div>
-              <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:7px">
-                <span class="{{ skCls }}" style="font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ sub.name }}</span>
-                <span class="{{ skCls }}" style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ sub.done }} · <span style="color:{{ sub.pctColor }};font-weight:600">{{ sub.pct }}</span></span>
+        <div style="height:8px;border-radius:4px;background:#ececf0;overflow:hidden;margin-bottom:18px"><span style="{{ c.barStyle }}"></span></div>
+
+        <sc-if value="{{ c.hasTopics }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ c.topics }}" as="t" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <span style="flex:1;min-width:120px;font-size:14.5px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ t.name }}</span>
+                <span style="flex:none;font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.45);font-variant-numeric:tabular-nums">{{ t.meta }}</span>
+                <span style="flex:none;width:38px;text-align:right;font-size:13px;font-weight:600;letter-spacing:-.15px;color:{{ t.accColor }}">{{ t.acc }}</span>
+                <div style="flex:none;width:110px;height:6px;border-radius:3px;background:#ececf0;overflow:hidden"><span style="{{ t.barStyle }}"></span></div>
+                <button onClick="{{ t.practise }}" style="flex:none;height:28px;padding:0 13px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#0071e3;font-size:12.5px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Practise</button>
               </div>
-              <div style="height:7px;border-radius:4px;background:#ececf0;overflow:hidden"><span style="{{ sub.barStyle }}"></span></div>
-            </div>
-          </sc-for>
-        </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ c.noTopics }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">No topics published in this course yet.</p>
+        </sc-if>
       </x-import>
+      </sc-for>
+
+      <sc-if value="{{ noCourses }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
+        <h2 style="margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">No courses yet</h2>
+        <p style="margin:0 0 16px;font-size:14px;line-height:1.5;letter-spacing:-.2px;color:rgba(0,0,0,.6)">Unlock a course to see its topics and start practising.</p>
+        <a href="Browse.dc.html" style="display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:980px;background:#0071e3;color:#fff;font-size:14px;font-weight:600;letter-spacing:-.2px">Browse courses ›</a>
+      </x-import>
+      </sc-if>
 
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
         <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px">
@@ -150,11 +174,6 @@
       </div>
 
       <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
-        <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
-          <h2 style="margin:0 0 4px;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Build a test</h2>
-          <p style="margin:0 0 16px;font-size:14px;line-height:1.45;letter-spacing:-.2px;color:rgba(0,0,0,.6)">Choose subjects, years, mode and length — then start a custom block.</p>
-          <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" size="lg" onClick="{{ goCreate }}" style="{{ fullBtn }}" hint-size="100%,48px">Create a test</x-import>
-        </x-import>
 
         <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" style="{{ fullH }}" hint-size="100%,auto">
           <h2 style="margin:0 0 14px;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">Focus next</h2>
@@ -217,8 +236,11 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/user_daily_activity?user_id=eq.' + encodeURIComponent(uid) + '&select=day').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=subject,mode,total,answered,correct,created_at&order=created_at.desc&limit=4').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json())
-    ]).then(([profRows, stats, enrolls, subjStats, topicProg, days, recentAttempts, saved, progress]) => {
+      RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json()),
+      // the full topic list per course — courses and their topics are the focus
+      // of this page, so topics the student hasn't started must show too
+      RecallAuth.authedFetch('/rest/v1/topic_stats?select=subject_id,topic,published_count&order=topic').then(r => r.json())
+    ]).then(([profRows, stats, enrolls, subjStats, topicProg, days, recentAttempts, saved, progress, topicAll]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
       const active = {};
@@ -256,6 +278,7 @@ class Component extends DCLogic {
         topicProg: Array.isArray(topicProg) ? topicProg : [],
         days: Array.isArray(days) ? days : [],
         recentAttempts: Array.isArray(recentAttempts) ? recentAttempts : [],
+        topicAll: Array.isArray(topicAll) ? topicAll : [],
         flaggedCount: Array.isArray(saved) ? saved.length : 0, resume
       };
       if (window.RecallCache) RecallCache.put('dashboard', fresh);
@@ -341,6 +364,55 @@ class Component extends DCLogic {
       return { name: x.name, done: b.done + ' done', pct: b.answered ? pct + '%' : '-', pctColor: c, barStyle: this.bar(b.answered ? pct : 0, c) };
     });
 
+    // ---- the hero: each course with its topics, every row actionable ----
+    // Coverage (distinct questions done / published) is the honest "how far
+    // through this am I" number; accuracy is shown next to it, not instead.
+    const progByTopic = {};
+    (s.topicProg || []).forEach(t => {
+      if (!t.topic) return;
+      progByTopic[(t.subject_id || '') + '||' + t.topic] = t;
+    });
+    const topicsBySubject = {};
+    (s.topicAll || []).forEach(t => {
+      if (!t.subject_id || !t.topic) return;
+      (topicsBySubject[t.subject_id] || (topicsBySubject[t.subject_id] = [])).push(t);
+    });
+    const courses = s.subjects.map(x => {
+      const b = bySubj[x.id] || bySubj[x.name] || { answered: 0, correct: 0, done: 0 };
+      const total = x.count || 0;
+      const coverage = total ? Math.round((b.done / total) * 100) : 0;
+      const acc = b.answered ? Math.round((b.correct / b.answered) * 100) : 0;
+      const accColor = b.answered ? band(acc) : 'rgba(0,0,0,.4)';
+      const topics = (topicsBySubject[x.id] || []).map(t => {
+        const tp = progByTopic[(x.id || '') + '||' + t.topic] || {};
+        const tTotal = t.published_count || 0;
+        const tDone = tp.questions_done || 0;
+        const tAns = tp.items_answered || 0;
+        const tAcc = tAns ? Math.round(((tp.items_correct || 0) / tAns) * 100) : 0;
+        const tCov = tTotal ? Math.round((tDone / tTotal) * 100) : 0;
+        return {
+          name: t.topic,
+          meta: tTotal ? (tDone + ' / ' + tTotal) : 'No questions yet',
+          acc: tAns ? tAcc + '%' : '—',
+          accColor: tAns ? band(tAcc) : 'rgba(0,0,0,.35)',
+          barStyle: this.bar(tCov, tDone === 0 ? 'rgba(0,0,0,.18)' : band(tAcc || 100)),
+          disabled: tTotal === 0,
+          practise: () => { if (tTotal > 0) this.goPractise({ id: x.id, name: x.name }, t.topic); }
+        };
+      });
+      return {
+        name: x.name,
+        coverage: coverage + '%',
+        coverageMeta: total ? (b.done + ' of ' + total + ' questions') : 'No published questions yet',
+        acc: b.answered ? acc + '%' : '—', accColor,
+        barStyle: this.bar(coverage, b.answered ? band(acc) : blue),
+        topics, hasTopics: topics.length > 0, noTopics: topics.length === 0,
+        topicCount: topics.length + ' topic' + (topics.length === 1 ? '' : 's'),
+        buildTest: () => { try { localStorage.setItem('recall-subject', x.name); if (x.id) localStorage.setItem('recall-subject-id', x.id); } catch (e) {} window.location.href = 'Create Test.dc.html'; },
+        openCourse: () => this.goSubject({ id: x.id, name: x.name })
+      };
+    });
+
     // weak topics from user_topic_progress — DISTINCT-question accuracy (re-answers
     // can't skew it), lowest first, only topics with at least 3 questions tried
     let weakAreas = s.topicProg
@@ -394,7 +466,7 @@ class Component extends DCLogic {
       action = { kicker: 'Get started', title: 'Unlock your first subject', meta: 'Pick your program in Browse and unlock a subject to start practising.', label: 'Browse subjects ›', bar: false, go: () => { window.location.href = 'Browse.dc.html'; } };
     }
     return {
-      yes: true, n12: 12, fullH: { height: '100%' }, fullBtn: { width: '100%', textAlign: 'center', borderRadius: '11px' },
+      yes: true, n12: 12, fullH: { height: '100%' },
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Question bank', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       greeting, heroSub,
@@ -415,7 +487,6 @@ class Component extends DCLogic {
       actionHasBar: !!(action && action.bar),
       goAction: action ? action.go : () => {},
       resumeBarStyle: r ? { display: 'block', height: '100%', width: Math.round((r.answered / r.total) * 100) + '%', background: '#0071e3', borderRadius: '3px' } : {},
-      goCreate: () => { window.location.href = 'Create Test.dc.html'; },
       stats: [
         { label: 'Questions done', value: questionsDone.toLocaleString(), delta: setsTotal + ' set' + (setsTotal === 1 ? '' : 's') + ' finished', deltaColor: 'rgba(0,0,0,.5)' },
         { label: 'Overall correct', value: answeredTotal ? acc + '%' : '-', delta: answeredTotal ? (correctTotal + ' of ' + answeredTotal) : 'No answers yet', deltaColor: answeredTotal && acc >= 62 ? green : 'rgba(0,0,0,.5)' },
@@ -431,6 +502,11 @@ class Component extends DCLogic {
           ? [1, 2, 3].map(i => ({ name: 'Subject placeholder', done: '000 done', pct: '00%', pctColor: 'rgba(0,0,0,.4)', barStyle: this.bar(0, blue) }))
           : [{ name: 'No subjects unlocked yet', done: '', pct: '', pctColor: 'rgba(0,0,0,.4)', barStyle: this.bar(0, blue) }],
       weakAreas,
+      // courses + their topics: the primary object of the page
+      courses,
+      hasCourses: courses.length > 0,
+      coursesLoading: s.loading && !s.hasData && courses.length === 0,
+      noCourses: !s.loading && courses.length === 0,
       recent
     };
   }
