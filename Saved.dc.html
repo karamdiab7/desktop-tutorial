@@ -233,7 +233,99 @@ class Component extends DCLogic {
   // readable question columns (stem/topic). Answer + explanation are protected
   // columns a student can't SELECT, so review happens in the Question Bank
   // (via submit_answer), not inline here.
-  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, err: false, retrying: false, navCtx: null };
+  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, err: false, retrying: false, navCtx: null,
+    // reader: the full question (answer + explanation) for a question this
+    // student has earned — served by get_saved_question_full (0032).
+    readerQid: null, readerData: null, readerLoading: false, readerErr: '' };
+
+  // Open the full-question reader. The RPC only returns content for a question
+  // the caller saved or answered, so a missing/denied row is a normal state,
+  // not a crash.
+  openReader(qid) {
+    if (!qid) return;
+    this.setState({ view: 'reader', readerQid: qid, readerData: null, readerLoading: true, readerErr: '' });
+    RecallAuth.authedFetch('/rest/v1/rpc/get_saved_question_full', {
+      method: 'POST', body: JSON.stringify({ p_question_id: qid })
+    }).then(r => r.json().then(d => ({ ok: r.ok, status: r.status, d })))
+      .then(({ ok, status, d }) => {
+        if (this.state.readerQid !== qid) return;              // a newer open won
+        if (!ok) {
+          // 404 = the RPC has not been applied to this database yet
+          const msg = status === 404
+            ? 'The review reader needs database migration 0032 applied.'
+            : 'We could not load this question just now.';
+          this.setState({ readerLoading: false, readerErr: msg });
+          return;
+        }
+        if (!d) { this.setState({ readerLoading: false, readerErr: 'This question is no longer available.' }); return; }
+        this.setState({ readerLoading: false, readerData: d, readerErr: '' });
+      })
+      .catch(() => { if (this.state.readerQid === qid) this.setState({ readerLoading: false, readerErr: 'We could not load this question just now.' }); });
+  }
+  stepReader(list, dir) {
+    const i = list.findIndex(x => x.qid === this.state.readerQid);
+    const next = list[i + dir];
+    if (next) this.openReader(next.qid);
+  }
+
+  // Shape the RPC payload for the reader template. Explanation blocks are the
+  // admin schema ({type:'text'|'image'|'table'}); the reader renders prose, so
+  // text blocks are surfaced and non-text ones are named rather than dropped.
+  readerVals(list) {
+    const s = this.state;
+    const d = s.readerData || {};
+    const row = (list || []).find(x => x.qid === s.readerQid) || {};
+    const idx = (list || []).findIndex(x => x.qid === s.readerQid);
+    const flat = (blocks) => (Array.isArray(blocks) ? blocks : []).map(b => {
+      if (!b) return '';
+      if (typeof b === 'string') return b;
+      if (b.type === 'text') return b.value || '';
+      if (b.type === 'image') return b.caption ? ('[Figure] ' + b.caption) : '[Figure]';
+      if (b.type === 'table') return b.title ? ('[Table] ' + b.title) : '[Table]';
+      return b.value || '';
+    }).filter(x => x && String(x).trim());
+
+    const busy = s.readerLoading, problem = s.readerErr;
+    const explanation = problem ? [problem]
+      : busy ? ['Loading the explanation…']
+      : (() => { const e = flat(d.explanationBlocks); return e.length ? e : ['No explanation was written for this question yet.']; })();
+
+    const correct = String(d.correct || '').toUpperCase();
+    const choices = (Array.isArray(d.choices) ? d.choices : []).map(c => {
+      const letter = String((c && c.letter) || '').toUpperCase();
+      const on = !!letter && letter === correct;
+      return {
+        letter, text: (c && c.text) || '', correct: on,
+        rowStyle: { display: 'flex', alignItems: 'center', gap: '11px', padding: '12px 14px', borderRadius: '10px', border: on ? '1.5px solid #1a7f37' : '1px solid rgba(0,0,0,.12)', background: on ? '#e8f6ec' : '#fff' },
+        letterStyle: { flex: 'none', width: '25px', height: '25px', borderRadius: '50%', background: on ? '#1a7f37' : '#f0f0f4', color: on ? '#fff' : 'rgba(0,0,0,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '600' }
+      };
+    });
+
+    const why = d.wrongWhy && typeof d.wrongWhy === 'object'
+      ? Object.keys(d.wrongWhy).sort().map(k => k + ': ' + d.wrongWhy[k]).join('  ')
+      : '';
+    const unpublished = !!d.status && d.status !== 'Published';
+    const navBtn = (enabled) => ({ display: 'inline-flex', alignItems: 'center', gap: '6px', height: '38px', padding: '0 16px', borderRadius: '980px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: enabled ? '#1d1d1f' : 'rgba(0,0,0,.28)', fontSize: '14px', fontWeight: '500', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: enabled ? 'pointer' : 'not-allowed' });
+    const hasPrev = idx > 0, hasNext = idx > -1 && idx < (list || []).length - 1;
+
+    return {
+      badge: unpublished ? 'No longer published' : 'Flagged',
+      badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: unpublished ? '#b25000' : '#0071e3', background: unpublished ? '#fff4e5' : '#e8f1fd', padding: '3px 9px', borderRadius: '980px' },
+      topic: d.topic || row.topic || '—',
+      source: d.subject || row.subject || '',
+      counter: idx > -1 ? (idx + 1) + ' of ' + (list || []).length : '',
+      stem: busy ? 'Loading…' : (d.stem || row.stem || ''),
+      choices, explanation,
+      hasWhyNot: !!why, whyNot: why,
+      note: row.note || '',
+      onNote: (e) => this.onNote(row.rowId, e.target.value),
+      noteStyle: { width: '100%', minHeight: '54px', resize: 'vertical', border: '1px solid rgba(0,0,0,.1)', borderRadius: '8px', padding: '9px 11px', fontSize: '14px', lineHeight: '1.45', letterSpacing: '-.15px', color: '#1d1d1f', background: '#fff' },
+      hasLecture: false, lectureLabel: '', lectureBy: '',
+      prev: () => { if (hasPrev) this.stepReader(list, -1); },
+      next: () => { if (hasNext) this.stepReader(list, 1); },
+      prevStyle: navBtn(hasPrev), nextStyle: navBtn(hasNext)
+    };
+  }
 
   retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
@@ -302,15 +394,35 @@ class Component extends DCLogic {
     this.setState(s => ({ saved: s.saved.filter(q => q.rowId !== rowId) }));
   }
 
+  // "Practise these" builds a real block from the flagged questions rather than
+  // opening the whole course: a subject is never a block.
   studySubject(name) {
-    // pair the name with its id (or clear a stale one) so Question Bank loads the right subject
-    const row = this.state.saved.find(q => q.subject === name && q.subjectId);
-    try {
-      localStorage.setItem('recall-subject', name);
-      if (row) localStorage.setItem('recall-subject-id', row.subjectId); else localStorage.removeItem('recall-subject-id');
-      sessionStorage.setItem('recall-direct', '1');
-    } catch (e) {}
-    window.location.href = 'Question Bank.dc.html';
+    const mine = this.state.saved.filter(q => q.subject === name && q.qid);
+    if (!mine.length) return;
+    const row = mine.find(q => q.subjectId);
+    const subjectId = row ? row.subjectId : null;
+    const ids = mine.map(q => q.qid);
+    const handoff = () => {
+      try {
+        localStorage.setItem('recall-subject', name);
+        if (subjectId) localStorage.setItem('recall-subject-id', subjectId); else localStorage.removeItem('recall-subject-id');
+        localStorage.removeItem('recall-topic');
+        sessionStorage.setItem('recall-direct', '1');
+      } catch (e) {}
+      window.location.href = 'Question Bank.dc.html';
+    };
+    RecallAuth.authedFetch('/rest/v1/custom_tests', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=representation' },
+      body: JSON.stringify({
+        user_id: RecallAuth.userId(), subject_id: subjectId, subject: name,
+        topics: ['Flagged'], question_count: ids.length, mode: 'tutor', pool: ids, done: 0
+      })
+    }).then(r => r.json()).then(rows => {
+      const t = Array.isArray(rows) && rows[0];
+      try { if (t && t.id) localStorage.setItem('recall-test-id', t.id); } catch (e) {}
+      handoff();
+    }).catch(handoff);
   }
 
   nav(label) {
@@ -349,7 +461,7 @@ class Component extends DCLogic {
       hasLecture: false, lectureLabel: '', lectureBy: '',
       onNote: (e) => this.onNote(q.rowId, e.target.value),
       remove: () => this.remove(q.rowId),
-      openReader: () => this.studySubject(subjName),
+      openReader: () => this.openReader(q.qid),
       noteStyle: { width: '100%', minHeight: '54px', resize: 'vertical', border: '1px solid rgba(0,0,0,.1)', borderRadius: '8px', padding: '9px 11px', fontSize: '14px', lineHeight: '1.45', letterSpacing: '-.15px', color: '#1d1d1f', background: '#fff' }
     }));
     // single "flagged" concept — one filter chip
@@ -367,7 +479,7 @@ class Component extends DCLogic {
     return {
       yes: true, n12: 12,
       navGroups: RecallNav.build({ activePage: 'Saved.dc.html', ...(s.navCtx || {}) }),
-      isReader: false, rd: { choices: [], explanation: [], noteStyle: {}, badgeStyle: {}, prevStyle: {}, nextStyle: {} },
+      isReader: s.view === 'reader', rd: this.readerVals(subjLive),
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Practice', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       isLibrary: s.view === 'library', isSubject: s.view === 'subject',
@@ -380,9 +492,7 @@ class Component extends DCLogic {
       libraryEmpty: !s.loading && !s.err && subjectCards.length === 0, subjectCards,
       goPractice: () => { window.location.href = 'Practice.dc.html'; },
       backToLibrary: () => this.backToLibrary(),
-      // the reader view is currently disabled (isReader is hard-coded false above),
-      // but its back button was bound to nothing — keep the binding honest
-      backToSubject: () => this.setState({ view: 'subject' }),
+      backToSubject: () => this.setState({ view: 'subject', readerQid: null, readerData: null, readerErr: '' }),
       subjName, subjMeta: subjLive.length + ' flagged',
       filters, items, visibleCount: subjLive.length, isEmpty: subjLive.length === 0,
       studyAll: () => this.studySubject(subjName)
