@@ -32,7 +32,7 @@ start of this audit; "after" is the state now.
 | ~~My Courses~~ | — | — | — | — | — | *(retired → redirects to Dashboard)*
 | **Search** | Y | – | **Y** *(new)* | **Y** *(new)* | – |
 | Results | Y | – | – | – | – |
-| Account | Y | – | – | – | – |
+| **Account** | Y | – | – | **Y** *(new)* | – |
 | Paywall | Y | – | – | – | – |
 | Auth | Y | – | – | – | n/a |
 | **Lectures** | **Y** *(new)* | – | n/a | n/a | n/a |
@@ -59,10 +59,15 @@ start of this audit; "after" is the state now.
    Payment, Paywall, Question Bank. Note the deliberate boundary — Create Test
    caches only the *catalogue*, never the pool counts, which must stay live
    because allocating a block changes them.
-2. **retry / error≠empty missing** on Results, Account, Paywall. (Results falls
-   back to a local set on failure, so it degrades rather than lying; Account and
-   Paywall are low-traffic. Search and Question Bank — the two that actively
-   misled — are fixed.)
+2. **retry missing** on Results, Account, Paywall — but none of them now lie:
+   Results falls back to a local set, Paywall shows "Subscribe" rather than
+   inventing a price, and Account reports a failed save. Search and Question
+   Bank, the two that actively misled, are fixed.
+2b. **Silent write failures — fixed.** Every POST/PATCH/DELETE was audited for a
+   swallowed `.catch`. Three lost real work and now report: Account's name save,
+   Saved's note PATCH (a note used to vanish on reload), and Saved's remove
+   (which hid a row that quietly came back). Remaining swallowed catches are
+   background reads or admin-side refreshes, where a silent retry is correct.
 3. **Skeletons on 2 pages** (Dashboard, Practice). Browse, Performance, Saved and
    Create Test still show a spinner or a text line on a cold first visit; repeat
    visits skip it via the SWR cache.
