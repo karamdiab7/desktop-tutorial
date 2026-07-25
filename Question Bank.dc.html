@@ -95,6 +95,10 @@
           <p style="margin:0 0 14px">{{ stemText }}</p>
           <p style="margin:0;font-weight:600;color:#1d1d1f">{{ questionText }}</p>
         </div>
+        <!-- a failed load offers a way out; it is never mistaken for "no content" -->
+        <sc-if value="{{ showLoadError }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ retryLoad }}" class="errbtn" style="margin-top:16px">{{ retryLoadLabel }}</button>
+        </sc-if>
         <sc-if value="{{ showStemSlot }}" hint-placeholder-val="{{ true }}">
         <div style="margin-top:18px">
           <image-slot id="{{ stemFigId }}" placeholder="Drop the question figure — ECG, X-ray, photo (optional)" shape="rounded" radius="12" style="display:block;width:100%;height:200px"></image-slot>
@@ -305,6 +309,7 @@ class Component extends DCLogic {
     grading: false,
     loading: true,
     bootMsg: '',
+    loadErr: false,     // a failed load, distinct from "no questions exist"
     trialUsed: 0,
     needSignIn: false,
     notes: '',
@@ -313,7 +318,16 @@ class Component extends DCLogic {
   TRIAL_LIMIT = 30;
   letterFor(i) { return 'ABCDE'[i]; }
   placeholderQ(msg) { return { qid: '—', topic: '', stem: msg, question: '', choices: [], image: '' }; }
-  cur() { return this.QUESTIONS[this.state.idx] || this.placeholderQ(this.state.loading ? 'Loading questions...' : (this.state.bootMsg || 'No questions available.')); }
+  cur() {
+    const s = this.state;
+    const msg = s.loading ? 'Loading questions…'
+      : s.loadErr ? (navigator.onLine
+          ? 'We couldn’t load these questions. Nothing is lost — retry below.'
+          : 'You appear to be offline. Reconnect and retry — nothing is lost.')
+      : (s.bootMsg || 'No questions available.');
+    return this.QUESTIONS[s.idx] || this.placeholderQ(msg);
+  }
+  retryLoad() { this.setState({ loading: true, loadErr: false, bootMsg: '' }, () => this.loadQuestionSet()); }
 
   // ---------- live question loading (from the questions table) ----------
   normChoices(raw) {
@@ -349,7 +363,11 @@ class Component extends DCLogic {
     // pool; this path is the fallback when that write failed, and a whole course
     // never has a bounded set — cap both rather than serving 92 or 400 at once.
     filter += '&limit=' + this.SUBJECT_FALLBACK_LIMIT;
-    this.fetchQuestions(filter).then(rows => this.buildQuestions(rows)).catch(() => this.buildQuestions([]));
+    // A failed fetch must never be reported as "this course has no questions" —
+    // that reads as lost content to a student whose connection simply dropped.
+    this.fetchQuestions(filter)
+      .then(rows => this.buildQuestions(rows))
+      .catch(() => this.setState({ loading: false, loadErr: true }));
   }
   // Honor a custom-test pool (exact ids/order) from Create Test; else all Published for the subject.
   loadQuestionSet() {
@@ -773,6 +791,7 @@ class Component extends DCLogic {
       itemNo: s.idx + 1, itemTotal: this.QUESTIONS.length, qidLabel: q.qid,
       subjectChip: shortSubj,
       stemText: q.stem, questionText: q.question,
+      showLoadError: !!s.loadErr, retryLoad: () => this.retryLoad(), retryLoadLabel: 'Try again',
       stemFigId: 'stem-fig-' + q.qid, explFigId: 'expl-fig-' + q.qid,
       correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
       yourTime: this.fmt(yourTimeSec),
