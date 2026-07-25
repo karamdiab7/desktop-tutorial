@@ -117,9 +117,10 @@
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px">
           <div style="min-width:0;flex:1">
             <h2 style="margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:-.35px;font-family:var(--font-display,sans-serif)">{{ c.name }}</h2>
-            <p style="margin:0;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ c.coverageMeta }} · {{ c.topicCount }} · <span style="color:{{ c.accColor }};font-weight:600">{{ c.acc }}</span> correct</p>
+            <p style="margin:0;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ c.coverageMeta }} · {{ c.topicCount }} · <span style="color:{{ c.accColor }};font-weight:600">{{ c.acc }}</span> correct · <span style="color:{{ c.accessColor }}">{{ c.accessLabel }}</span></p>
           </div>
           <div style="display:flex;gap:8px;flex:none">
+            <sc-if value="{{ c.showRenew }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.goRenew }}" style="height:34px;padding:0 15px;border-radius:980px;border:1px solid #b25000;background:#fff4e5;color:#b25000;font-size:13.5px;font-weight:600;letter-spacing:-.15px;font-family:inherit;cursor:pointer">Renew</button></sc-if>
             <button onClick="{{ c.buildTest }}" style="height:34px;padding:0 15px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:13.5px;font-weight:600;letter-spacing:-.15px;font-family:inherit;cursor:pointer">Build a test</button>
             <button onClick="{{ c.openCourse }}" style="height:34px;padding:0 15px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#1d1d1f;font-size:13.5px;font-weight:500;letter-spacing:-.15px;font-family:inherit;cursor:pointer">Open ›</button>
           </div>
@@ -144,6 +145,22 @@
         </sc-if>
       </x-import>
       </sc-for>
+
+      <!-- lapsed subscriptions: kept visible, progress preserved -->
+      <sc-if value="{{ hasLapsed }}" hint-placeholder-val="{{ false }}">
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="20px 22px" hint-size="100%,auto">
+        <h2 style="margin:0 0 12px;font-size:17px;font-weight:600;letter-spacing:-.25px;color:#b25000">Access ended</h2>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ lapsedCourses }}" as="lc" hint-placeholder-count="1">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span style="flex:1;min-width:120px;font-size:14.5px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ lc.name }}</span>
+              <span style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ lc.note }}</span>
+              <button onClick="{{ lc.goRenew }}" style="flex:none;height:30px;padding:0 14px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:12.5px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Renew</button>
+            </div>
+          </sc-for>
+        </div>
+      </x-import>
+      </sc-if>
 
       <sc-if value="{{ noCourses }}" hint-placeholder-val="{{ false }}">
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" hint-size="100%,auto">
@@ -243,12 +260,21 @@ class Component extends DCLogic {
     ]).then(([profRows, stats, enrolls, subjStats, topicProg, days, recentAttempts, saved, progress, topicAll]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
-      const active = {};
+      // subscription state per subject (absorbed from the old My Courses page):
+      // active with an expiry countdown, and lapsed ones kept visible to renew
+      const active = {}, expiresBy = {}, expiredBy = {};
       (Array.isArray(enrolls) ? enrolls : []).forEach(e => {
-        if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) active[e.subject_id] = true;
+        if (e.status !== 'active') return;
+        if (!e.expires_at || new Date(e.expires_at).getTime() > now) {
+          active[e.subject_id] = true; expiresBy[e.subject_id] = e.expires_at || null;
+        } else {
+          expiredBy[e.subject_id] = e.expires_at;
+        }
       });
       const subjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false && active[x.subject_id])
-        .map(x => ({ id: x.subject_id, name: x.subject, count: x.published_count || 0 }));
+        .map(x => ({ id: x.subject_id, name: x.subject, count: x.published_count || 0, expiresAt: expiresBy[x.subject_id] || null }));
+      const lapsed = (Array.isArray(stats) ? stats : []).filter(x => expiredBy[x.subject_id])
+        .map(x => ({ id: x.subject_id, name: x.subject, expiredAt: expiredBy[x.subject_id] }));
       // resume card = the newest incomplete BLOCK (a built test or a topic block).
       // Legacy subject-wide sessions are skipped: a whole course is not a block,
       // and its answers are already recorded in question_responses.
@@ -279,6 +305,7 @@ class Component extends DCLogic {
         days: Array.isArray(days) ? days : [],
         recentAttempts: Array.isArray(recentAttempts) ? recentAttempts : [],
         topicAll: Array.isArray(topicAll) ? topicAll : [],
+        lapsed,
         flaggedCount: Array.isArray(saved) ? saved.length : 0, resume
       };
       if (window.RecallCache) RecallCache.put('dashboard', fresh);
@@ -305,7 +332,7 @@ class Component extends DCLogic {
   goSubject(sub) { RecallNav.goSubject(sub); }
 
   nav(label) {
-    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Practice.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'Dashboard.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Practice.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
     const dest = map[label];
     if (dest) window.location.href = dest;
   }
@@ -400,8 +427,18 @@ class Component extends DCLogic {
           practise: () => { if (tTotal > 0) this.goPractise({ id: x.id, name: x.name }, t.topic); }
         };
       });
+      // access countdown (from the merged My Courses content)
+      let accessLabel = 'Lifetime access', accessColor = 'rgba(0,0,0,.4)', renew = false;
+      if (x.expiresAt) {
+        const days = Math.ceil((new Date(x.expiresAt).getTime() - Date.now()) / 86400000);
+        accessLabel = days <= 0 ? 'Expired' : days === 1 ? 'Expires tomorrow' : days + ' days left';
+        accessColor = days <= 7 ? '#b25000' : 'rgba(0,0,0,.4)';
+        renew = days <= 7;
+      }
       return {
         name: x.name,
+        accessLabel, accessColor, showRenew: renew,
+        goRenew: () => { try { localStorage.setItem('recall-pay-subject', x.name); if (x.id) localStorage.setItem('recall-pay-subject-id', x.id); } catch (e) {} window.location.href = 'Payment.dc.html'; },
         coverage: coverage + '%',
         coverageMeta: total ? (b.done + ' of ' + total + ' questions') : 'No published questions yet',
         acc: b.answered ? acc + '%' : '—', accColor,
@@ -504,6 +541,13 @@ class Component extends DCLogic {
       weakAreas,
       // courses + their topics: the primary object of the page
       courses,
+      // lapsed subscriptions stay visible so progress never looks lost
+      lapsedCourses: (s.lapsed || []).map(l => ({
+        name: l.name,
+        note: 'Access ended — your progress is saved',
+        goRenew: () => { try { localStorage.setItem('recall-pay-subject', l.name); if (l.id) localStorage.setItem('recall-pay-subject-id', l.id); } catch (e) {} window.location.href = 'Payment.dc.html'; }
+      })),
+      hasLapsed: (s.lapsed || []).length > 0,
       hasCourses: courses.length > 0,
       coursesLoading: s.loading && !s.hasData && courses.length === 0,
       noCourses: !s.loading && courses.length === 0,
