@@ -26,9 +26,9 @@ start of this audit; "after" is the state now.
 | **Question Bank** | Y | – | **Y** *(new)* | **Y** *(new)* | – |
 | Browse | Y | Y | Y | Y | – |
 | Payment | Y | – | Y | – | – |
-| Performance | Y | – | Y | Y | – |
-| Saved | Y | – | Y | Y | – |
-| Create Test | Y | – | Y | Y | – |
+| **Performance** | Y | **Y** *(new)* | Y | Y | – |
+| **Saved** | Y | **Y** *(new)* | Y | Y | – |
+| **Create Test** | Y | **Y** *(new)* | Y | Y | – |
 | My Courses | Y | – | Y | Y | – |
 | **Search** | Y | – | **Y** *(new)* | **Y** *(new)* | – |
 | Results | Y | – | – | – | – |
@@ -54,9 +54,11 @@ start of this audit; "after" is the state now.
   offers a retry; "no matches" is reserved for a search that actually ran.
 
 ## Still open (honest)
-1. **SWR on 4 of 18 pages.** Infra exists (`RecallCache`); wiring it into
-   Search, Results, Account, Payment, Paywall, Performance, Saved, Create Test
-   and Question Bank is per-page work, not yet done.
+1. **SWR on 7 of 18 pages** (Dashboard, Practice, Browse, Performance, Saved,
+   Create Test + the shared nav rail). Still unwired: Search, Results, Account,
+   Payment, Paywall, Question Bank. Note the deliberate boundary — Create Test
+   caches only the *catalogue*, never the pool counts, which must stay live
+   because allocating a block changes them.
 2. **retry / error≠empty missing** on Results, Account, Paywall. (Results falls
    back to a local set on failure, so it degrades rather than lying; Account and
    Paywall are low-traffic. Search and Question Bank — the two that actively

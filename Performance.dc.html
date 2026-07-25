@@ -176,6 +176,9 @@ class Component extends DCLogic {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
     const uid = RecallAuth.userId();
+    // stale-while-revalidate: paint last visit's analytics instantly, then patch
+    const cached = window.RecallCache && RecallCache.get('performance');
+    if (cached) this.setState({ loading: false, signedIn: true, hasData: true, ...cached });
     Promise.all([
       // per-set rows drive the accuracy trend; the per-topic table comes from
       // user_topic_progress (migration 0026) — all history, aggregated in the DB
@@ -185,11 +188,15 @@ class Component extends DCLogic {
       // "review my mistakes" block is built from
       RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&ever_correct=eq.false&select=question_id,subject_id,subject,topic').then(r => r.json())
     ]).then(([attempts, topicProg, missed]) => {
-      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false,
+      const fresh = {
         attempts: Array.isArray(attempts) ? attempts : [],
         topicProg: Array.isArray(topicProg) ? topicProg : [],
-        missed: Array.isArray(missed) ? missed : [] });
-    }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
+        missed: Array.isArray(missed) ? missed : []
+      };
+      if (window.RecallCache) RecallCache.put('performance', fresh);
+      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh });
+      // a cached render already showed data — a later failure must not wipe it
+    }).catch(() => this.setState({ loading: false, signedIn: true, err: !this.state.hasData, retrying: false }));
   }
 
   // One-click drill on a weak topic — a topic block, never the whole course.

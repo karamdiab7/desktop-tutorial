@@ -188,6 +188,9 @@ class Component extends DCLogic {
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
+    // stale-while-revalidate: the catalogue rarely changes between visits
+    const cachedCT = window.RecallCache && RecallCache.get('createtest');
+    if (cachedCT) this.setState({ loading: false, signedIn: true, ...cachedCT });
     const uid = RecallAuth.userId();
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,university_id,major_id').then(r => r.json()),
@@ -206,6 +209,7 @@ class Component extends DCLogic {
       if (prof.year) { const fy = subs.filter(s => s.year === prof.year); if (fy.length) subs = fy; }
       const subjects = subs.filter(s => unlocked[s.subject_id]).map(s => ({ id: s.subject_id, name: s.subject, count: s.published_count || 0 }));
       const locked = subs.filter(s => !unlocked[s.subject_id]).map(s => ({ id: s.subject_id, name: s.subject }));
+      if (window.RecallCache) RecallCache.put('createtest', { profile: prof, subjects, locked });
       this.setState({ loading: false, signedIn: true, err: false, retrying: false, profile: prof, subjects, locked });
       // auto-select the subject handed off from the funnel/Browse, else the first unlocked one
       let want = null; try { want = localStorage.getItem('recall-subject-id') || null; } catch (e) {}

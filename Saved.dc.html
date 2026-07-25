@@ -348,6 +348,9 @@ class Component extends DCLogic {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (!signedIn) { this.setState({ loading: false, signedIn: false }); return; }
     const uid = RecallAuth.userId();
+    // stale-while-revalidate: last visit's saved list paints instantly
+    const cached = window.RecallCache && RecallCache.get('saved');
+    if (cached) this.setState({ loading: false, signedIn: true, ...cached });
     RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,question_id,subject,note,flagged_at&order=flagged_at.desc').then(r => r.json())
       .then(rows => {
         rows = Array.isArray(rows) ? rows : [];
@@ -367,6 +370,7 @@ class Component extends DCLogic {
               note: r.note || ''
             };
           });
+          if (window.RecallCache) RecallCache.put('saved', { saved });
           this.setState({ loading: false, signedIn: true, err: false, retrying: false, saved });
         });
       }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
