@@ -93,7 +93,7 @@
           <p style="margin: 20px 0 0; font-size: 19px; line-height: 1.45; letter-spacing: -.3px; font-weight: 400; color: rgba(245,245,247,.82); max-width: 500px; text-shadow: 0 1px 30px rgba(0,0,0,.95)">Questions written for your university and your year — not a generic bank. Learn the reasoning behind every answer and walk into the exam ready for an A+.</p>
           <div style="display:flex;flex-wrap:wrap;gap:22px;margin-top:28px;justify-content:center;align-items:center">
             <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" size="lg" onClick="{{ goAuth }}" hint-size="auto,48px">Start studying free</x-import>
-            <x-import component-from-global-scope="CupertinoDesignSystem_c50699.TextLink" onDark="{{ yes }}" href="Question Bank.dc.html" style="{{ heroLinkStyle }}" hint-size="auto,24px">Try a question</x-import>
+            <x-import component-from-global-scope="CupertinoDesignSystem_c50699.TextLink" onDark="{{ yes }}" href="Browse.dc.html" style="{{ heroLinkStyle }}" hint-size="auto,24px">Browse courses</x-import>
           </div>
         </div>
 
@@ -149,7 +149,7 @@
           <div style="font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#2997ff;margin-bottom:14px">The question bank</div>
           <h2 class="sc-h2" style="margin:0;font-size:40px;line-height:1.08;letter-spacing:-.8px;font-weight:600;color:#f5f5f7;text-shadow:0 2px 40px rgba(0,0,0,.9)">It doesn't just test you.<br>It teaches.</h2>
           <p class="sc-p" style="margin:16px 0 22px;font-size:19px;line-height:1.42;letter-spacing:-.3px;color:rgba(245,245,247,.82);text-shadow:0 1px 24px rgba(0,0,0,.95)">Every past-paper item unlocks a full explanation — the reasoning, the distractors, the figure, the objective. In tutor mode you learn the why; in exam mode you feel the pressure.</p>
-          <dc-import name="PillCTA" label="Explore the question bank" href="Question Bank.dc.html" on-dark="{{ yes }}" width="326" trigger="hover" hint-size="326px,52px"></dc-import>
+          <dc-import name="PillCTA" label="Explore the question bank" href="Browse.dc.html" on-dark="{{ yes }}" width="326" trigger="hover" hint-size="326px,52px"></dc-import>
         </div>
 
         <div class="sc-panel" ref="{{ p2Ref }}" style="left:0;transform:translateY(-50%);pointer-events:auto">
@@ -400,7 +400,7 @@
       <p class="rv" style="margin:16px auto 0;font-size:21px;line-height:1.4;letter-spacing:-.3px;color:rgba(0,0,0,.72);max-width:460px">Join thousands of students turning past papers into their highest-yield revision.</p>
       <div class="rv" style="display:flex;justify-content:center;gap:22px;margin-top:30px;flex-wrap:wrap;align-items:center">
         <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" size="lg" onClick="{{ goAuth }}" hint-size="auto,48px">Create your free account</x-import>
-        <dc-import name="PillCTA" label="Browse questions" href="Question Bank.dc.html" width="248" trigger="drop" hint-size="248px,52px"></dc-import>
+        <dc-import name="PillCTA" label="Browse questions" href="Browse.dc.html" width="248" trigger="drop" hint-size="248px,52px"></dc-import>
       </div>
     </div>
   </section>
@@ -413,7 +413,7 @@
       </div>
       <div>
         <div style="font-size:12px;font-weight:600;color:#1d1d1f;margin-bottom:12px">Product</div>
-        <div style="display:flex;flex-direction:column;gap:9px;font-size:12px;color:rgba(0,0,0,.62)"><a href="Question Bank.dc.html" style="color:#0066cc">Question bank</a><a href="Create Test.dc.html" style="color:#0066cc">Create a test</a><a href="Performance.dc.html" style="color:#0066cc">Analytics</a></div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:12px;color:rgba(0,0,0,.62)"><a href="Practice.dc.html" style="color:#0066cc">Practice</a><a href="Create Test.dc.html" style="color:#0066cc">Create a test</a><a href="Performance.dc.html" style="color:#0066cc">Analytics</a></div>
       </div>
       <div>
         <div style="font-size:12px;font-weight:600;color:#1d1d1f;margin-bottom:12px">Study</div>
@@ -735,7 +735,7 @@ class Component extends DCLogic {
 
   nav(label) {
     const map = {
-      'Question bank': 'Question Bank.dc.html',
+      'Question bank': 'Practice.dc.html',
       'Sign in': 'Auth.dc.html',
       'Get started': 'Auth.dc.html',
       'Saved': 'Saved.dc.html',

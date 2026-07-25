@@ -155,7 +155,7 @@ class Component extends DCLogic {
   buy(subject, sid) { try { localStorage.setItem('recall-pay-subject', subject); if (sid) localStorage.setItem('recall-pay-subject-id', sid); } catch (e) {} }
 
   nav(label) {
-    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'Performance': 'Performance.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
+    const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Practice.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'Performance': 'Performance.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
     const dest = map[label]; if (dest) window.location.href = dest;
   }
 
@@ -189,7 +189,7 @@ class Component extends DCLogic {
 
     const results = filtered.map(r => ({
       title: r.title, sub: r.sub, kind: r.kind, icon: r.icon, locked: r.locked,
-      href: r.locked ? 'Payment.dc.html' : 'Question Bank.dc.html',
+      href: r.locked ? 'Payment.dc.html' : 'Practice.dc.html',
       go: r.locked ? () => this.buy(r.subject, r.sid) : () => this.enter(r.subject, r.sid),
       action: r.locked ? 'Unlock' : 'Open', actionColor: r.locked ? '#8a5a00' : '#0071e3',
       iconWrap: { flex: 'none', width: '40px', height: '40px', borderRadius: '10px', background: r.locked ? '#fdf3e0' : '#e8f1fd', color: r.locked ? '#8a5a00' : '#0071e3', display: 'flex', alignItems: 'center', justifyContent: 'center' },

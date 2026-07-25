@@ -117,7 +117,9 @@
               </div>
               <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.55);margin-top:4px">{{ co.meta }}</div>
               <div style="display:flex;gap:14px;margin-top:14px;align-items:center;flex-wrap:wrap">
-                <sc-if value="{{ co.unlocked }}" hint-placeholder-val="{{ false }}"><a href="Question Bank.dc.html" onClick="{{ co.openGo }}" style="font-size:14px;font-weight:600;letter-spacing:-.22px;color:#0066cc">Open ›</a></sc-if>
+                <!-- an unlocked course opens its topics/blocks, never the whole
+                     course as one set; the free preview stays a bounded taster -->
+                <sc-if value="{{ co.unlocked }}" hint-placeholder-val="{{ false }}"><a href="Practice.dc.html" onClick="{{ co.openGo }}" style="font-size:14px;font-weight:600;letter-spacing:-.22px;color:#0066cc">Open ›</a></sc-if>
                 <sc-if value="{{ co.locked }}" hint-placeholder-val="{{ true }}"><a href="Question Bank.dc.html" onClick="{{ co.previewGo }}" style="font-size:14px;letter-spacing:-.22px;color:#0066cc">Preview free ›</a></sc-if>
                 <span style="flex:1"></span>
                 <sc-if value="{{ co.unlocked }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;letter-spacing:-.15px;color:#1a7f37">✓ Unlocked</span></sc-if>
