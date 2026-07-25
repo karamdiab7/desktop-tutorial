@@ -110,8 +110,8 @@
               <span style="display:flex;align-items:flex-start;gap:14px">
                 <span style="{{ c.iconStyle }}">{{ c.tag }}</span>
                 <span style="flex:1;min-width:0;text-align:left">
-                  <span style="display:block;font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</span>
-                  <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.meta }}</span>
+                  <span class="{{ skCls }}" style="display:block;font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</span>
+                  <span class="{{ skCls }}" style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.meta }}</span>
                 </span>
                 <span style="flex:none;position:relative;width:44px;height:44px">
                   <svg viewBox="0 0 44 44" style="width:44px;height:44px;transform:rotate(-90deg)"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="4"></circle><circle cx="22" cy="22" r="18" fill="none" stroke="#0071e3" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="{{ c.ringOffset }}"></circle></svg>
@@ -504,7 +504,10 @@ class Component extends DCLogic {
     const showError = s.err && !s.hasData;
     const year = s.profile && s.profile.year ? ('Year ' + s.profile.year) : '';
 
-    const libSubjects = s.subjects.map(sub => {
+    const libLoading = s.loading && !s.hasData && s.subjects.length === 0;
+    const libSubjects = (libLoading
+      ? [{ id: '_sk1', name: 'Subject placeholder' }, { id: '_sk2', name: 'Subject placeholder' }]
+      : s.subjects).map(sub => {
       const m = this.META[sub.name] || { tag: sub.name.slice(0, 2).toUpperCase(), hue: '#0071e3' };
       const pct = this.subjPct(sub.id);
       const blocks = this.blocksFor(sub.id);
@@ -514,9 +517,9 @@ class Component extends DCLogic {
         meta: this.subjTotal(sub.id).toLocaleString() + ' questions',
         blocksMeta: started + ' of ' + blocks.length + ' topics started',
         ringOffset: (RING * (1 - pct / 100)).toFixed(1),
-        onClick: () => this.enterSubject(sub.name),
+        onClick: () => { if (!libLoading) this.enterSubject(sub.name); },
         iconStyle: { flex: 'none', width: '46px', height: '46px', borderRadius: '12px', background: m.hue + '1a', color: m.hue, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: '700', letterSpacing: '-.3px' },
-        cardStyle: { display: 'block', width: '100%', background: '#fff', border: 'none', borderRadius: '16px', padding: '20px 22px', cursor: 'pointer', fontFamily: 'inherit', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px' }
+        cardStyle: { display: 'block', width: '100%', background: '#fff', border: 'none', borderRadius: '16px', padding: '20px 22px', cursor: libLoading ? 'default' : 'pointer', fontFamily: 'inherit', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px' }
       };
     });
 
@@ -576,7 +579,10 @@ class Component extends DCLogic {
         : !s.signedIn ? 'Sign in to practise'
         : s.subjects.length + ' subject' + (s.subjects.length === 1 ? '' : 's') + ' unlocked · practise by topic block',
       libSubjects, lockedSubjects, hasLocked: lockedSubjects.length > 0, progYear: year,
-      hasSubjects: s.subjects.length > 0,
+      // first paint is content-shaped: render placeholder cards blanked by .sk
+      // rather than a bare "Loading…" line that then jumps into a grid
+      hasSubjects: s.subjects.length > 0 || (s.loading && !s.hasData),
+      skCls: (s.loading && !s.hasData) ? 'sk' : '',
       showError, retry: () => this.retry(), retrying: s.retrying,
       retryLabel: s.retrying ? 'Retrying…' : 'Try again',
       errMsg: navigator.onLine
