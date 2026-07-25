@@ -316,6 +316,14 @@
 
     <!-- ===== COURSES TAB (formerly Pricing) ===== -->
     <sc-if value="{{ tabPricing }}" hint-placeholder-val="{{ false }}">
+      <!-- Courses and their topics are one object, managed in one place -->
+      <div style="display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid rgba(0,0,0,.08);padding-bottom:12px">
+        <sc-for list="{{ courseTabs }}" as="ct" hint-placeholder-count="2">
+          <button onClick="{{ ct.onClick }}" style="{{ ct.style }}">{{ ct.label }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ courseTabDetails }}" hint-placeholder-val="{{ true }}">
       <sc-if value="{{ coursesLoading }}" hint-placeholder-val="{{ false }}"><p style="font-size:14px;color:rgba(0,0,0,.5);margin:0 0 16px">Loading courses…</p></sc-if>
       <sc-if value="{{ coursesEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:14px;color:rgba(0,0,0,.5);margin:0 0 16px">No courses yet — add one to start the catalogue.</p></sc-if>
 
@@ -357,6 +365,67 @@
         <button onClick="{{ savePricing }}" style="height:44px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Save pricing</button>
         <sc-if value="{{ pricingSaved }}" hint-placeholder-val="{{ false }}"><span style="font-size:13.5px;letter-spacing:-.15px;color:#1a7f37;font-weight:500">Saved ✓</span></sc-if>
       </div>
+      </sc-if>
+
+      <!-- Courses › Topics subtab: organise each course's topics where the
+           course itself is managed -->
+      <sc-if value="{{ courseTabTopics }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ topicsNoSubjects }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border-radius:16px;padding:26px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">No courses in the catalogue yet — add a course in the Courses subtab first, then organise its topics here.</p></div>
+        </sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start">
+        <sc-for list="{{ topicSubjects }}" as="tsj" hint-placeholder-count="4">
+          <div style="background:#fff;border-radius:16px;padding:20px 22px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+              <h2 style="margin:0;font-size:16px;font-weight:600;letter-spacing:-.25px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tsj.name }}</h2>
+              <span style="flex:none;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ tsj.meta }}</span>
+            </div>
+
+            <div style="display:flex;gap:8px;margin:12px 0">
+              <input value="{{ tsj.addVal }}" onChange="{{ tsj.onAddVal }}" placeholder="New topic name…" style="flex:1;min-width:0;height:34px;border-radius:9px;border:1px solid rgba(0,0,0,.12);padding:0 11px;font-size:13px;letter-spacing:-.12px;background:#fff">
+              <button onClick="{{ tsj.onAdd }}" style="{{ tsj.addBtnStyle }}">Add</button>
+            </div>
+
+            <sc-if value="{{ tsj.hasTopics }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ tsj.rows }}" as="tpr" hint-placeholder-count="5">
+                  <div style="border-top:1px solid rgba(0,0,0,.05);padding:8px 0">
+                    <sc-if value="{{ tpr.editing }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:8px;align-items:center">
+                        <input value="{{ tpr.editVal }}" onChange="{{ tpr.onEditVal }}" style="flex:1;min-width:0;height:32px;border-radius:9px;border:1px solid #0071e3;padding:0 10px;font-size:13px;letter-spacing:-.12px;background:#fff">
+                        <button onClick="{{ tpr.onSave }}" style="flex:none;height:30px;padding:0 13px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:12px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Save</button>
+                        <button onClick="{{ tpr.onCancel }}" style="flex:none;height:30px;padding:0 11px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:rgba(0,0,0,.6);font-size:12px;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Cancel</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ tpr.merging }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        <span style="flex:1;min-width:120px;font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Merge “{{ tpr.name }}” into</span>
+                        <select value="{{ tpr.mergeVal }}" onChange="{{ tpr.onMergeVal }}" style="height:30px;border-radius:9px;border:1px solid rgba(0,0,0,.14);padding:0 8px;font-size:12.5px;letter-spacing:-.12px;background:#fff;color:#1d1d1f;max-width:170px">
+                          <option value="">Choose topic…</option>
+                          <sc-for list="{{ tpr.mergeTargets }}" as="mt" hint-placeholder-count="4"><option value="{{ mt.value }}">{{ mt.label }}</option></sc-for>
+                        </select>
+                        <button onClick="{{ tpr.onMergeGo }}" style="flex:none;height:30px;padding:0 13px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:12px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Merge</button>
+                        <button onClick="{{ tpr.onCancel }}" style="flex:none;height:30px;padding:0 11px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:rgba(0,0,0,.6);font-size:12px;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Cancel</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ tpr.idle }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span style="flex:1;min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tpr.name }}<sc-if value="{{ tpr.unlisted }}" hint-placeholder-val="{{ false }}"><span title="Exists only on questions — renaming or merging registers it in the topics table." style="margin-left:7px;font-size:10.5px;font-weight:600;color:#b25000;background:#fff4e5;padding:1px 7px;border-radius:980px;vertical-align:1px">unlisted</span></sc-if></span>
+                        <span style="{{ tpr.countStyle }}">{{ tpr.count }}</span>
+                        <button onClick="{{ tpr.onRename }}" style="{{ tpr.renameBtnStyle }}">Rename</button>
+                        <button onClick="{{ tpr.onMerge }}" style="{{ tpr.mergeBtnStyle }}">Merge</button>
+                        <button onClick="{{ tpr.onDelete }}" title="{{ tpr.delTitle }}" style="{{ tpr.delBtnStyle }}">Delete</button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ tsj.noTopics }}" hint-placeholder-val="{{ false }}"><p style="margin:4px 0 0;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">No topics yet — add the first one above.</p></sc-if>
+          </div>
+        </sc-for>
+        </div>
+      </sc-if>
     </sc-if>
 
     <!-- ===== PROGRAMS TAB (universities / majors 0028 · logos + per-uni courses 0031) ===== -->
@@ -504,64 +573,6 @@
       </div>
     </sc-if>
 
-    <!-- ===== TOPICS TAB ===== -->
-    <sc-if value="{{ tabTopics }}" hint-placeholder-val="{{ false }}">
-      <sc-if value="{{ topicsNoSubjects }}" hint-placeholder-val="{{ false }}">
-        <div style="background:#fff;border-radius:16px;padding:26px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px"><p style="margin:0;font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">No subjects in the catalogue yet — add a course first, then organize its topics here.</p></div>
-      </sc-if>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start">
-        <sc-for list="{{ topicSubjects }}" as="tsj" hint-placeholder-count="4">
-          <div style="background:#fff;border-radius:16px;padding:20px 22px;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
-            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
-              <h2 style="margin:0;font-size:16px;font-weight:600;letter-spacing:-.25px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tsj.name }}</h2>
-              <span style="flex:none;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ tsj.meta }}</span>
-            </div>
-
-            <div style="display:flex;gap:8px;margin:12px 0">
-              <input value="{{ tsj.addVal }}" onChange="{{ tsj.onAddVal }}" placeholder="New topic name…" style="flex:1;min-width:0;height:34px;border-radius:9px;border:1px solid rgba(0,0,0,.12);padding:0 11px;font-size:13px;letter-spacing:-.12px;background:#fff">
-              <button onClick="{{ tsj.onAdd }}" style="{{ tsj.addBtnStyle }}">Add</button>
-            </div>
-
-            <sc-if value="{{ tsj.hasTopics }}" hint-placeholder-val="{{ true }}">
-              <div style="display:flex;flex-direction:column">
-                <sc-for list="{{ tsj.rows }}" as="tpr" hint-placeholder-count="5">
-                  <div style="border-top:1px solid rgba(0,0,0,.05);padding:8px 0">
-                    <sc-if value="{{ tpr.editing }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:flex;gap:8px;align-items:center">
-                        <input value="{{ tpr.editVal }}" onChange="{{ tpr.onEditVal }}" style="flex:1;min-width:0;height:32px;border-radius:9px;border:1px solid #0071e3;padding:0 10px;font-size:13px;letter-spacing:-.12px;background:#fff">
-                        <button onClick="{{ tpr.onSave }}" style="flex:none;height:30px;padding:0 13px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:12px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Save</button>
-                        <button onClick="{{ tpr.onCancel }}" style="flex:none;height:30px;padding:0 11px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:rgba(0,0,0,.6);font-size:12px;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Cancel</button>
-                      </div>
-                    </sc-if>
-                    <sc-if value="{{ tpr.merging }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-                        <span style="flex:1;min-width:120px;font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Merge “{{ tpr.name }}” into</span>
-                        <select value="{{ tpr.mergeVal }}" onChange="{{ tpr.onMergeVal }}" style="height:30px;border-radius:9px;border:1px solid rgba(0,0,0,.14);padding:0 8px;font-size:12.5px;letter-spacing:-.12px;background:#fff;color:#1d1d1f;max-width:170px">
-                          <option value="">Choose topic…</option>
-                          <sc-for list="{{ tpr.mergeTargets }}" as="mt" hint-placeholder-count="4"><option value="{{ mt.value }}">{{ mt.label }}</option></sc-for>
-                        </select>
-                        <button onClick="{{ tpr.onMergeGo }}" style="flex:none;height:30px;padding:0 13px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:12px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Merge</button>
-                        <button onClick="{{ tpr.onCancel }}" style="flex:none;height:30px;padding:0 11px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:rgba(0,0,0,.6);font-size:12px;letter-spacing:-.1px;font-family:inherit;cursor:pointer">Cancel</button>
-                      </div>
-                    </sc-if>
-                    <sc-if value="{{ tpr.idle }}" hint-placeholder-val="{{ true }}">
-                      <div style="display:flex;align-items:center;gap:8px">
-                        <span style="flex:1;min-width:0;font-size:13.5px;letter-spacing:-.15px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tpr.name }}<sc-if value="{{ tpr.unlisted }}" hint-placeholder-val="{{ false }}"><span title="Exists only on questions — renaming or merging registers it in the topics table." style="margin-left:7px;font-size:10.5px;font-weight:600;color:#b25000;background:#fff4e5;padding:1px 7px;border-radius:980px;vertical-align:1px">unlisted</span></sc-if></span>
-                        <span style="{{ tpr.countStyle }}">{{ tpr.count }}</span>
-                        <button onClick="{{ tpr.onRename }}" style="{{ tpr.renameBtnStyle }}">Rename</button>
-                        <button onClick="{{ tpr.onMerge }}" style="{{ tpr.mergeBtnStyle }}">Merge</button>
-                        <button onClick="{{ tpr.onDelete }}" title="{{ tpr.delTitle }}" style="{{ tpr.delBtnStyle }}">Delete</button>
-                      </div>
-                    </sc-if>
-                  </div>
-                </sc-for>
-              </div>
-            </sc-if>
-            <sc-if value="{{ tsj.noTopics }}" hint-placeholder-val="{{ false }}"><p style="margin:4px 0 0;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">No topics yet — add the first one above.</p></sc-if>
-          </div>
-        </sc-for>
-      </div>
-    </sc-if>
 
     <!-- ===== ANALYTICS TAB ===== -->
     <sc-if value="{{ tabAnalytics }}" hint-placeholder-val="{{ false }}">
@@ -1012,6 +1023,8 @@ class Component extends DCLogic {
   logoFileRef = React.createRef();   // shared file picker for university logo uploads
   state = {
     role: 'guest', signedIn: false, checkingRole: true, tab: 'overview',
+    // Courses is a two-subtab section: the courses themselves, and their topics
+    courseTab: 'details',
     questions: [], subjects: [], topics: [], loadingQ: false, loadError: '',
     stats: null, statsError: '',   // admin_dashboard_stats RPC (migration 0023)
     pricing: [], lectures: [], accounts: [],
@@ -2010,7 +2023,8 @@ class Component extends DCLogic {
       ['questions', 'Questions', 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],
       ['pricing', 'Courses', 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z'],
       ['programs', 'Programs', 'M22 10 12 5 2 10l10 5 10-5zM6 12.5V17c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5'],
-      ['topics', 'Topics', 'M20.59 13.41 12 22l-9-9V4h9l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01'],
+      // Topics is not a section: a topic only exists inside a course, so it
+      // lives as a subtab of Courses.
       ['lectures', 'Lectures', 'M23 7l-7 5 7 5V7zM14 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z'],
       ['accounts', 'Students & Access', 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'],
       ['analytics', 'Analytics', 'M12 20V10M18 20V4M6 20v-4'],
@@ -2511,7 +2525,15 @@ class Component extends DCLogic {
       hasMoError: !!s.moError && !mo, moErrorMsg: s.moError,
       tabSettings: s.tab === 'settings', ownerName, ownerEmail: (s.owner && s.owner.email) || '', ownerInitials,
       saveBundle: () => this.saveBundle(), bundleSaved: s.bundleSaved,
-      tabTopics: s.tab === 'topics', topicSubjects, topicsNoSubjects: (s.subjects || []).length === 0,
+      topicSubjects, topicsNoSubjects: (s.subjects || []).length === 0,
+      // Courses subtabs — a topic is managed inside the course it belongs to
+      courseTabDetails: s.courseTab !== 'topics',
+      courseTabTopics: s.courseTab === 'topics',
+      courseTabs: [['details', 'Courses'], ['topics', 'Topics']].map(([k, label]) => {
+        const on = (k === 'topics') === (s.courseTab === 'topics');
+        return { label, onClick: () => this.setState({ courseTab: k }),
+          style: { height: '34px', padding: '0 16px', borderRadius: '980px', border: on ? 'none' : '1px solid rgba(0,0,0,.14)', background: on ? '#0071e3' : '#fff', color: on ? '#fff' : '#1d1d1f', fontSize: '13.5px', fontWeight: on ? '600' : '500', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer' } };
+      }),
       // Programs section
       tabPrograms: s.tab === 'programs',
       progUnis: (s.universities || []).map(u => {
