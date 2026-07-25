@@ -227,7 +227,9 @@ class Component extends DCLogic {
       });
       const subjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false && active[x.subject_id])
         .map(x => ({ id: x.subject_id, name: x.subject, count: x.published_count || 0 }));
-      // resume card = the newest incomplete session (subject or custom test)
+      // resume card = the newest incomplete BLOCK (a built test or a topic block).
+      // Legacy subject-wide sessions are skipped: a whole course is not a block,
+      // and its answers are already recorded in question_responses.
       let resume = null;
       for (const prog of (Array.isArray(progress) ? progress : [])) {
         const sn = prog && prog.snapshot;
@@ -239,6 +241,7 @@ class Component extends DCLogic {
         const isTest = !!sn.testId || key.indexOf('qbank:test:') === 0;
         const subject = sn.subject || (isTest ? '' : key.replace(/^qbank:/, ''));
         if (!subject) continue;
+        if (!isTest && !sn.topic) continue;
         resume = {
           subject, subjectId: sn.subjectId || null, testId: sn.testId || null, topic: sn.topic || null, isTest,
           idx: (sn.idx || 0) + 1, total: sn.qids.length,
@@ -276,6 +279,7 @@ class Component extends DCLogic {
   // weak-topic actions all hand off to the Question Bank the same way
   goResume() { RecallNav.goResume(this.state.resume); }
   goPractise(sub, topic) { RecallNav.goPractise(sub, topic); }
+  goSubject(sub) { RecallNav.goSubject(sub); }
 
   nav(label) {
     const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'My Courses.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Question Bank.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Saved': 'Saved.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
@@ -381,9 +385,11 @@ class Component extends DCLogic {
       // most recently practised subject first; a brand-new student gets their first one
       const recentStat = s.subjStats.slice().sort((a, b) => new Date(b.last_activity || 0) - new Date(a.last_activity || 0))[0];
       const target = (recentStat && s.subjects.find(x => x.id === recentStat.subject_id || x.name === recentStat.subject)) || s.subjects[0];
+      // No open block: send the student to the course to pick a topic or build a
+      // test — never straight into the whole course as one set.
       action = answeredTotal
-        ? { kicker: 'Jump back in', title: target.name, meta: 'Start a fresh set of questions', label: 'Start questions ›', bar: false, go: () => this.goPractise(target) }
-        : { kicker: 'Get started', title: 'Answer your first questions', meta: target.name + ' is unlocked and ready — your progress starts tracking from question one.', label: 'Start questions ›', bar: false, go: () => this.goPractise(target) };
+        ? { kicker: 'Jump back in', title: target.name, meta: 'Pick a topic block or build a custom test', label: 'Open course ›', bar: false, go: () => this.goSubject(target) }
+        : { kicker: 'Get started', title: 'Answer your first questions', meta: target.name + ' is unlocked and ready — choose a topic or build a test to begin.', label: 'Open course ›', bar: false, go: () => this.goSubject(target) };
     } else if (!s.loading) {
       action = { kicker: 'Get started', title: 'Unlock your first subject', meta: 'Pick your program in Browse and unlock a subject to start practising.', label: 'Browse subjects ›', bar: false, go: () => { window.location.href = 'Browse.dc.html'; } };
     }

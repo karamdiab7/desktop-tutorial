@@ -177,7 +177,7 @@ class Component extends DCLogic {
     // selected subject + its lazily-loaded topics/questions/history
     subject: null, subjectName: '',
     subjLoading: false, topics: [], topicSel: {},
-    subjQ: [], attempted: {}, incorrect: {}, flagged: {},
+    subjQ: [], attempted: {}, incorrect: {}, flagged: {}, allocated: {},
     pool: 'unused', mode: 'tutor', count: 40, saving: false
   };
 
@@ -215,9 +215,11 @@ class Component extends DCLogic {
   }
 
   selectSubject(id, name) {
-    this.setState({ subject: id, subjectName: name, subjLoading: true, topics: [], topicSel: {}, subjQ: [], attempted: {}, incorrect: {}, flagged: {}, pool: 'unused', count: 40 });
+    this.setState({ subject: id, subjectName: name, subjLoading: true, topics: [], topicSel: {}, subjQ: [], attempted: {}, incorrect: {}, flagged: {}, allocated: {}, pool: 'unused', count: 40 });
     const uid = RecallAuth.userId();
-    // this subject's attempts → their items give the unused/incorrect pools
+    // this subject's attempts → their items are a legacy source for the pools;
+    // question_responses (0030) is authoritative and records every graded answer,
+    // not only the ones inside a finished set.
     RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=id').then(r => r.json())
       .then(attRows => {
         const attIds = (Array.isArray(attRows) ? attRows : []).map(a => a.id);
@@ -228,9 +230,13 @@ class Component extends DCLogic {
           RecallAuth.authedFetch('/rest/v1/topic_stats?subject_id=eq.' + id + '&select=topic_id,topic,published_count&order=topic').then(r => r.json()),
           RecallAuth.authedFetch('/rest/v1/questions?subject_id=eq.' + id + '&status=eq.Published&select=id,topic_id').then(r => r.json()),
           itemsP,
-          RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json())
+          RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json()),
+          RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id,correct,ever_correct').then(r => r.json()),
+          // every question already handed out to a block this student built —
+          // allocation, not answering, is what makes a question "used"
+          RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=pool').then(r => r.json())
         ]);
-      }).then(([topicRows, qRows, itemRows, savedRows]) => {
+      }).then(([topicRows, qRows, itemRows, savedRows, respRows, testRows]) => {
         if (this.state.subject !== id) return; // a newer selection won the race
         const topics = (Array.isArray(topicRows) ? topicRows : []).map(t => ({ id: t.topic_id, name: t.topic, count: t.published_count || 0 }));
         const topicSel = {}; topics.forEach(t => topicSel[t.id] = true);
@@ -243,8 +249,19 @@ class Component extends DCLogic {
           const wrong = it.status ? (it.status !== 'correct') : (it.selected_letter && it.correct_letter && it.selected_letter !== it.correct_letter);
           if (wrong) incorrect[it.question_id] = true;
         });
+        // authoritative per-answer record (survives never pressing "End test")
+        (Array.isArray(respRows) ? respRows : []).forEach(r => {
+          if (!r.question_id) return;
+          attempted[r.question_id] = true;
+          if (!r.ever_correct) incorrect[r.question_id] = true; else delete incorrect[r.question_id];
+        });
         const flagged = {}; (Array.isArray(savedRows) ? savedRows : []).forEach(s => { if (s.question_id) flagged[s.question_id] = true; });
-        this.setState({ subjLoading: false, topics, topicSel, subjQ, attempted, incorrect, flagged });
+        const allocated = {};
+        (Array.isArray(testRows) ? testRows : []).forEach(t => {
+          const pool = Array.isArray(t.pool) ? t.pool : [];
+          pool.forEach(qid => { if (qid) allocated[qid] = true; });
+        });
+        this.setState({ subjLoading: false, topics, topicSel, subjQ, attempted, incorrect, flagged, allocated });
       }).catch(() => { if (this.state.subject === id) this.setState({ subjLoading: false, topics: [], subjQ: [] }); });
   }
 
@@ -263,9 +280,12 @@ class Component extends DCLogic {
   poolIds(pool) {
     const s = this.state;
     return this.selectedIds().filter(id => {
-      if (pool === 'unused') return !s.attempted[id];
-      if (pool === 'incorrect') return !!s.incorrect[id];
-      if (pool === 'flagged') return !!s.flagged[id];
+      // "Unused" means never answered AND never handed out to a block: a question
+      // leaves this pool the moment it is allocated, so building two blocks in a
+      // row can never serve the same question twice.
+      if (pool === 'unused') return !s.attempted[id] && !s.allocated[id];
+      if (pool === 'incorrect') return !!s.incorrect[id];   // deliberately repeatable
+      if (pool === 'flagged') return !!s.flagged[id];       // deliberately repeatable
       return true; // all
     });
   }
@@ -348,7 +368,14 @@ class Component extends DCLogic {
       topicSummary: allTopicsOn ? 'All (' + topicList.length + ')' : selTopicCount + ' selected',
       poolSummary: poolName + ' · ' + avail.toLocaleString(),
       modeSummary: st.mode === 'tutor' ? 'Tutor' : 'Exam',
-      availableNote: st.saving ? 'Creating your test…' : canStart ? avail.toLocaleString() + ' questions match your filters' : 'Pick a topic to continue',
+      availableNote: st.saving ? 'Creating your test…'
+        : selTopicCount === 0 ? 'Pick a topic to continue'
+        // honest exhaustion: never silently repeat questions the student has already been given
+        : avail === 0 ? (st.pool === 'unused'
+            ? 'No unused questions left in these topics — every one is already in a block. Try another topic or the Incorrect/Flagged pools.'
+            : 'No questions match these filters yet.')
+        : avail < count ? ('Only ' + avail.toLocaleString() + ' ' + poolName.toLowerCase() + ' question' + (avail === 1 ? '' : 's') + ' left in these topics — your block will use all of them.')
+        : avail.toLocaleString() + ' questions match your filters',
       startDisabled: !canStart,
       startLabel: st.saving ? 'Creating…' : canStart ? 'Start ' + count + '-question test ›' : 'Select a topic',
       startBtnStyle: { width: '100%', height: '50px', borderRadius: '11px', border: 'none', background: canStart ? accent : 'rgba(255,255,255,.18)', color: '#fff', fontSize: '16px', fontWeight: '600', letterSpacing: '-.3px', fontFamily: 'inherit', cursor: canStart ? 'pointer' : 'default' },

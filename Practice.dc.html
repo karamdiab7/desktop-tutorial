@@ -405,6 +405,11 @@ class Component extends DCLogic {
         const isTest = !!sn.testId || key.indexOf('qbank:test:') === 0;
         const subject = sn.subject || (isTest ? '' : key.replace(/^qbank:/, ''));
         if (!subject && !isTest) return;
+        // A block is a built test or a single topic. Legacy subject-wide sessions
+        // (no test, no topic — the "0 of 404" bars) are not resumable blocks: the
+        // answers already live in question_responses, so we simply stop offering
+        // the whole course as one endless set.
+        if (!isTest && !sn.topic) return;
         resumeRows.push({ subject, subjectId: sn.subjectId || null, testId: sn.testId || null, topic: sn.topic || null, isTest, answered, total: sn.qids.length });
       });
       const fresh = {

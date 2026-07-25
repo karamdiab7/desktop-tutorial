@@ -333,6 +333,9 @@ class Component extends DCLogic {
     this.setState({ loading: false, bootMsg: qs.length ? '' : ('No published questions for ' + (this.state.topic || this.state.subject || 'this subject') + ' yet.') },
       () => this.loadProgress());
   }
+  // Ceiling for the unscoped subject fallback — a block is always finite.
+  SUBJECT_FALLBACK_LIMIT = 20;
+
   fetchQuestions(filter) {
     return RecallAuth.authedFetch('/rest/v1/questions?' + filter + '&select=id,topic,stem,choices,image&order=created_at').then(r => r.json());
   }
@@ -342,6 +345,10 @@ class Component extends DCLogic {
                      : ('subject=eq.' + encodeURIComponent(name || '') + '&status=eq.Published');
     // a Practice topic block hands off just that topic — the set is topic-scoped
     if (this.state.topic) filter += '&topic=eq.' + encodeURIComponent(this.state.topic);
+    // A whole course is never a block. Without a topic or a built test there is no
+    // bounded set, so cap the fallback instead of handing over all ~400 questions
+    // as one endless session (Create-a-test and topic practice are the real entries).
+    else filter += '&limit=' + this.SUBJECT_FALLBACK_LIMIT;
     this.fetchQuestions(filter).then(rows => this.buildQuestions(rows)).catch(() => this.buildQuestions([]));
   }
   // Honor a custom-test pool (exact ids/order) from Create Test; else all Published for the subject.

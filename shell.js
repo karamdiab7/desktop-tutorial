@@ -158,14 +158,30 @@
 
   function go(href) { window.location.href = href; }
 
-  // fresh Question Bank launch — the exact hand-off keys Practice/Dashboard use;
-  // topic (optional) scopes the set to a single topic block
-  function goPractise(sub, topic) {
+  // Open a subject's study page (topics + your blocks). A subject is NEVER a
+  // block: opening a course must never hand the student all 404 questions as one
+  // endless session. Only a topic (or a built test) becomes a runnable block.
+  function goSubject(sub) {
     if (!sub || !sub.name) return;
     try {
       localStorage.setItem('recall-subject', sub.name);
       if (sub.id) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
-      if (topic) localStorage.setItem('recall-topic', topic); else localStorage.removeItem('recall-topic');
+      localStorage.removeItem('recall-topic');
+      localStorage.removeItem('recall-test-id');
+    } catch (e) {}
+    go('Practice.dc.html');
+  }
+
+  // fresh Question Bank launch — the exact hand-off keys Practice/Dashboard use.
+  // A topic is REQUIRED: without one there is no bounded block to run, so we send
+  // the student to the subject's page instead of opening the whole course.
+  function goPractise(sub, topic) {
+    if (!sub || !sub.name) return;
+    if (!topic) { goSubject(sub); return; }
+    try {
+      localStorage.setItem('recall-subject', sub.name);
+      if (sub.id) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
+      localStorage.setItem('recall-topic', topic);
       localStorage.removeItem('recall-test-id');
       sessionStorage.setItem('recall-direct', '1');
     } catch (e) {}
@@ -184,19 +200,15 @@
     go('Question Bank.dc.html');
   }
 
-  // "Question bank" opens questions, not another menu: resume an open session,
-  // else the most recently practised subject, else route to Browse.
+  // "Continue studying" — resume an open block if there is one, else send the
+  // student to Practice to pick a topic or build a test. It must never fall back
+  // to opening a whole subject as one session.
   function launchQuestionBank(ctx) {
     ctx = ctx || {};
     var subjects = ctx.subjects || [];
     if (!subjects.length) { go('Browse.dc.html'); return; }
     if (ctx.resume) { goResume(ctx.resume); return; }
-    var stats = (ctx.subjStats || []).slice().sort(function (a, b) {
-      return new Date(b.last_activity || 0) - new Date(a.last_activity || 0);
-    });
-    var recent = stats[0];
-    var target = (recent && subjects.filter(function (x) { return x.id === recent.subject_id || x.name === recent.subject; })[0]) || subjects[0];
-    goPractise(target);
+    go('Practice.dc.html');
   }
 
   function build(opts) {
@@ -212,8 +224,11 @@
     }
     var groups = [
       { label: 'Study', items: [
-        { label: 'Question bank', icon: ICONS.bank, cls: 'navbtn', hasCount: false, count: '',
-          title: subjects.length ? 'Jump straight into questions' : 'Unlock a subject first',
+        // Resume an open block, else go to Practice to pick a topic or build a
+        // test. It never starts a new set on its own — the only two ways to
+        // START questions are Create-a-test and topic practice.
+        { label: 'Continue', icon: ICONS.bank, cls: 'navbtn', hasCount: false, count: '',
+          title: resume ? 'Resume your open block' : (subjects.length ? 'Pick a topic or build a test' : 'Unlock a subject first'),
           onClick: function () { launchQuestionBank({ subjects: subjects, subjStats: subjStats, resume: resume }); } },
         link('Practice', 'Practice.dc.html', 'practice', 'Subjects, topic blocks and your tests'),
         link('Create a test', 'Create Test.dc.html', 'build', 'Build a custom set'),
@@ -226,9 +241,9 @@
       groups.push({ label: 'Your subjects', items: subjects.map(function (sub) {
         var stat = byId[sub.id] || {};
         var done = stat.questions_done || 0;
-        return { label: sub.name, icon: ICONS.subject, title: 'Start questions in ' + sub.name,
+        return { label: sub.name, icon: ICONS.subject, title: 'Open ' + sub.name + ' — topics and your blocks',
           cls: 'navbtn', hasCount: done > 0, count: String(done),
-          onClick: (function (s) { return function () { goPractise(s); }; })(sub) };
+          onClick: (function (s) { return function () { goSubject(s); }; })(sub) };
       }) });
     }
     groups.push({ label: 'Progress', items: [
@@ -291,7 +306,7 @@
 
   window.RecallNav = {
     build: build, load: load,
-    go: go, goPractise: goPractise, goResume: goResume, launchQuestionBank: launchQuestionBank,
+    go: go, goPractise: goPractise, goSubject: goSubject, goResume: goResume, launchQuestionBank: launchQuestionBank,
     cached: function () { return (window.RecallCache && RecallCache.get('nav')) || null; }
   };
 })();
