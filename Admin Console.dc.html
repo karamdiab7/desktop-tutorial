@@ -356,7 +356,10 @@
               </label>
             </div>
             <label style="display:block;margin-bottom:10px"><span style="display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:4px">Description</span><textarea value="{{ p.description }}" onChange="{{ p.onDescription }}" rows="2" class="fld" style="height:auto;padding:9px 12px;resize:vertical;line-height:1.5" placeholder="Short blurb shown on Browse and Payment"></textarea></label>
-            <div style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ p.countsLabel }}</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ p.countsLabel }}</span>
+              <sc-if value="{{ p.canOpenQuestions }}" hint-placeholder-val="{{ true }}"><button onClick="{{ p.openQuestions }}" style="border:none;background:none;padding:0;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-.1px;color:#0071e3;cursor:pointer">View questions ›</button></sc-if>
+            </div>
           </div>
         </sc-for>
       </div>
@@ -2702,6 +2705,9 @@ class Component extends DCLogic {
         upStyle: { flex: 'none', width: '30px', height: '30px', borderRadius: '8px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: i > 0 ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)', cursor: i > 0 ? 'pointer' : 'not-allowed', fontFamily: 'inherit', fontSize: '14px' },
         downStyle: { flex: 'none', width: '30px', height: '30px', borderRadius: '8px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: i < s.pricing.length - 1 ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.2)', cursor: i < s.pricing.length - 1 ? 'pointer' : 'not-allowed', fontFamily: 'inherit', fontSize: '14px' },
         countsLabel: p._new ? 'New — save to create' : ((p.publishedCount || 0) + ' published · ' + (p.topicCount || 0) + ' topic' + ((p.topicCount || 0) === 1 ? '' : 's') + ' · ' + (p.lectureCount || 0) + ' lecture' + ((p.lectureCount || 0) === 1 ? '' : 's')),
+        // jump to this course's questions instead of re-implementing the list here
+        canOpenQuestions: !p._new && !!p.name,
+        openQuestions: () => this.setState({ tab: 'questions', subjectFilter: p.name, topicFilter: null, search: '', fStatus: 'All', selectedIds: {}, qLimit: this.QPAGE }),
         activeLabel: p.active ? 'Live' : 'Hidden',
         activeStyle: { height: '36px', padding: '0 14px', borderRadius: '980px', border: 'none', background: p.active ? '#e5f5ea' : '#f0f0f4', color: p.active ? '#1a7f37' : 'rgba(0,0,0,.5)', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' }
       })),

@@ -491,7 +491,10 @@ class Component extends DCLogic {
       } catch (e) {}
     }
     if (st.resetSaved) jobs.push(RecallAuth.authedFetch('/rest/v1/saved_questions?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
-    if (st.resetTests) jobs.push(RecallAuth.authedFetch('/rest/v1/custom_tests?subject=eq.' + encodeURIComponent(name), { method: 'PATCH', body: JSON.stringify({ done: 0, completed_at: null }) }));
+    // Deleting the blocks (rather than zeroing their progress) is what frees
+    // their questions back into the Unused pool — a question is "used" because
+    // it was allocated to a block, so the block has to go for it to return.
+    if (st.resetTests) jobs.push(RecallAuth.authedFetch('/rest/v1/custom_tests?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
     Promise.all(jobs).then(() => this.setState({ resetDone: true }, () => this.load())).catch(() => this.setState({ resetDone: true }));
   }
 
@@ -644,7 +647,7 @@ class Component extends DCLogic {
       toggleProg: () => this.toggleProg(), toggleSaved: () => this.toggleSaved(), toggleTests: () => this.toggleTests(),
       confirmReset: () => this.confirmReset(), stop: (e) => e.stopPropagation(),
       progMark: s.resetProg ? '✓' : '', savedMark: s.resetSaved ? '✓' : '', testsMark: s.resetTests ? '✓' : '',
-      testsHint: (() => { const n = (s.customTests || []).filter(t => t.subject === subjName).length; return n ? ('Sets your ' + n + ' manual test' + (n === 1 ? '' : 's') + ' back to 0 answered') : 'No manual tests for this subject yet'; })(),
+      testsHint: (() => { const n = (s.customTests || []).filter(t => t.subject === subjName).length; return n ? ('Deletes your ' + n + ' manual test' + (n === 1 ? '' : 's') + ' and returns their questions to Unused') : 'No manual tests for this subject yet'; })(),
       testsRowStyle: { display: 'flex', alignItems: 'flex-start', gap: '11px', width: '100%', padding: '11px 11px', borderRadius: '9px', border: 'none', background: s.resetTests ? '#eaf3ff' : 'transparent', cursor: 'pointer', fontFamily: 'inherit' },
       testsBoxStyle: { flex: 'none', width: '20px', height: '20px', borderRadius: '6px', marginTop: '1px', background: s.resetTests ? '#0071e3' : 'transparent', border: s.resetTests ? 'none' : '2px solid rgba(0,0,0,.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700' },
       progHint: 'Clears the in-progress session for this subject (finished sets and analytics are kept)',

@@ -74,6 +74,15 @@
       </div>
     </sc-if>
 
+    <!-- search failed: say so and offer a retry, never "no matches" -->
+    <sc-if value="{{ showSearchError }}" hint-placeholder-val="{{ false }}">
+      <div class="errcard" style="margin-top:40px">
+        <h2>Couldn’t run that search</h2>
+        <p>{{ searchErrMsg }}</p>
+        <button onClick="{{ retrySearch }}" class="errbtn">Try again</button>
+      </div>
+    </sc-if>
+
     <!-- RESULTS -->
     <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:22px;display:flex;flex-direction:column;gap:10px">
@@ -96,7 +105,7 @@
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 900, &quot;height&quot;: 820 } }">
 class Component extends DCLogic {
   inputRef = React.createRef();
-  state = { query: '', filter: 'all', subjects: [], enrolled: {}, qResults: [], searching: false, majorId: null };
+  state = { query: '', filter: 'all', subjects: [], enrolled: {}, qResults: [], searching: false, searchErr: false, majorId: null };
 
   componentDidMount() {
     if (this.inputRef.current) this.inputRef.current.focus();
@@ -136,10 +145,13 @@ class Component extends DCLogic {
   searchQuestions(q) {
     const enc = encodeURIComponent('%' + q + '%');
     // RLS returns only questions this user may see (enrolled + published, or admin)
+    // A failed search must not render as "nothing found" — that hides a broken
+    // connection behind an answer the student will believe.
     RecallAuth.authedFetch('/rest/v1/questions?or=(stem.ilike.' + enc + ',topic.ilike.' + enc + ')&select=id,stem,subject,topic,subject_id&limit=25')
-      .then(r => r.ok ? r.json() : []).then(rows => {
-        this.setState({ qResults: Array.isArray(rows) ? rows : [], searching: false });
-      }).catch(() => this.setState({ qResults: [], searching: false }));
+      .then(r => { if (!r.ok) throw new Error('search failed'); return r.json(); })
+      .then(rows => {
+        this.setState({ qResults: Array.isArray(rows) ? rows : [], searching: false, searchErr: false });
+      }).catch(() => this.setState({ qResults: [], searching: false, searchErr: true }));
   }
   clear() { this.setState({ query: '', qResults: [], searching: false }); if (this.inputRef.current) this.inputRef.current.focus(); }
 
@@ -209,7 +221,13 @@ class Component extends DCLogic {
       searching: s.searching && results.length === 0,
       hasResults: results.length > 0,
       showSuggest: q.length === 0,
-      showNoResults: q.length >= 2 && !s.searching && results.length === 0,
+      // a broken search is reported as broken, never as "no matches"
+      showNoResults: q.length >= 2 && !s.searching && results.length === 0 && !s.searchErr,
+      showSearchError: !!s.searchErr && !s.searching,
+      searchErrMsg: navigator.onLine
+        ? 'We couldn’t run that search. Nothing is wrong with your library — try again.'
+        : 'You appear to be offline. Reconnect and search again.',
+      retrySearch: () => { const t = this.state.query; if (t && t.length >= 2) this.setState({ searching: true, searchErr: false }, () => this.searchQuestions(t)); },
       suggestions
     };
   }
