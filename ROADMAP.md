@@ -168,20 +168,60 @@ for "what connects to what" questions. See `GRAPH_REPORT.md` for the summary.
   test first. Low priority vs. the demo-data and image→Storage fixes.
 
 ## Where we are right now
-**M1 done. M3 done. M4 essentially done** — every feature page now reads the
-live DB (Lectures is an honest "coming soon" by design; Home stays marketing).
-**M2 is the active milestone** for admin-console reliability. M5/M6 remain
-blocked on your business/infra decisions (payment provider, video host). M7 not
-started, though two security fixes already landed: migration 0018 (suspended
-flag no longer self-editable) and 0019 (storage policies for question-images).
+**M1, M2, M3 and M4 are done.** Every feature page reads the live DB, the admin
+console is operator-grade, and the study loop is correct end to end (Lectures is
+an honest "coming soon" by design; Home stays marketing). M5/M6 remain blocked on
+your business/infra decisions (payment provider, video host). **M7 (launch
+readiness) is the next milestone**, though four security items already landed:
+0018 (suspended flag not self-editable), 0019 (storage policies), 0021
+(admin-only enrolment writes) and 0032 (earned-only question review).
 
-**Immediate open items:**
-1. **Click through the rebuilt Admin Console on localhost** (2026-07-19 push):
-   sidebar nav, Overview metrics/charts, status filter, Topics manager
-   (create/rename/merge/delete), Analytics ranges, Monetization, Settings —
-   I can't render React in this sandbox, so the visual pass is yours.
-2. Confirm the question Preview renders correctly now (visual check on your end).
-3. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
+### Study-model rebuild — done 2026-07-24 (`prompts/study-blocks-fix.md`)
+The five issues found in live testing, all fixed and pushed:
+- ✅ **Course-wide "mega-blocks" killed.** `shell.js goPractise(sub)` with no
+  topic opened every published question in a course as one endless session (the
+  "Item 6 of 404" bars). A topic is now required; without one you get the course
+  page (`goSubject`). The sidebar's "Question bank" became **Continue**
+  (resume → Practice), subject items open the course, Dashboard/Practice no
+  longer resume legacy subject-wide sessions, and the runner caps any unscoped
+  fallback at 20 questions.
+- ✅ **"Unused" pool no longer repeats questions.** It was `!attempted` from
+  answered `attempt_items` only, so a question already handed to a block came
+  back. Now `!attempted && !allocated`, where allocated = the union of the
+  student's `custom_tests` pools — **allocation**, not answering, marks a
+  question used. `attempted` also reads `question_responses` (authoritative
+  since 0030). Honest exhaustion copy; deleting a block frees its questions.
+- ✅ **Dashboard refocused on courses + topics** — each course is a full card
+  (coverage, accuracy, Build a test / Open) with every topic listed underneath,
+  each with its own progress and a one-click Practise.
+- ✅ **Saved & flagged kept as its own page with full review.** Migration 0032
+  adds `get_saved_question_full`, returning the answer + explanation **only**
+  for a question the caller saved or answered (verified live: unearned → NULL,
+  earned → full content). "Practise these" builds a block from the flagged set.
+  *(This reverses the earlier "merge Saved into Dashboard" decision; My Courses
+  stays merged.)*
+- ✅ **Performance rebuilt to be actionable** — every weak-topic row has a
+  Practise button, plus a "Review my mistakes" card that builds a block from
+  every question never got right.
+
+### Also landed 2026-07-24
+- ✅ **student-ia Phase E — only two ways into the runner.** Seven direct
+  launches removed (Home ×4, Lectures, Search, Browse "Open") and ten stale nav
+  maps repointed. Proof: every remaining `Question Bank.dc.html` reference is a
+  block start, resume or review. The one exception is Browse's "Preview free" on
+  a **locked** course — an acquisition taster, already capped at 20 questions.
+- ✅ **Admin: Topics folded into Courses as a subtab** (sidebar 10 → 9). The
+  topic manager moved intact — add/rename/merge/delete, counts, "unlisted"
+  badges (`prompts/admin-course-control.md`).
+
+**Immediate open items (all need YOU — I can't render React here):**
+1. **Verify the headline fix on localhost:** build a 50 Q **Unused** block,
+   finish it, build another — the two must share **zero** questions.
+2. Click through Dashboard (course/topic hero), Saved (full review), Performance
+   (Practise + Review my mistakes), and the Admin Courses › Topics subtab.
+3. Confirm the question Preview renders correctly.
+4. **Rotate the Supabase service_role key** — it was shown on screen earlier.
+5. Decide the `major_id` question (REALDATA-PLAN §8.1) once a second major exists.
 
 ## Home page 3D models — rescue status (2026-07-19)
 The Higgsfield 3D CDN (`d3u0tzju9qaucj.cloudfront.net`) now returns 403 for
