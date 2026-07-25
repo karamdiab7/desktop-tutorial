@@ -14,11 +14,11 @@ Read prompts/<name>.md and do everything in it.
 |---|---|---|
 | `fixes.md` | Question Bank resume + Save-to-list, admin enrolment, Course manager | ✅ done |
 | `converter-storage.md` | Converter emits Supabase Storage URLs | ✅ done |
-| `admin-dashboard.md` | Operator-grade admin console (5 phases) | ✅ done |
-| `student-experience-plan.md` | Progress correctness → subscriptions → programs → clarity → smoothness (5 phases) | ✅ done |
+| `admin-dashboard.md` | Operator-grade admin console (5 phases) | ✅ done — verified 2026-07-24 (Overview cards/charts/feed/quick-actions, Analytics ranges + hardest questions all present) |
+| `student-experience-plan.md` | Progress correctness → subscriptions → programs → clarity → smoothness (5 phases) | 🟡 Phases 1–4 done; **Phase 5 partial** — see `SCORECARD.md` |
 | `study-blocks-fix.md` | Kill mega-blocks, fix Unused pool, Dashboard/Saved/Performance | ✅ done |
 | `admin-course-control.md` | Topics as a subtab of Courses | ✅ done |
-| `student-ia.md` | Information-architecture rebuild (A–E) | ✅ done (E finished 2026-07-24) |
+| `student-ia.md` | Information-architecture rebuild (A–E) | ✅ done — all five phases verified against code |
 | `graph-figures.md` | Add the ~230 question figures to the graphify graph (vision pass) | 🔴 not run — low priority, costs credits |
 
 ## Outstanding (not prompt-file work)

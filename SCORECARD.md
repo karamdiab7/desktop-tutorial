@@ -22,7 +22,7 @@ start of this audit; "after" is the state now.
 | Page | shell | SWR | retry | error≠empty | skeleton |
 |---|---|---|---|---|---|
 | Dashboard | Y | Y | Y | Y | Y |
-| Practice | Y | Y | Y | Y | – |
+| **Practice** | Y | Y | Y | Y | **Y** *(new)* |
 | **Question Bank** | Y | – | **Y** *(new)* | **Y** *(new)* | – |
 | Browse | Y | Y | Y | Y | – |
 | Payment | Y | – | Y | – | – |
@@ -63,7 +63,9 @@ start of this audit; "after" is the state now.
    back to a local set on failure, so it degrades rather than lying; Account and
    Paywall are low-traffic. Search and Question Bank — the two that actively
    misled — are fixed.)
-3. **Skeletons on 1 page** (Dashboard). Others render a spinner or blank first.
+3. **Skeletons on 2 pages** (Dashboard, Practice). Browse, Performance, Saved and
+   Create Test still show a spinner or a text line on a cold first visit; repeat
+   visits skip it via the SWR cache.
 4. **5b Lighthouse — not run, and I cannot run it here.** This sandbox has no
    browser rendering, so any score I reported would be invented. It needs a real
    Chrome run on Dashboard, Question Bank, Practice, Browse and Payment against
