@@ -131,8 +131,22 @@
               </div>
               <span style="width:42px;flex:none;text-align:right;font-size:14px;font-weight:600;letter-spacing:-.2px;color:{{ sys.color }}">{{ sys.pct }}</span>
               <span style="width:64px;flex:none;text-align:right;font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.4)">{{ sys.done }}</span>
+              <button onClick="{{ sys.practise }}" title="Practise this topic" style="{{ sys.practiseStyle }}">Practise</button>
             </div>
           </sc-for>
+        </div>
+      </x-import>
+
+      <!-- Mistake review — the single most valuable action here -->
+      <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" elevated="{{ yes }}" radius="{{ n12 }}" padding="24px 26px" style="{{ gridSpan }}" hint-size="100%,auto">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+          <div style="min-width:0;flex:1">
+            <h2 style="margin:0 0 6px;font-size:21px;font-weight:600;letter-spacing:-.3px;font-family:var(--font-display,sans-serif)">{{ mistakesTitle }}</h2>
+            <p style="margin:0;font-size:14px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ mistakesSub }}</p>
+          </div>
+          <sc-if value="{{ hasMistakes }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ reviewMistakes }}" style="{{ mistakesBtnStyle }}">{{ mistakesLabel }}</button>
+          </sc-if>
         </div>
       </x-import>
 
@@ -145,7 +159,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 900 } }">
 class Component extends DCLogic {
-  state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false, attempts: [], topicProg: [], navCtx: null };
+  state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false, attempts: [], topicProg: [], missed: [], buildingMistakes: false, navCtx: null };
 
   componentDidMount() {
     this.load();
@@ -166,12 +180,55 @@ class Component extends DCLogic {
       // per-set rows drive the accuracy trend; the per-topic table comes from
       // user_topic_progress (migration 0026) — all history, aggregated in the DB
       RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=total,answered,correct,subject,duration_sec,created_at&order=created_at.asc').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject,topic,items_answered,items_correct').then(r => r.json())
-    ]).then(([attempts, topicProg]) => {
+      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,subject,topic,items_answered,items_correct').then(r => r.json()),
+      // questions this student has never got right — the mistake pool that a
+      // "review my mistakes" block is built from
+      RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&ever_correct=eq.false&select=question_id,subject_id,subject,topic').then(r => r.json())
+    ]).then(([attempts, topicProg, missed]) => {
       this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false,
         attempts: Array.isArray(attempts) ? attempts : [],
-        topicProg: Array.isArray(topicProg) ? topicProg : [] });
+        topicProg: Array.isArray(topicProg) ? topicProg : [],
+        missed: Array.isArray(missed) ? missed : [] });
     }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
+  }
+
+  // One-click drill on a weak topic — a topic block, never the whole course.
+  practiseTopic(subjectId, subject, topic) {
+    if (!subject || !topic) return;
+    RecallNav.goPractise({ id: subjectId || null, name: subject }, topic);
+  }
+
+  // Build a block from every question this student has never got right.
+  reviewMistakes() {
+    const rows = (this.state.missed || []).filter(m => m.question_id);
+    if (!rows.length || this.state.buildingMistakes) return;
+    const subject = rows[0].subject || '';
+    const subjectId = (rows.find(r => r.subject_id) || {}).subject_id || null;
+    // one subject per block: the runner is scoped to a subject
+    const mine = rows.filter(r => (r.subject || '') === subject);
+    const ids = mine.map(r => r.question_id);
+    const handoff = () => {
+      try {
+        localStorage.setItem('recall-subject', subject);
+        if (subjectId) localStorage.setItem('recall-subject-id', subjectId); else localStorage.removeItem('recall-subject-id');
+        localStorage.removeItem('recall-topic');
+        sessionStorage.setItem('recall-direct', '1');
+      } catch (e) {}
+      window.location.href = 'Question Bank.dc.html';
+    };
+    this.setState({ buildingMistakes: true });
+    RecallAuth.authedFetch('/rest/v1/custom_tests', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=representation' },
+      body: JSON.stringify({
+        user_id: RecallAuth.userId(), subject_id: subjectId, subject,
+        topics: ['Mistakes'], question_count: ids.length, mode: 'tutor', pool: ids, done: 0
+      })
+    }).then(r => r.json()).then(rowsOut => {
+      const t = Array.isArray(rowsOut) && rowsOut[0];
+      try { if (t && t.id) localStorage.setItem('recall-test-id', t.id); } catch (e) {}
+      handoff();
+    }).catch(handoff);
   }
 
   nav(label) {
@@ -205,13 +262,24 @@ class Component extends DCLogic {
     // performance by system — real, from user_topic_progress (all history)
     const sysData = st.topicProg
       .filter(t => t.topic && (t.items_answered || 0) > 0)
-      .map(t => ({ name: t.topic, p: Math.round(((t.items_correct || 0) / t.items_answered) * 100), done: t.items_answered + ' done' }))
+      .map(t => ({ name: t.topic, subject: t.subject, subjectId: t.subject_id,
+        p: Math.round(((t.items_correct || 0) / t.items_answered) * 100), done: t.items_answered + ' done' }))
       .sort((a, b) => a.p - b.p);
     const colorFor = (p) => p < 50 ? red : p < 62 ? amber : p < 75 ? blue : green;
+    // every row is actionable: the point of this page is "what do I study next"
     const systems = sysData.map(s => ({
       name: s.name, pct: s.p + '%', done: s.done, color: colorFor(s.p),
-      barStyle: { position: 'absolute', left: 0, top: 0, height: '100%', width: s.p + '%', background: colorFor(s.p), borderRadius: '6px' }
+      barStyle: { position: 'absolute', left: 0, top: 0, height: '100%', width: s.p + '%', background: colorFor(s.p), borderRadius: '6px' },
+      practise: () => this.practiseTopic(s.subjectId, s.subject, s.name),
+      practiseStyle: { flex: 'none', height: '28px', padding: '0 12px', borderRadius: '980px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: '#0071e3', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' }
     }));
+
+    // mistake review — the highest-value action in a question bank
+    const missed = st.missed || [];
+    const missedCount = missed.length;
+    const missedSubjects = {};
+    missed.forEach(m => { const k = m.subject || ''; missedSubjects[k] = (missedSubjects[k] || 0) + 1; });
+    const missedTop = Object.keys(missedSubjects).sort((a, b) => missedSubjects[b] - missedSubjects[a])[0] || '';
 
     const grade = acc >= 85 ? 'A' : acc >= 75 ? 'B+' : acc >= 65 ? 'B' : acc >= 50 ? 'C' : 'Needs work';
     const lastSubj = attempts.length ? (attempts[attempts.length - 1].subject || '') : '';
@@ -255,7 +323,16 @@ class Component extends DCLogic {
       avgNote: hasData
         ? ('You are averaging ' + acc + '% across ' + attempts.length + ' set' + (attempts.length === 1 ? '' : 's') + '. Peer ranking will appear once cohort data is available.')
         : 'Finish a set to start tracking your average. Peer ranking needs cohort data.',
-      linePoints, areaPoints, dots: pts, weeks, systems
+      linePoints, areaPoints, dots: pts, weeks, systems,
+      // mistake review
+      hasMistakes: missedCount > 0,
+      mistakesTitle: missedCount + ' question' + (missedCount === 1 ? '' : 's') + " you haven't got right yet",
+      mistakesSub: missedCount
+        ? ('Mostly in ' + (missedTop || 'your courses') + '. Drilling these is the fastest way to move your score.')
+        : 'Nothing to review yet — questions you miss will collect here.',
+      mistakesLabel: st.buildingMistakes ? 'Building…' : 'Review my mistakes ›',
+      reviewMistakes: () => this.reviewMistakes(),
+      mistakesBtnStyle: { height: '42px', padding: '0 20px', borderRadius: '980px', border: 'none', background: st.buildingMistakes ? 'rgba(0,113,227,.5)' : '#0071e3', color: '#fff', fontSize: '14.5px', fontWeight: '600', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: st.buildingMistakes ? 'default' : 'pointer' }
     };
   }
 }
