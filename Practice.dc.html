@@ -601,7 +601,10 @@ class Component extends DCLogic {
           const chipColor = complete ? '#1a7f37' : done > 0 ? '#0071e3' : 'rgba(0,0,0,.4)';
           const chipBg = complete ? '#e5f5ea' : done > 0 ? '#eaf3ff' : '#ededf2';
           return {
-            title: count + '-question ' + (t.mode === 'exam' ? 'exam' : 'tutor') + ' test',
+            // a topic block is named after its topic; a built test by its shape
+            title: t.mode === 'topic'
+              ? ((Array.isArray(t.topics) && t.topics[0] ? t.topics[0] : 'Topic') + ' · ' + count + ' questions')
+              : (count + '-question ' + (t.mode === 'exam' ? 'exam' : 'tutor') + ' test'),
             topics: topics.slice(0, 3).join(', ') + (topics.length > 3 ? ' +' + (topics.length - 3) : '') + (t.created_at ? ' · ' + fmtDate(t.created_at) : ''),
             status, chipStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', color: chipColor, background: chipBg, padding: '3px 9px', borderRadius: '980px' },
             progress: complete ? 'Completed' : done > 0 ? (done + ' / ' + count + ' answered') : 'Not started',

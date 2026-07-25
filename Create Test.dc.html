@@ -236,9 +236,11 @@ class Component extends DCLogic {
           itemsP,
           RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json()),
           RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id,correct,ever_correct').then(r => r.json()),
-          // every question already handed out to a block this student built —
-          // allocation, not answering, is what makes a question "used"
-          RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=pool').then(r => r.json())
+          // every question already reserved by a test this student BUILT —
+          // allocation, not answering, is what makes a question "used".
+          // mode 'topic' blocks are excluded: opening a topic to practise is not
+          // the same as reserving its questions for a custom test.
+          RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&mode=neq.topic&select=pool').then(r => r.json())
         ]);
       }).then(([topicRows, qRows, itemRows, savedRows, respRows, testRows]) => {
         if (this.state.subject !== id) return; // a newer selection won the race

@@ -175,12 +175,15 @@
   // fresh Question Bank launch — the exact hand-off keys Practice/Dashboard use.
   // A topic is REQUIRED: without one there is no bounded block to run, so we send
   // the student to the subject's page instead of opening the whole course.
-  // Practising a topic builds a real, SIZED, labelled block — not "every question
-  // in this topic". A 92-question topic set is as much a mega-block as a
-  // 404-question course one. Questions already handed out to a block are skipped
-  // so repeat practice moves through the topic instead of replaying it.
-  var TOPIC_BLOCK_SIZE = 20;
-
+  // Practising a topic opens the WHOLE topic as one block — a topic is a coherent
+  // unit, unlike a whole course. It is still a real, labelled custom_tests block
+  // so it shows in Practice, resumes, and tracks progress.
+  //
+  // Two rules keep that from causing surprises:
+  //  - an open block for the same topic is resumed, not duplicated;
+  //  - it is marked mode:'topic' so it does NOT consume the Create-a-test
+  //    "Unused" pool (opening a topic is not the same as reserving its
+  //    questions for a built test).
   function goPractise(sub, topic) {
     if (!sub || !sub.name) return;
     if (!topic) { goSubject(sub); return; }
@@ -201,24 +204,25 @@
     Promise.all([
       A.authedFetch('/rest/v1/questions?subject_id=eq.' + sub.id + '&status=eq.Published&topic=eq.' +
         encodeURIComponent(topic) + '&select=id').then(function (r) { return r.json(); }),
-      A.authedFetch('/rest/v1/custom_tests?user_id=' + 'eq.' + enc + '&select=pool').then(function (r) { return r.json(); })
+      // an existing open block for this exact topic is resumed, never duplicated
+      A.authedFetch('/rest/v1/custom_tests?user_id=eq.' + enc + '&subject_id=eq.' + sub.id +
+        '&mode=eq.topic&completed_at=is.null&select=id,topics,question_count,done&order=created_at.desc')
+        .then(function (r) { return r.json(); })
     ]).then(function (res) {
       var qs = Array.isArray(res[0]) ? res[0] : [];
       var ids = qs.map(function (q) { return q.id; }).filter(Boolean);
       if (!ids.length) { handoff(null); return; }
-      var allocated = {};
-      (Array.isArray(res[1]) ? res[1] : []).forEach(function (t) {
-        (Array.isArray(t.pool) ? t.pool : []).forEach(function (q) { if (q) allocated[q] = true; });
-      });
-      var fresh = ids.filter(function (id) { return !allocated[id]; });
-      // topic exhausted → fall back to the whole topic rather than a dead end
-      var pool = fresh.length ? fresh : ids;
-      for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t2 = pool[i]; pool[i] = pool[j]; pool[j] = t2; }
-      pool = pool.slice(0, TOPIC_BLOCK_SIZE);
+
+      var open = (Array.isArray(res[1]) ? res[1] : []).filter(function (t) {
+        var tp = Array.isArray(t.topics) ? t.topics : [];
+        return tp.length === 1 && tp[0] === topic && (t.done || 0) < (t.question_count || 0);
+      })[0];
+      if (open && open.id) { handoff(open.id); return; }   // resume, don't spawn a twin
+
       A.authedFetch('/rest/v1/custom_tests', {
         method: 'POST', headers: { 'Prefer': 'return=representation' },
         body: JSON.stringify({ user_id: uid, subject_id: sub.id, subject: sub.name,
-          topics: [topic], question_count: pool.length, mode: 'tutor', pool: pool, done: 0 })
+          topics: [topic], question_count: ids.length, mode: 'topic', pool: ids, done: 0 })
       }).then(function (r) { return r.json(); }).then(function (rows) {
         var row = Array.isArray(rows) && rows[0];
         handoff(row && row.id ? row.id : null);
