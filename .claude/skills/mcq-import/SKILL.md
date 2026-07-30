@@ -35,7 +35,32 @@ The user hands over one or more MCQology question PDFs (the multi-page
 - Optional but recommended: an **answer key** CSV (`source,letter`) so extracted
   answers can be double-checked against the user's own key.
 
-## Pipeline
+## Capturing a session (the fast path, preferred over PDFs)
+
+`tools/mcqology-session-exporter.user.js` — a Tampermonkey userscript. Install
+it, open the session on mcqology.com, **page through every question** so the
+script sees each `/api/questions` response, then click the green button.
+
+It writes **one self-contained file per session**, not one per page:
+`mcqology_session_<id>.json`, shaped
+`{ data: [...], images: {src: dataURI}, meta: {...}, session_id }`.
+
+Two properties the rest of the pipeline depends on:
+- the `explanation` field is stored **verbatim as HTML**. `<strong>`, `<mark>`,
+  `bgcolor` and `rowspan` all live in there — strip them at capture time and the
+  emphasis and table structure become unrecoverable;
+- figure keys in `images` must match what `norm_src()` builds, i.e. the
+  canonical `https://www.mcqology.com` origin. The converter also matches
+  loosely (`img_key()`), so older captures made on the bare domain still
+  resolve.
+
+The button shows `captured / total` once a response carries `meta.total` — if
+those disagree, keep paging before downloading, or the session imports as if it
+were complete.
+
+Then convert (`mcqology_json_to_admin.py`) and continue from step 2 below.
+
+## Pipeline (PDF path)
 
 1. **Extract** (produces admin-schema JSON + validation flags; saves figure
    candidates). Two entry points:

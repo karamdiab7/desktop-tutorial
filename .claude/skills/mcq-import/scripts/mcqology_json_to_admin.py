@@ -416,6 +416,17 @@ def make_local_host(assets_dir, asset_prefix):
     return host
 
 
+def img_key(src):
+    """Loose key for matching a figure to its captured bytes. The userscript
+    keys `images` by the URL it saw in the page; norm_src() rebuilds that URL
+    from a hard-coded www origin. Those agree on www.mcqology.com and disagreed
+    on the bare mcqology.com domain — which silently reported every figure as
+    "not embedded". Compare on scheme-less, www-less, query-less path."""
+    s = re.sub(r'^https?://', '', (src or '').strip(), flags=re.I)
+    s = re.sub(r'^www\.', '', s, flags=re.I)
+    return s.split('?')[0].rstrip('/').lower()
+
+
 def save_embedded_images(exp, images, missing, host):
     """Resolve each image block: if the browser embedded its bytes (base64),
     hand them to `host` (Storage upload or local write) and store the returned
@@ -425,10 +436,13 @@ def save_embedded_images(exp, images, missing, host):
             if b["type"] == "image":
                 missing.append(b["src"])
         return
+    loose = {}
+    for k, v in images.items():
+        loose.setdefault(img_key(k), v)
     for b in exp:
         if b["type"] != "image":
             continue
-        uri = images.get(b["src"])
+        uri = images.get(b["src"]) or loose.get(img_key(b["src"]))
         m = DATAURI_RE.match(uri or "")
         if not m:
             missing.append(b["src"]); continue
