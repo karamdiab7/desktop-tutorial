@@ -141,18 +141,26 @@ def req(method, path, key, data=None, headers=None):
 # ---------------------------------------------------------------- sources ----
 
 def from_session(paths):
-    """Re-parse MCQology session JSON with the fixed converter."""
+    """Re-parse MCQology session JSON with the fixed converter.
+
+    Reads the pages exactly the way mcqology_json_to_admin.main() does — the
+    question list is `data`, pages are concatenated, and a question repeated
+    across pages is de-duplicated by its source id, preferring the copy that
+    actually carries a correct answer (the same export can appear both before
+    and after the student answered). Doing it any other way here would compare
+    a different question to the one that was imported."""
     conv = load_script("mcqology_json_to_admin")
-    out = []
+    by_id, order = {}, []
     for p in paths:
-        with open(p, encoding="utf-8") as f:
-            payload = json.load(f)
-        items = payload
-        for field in ("data", "questions", "items"):
-            if isinstance(items, dict) and field in items:
-                items = items[field]
+        try:
+            with open(p, encoding="utf-8") as f:
+                payload = json.load(f)
+        except Exception as e:
+            print("  ! %s: %s" % (os.path.basename(p), e))
+            continue
+        items = payload.get("data", []) if isinstance(payload, dict) else payload
         if not isinstance(items, list):
-            print("  ! %s: no question list found, skipped" % os.path.basename(p))
+            print("  ! %s: no 'data' question list, skipped" % os.path.basename(p))
             continue
         for q in items:
             if not isinstance(q, dict):
@@ -161,10 +169,26 @@ def from_session(paths):
             if not stem:
                 continue
             parser = conv.ExplParser()
-            parser.feed(q.get("explanation", "") or "")
-            out.append({"stem": stem, "blocks": parser.result(), "wrong_why": {},
-                        "src": os.path.basename(p)})
-    return out
+            try:
+                parser.feed(q.get("explanation", "") or "")
+            except Exception:
+                pass
+            opts = q.get("options", []) or []
+            has_correct = any(o.get("is_correct") for o in opts if isinstance(o, dict))
+            sid = q.get("id")
+            rec = {
+                # the admin/database id is literally "mcq-" + the source id,
+                # so questions match exactly instead of by fuzzy stem
+                "qid": ("mcq-" + str(sid)) if sid is not None else "",
+                "stem": stem, "blocks": parser.result(), "wrong_why": {},
+                "has_correct": has_correct, "src": os.path.basename(p),
+            }
+            keyid = sid if sid is not None else ("stem:" + key_of(stem))
+            if keyid not in by_id:
+                by_id[keyid] = rec; order.append(keyid)
+            elif not by_id[keyid]["has_correct"] and has_correct:
+                by_id[keyid] = rec
+    return [by_id[k] for k in order]
 
 
 def from_pdf(paths):
@@ -179,7 +203,9 @@ def from_pdf(paths):
             continue
         if not q.get("stem"):
             continue
-        out.append({"stem": q["stem"], "blocks": q.get("explanationBlocks") or [],
+        # the PDF path has no source id — these match by stem only
+        out.append({"qid": "", "stem": q["stem"], "has_correct": bool(q.get("correct")),
+                    "blocks": q.get("explanationBlocks") or [],
                     "wrong_why": q.get("wrongWhy") or {}, "src": os.path.basename(p)})
     return out
 
@@ -320,21 +346,27 @@ def main():
     rows = json.loads(body)
     print("   %d question(s) in the database" % len(rows))
 
-    index = {}
+    by_qid = {str(r.get("id")): r for r in rows}
+    by_stem = {}
     for r in rows:
-        index.setdefault(key_of(r.get("stem")), []).append(r)
+        by_stem.setdefault(key_of(r.get("stem")), []).append(r)
 
     print("3) matching and patching (%s)…" % ("APPLYING" if args.apply else "dry run"))
-    updated = unmatched = mismatched = unchanged = tables_fixed = 0
+    updated = unmatched = mismatched = unchanged = tables_fixed = by_id_n = 0
     problems = []
     for p in candidates:
-        cands = index.get(key_of(p["stem"]), [])
-        if len(cands) != 1:
-            unmatched += 1
-            problems.append(("no unique match" if not cands else "%d rows share this stem" % len(cands),
-                             p["src"], p["stem"][:90]))
-            continue
-        row = cands[0]
+        row = by_qid.get(p.get("qid") or "\0")     # exact id match wins
+        if row is not None:
+            by_id_n += 1
+        else:
+            cands = by_stem.get(key_of(p["stem"]), [])
+            if len(cands) != 1:
+                unmatched += 1
+                problems.append(("no unique match" if not cands
+                                 else "%d rows share this stem" % len(cands),
+                                 p["src"], p["stem"][:90]))
+                continue
+            row = cands[0]
         old = row.get("explanation_blocks") or []
         if not blocks_match(p["blocks"], old, args.fix_tables):
             mismatched += 1
@@ -379,6 +411,8 @@ def main():
     verb = "updated" if args.apply else "would update"
     print("   %s %d · already current %d · unmatched %d · content differs %d"
           % (verb, updated, unchanged, unmatched, mismatched))
+    print("   (%d matched by question id, %d by stem)"
+          % (by_id_n, len(candidates) - by_id_n - unmatched))
     if args.fix_tables:
         print("   of those, %d misaligned table(s) re-laid-out (dropped rowspan)"
               % tables_fixed)
@@ -389,9 +423,15 @@ def main():
             print("   - [%s] %s — %s…" % (src, why, stem))
         if len(problems) > 40:
             print("   … and %d more" % (len(problems) - 40))
-        print("\n'content differs' usually means the source file is a different "
-              "session than the one originally imported. Nothing is lost — find "
-              "the matching export and re-run.")
+        reasons = {why for why, _, _ in problems}
+        if any("--fix-tables" in r for r in reasons):
+            print("\nThe '--fix-tables' ones are the dropped-rowspan tables. Re-run "
+                  "with --fix-tables to re-align them; it only reshapes a table "
+                  "that holds exactly the same cell values.")
+        if any(r.startswith("explanation differs") for r in reasons):
+            print("\n'explanation differs' usually means the source file is a "
+                  "different session than the one originally imported. Nothing is "
+                  "lost — find the matching export and re-run.")
 
     if not args.apply and updated:
         print("\nDry run only. Re-run with --apply to write these %d change(s)." % updated)
