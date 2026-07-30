@@ -4,6 +4,13 @@
 # Supabase service_role key saved by the question uploader — must never be committed
 data/imports/keyfile.txt
 
+# Question-bank dumps from export_questions.py. These carry the columns that are
+# locked from students — correct answers, explanations, why-wrong — i.e. the
+# paid content itself. Keep them local; never let one reach the repo.
+backups/
+*.questions-backup.json
+existing.json
+
 # Node
 node_modules/
 

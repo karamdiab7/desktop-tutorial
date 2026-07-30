@@ -16,6 +16,70 @@ exist on paper, but prefer JSON whenever you can get it.
 
 ---
 
+# Part 0 — before either part
+
+Do these once. Skipping any of them is the usual cause of a run that "worked"
+but produced nothing visible on the site.
+
+### 0.1 · Update the repo
+
+```bash
+git pull origin claude/test-wqbg7q
+```
+
+Everything below assumes the current scripts. An older checkout still has the
+converter that drops `<strong>` and ignores `rowspan`.
+
+### 0.2 · Update the Tampermonkey script to v3.2
+
+**Needed before your next capture. Not needed for repairing what's already
+uploaded** — that runs off session files you already downloaded.
+
+Tampermonkey dashboard → the *MCQology Session Exporter* script → select all →
+paste in the contents of `tools/mcqology-session-exporter.user.js` → save. Check
+the header now reads `@version 3.2`.
+
+What v3.1 got wrong: figure keys used `location.origin`, while the converter
+looks them up under a hard-coded `https://www.mcqology.com`. A session captured
+on the **bare** `mcqology.com` domain produced keys that never matched, and every
+figure in it was silently recorded as "not embedded" — no error, just missing
+pictures. v3.2 also shows `captured / total` so a half-paged session is visible
+before you download it.
+
+### 0.3 · Python
+
+Python 3.8+. **No `pip install` needed** for the session-JSON path or the repair
+— they use only the standard library. Only the PDF path (`extract_mcq.py`,
+`split_extract.py`) needs `pip install pymupdf`.
+
+### 0.4 · The service key
+
+Put your Supabase `service_role` key in `data/imports/keyfile.txt` (git-ignored),
+or set `SUPABASE_SERVICE_KEY`. Every script that touches the database reads it
+from there.
+
+⚠️ **Rotate this key first if you haven't.** It appeared on screen in earlier
+screenshots. Supabase → Settings → API → reset, then update `keyfile.txt`.
+
+### 0.5 · Create the course and topic first
+
+Admin Console → Courses → add the subject, then its topics. The import maps a
+question's `subject`/`topic` **strings** onto existing catalogue rows; if they
+don't exist yet, the questions load with no `subject_id` and never appear under
+any course. Match the names exactly.
+
+### 0.6 · Take a backup
+
+```bash
+python data/imports/export_questions.py --out backups/questions-YYYY-MM-DD.json
+```
+
+Do this before any bulk import and before any `--apply`. The repair scripts are
+conservative, but conservative is not reversible — this file is what makes a bad
+run undoable. It also warns you how many questions have no `subject_id`.
+
+---
+
 # Part 1 — from MCQology to published
 
 ## Step 1 · Capture the session
@@ -73,7 +137,11 @@ key. **Do not proceed past a non-zero exit.**
 
 ## Step 4 · De-duplicate against what's already imported
 
+The deduper compares against a dump of the current bank, so produce one first
+(this is the same command as the Part 0 backup — one file, both uses):
+
 ```bash
+python data/imports/export_questions.py --out /tmp/existing.json
 python .claude/skills/mcq-import/scripts/dedupe_mcq.py /tmp/cardiology.admin.json \
   --existing /tmp/existing.json
 ```
@@ -182,10 +250,12 @@ fixed now, including a loose match so old captures still resolve.
 Neither the emphasis nor the table alignment can be reconstructed from the
 stored text; both have to come back from the original session JSON. You have it.
 
-**Step 1 · Get the fixes**
+**Step 0 · [Part 0](#part-0--before-either-part)** — in particular the repo pull
+and the backup. You do **not** need to update Tampermonkey for the repair; it
+reads session files you already have.
 
 ```bash
-git pull origin claude/test-wqbg7q
+python data/imports/export_questions.py --out backups/before-repair.json
 ```
 
 **Step 2 · Confirm the source still has the HTML** — no key, no network:
