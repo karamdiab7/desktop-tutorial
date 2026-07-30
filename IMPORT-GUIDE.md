@@ -1,134 +1,258 @@
-# 777Uni — Bulk Question Import Guide
+# 777Uni — MCQology import & repair guide
 
-Two things this covers: (1) how to turn your screenshots into a precise, bulk-importable
-question set, and (2) what it takes to make this a fully functional website.
+Two things, in order:
+
+1. **[Part 1](#part-1--from-mcqology-to-published)** — the pipeline for new content:
+   capture on mcqology.com → published on the site, and what protects the content
+   at each step.
+2. **[Part 2](#part-2--repairing-what-is-already-uploaded)** — repairing the
+   questions already in the database, and the ones not extracted yet.
+
+Everything here is the **session-JSON path**. It is the accurate one: MCQology's
+own API already gives us the stem, the choices, the correct answer
+(`options[].is_correct`) and the explanation as HTML, so nothing is OCR'd or
+guessed. The PDF path (`extract_mcq.py`) still exists for questions that only
+exist on paper, but prefer JSON whenever you can get it.
 
 ---
 
-## 1. Bulk-importing questions from screenshots
+# Part 1 — from MCQology to published
 
-Screenshots are images — they can't be imported as data. The reliable pipeline is:
+## Step 1 · Capture the session
 
-**Screenshot → structured JSON (one object per question) → upload to the import screen → map → publish.**
+Install `tools/mcqology-session-exporter.user.js` in Tampermonkey. Open the
+session on mcqology.com and **page through every question** — the script only
+sees a question once the site has actually fetched it.
 
-### 1a. The exact question schema
+The green button shows `captured / total`. **Wait until those match** before
+clicking, or you download a partial session that looks complete.
 
-Every question must become one JSON object in this exact shape (this matches what the
-Question Bank and Saved reader already render, so imported questions behave identically):
+Output: one file per session, `mcqology_session_<id>.json`, containing every
+question in order plus every figure embedded as base64.
 
-```json
-{
-  "id": "auto-or-your-code",
-  "subject": "Cardiovascular System",
-  "topic": "Arrhythmias",
-  "stem": "A 67-year-old man presents with ... (the clinical vignette)",
-  "question": "Which of the following is the most likely rhythm?",
-  "choices": [
-    { "text": "Atrial fibrillation", "correct": true },
-    { "text": "Atrial flutter", "correct": false },
-    { "text": "Sinus arrhythmia", "correct": false },
-    { "text": "Ventricular tachycardia", "correct": false }
-  ],
-  "explanation": [
-    "First paragraph of the explanation.",
-    "Second paragraph (optional — use an array so long explanations stay readable)."
-  ],
-  "whyNot": "Atrial flutter shows sawtooth waves; sinus arrhythmia has normal P waves; VT is broad-complex.",
-  "stemImage": "https://.../ecg-strip.png",
-  "explanationImages": ["https://.../labelled-ecg.png"],
-  "source": "2023 Final · Paper II · Q17"
-}
+> **Why this step can't be skipped or shortcut:** the `explanation` field is
+> saved as raw HTML. `<strong>`, `<mark>`, `bgcolor` and `rowspan` all live in
+> there. Anything that flattens it to text at capture time destroys the emphasis
+> and the table structure permanently — they cannot be reconstructed later.
+
+## Step 2 · Convert to the admin schema
+
+```bash
+export SUPABASE_SERVICE_KEY=...        # Windows: set SUPABASE_SERVICE_KEY=...
+python .claude/skills/mcq-import/scripts/mcqology_json_to_admin.py \
+  --subject "Internal Medicine" --topic "Cardiology" \
+  --out /tmp/cardiology.admin.json \
+  path/to/mcqology_session_*.json
 ```
 
-Field rules:
-- **exactly one** choice has `"correct": true`.
-- `explanation` is an **array of paragraphs** (can be one item).
-- `whyNot` is the "why the other options are wrong" text (shown as its own section).
-- `stemImage` / `explanationImages` are **URLs** — see 1c about images.
-- `subject` + `topic` decide where the question files. Use the same subject names as the
-  Admin Console (Cardiovascular System, Respiratory System, …) so mapping is automatic.
+This is where the content actually gets built:
 
-A full import file is just an array: `[ {question1}, {question2}, ... ]`.
+- **explanation HTML → blocks** (`text` / `table` / `image`), with `**bold**`
+  and `==highlight==` markers preserved, and `rowspan` expanded so table cells
+  sit in the right columns;
+- **figures → Supabase Storage.** The base64 bytes are uploaded to the
+  `question-images` bucket and the block stores the permanent public URL. No
+  separate upload step, and no hotlinks to mcqology.com that can rot;
+- **correct answer** comes from `is_correct`, never inferred. If the field is
+  missing it falls back to the explanation's own "Correct Answer: X)" line, and
+  only if the letter's text matches that option;
+- **everything lands as `status: "Draft"`.** Nothing auto-publishes.
 
-### 1b. Turning a screenshot into that JSON (the actual workflow)
+Add `--local` for a fully offline run (figures written to `--assets` instead).
 
-For each screenshot (or batch), give an AI vision model (e.g. Claude) this instruction:
+## Step 3 · Validate (a gate, not a report)
 
-> "Read this exam-question screenshot and output ONE JSON object in this schema: {paste the
-> schema above}. Put the vignette in `stem`, the lead-in line in `question`, every option in
-> `choices` with the correct one marked `correct:true`, the explanation split into paragraphs
-> in `explanation`, the 'why other choices are wrong' text in `whyNot`. If a figure is present,
-> leave `stemImage` as an empty string and I'll add the URL. Subject: Cardiovascular System."
+```bash
+python .claude/skills/mcq-import/scripts/validate_mcq.py /tmp/cardiology.admin.json \
+  [--answer-key key.csv]
+```
 
-Then collect all the objects into one `[...]` array file. Do it in batches (20–50 at a time)
-so you can eyeball the output before it goes near the bank. **Always spot-check the
-`correct` flag** — that's the one field an OCR/vision pass can get wrong, and it's the field
-that matters most.
+Exits non-zero on any core failure — no stem, fewer than two choices, no correct
+letter, a letter that isn't among the choices, or a conflict with your own answer
+key. **Do not proceed past a non-zero exit.**
 
-Tip: keep a plain-text "answer key" column in your source if you have one, and paste it
-alongside the screenshot — it lets the model cross-check the correct answer instead of
-inferring it from the explanation.
+## Step 4 · De-duplicate against what's already imported
 
-### 1c. The images that support explanations
+```bash
+python .claude/skills/mcq-import/scripts/dedupe_mcq.py /tmp/cardiology.admin.json \
+  --existing /tmp/existing.json
+```
 
-This is the part people miss. The image *inside* a screenshot is pixels — to show it in the
-app it must live at a real URL. Two options:
+Reports duplicates inside the batch and against the database. It never silently
+drops one — you decide which copy to keep.
 
-1. **Host the figures** (recommended for a real site): crop each figure out, upload to image
-   storage (Supabase Storage / Cloudflare R2 / S3), and paste the resulting URL into
-   `stemImage` / `explanationImages`. Multiple images per explanation are supported —
-   `explanationImages` is an array.
-2. **Embed as base64** (fine for a quick demo, bad at scale): a data URI works as the URL but
-   bloats the file — don't do this for thousands of questions.
+## Step 5 · Review the flagged ones
 
-The Admin Console question editor already lets you place multiple explanation images and
-reorder them, so after import you can fine-tune image placement per question by hand.
+Anything with a table or a figure is flagged for a human pass. Open the batch and
+check those specifically: a table that parsed wrong is worse than no table,
+because it looks authoritative. Read [Part 2's table section](#22--misaligned-tables)
+for what "wrong" looks like.
 
-### 1d. Loading the file
+## Step 6 · Load into the database
 
-On the **Import questions** screen: Source → "Upload a file" (accepts JSON/CSV) → drop your
-array file → **Map categories** (confirm each group's subject/topic) → **Review & publish**.
-Right now the screen is a front-end demo (it doesn't yet parse a real file — see section 2),
-but the flow and the schema above are exactly what the backend will consume.
+**Preferred — Admin Console → Question Import.** Upload the `.admin.json`, map
+the subject/topic, import. It calls the `admin_upsert_questions` RPC in batches
+of 50 and **resolves `subject_id` / `topic_id`**, which is what makes the
+questions appear under the right course.
+
+**Alternative — SQL.** Only if you need a migration file:
+
+```bash
+python .claude/skills/mcq-import/scripts/gen_seed.py \
+  --in /tmp/cardiology.admin.json --out /tmp/cardiology.seed.sql
+```
+
+Emits only non-Draft rows by default. ⚠️ **This path does not set
+`subject_id` / `topic_id`** — you must backfill them afterwards (see
+`supabase/migrations/0003_catalog_and_links.sql` for the pattern) or the
+questions exist but never show under a course.
+
+Both paths are idempotent, keyed on `id`. Re-running updates rather than
+duplicating.
+
+## Step 7 · Publish
+
+Flip `Draft` → `Published` in Admin Console → Courses → Questions, per question
+or per subject. Only `Published` questions reach students.
+
+## Step 8 · Verify as a student
+
+Sign in as a student account, open the course, build a topic block, answer one
+question and check the explanation renders: paragraphs, bold terms, highlighted
+cells, tables aligned, figures loading.
 
 ---
 
-## 2. Making this a fully functional website
+## What protects the content (the "prevention" side)
 
-Today the whole site is a **front-end prototype**: every "save" writes to the browser's
-`localStorage` under `recall-*` keys. That's why it works on your machine but nothing is
-shared between users and nothing survives a different device. To make it a real product you
-add three things — a database, authentication, and file storage — plus payments.
+These are already in place; nothing in the pipeline above turns them off.
 
-### The path (in order)
+| Concern | Protection | Where |
+|---|---|---|
+| Students reading answers straight from the API | `correct`, `explanation_blocks`, `wrong_why` have SELECT revoked for `anon`/`authenticated` | migrations 0008, 0009 |
+| Admin writes needing those same columns | `admin_upsert_questions` — SECURITY DEFINER, gated on `current_app_role() = 'admin'` | 0015 |
+| A student reading a question they haven't earned | `get_saved_question_full` returns content only for a question they saved or answered; otherwise `NULL` | 0032 |
+| Grading leaking the answer early | `submit_answer` grades server-side and returns the explanation only after submission | — |
+| Scraping every figure without paying | `question-images` bucket SELECT narrowed to admins, so the list API returns nothing to anon — while public object URLs still render | 0033 |
+| Half-reviewed questions going live | everything imports as `Draft`; `gen_seed.py` skips Drafts; `validate_mcq.py` exits non-zero on core failures | — |
+| Figures rotting or hotlinking | base64 → Supabase Storage at convert time, permanent URLs | converter |
+| Re-running an import duplicating the bank | upsert keyed on `id`, both paths | 0015, `gen_seed.py` |
 
-1. **Backend-as-a-service: Supabase** (easiest first backend). Gives you a Postgres database,
-   user accounts with roles (student / creator / admin), and file storage for lecture videos
-   and question images — all without writing a server.
-2. **Create the tables.** `HANDOFF.md` in this project already lists the full schema
-   (questions, subjects, topics, enrollments, attempts, saved_questions, users, lectures…).
-   The `questions` table columns map 1:1 to the JSON schema in section 1a.
-3. **Swap localStorage for real queries.** Everywhere the app currently does
-   `localStorage.getItem('recall-…')`, it instead reads/writes Supabase. `HANDOFF.md`
-   documents every key and its data shape so this is mechanical, not guesswork.
-4. **Real bulk import.** The import screen calls a small server function that parses your
-   uploaded JSON array and inserts each object as a `questions` row — the schema in 1a is
-   what it expects.
-5. **Image hosting** for `stemImage` / `explanationImages` → Supabase Storage bucket.
-6. **Payments: Stripe** for the per-subject subscriptions the Payment page already designs
-   (monthly/weekly, bundle discount).
-7. **Video protection** for lectures → Mux or Cloudflare Stream (watermarking, expiring
-   links, device limits — already designed into the player).
+**Two owner-only items still outstanding:**
 
-### Who does the wiring
+1. **Rotate the `service_role` key.** It appeared on screen in earlier
+   screenshots. Supabase → Settings → API → reset, then update the git-ignored
+   `data/imports/keyfile.txt`. Do this soon — the import scripts use that key.
+2. **Enable leaked-password protection.** Supabase → Authentication → Policies →
+   the HaveIBeenPwned check. Dashboard toggle, not SQL.
 
-This build environment produces the front-end (the `.dc.html` files). The backend wiring is
-a coding job best done in **Claude Code** (or by a developer): open this project there, hand
-it `HANDOFF.md` + this guide, and ask it to "set up Supabase with the schema in HANDOFF.md,
-add auth with student/creator/admin roles, and wire the import screen to insert questions
-from an uploaded JSON array." That's a realistic first milestone.
+---
 
-### Security note
-Client-side role checks (`recall-role`) are demo-only — anyone can edit them in devtools.
-Admin/creator gating and the free-question trial limit **must** be enforced server-side
-(Supabase Row-Level-Security policies) before launch. This is called out in `HANDOFF.md` too.
+# Part 2 — repairing what is already uploaded
+
+The 404 questions already in the database were imported by an earlier version of
+the converter that had two defects. Both are fixed for new imports; this section
+is about the rows already loaded.
+
+## 2.1 · Lost emphasis
+
+`<strong>` / `<b>` matched none of the parser's cases, so the tag was dropped and
+only its text survived. Every explanation in the bank is currently flat.
+
+## 2.2 · Misaligned tables
+
+`rowspan` was ignored, so every row under a spanning cell **shifted one column
+left**. In `mcq-6429` that puts "EBV" under *CD4+ Cell Count* instead of
+*Pathogen*. 36 tables across 35 questions show this — the ids are in
+[`data/imports/misaligned-tables.md`](data/imports/misaligned-tables.md).
+
+This one matters more than the emphasis: the table still renders, it just says
+something the source never said.
+
+## 2.3 · Possibly missing figures
+
+The exporter keyed embedded figures off `location.origin`, while the converter
+looked them up under a hard-coded `https://www.mcqology.com`. Any session
+captured on the **bare** `mcqology.com` domain produced keys that never matched,
+and every figure in it was silently recorded as "not embedded". Both sides are
+fixed now, including a loose match so old captures still resolve.
+
+## The repair — step by step
+
+Neither the emphasis nor the table alignment can be reconstructed from the
+stored text; both have to come back from the original session JSON. You have it.
+
+**Step 1 · Get the fixes**
+
+```bash
+git pull origin claude/test-wqbg7q
+```
+
+**Step 2 · Confirm the source still has the HTML** — no key, no network:
+
+```bash
+python data/imports/restore_bold.py --session path/to/mcqology_session_*.json --check
+```
+
+Three possible answers, and they need different responses:
+- *markup present, emphasis found* → good, continue;
+- *markup present, nothing emphasised* → those pages genuinely have no bold; try
+  another subject's file;
+- *no markup at all* → that capture stripped the HTML. Re-capture it with the
+  current userscript.
+
+**Step 3 · Dry run, emphasis only.** Writes nothing:
+
+```bash
+python data/imports/restore_bold.py --session path/to/mcqology_session_*.json
+```
+
+Check the numbers before going further: `unmatched` should be ~0 and nearly
+everything should say *matched by question id*. If `explanation differs` is high,
+that file is a different session than the one imported — **stop** and find the
+right export rather than applying.
+
+**Step 4 · Dry run including the table repair:**
+
+```bash
+python data/imports/restore_bold.py --session path/to/*.json --fix-tables
+```
+
+**Step 5 · Apply:**
+
+```bash
+python data/imports/restore_bold.py --session path/to/*.json --fix-tables --apply
+```
+
+What it is allowed to touch: `explanation_blocks` and `wrong_why`, only when the
+text is identical once markers are stripped. With `--fix-tables` a table may also
+change shape, but only when it holds *exactly the same distinct cell values* —
+which is what re-aligning a dropped rowspan does and nothing else can. Question
+ids, answers, image srcs, student responses and saved lists are never touched.
+Idempotent: re-running writes nothing.
+
+**Step 6 · Re-host any figures still pointing at mcqology.com:**
+
+```bash
+python data/imports/upload_images.py
+```
+
+Safe to re-run any time. It rewrites any remaining remote or local image src to a
+permanent Supabase Storage URL and reports the ones it can't reach.
+
+**Step 7 · Spot-check in the app.** Open one of the questions from
+`misaligned-tables.md` and confirm the table columns line up and the bold terms
+render.
+
+## If a session file is missing
+
+`restore_bold.py` will report those questions as unmatched or unchanged — it
+never guesses. The fallback is manual: Admin Console → Questions → edit the
+question → fix the table block by hand. 35 questions is a few hours, and only for
+tables; the missing emphasis on those is cosmetic by comparison.
+
+## Content not yet extracted
+
+Nothing special to do — just run [Part 1](#part-1--from-mcqology-to-published).
+Every fix described here is already in the converter, so anything imported from
+now on arrives with emphasis intact, tables aligned and figures hosted.
