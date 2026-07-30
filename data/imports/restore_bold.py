@@ -302,6 +302,61 @@ def count_marks(blocks, wrong_why):
     return n + sum(len(MARKED_RE.findall(v or "")) for v in (wrong_why or {}).values())
 
 
+# ----------------------------------------------------------------- check -----
+
+# What the raw capture must still contain for anything to be recoverable. The
+# parsed counts alone can't distinguish "MCQology bolded nothing in this batch"
+# from "our capture threw the HTML away", so look at the bytes on disk.
+RAW_SIGNALS = [
+    ("bold tags", re.compile(r'<\s*(strong|b)[\s>]', re.I)),
+    ("highlight", re.compile(r'<\s*mark[\s>]|bgcolor|background-color', re.I)),
+    ("tables", re.compile(r'<\s*table[\s>]', re.I)),
+    ("rowspan", re.compile(r'rowspan', re.I)),
+]
+
+
+def report_check(paths, parsed):
+    """Answer, locally and without a key: is the explanation HTML still in these
+    files, or did the capture strip it before saving?"""
+    found = {name: 0 for name, _ in RAW_SIGNALS}
+    for p in paths:
+        try:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                raw = f.read()
+        except Exception:
+            continue
+        for name, rx in RAW_SIGNALS:
+            found[name] += len(rx.findall(raw))
+
+    marks = sum(count_marks(q["blocks"], q["wrong_why"]) for q in parsed)
+    tables = sum(1 for q in parsed for b in q["blocks"]
+                 if (b.get("type") or "text") == "table")
+
+    print("\n   raw markup still in the files")
+    for name, _ in RAW_SIGNALS:
+        print("     %-10s %d" % (name, found[name]))
+    print("   after re-parsing")
+    print("     %-10s %d" % ("emphasis", marks))
+    print("     %-10s %d" % ("tables", tables))
+
+    html_present = found["bold tags"] or found["tables"]
+    if marks or (found["rowspan"] and tables):
+        print("\n   ✅ These files still carry the explanation HTML — nothing needs "
+              "re-capturing.\n      Re-run without --check to patch the database.")
+        if found["rowspan"]:
+            print("      %d rowspan attribute(s) present, so the misaligned tables "
+                  "are repairable\n      with --fix-tables." % found["rowspan"])
+    elif html_present:
+        print("\n   ⚠️  The HTML is there, but nothing in this batch is bolded, "
+              "shaded or spanned.\n      Nothing to restore from these particular "
+              "files — try another subject's pages.")
+    else:
+        print("\n   ⚠️  No HTML in these files at all. The capture stripped it before "
+              "saving, so\n      the emphasis and the table structure are not in here "
+              "to recover. Re-capture\n      with the raw `explanation` HTML kept "
+              "verbatim, then re-run.")
+
+
 # ------------------------------------------------------------------ main -----
 
 def main():
@@ -310,6 +365,9 @@ def main():
                     help="MCQology session JSON file(s) — the accurate source")
     ap.add_argument("--pdf", nargs="*", default=[],
                     help="question PDF(s) — best effort, reads the font flags")
+    ap.add_argument("--check", action="store_true",
+                    help="inspect the source files and stop — no key, no network. "
+                         "Answers 'did our capture keep the explanation HTML?'")
     ap.add_argument("--apply", action="store_true",
                     help="write the changes (default is a dry run)")
     ap.add_argument("--fix-tables", action="store_true",
@@ -333,6 +391,11 @@ def main():
     with_bold = [p for p in parsed if count_marks(p["blocks"], p["wrong_why"])]
     candidates = with_bold if not args.fix_tables else parsed
     print("   %d question(s) parsed · %d carry emphasis" % (len(parsed), len(with_bold)))
+
+    if args.check:
+        report_check(sessions, parsed)
+        return
+
     if not candidates:
         print("\nThe source has no emphasis to restore. If these are PDFs, try "
               "the session JSON instead — its <strong> tags are explicit.")
