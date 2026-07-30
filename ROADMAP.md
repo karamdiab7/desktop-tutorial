@@ -228,9 +228,9 @@ table looks authoritative and states a fact the source never made.
   only when the new table holds *exactly the same distinct cell values*, so a
   rowspan repair goes through and nothing else can.
 - 🔴 **Needs you:** same as below — it can only run against the original source.
-- 🟡 **Until then the 36 stay wrong in the live bank.** If the source is gone,
-  the honest fallback is to fix them by hand in the admin table editor; I can
-  list the affected question ids on request.
+- 🟡 **Until then the 36 stay wrong in the live bank.** The affected question ids
+  are listed per subject in `data/imports/misaligned-tables.md`, with the manual
+  fallback if the source export is gone (35 questions, admin table editor).
 
 ### Explanation bold + highlight — capability built 2026-07-30
 MCQology bolds the key term of every explanation; that emphasis never reached
