@@ -278,7 +278,12 @@ class Component extends DCLogic {
   runs(t) {
     return window.RecallText
       ? RecallText.runs(t)
-      : [{ text: String(t == null ? '' : t).split('**').join(''), bold: false, style: '' }];
+      : [{ text: this.plain(t), bold: false, hl: false, style: '' }];
+  }
+  plain(t) {
+    return window.RecallText
+      ? RecallText.plain(t)
+      : String(t == null ? '' : t).split('**').join('').split('==').join('');
   }
 
   // Shape the RPC payload for the reader template. Explanation blocks are the
@@ -293,8 +298,10 @@ class Component extends DCLogic {
       if (!b) return '';
       if (typeof b === 'string') return b;
       if (b.type === 'text') return b.value || '';
-      if (b.type === 'image') return b.caption ? ('[Figure] ' + b.caption) : '[Figure]';
-      if (b.type === 'table') return b.title ? ('[Table] ' + b.title) : '[Table]';
+      // named, not dropped — and markers stripped, since a flattened label has
+      // no runs to render them with
+      if (b.type === 'image') return b.caption ? ('[Figure] ' + this.plain(b.caption)) : '[Figure]';
+      if (b.type === 'table') return b.title ? ('[Table] ' + this.plain(b.title)) : '[Table]';
       return b.value || '';
     }).filter(x => x && String(x).trim());
 

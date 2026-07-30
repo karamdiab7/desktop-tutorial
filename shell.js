@@ -139,47 +139,61 @@
   };
 
   // ---- emphasis in question content ----------------------------------------
-  // MCQology prints key terms in BOLD, and that bold carries teaching weight —
-  // it is what the student's eye is meant to land on. Our explanation blocks
-  // store plain strings, so bold travels as Markdown-style **markers** inside
-  // the text (see .claude/skills/mcq-import — the extractor reads the PDF font
-  // flags and writes them).
+  // MCQology prints the key term of an explanation in BOLD, and shades cells in
+  // its comparison tables. Both carry teaching weight — they are what the
+  // student's eye is meant to land on. Explanation blocks store plain strings,
+  // so the emphasis travels inside them as two markers:
+  //     **bold**        the key term
+  //     ==highlight==   a shaded run, or a shaded table cell
+  // (see .claude/skills/mcq-import — the importers write them.)
   //
-  // DCLogic templates render text, never HTML, so a page cannot just drop a
-  // <b> into a binding: it would show up as literal "<b>". Instead we split a
-  // string into runs and let the template loop over them with an sc-for. This
-  // is also the safe option — nothing from the database is ever parsed as
-  // markup, so a question body can't inject anything into the page.
-  var BOLD_RE = /\*\*([^*]+)\*\*/g;
+  // DCLogic templates render text, never HTML, so a page cannot drop a <b> into
+  // a binding: it would show up as literal "<b>". Instead we split a string
+  // into runs and let the template loop over them with an sc-for. That is also
+  // the safe option — nothing from the database is ever parsed as markup, so a
+  // question body cannot inject anything into the page.
+  var BOLD = '**', HL = '==';
+  var BOLD_CSS = 'font-weight:600;color:#1d1d1f';
+  var HL_CSS = 'background:#fff3bf;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone';
   // A short line that is a heading in the source ("Correct Answer:",
   // "Key point:"). These print bold in MCQology and read as run-on prose
   // without it, so a whole-line label is emphasised even with no markers.
   var LABEL_RE = /^[A-Z][^.!?]{0,58}:$/;
 
-  function runs(s, boldStyle, plainStyle) {
-    var str = String(s == null ? '' : s), out = [], last = 0, m;
-    var B = boldStyle || 'font-weight:600;color:#1d1d1f';
-    var P = plainStyle || '';
-    if (LABEL_RE.test(str.trim()) && str.indexOf('**') < 0) {
-      return [{ text: str, bold: true, style: B }];
+  function styleFor(bold, hl) {
+    return (bold ? BOLD_CSS : '') + (bold && hl ? ';' : '') + (hl ? HL_CSS : '');
+  }
+
+  // Markers toggle, so a scan handles nesting ("==**both**==") without the
+  // pairing games a regex would need. An odd count means the source left one
+  // open; those are stripped up front so a stray marker can never leak onto the
+  // screen, and can never emphasise the whole rest of a paragraph.
+  function runs(s) {
+    var str = String(s == null ? '' : s);
+    if (str.split(BOLD).length % 2 === 0) str = str.split(BOLD).join('');
+    if (str.split(HL).length % 2 === 0) str = str.split(HL).join('');
+    if (LABEL_RE.test(str.trim()) && str.indexOf(BOLD) < 0 && str.indexOf(HL) < 0) {
+      return [{ text: str, bold: true, hl: false, style: BOLD_CSS }];
     }
-    BOLD_RE.lastIndex = 0;
-    while ((m = BOLD_RE.exec(str))) {
-      if (m.index > last) out.push({ text: str.slice(last, m.index), bold: false, style: P });
-      out.push({ text: m[1], bold: true, style: B });
-      last = BOLD_RE.lastIndex;
+    var out = [], buf = '', bold = false, hl = false, i = 0;
+    function push() {
+      if (buf) out.push({ text: buf, bold: bold, hl: hl, style: styleFor(bold, hl) });
+      buf = '';
     }
-    if (last < str.length) out.push({ text: str.slice(last), bold: false, style: P });
-    if (!out.length) out.push({ text: str, bold: false, style: P });
-    // an unpaired '**' is emphasis noise — never let it reach the screen
-    for (var i = 0; i < out.length; i++) out[i].text = out[i].text.split('**').join('');
-    return out.filter(function (r, n) { return r.text !== '' || n === 0; });
+    while (i < str.length) {
+      var two = str.substr(i, 2);
+      if (two === BOLD) { push(); bold = !bold; i += 2; continue; }
+      if (two === HL) { push(); hl = !hl; i += 2; continue; }
+      buf += str.charAt(i); i++;
+    }
+    push();
+    return out.length ? out : [{ text: '', bold: false, hl: false, style: '' }];
   }
 
   // For places that can only take a flat string (chips, titles, search
   // snippets) — drop the markers rather than showing them raw.
   function plain(s) {
-    return String(s == null ? '' : s).replace(BOLD_RE, '$1').split('**').join('');
+    return String(s == null ? '' : s).split(BOLD).join('').split(HL).join('');
   }
 
   window.RecallText = { runs: runs, plain: plain };

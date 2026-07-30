@@ -183,13 +183,13 @@
                       <table style="border-collapse:collapse;width:100%;font-size:13px;line-height:1.5;letter-spacing:-.15px">
                         <thead>
                           <tr>
-                            <sc-for list="{{ tbl.headers }}" as="h" hint-placeholder-count="3"><th style="text-align:left;vertical-align:top;padding:9px 12px;background:#f5f5f7;color:rgba(0,0,0,.62);font-weight:600;border-bottom:1px solid #ececf0">{{ h.text }}</th></sc-for>
+                            <sc-for list="{{ tbl.headers }}" as="h" hint-placeholder-count="3"><th style="text-align:left;vertical-align:top;padding:9px 12px;background:#f5f5f7;color:rgba(0,0,0,.62);font-weight:600;border-bottom:1px solid #ececf0"><sc-for list="{{ h.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></th></sc-for>
                           </tr>
                         </thead>
                         <tbody>
                           <sc-for list="{{ tbl.rows }}" as="row" hint-placeholder-count="3">
                             <tr>
-                              <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3"><td style="text-align:left;vertical-align:top;padding:9px 12px;color:rgba(0,0,0,.8);border-bottom:1px solid #f0f0f2">{{ cell.text }}</td></sc-for>
+                              <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3"><td style="text-align:left;vertical-align:top;padding:9px 12px;color:rgba(0,0,0,.8);border-bottom:1px solid #f0f0f2"><sc-for list="{{ cell.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></td></sc-for>
                             </tr>
                           </sc-for>
                         </tbody>
@@ -459,14 +459,21 @@ class Component extends DCLogic {
 
   fmt(s) { const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); }
 
-  // Explanation text carries **bold** on the terms MCQology emphasised. The
-  // template can't render markup, so hand it runs to loop over (RecallText in
-  // shell.js). The fallback keeps the words on screen if shell.js is missing —
-  // losing emphasis is acceptable, losing the explanation is not.
+  // Explanation text and table cells carry **bold** on the terms MCQology
+  // emphasised and ==highlight== on the cells it shaded. The template can't
+  // render markup, so hand it runs to loop over (RecallText in shell.js). The
+  // fallback keeps the words on screen if shell.js is missing — losing emphasis
+  // is acceptable, losing the explanation is not.
   runs(t) {
     return window.RecallText
       ? RecallText.runs(t)
-      : [{ text: String(t == null ? '' : t).split('**').join(''), bold: false, style: '' }];
+      : [{ text: this.plain(t), bold: false, hl: false, style: '' }];
+  }
+  // flat text, for anywhere that can't take runs (alt text, a table caption)
+  plain(t) {
+    return window.RecallText
+      ? RecallText.plain(t)
+      : String(t == null ? '' : t).split('**').join('').split('==').join('');
   }
 
   // ---------- continuous progress autosave / resume ----------
@@ -808,9 +815,9 @@ class Component extends DCLogic {
       explParas: explanation.map(t => ({ text: t, runs: this.runs(t) })),
       explImages: explImages.map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
       explTables: explTables.map(t => ({
-        title: t.title || '', hasTitle: !!(t.title && t.title.trim()),
-        headers: (t.headers || []).map(h => ({ text: h })),
-        rows: (t.rows || []).map(r => ({ cells: r.map(c => ({ text: c })) }))
+        title: this.plain(t.title || ''), hasTitle: !!(t.title && t.title.trim()),
+        headers: (t.headers || []).map(h => ({ text: this.plain(h), runs: this.runs(h) })),
+        rows: (t.rows || []).map(r => ({ cells: r.map(c => ({ text: this.plain(c), runs: this.runs(c) })) }))
       })),
       authored: false, showStemSlot: false, showExplSlot: false,
       hasQImage: !!q.image, qImage: q.image || '',

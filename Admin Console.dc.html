@@ -833,8 +833,8 @@
                   <div style="margin:0 0 12px">
                     <sc-if value="{{ b.hasTableTitle }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:600;color:rgba(0,0,0,.6);margin-bottom:6px">{{ b.tableTitle }}</div></sc-if>
                     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
-                      <sc-if value="{{ b.hasTableHeader }}" hint-placeholder-val="{{ false }}"><tr><sc-for list="{{ b.tableHeaders }}" as="h" hint-placeholder-count="3"><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(0,0,0,.15);background:#f5f5f7;font-weight:600">{{ h }}</th></sc-for></tr></sc-if>
-                      <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top">{{ c }}</td></sc-for></tr></sc-for>
+                      <sc-if value="{{ b.hasTableHeader }}" hint-placeholder-val="{{ false }}"><tr><sc-for list="{{ b.tableHeaders }}" as="h" hint-placeholder-count="3"><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(0,0,0,.15);background:#f5f5f7;font-weight:600">{{ h.text }}</th></sc-for></tr></sc-if>
+                      <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top"><sc-for list="{{ c.runs }}" as="r2" hint-placeholder-count="1"><span style="{{ r2.style }}">{{ r2.text }}</span></sc-for></td></sc-for></tr></sc-for>
                     </table></div>
                   </div>
                 </sc-if>
@@ -897,7 +897,7 @@
         </div>
         <sc-if value="{{ canAddChoice }}" hint-placeholder-val="{{ true }}"><button onClick="{{ addChoice }}" style="margin-bottom:16px;height:34px;padding:0 14px;border-radius:980px;border:1px dashed rgba(0,0,0,.2);background:#fff;color:#0071e3;font-size:13px;font-weight:500;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add choice</button></sc-if>
 
-        <div class="lbl">Explanation · arrange text and images in the order students see them · wrap a key term in **double asterisks** to bold it</div>
+        <div class="lbl">Explanation · arrange text and images in the order students see them · **double asterisks** bold a term, ==double equals== highlight it — in table cells too</div>
         <input type="file" ref="{{ expFileRef }}" accept="image/*" multiple onChange="{{ onExpFiles }}" style="display:none">
         <div onDrop="{{ onDropExp }}" onDragOver="{{ onDragOver }}" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px">
           <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="2">
@@ -1084,27 +1084,41 @@ class Component extends DCLogic {
     }
     return !!(b.value && b.value.trim());
   }
-  // Bold emphasis. Explanation text stores MCQology's bold as **markers**; the
-  // editor shows them raw (that is how an admin types bold), the student
-  // preview must show what the student will actually see. This is the same
-  // split as RecallText in shell.js — repeated here because the console
-  // deliberately does not load the student shell (conflicting .sidenav).
+  // Emphasis. Explanation text and table cells store MCQology's bold as
+  // **markers** and its shaded cells as ==markers==; the editor shows them raw
+  // (that is how an admin types emphasis), the student preview must show what
+  // the student will actually see. Same split as RecallText in shell.js —
+  // repeated here because the console deliberately does not load the student
+  // shell (conflicting .sidenav).
   runs(t) {
-    const str = String(t == null ? '' : t), out = [];
+    const BOLD = '**', HL = '==';
     const B = 'font-weight:600;color:#1d1d1f';
-    const re = /\*\*([^*]+)\*\*/g;
-    if (/^[A-Z][^.!?]{0,58}:$/.test(str.trim()) && str.indexOf('**') < 0) return [{ text: str, style: B }];
-    let last = 0, m;
-    while ((m = re.exec(str))) {
-      if (m.index > last) out.push({ text: str.slice(last, m.index), style: '' });
-      out.push({ text: m[1], style: B });
-      last = re.lastIndex;
+    const H = 'background:#fff3bf;border-radius:3px;padding:0 2px';
+    let str = String(t == null ? '' : t);
+    // an unpaired marker is stripped up front, so it can neither show on screen
+    // nor emphasise the whole rest of the paragraph
+    if (str.split(BOLD).length % 2 === 0) str = str.split(BOLD).join('');
+    if (str.split(HL).length % 2 === 0) str = str.split(HL).join('');
+    if (/^[A-Z][^.!?]{0,58}:$/.test(str.trim()) && !str.includes(BOLD) && !str.includes(HL)) {
+      return [{ text: str, style: B }];
     }
-    if (last < str.length) out.push({ text: str.slice(last), style: '' });
-    if (!out.length) out.push({ text: str, style: '' });
-    out.forEach(r => { r.text = r.text.split('**').join(''); });   // no stray markers on screen
-    return out.filter((r, n) => r.text !== '' || n === 0);
+    const out = [];
+    let buf = '', bold = false, hl = false, i = 0;
+    const push = () => {
+      if (buf) out.push({ text: buf, style: (bold ? B : '') + (bold && hl ? ';' : '') + (hl ? H : '') });
+      buf = '';
+    };
+    while (i < str.length) {
+      const two = str.substr(i, 2);
+      if (two === BOLD) { push(); bold = !bold; i += 2; continue; }
+      if (two === HL) { push(); hl = !hl; i += 2; continue; }
+      buf += str.charAt(i); i++;
+    }
+    push();
+    return out.length ? out : [{ text: '', style: '' }];
   }
+  // flat text, for anywhere that can't take runs (a table caption, a header)
+  plain(t) { return String(t == null ? '' : t).split('**').join('').split('==').join(''); }
 
   blockView(b) {
     const headers = Array.isArray(b.headers) ? b.headers : [];
@@ -1112,9 +1126,12 @@ class Component extends DCLogic {
     return {
       isText: b.type === 'text', isImage: b.type === 'image', isTable: b.type === 'table',
       value: b.value || '', runs: this.runs(b.value || ''), src: b.src || '', caption: b.caption || '',
-      tableTitle: b.title || '', hasTableTitle: !!(b.title && String(b.title).trim()),
+      tableTitle: this.plain(b.title || ''), hasTableTitle: !!(b.title && String(b.title).trim()),
       hasTableHeader: headers.some(h => h && String(h).trim()),
-      tableHeaders: headers, tableBodyRows: rows.map(r => ({ cells: r }))
+      // preview-only shapes — the editor reads tableEditHeaders/tableEditRows,
+      // which keep the raw markers so an admin can see and type them
+      tableHeaders: headers.map(h => ({ text: this.plain(h) })),
+      tableBodyRows: rows.map(r => ({ cells: (r || []).map(c => ({ text: this.plain(c), runs: this.runs(c) })) }))
     };
   }
 

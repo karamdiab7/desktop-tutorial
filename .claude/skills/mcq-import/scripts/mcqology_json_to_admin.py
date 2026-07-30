@@ -24,32 +24,42 @@ LETTERS = "ABCDEFGH"
 STORAGE = "https://www.mcqology.com"
 
 
-MARKED_RE = re.compile(r'\*\*([^*]+)\*\*')
+# Two markers, one vocabulary, used in prose and inside table cells alike:
+#   **bold**        the key term
+#   ==highlight==   a shaded run or a shaded table cell
+BOLD, HL = '**', '=='
+MARKS = (BOLD, HL)
+MARKED_RE = re.compile(r'(\*\*|==)(.+?)\1', re.S)
 
 
 def unmark(s):
     """Drop emphasis markers. Used wherever the text is matched or compared —
     markers are presentation, never content."""
-    return MARKED_RE.sub(r'\1', s or '').replace('**', '')
+    s = MARKED_RE.sub(r'\2', s or '')
+    for m in MARKS:
+        s = s.replace(m, '')
+    return s
 
 
 def _tighten(mo):
     """Push padding whitespace outside the emphasis: '** term **' -> ' **term** '."""
-    inner = mo.group(1)
+    mark, inner = mo.group(1), mo.group(2)
     if not inner.strip():
         return inner
-    return (inner[:len(inner) - len(inner.lstrip())] + '**' + inner.strip()
-            + '**' + inner[len(inner.rstrip()):])
+    return (inner[:len(inner) - len(inner.lstrip())] + mark + inner.strip()
+            + mark + inner[len(inner.rstrip()):])
 
 
 def tidy_markers(s):
     """Normalise the markers a tag walk produces: merge '**a** **b**' into one
-    phrase, drop empty pairs, keep whitespace out of the emphasis, and strip the
-    lot if anything came out unpaired — a visible '**' on a student's screen is
-    worse than lost emphasis."""
-    s = re.sub(r'\*\*(\s*)\*\*', r'\1', s or '')
-    if s.count('**') % 2:
-        return s.replace('**', '')
+    phrase, drop empty pairs, keep whitespace out of the emphasis, and strip any
+    marker that came out unpaired — a visible '**' or '==' on a student's screen
+    is worse than lost emphasis."""
+    s = s or ''
+    for m in MARKS:
+        s = re.sub(re.escape(m) + r'(\s*)' + re.escape(m), r'\1', s)
+        if s.count(m) % 2:
+            s = s.replace(m, '')
     return MARKED_RE.sub(_tighten, s)
 
 
@@ -82,6 +92,27 @@ BLOCK_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'div'}
 # count too — MCQology marks section labels with <h*>/<strong> alike.
 BOLD_TAGS = {'strong', 'b', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}
 
+# A highlight is a background the author chose. White / transparent / "none"
+# is just the default paper, and MCQology's tables set it on plain cells too —
+# treating that as emphasis would highlight the entire table.
+BG_RE = re.compile(r'background(?:-color)?\s*:\s*([^;]+)', re.I)
+BLANK_BG = {'', 'none', 'transparent', 'inherit', 'initial', 'unset',
+            '#fff', '#ffffff', 'white', 'rgb(255,255,255)', 'rgba(0,0,0,0)'}
+
+
+def has_highlight(attrs):
+    vals = []
+    if attrs.get('bgcolor'):
+        vals.append(attrs['bgcolor'])
+    m = BG_RE.search(attrs.get('style') or '')
+    if m:
+        vals.append(m.group(1))
+    for v in vals:
+        v = re.sub(r'\s+', '', (v or '').strip().lower())
+        if v and v not in BLANK_BG:
+            return True
+    return False
+
 
 class ExplParser(HTMLParser):
     """Walk explanation HTML into ordered blocks: text / table / image."""
@@ -94,7 +125,20 @@ class ExplParser(HTMLParser):
         self.row = None
         self.cell = None
         self.cell_attrs = {}
-        self.bold_depth = 0
+        self.depth = {BOLD: 0, HL: 0}
+        self.mark_stack = []
+        self.carry = {}                 # column -> [rows_left, cell] for rowspan
+
+    def _mark_for(self, tag, attrs):
+        """Which marker, if any, this tag opens."""
+        if tag in BOLD_TAGS:
+            return BOLD
+        if tag == 'mark':
+            return HL
+        if tag in ('span', 'font', 'div', 'p') and has_highlight(attrs):
+            return HL
+        return None                     # td/th highlight is opened once the
+                                        # cell buffer exists (see handle_starttag)
 
     def _flush(self):
         t = re.sub(r'\s+', ' ', ''.join(self.cur)).strip()
@@ -103,45 +147,59 @@ class ExplParser(HTMLParser):
             self.blocks.append({"type": "text", "value": t})
         self.cur = []
 
-    def _open_bold(self):
-        # only opens once for nested <strong><b>…</b></strong>
-        if self.bold_depth == 0:
-            self.cur.append('**')
-        self.bold_depth += 1
+    def _buf(self):
+        """The text buffer emphasis should land in — a table cell while one is
+        open, otherwise the running paragraph. Bold inside a table cell used to
+        be dropped on the floor because it had nowhere to go."""
+        if self.in_table:
+            return self.cell            # None between cells -> emphasis ignored
+        return self.cur
 
-    def _close_bold(self):
-        if self.bold_depth <= 0:
+    def _open(self, mark):
+        buf = self._buf()
+        if buf is None:
             return
-        self.bold_depth -= 1
-        if self.bold_depth:
+        # only opens once for nested <strong><b>…</b></strong>
+        if self.depth[mark] == 0:
+            buf.append(mark)
+        self.depth[mark] += 1
+
+    def _close(self, mark):
+        buf = self._buf()
+        if buf is None or self.depth[mark] <= 0:
+            return
+        self.depth[mark] -= 1
+        if self.depth[mark]:
             return
         # Move trailing whitespace outside the emphasis, or "<b>term </b>here"
         # stores as "**term **here" — the marker lands past the space and the
-        # bold run ends up carrying it.
+        # emphasised run ends up carrying it.
         tail = ''
-        while self.cur:
-            last = self.cur[-1]
+        while buf:
+            last = buf[-1]
             if last == '':
-                self.cur.pop(); continue
+                buf.pop(); continue
             kept = last.rstrip()
             if kept == last:
                 break
             tail = last[len(kept):] + tail
             if kept:
-                self.cur[-1] = kept
+                buf[-1] = kept
                 break
-            self.cur.pop()
-        if self.cur and self.cur[-1] == '**':
-            self.cur.pop()                 # empty <b></b> — never opened anything
+            buf.pop()
+        if buf and buf[-1] == mark:
+            buf.pop()                   # empty <b></b> — never opened anything
         else:
-            self.cur.append('**')
+            buf.append(mark)
         if tail:
-            self.cur.append(tail)
+            buf.append(tail)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag in BOLD_TAGS and not self.in_table:
-            self._open_bold()
+        mark = self._mark_for(tag, a)
+        if mark:
+            self._open(mark)
+            self.mark_stack.append((tag, mark))
             if tag not in BLOCK_TAGS:
                 return
         if tag == 'img':
@@ -160,27 +218,77 @@ class ExplParser(HTMLParser):
             elif tag in ('td', 'th'):
                 self.cell = []
                 self.cell_attrs = a
+                if has_highlight(a):    # a shaded cell — now that the buffer
+                    self._open(HL)      # exists the marker has somewhere to go
+                    self.mark_stack.append((tag, HL))
             return
         if tag == 'br':
             self.cur.append(' ')
 
+    def _pop_mark(self, tag):
+        """Close the marker this tag opened, if it opened one. Matching by tag
+        rather than by position keeps a sloppily-nested source from stranding a
+        marker open for the rest of the table."""
+        for i in range(len(self.mark_stack) - 1, -1, -1):
+            if self.mark_stack[i][0] == tag:
+                _, mark = self.mark_stack.pop(i)
+                self._close(mark)
+                return
+
+    def _int_attr(self, name):
+        try:
+            return max(1, int(self.cell_attrs.get(name, '1') or 1))
+        except (TypeError, ValueError):
+            return 1
+
+    def _emit_row(self):
+        """Lay this <tr>'s cells out at their real column positions, repeating
+        any cell still spanning down from an earlier row.
+
+        Without this, `rowspan` was ignored: every row underneath a spanning
+        cell shifted one column left, so in the HIV table "EBV" landed under
+        "CD4+ Cell Count" instead of "Pathogen". That is not a cosmetic bug —
+        it teaches a student a fact the source never stated."""
+        row, out, ci, i = self.row or [], [], 0, 0
+        pending = lambda c: [k for k, v in self.carry.items() if v[0] > 0 and k >= c]
+        while i < len(row) or pending(ci):
+            held = self.carry.get(ci)
+            if held and held[0] > 0:
+                held[0] -= 1
+                out.append(dict(held[1], carried=True))
+                ci += held[1].get("colspan", 1)
+                continue
+            if i >= len(row):
+                ci = min(pending(ci))       # gap before the next held column
+                continue
+            c = row[i]; i += 1
+            out.append(c)
+            if c.get("rowspan", 1) > 1:
+                self.carry[ci] = [c["rowspan"] - 1, c]
+            ci += c.get("colspan", 1)
+        return out
+
     def handle_endtag(self, tag):
         if self.in_table:
             if tag in ('td', 'th') and self.row is not None:
+                self._pop_mark(tag)                 # close a shaded-cell marker
                 txt = re.sub(r'\s+', ' ', ''.join(self.cell or [])).strip()
-                cs = int(self.cell_attrs.get('colspan', '1') or 1)
-                self.row.append({"text": txt, "colspan": cs})
+                self.row.append({"text": tidy_markers(txt),
+                                 "colspan": self._int_attr('colspan'),
+                                 "rowspan": self._int_attr('rowspan')})
                 self.cell = None
             elif tag == 'tr' and self.row is not None:
-                self.table_rows.append(self.row)
+                self.table_rows.append(self._emit_row())
                 self.row = None
             elif tag == 'table':
                 self.in_table = False
                 self.blocks.append(finalize_table(self.table_rows))
                 self.table_rows = None
+                self.carry = {}
+            else:
+                self._pop_mark(tag)
             return
-        if tag in BOLD_TAGS:
-            self._close_bold()          # close before the flush below
+        self._pop_mark(tag)             # close before the flush below
         if tag in BLOCK_TAGS:
             self._flush()
 
@@ -194,8 +302,8 @@ class ExplParser(HTMLParser):
     def result(self):
         if self.in_table and self.table_rows:
             self.blocks.append(finalize_table(self.table_rows))
-        while self.bold_depth > 0:      # unclosed <strong> in the source
-            self._close_bold()
+        while self.mark_stack:          # unclosed <strong>/<mark> in the source
+            self._pop_mark(self.mark_stack[-1][0])
         self._flush()
         return self.blocks
 
@@ -204,7 +312,9 @@ def finalize_table(rows):
     rows = [r for r in rows if any(c["text"] for c in r)]
     title, i = "", 0
     if rows and len(rows[0]) == 1 and rows[0][0]["colspan"] > 1:
-        title = rows[0][0]["text"]; i = 1
+        # a full-width first row is the table's caption, not data — it is also
+        # usually the one thing MCQology bolds, so keep it as a plain title
+        title = unmark(rows[0][0]["text"]); i = 1
     data = rows[i:]
     flat = lambda r: [c["text"] for c in r]
     headers, body = [], [flat(r) for r in data]
@@ -212,8 +322,10 @@ def finalize_table(rows):
     # are longer rows beneath it
     if len(data) >= 2:
         first = flat(data[0])
-        if len(first) >= 2 and all(0 < len(x.split()) <= 4 for x in first):
-            headers, body = first, [flat(r) for r in data[1:]]
+        if len(first) >= 2 and all(0 < len(unmark(x).split()) <= 4 for x in first):
+            # the header row already renders bold — markers there would only
+            # double up, so it is stored plain
+            headers, body = [unmark(x) for x in first], [flat(r) for r in data[1:]]
     w = max([len(r) for r in body] + [len(headers)]) if (body or headers) else 0
     if headers and len(headers) < w:
         headers += [""] * (w - len(headers))

@@ -1,32 +1,46 @@
 #!/usr/bin/env python3
 """
-777Uni — put MCQology's BOLD back into explanations that are already in the
-database. RUN THIS LOCALLY (needs internet + your service key).
+777Uni — repair explanations that are already in the database: put MCQology's
+emphasis back, and re-align the tables the old importer mangled.
+RUN THIS LOCALLY (needs internet + your service key).
 
-The problem this solves: the first import walked the explanation HTML and threw
-<strong>/<b> away, so every explanation loaded so far is flat text. The bold in
-MCQology is not decoration — it is the key term the explanation turns on, the
-phrase a student is meant to remember. It cannot be reconstructed from the
-stored text (that would mean guessing which words were bold, and a wrong guess
-teaches the wrong emphasis), so it has to come back from the source.
+Two problems, one source, one fix:
+
+  1. EMPHASIS WAS DROPPED. The first import walked the explanation HTML and
+     <strong>/<b> matched none of its cases, so the tag was thrown away and only
+     its text survived. MCQology's bold is not decoration — it is the key term
+     the explanation turns on. Shaded table cells went the same way.
+
+  2. TABLES WERE MISALIGNED. `rowspan` was ignored, so every row underneath a
+     spanning cell shifted one column left. In the HIV table that put "EBV"
+     under "CD4+ Cell Count" instead of "Pathogen" — a fact the source never
+     stated, shown to a paying student as if it had.
+
+Neither is reconstructable from the stored text: restoring emphasis would mean
+guessing which words were bold, and re-aligning a table would mean guessing
+which cell used to span. Both have to come back from the source.
 
   Source you need: the MCQology session JSON you originally imported from
   (the /api/questions?...session_id=... feed), or the question PDFs.
 
 What this script does:
-  1. re-parses the source with the fixed converter, which now keeps <strong>,
-     <b> and <h1..h6> as **markers** inside the text;
+  1. re-parses the source with the fixed converter — it now keeps <strong>,
+     <b>, <h1..h6> as **markers**, <mark>/shaded cells as ==markers==, and
+     expands rowspan properly;
   2. matches each re-parsed question to the one already in the database by stem;
   3. patches ONLY explanation_blocks and wrong_why, and ONLY when the text is
      identical once the markers are removed.
 
-That last rule is the safety property: this script can add emphasis and nothing
-else. If a re-parse disagrees with the stored text by even one character the
-question is skipped and reported, so a stale or wrong source file can't quietly
-rewrite the bank. Question ids, answers, images, student responses and saved
-lists are never touched.
+Those last rules are the safety property. By default this script can add
+emphasis and nothing else — if a re-parse disagrees with the stored text by even
+one character the question is skipped and reported, so a stale or wrong source
+file cannot quietly rewrite the bank. With --fix-tables a table may also change
+shape, but only when the new table holds *exactly the same distinct cell
+values*: that is what re-aligning a dropped rowspan does, and it means no cell
+content can be invented or lost. Question ids, answers, image srcs, student
+responses and saved lists are never touched either way.
 
-It is idempotent — re-running it changes nothing once the bold is in.
+It is idempotent — re-running it changes nothing once the repair is in.
 
 ------------------------------------------------------------------------------
 USAGE (from the repo folder)
@@ -37,7 +51,12 @@ USAGE (from the repo folder)
   2. Apply it:
        python data/imports/restore_bold.py --session path/to/*.json --apply
 
-  From PDFs instead (less exact — a PDF carries the typeface, not the intent):
+  3. Also repair the misaligned tables (dry run, then apply):
+       python data/imports/restore_bold.py --session path/to/*.json --fix-tables
+       python data/imports/restore_bold.py --session path/to/*.json --fix-tables --apply
+
+  From PDFs instead (emphasis only — the PDF path builds no tables, and a PDF
+  carries the typeface rather than the author's intent):
        python data/imports/restore_bold.py --pdf path/to/*.pdf
 
   Key: set SUPABASE_SERVICE_KEY, or put it in data/imports/keyfile.txt
@@ -54,7 +73,8 @@ SCRIPTS = os.path.join(ROOT, ".claude", "skills", "mcq-import", "scripts")
 PROJECT_REF = "ylvioepdnlzkmhnsvnxs"
 URL = "https://%s.supabase.co" % PROJECT_REF
 
-MARKED_RE = re.compile(r'\*\*([^*]+)\*\*')
+MARKS = ('**', '==')
+MARKED_RE = re.compile(r'(\*\*|==)(.+?)\1', re.S)
 
 
 def load_script(name):
@@ -68,7 +88,10 @@ def load_script(name):
 
 
 def unmark(s):
-    return MARKED_RE.sub(r'\1', s or '').replace('**', '')
+    s = MARKED_RE.sub(r'\2', s or '')
+    for m in MARKS:
+        s = s.replace(m, '')
+    return s
 
 
 def norm(s):
@@ -163,10 +186,27 @@ def from_pdf(paths):
 
 # ----------------------------------------------------------------- match -----
 
-def blocks_match(new_blocks, old_blocks):
-    """True if the two block lists are the same content — same types, same text
-    once emphasis is stripped. Anything else means the source doesn't describe
-    the stored question, and we refuse to write."""
+def cell_set(table):
+    """Every distinct non-empty cell in a table, emphasis stripped."""
+    return {norm(c) for r in (table.get("rows") or []) for c in r if norm(c)} | \
+           {norm(h) for h in (table.get("headers") or []) if norm(h)}
+
+
+def table_same_shape(n, o):
+    return [[norm(c) for c in r] for r in (n.get("rows") or [])] == \
+           [[norm(c) for c in r] for r in (o.get("rows") or [])]
+
+
+def blocks_match(new_blocks, old_blocks, fix_tables=False):
+    """True if the two block lists describe the same question — same types,
+    same text once emphasis is stripped. Anything else means the source doesn't
+    describe the stored question, and we refuse to write.
+
+    With fix_tables, a table may also differ in *shape* provided it holds
+    exactly the same distinct cell values. That is precisely what repairing a
+    dropped rowspan does: the cells are re-positioned (and the spanning one
+    repeated down its rows), never added to or removed. The equal-cell-set test
+    is what makes that safe to automate."""
     if len(new_blocks) != len(old_blocks):
         return False
     for n, o in zip(new_blocks, old_blocks):
@@ -184,28 +224,55 @@ def blocks_match(new_blocks, old_blocks):
                norm(n.get("caption")) != norm(o.get("caption")):
                 return False
         elif t == "table":
-            if [[norm(c) for c in r] for r in (n.get("rows") or [])] != \
-               [[norm(c) for c in r] for r in (o.get("rows") or [])]:
+            if table_same_shape(n, o):
+                continue
+            if not (fix_tables and cell_set(n) == cell_set(o)):
                 return False
     return True
 
 
-def merged_blocks(new_blocks, old_blocks):
+def merged_blocks(new_blocks, old_blocks, fix_tables=False):
     """Stored blocks with emphasis copied in from the re-parse. Everything
-    except explanation text keeps the stored value — notably image srcs, which
-    point at Supabase Storage and must not be reverted to mcqology.com."""
+    except the text keeps the stored value — notably image srcs, which point at
+    Supabase Storage and must not be reverted to mcqology.com.
+
+    A table is only re-laid-out when fix_tables is on and its shape actually
+    changed; otherwise just its cell text is refreshed, so the emphasis lands
+    without disturbing anything else."""
     out = []
     for n, o in zip(new_blocks, old_blocks):
         b = dict(o)
-        if (b.get("type") or "text") == "text":
+        t = b.get("type") or "text"
+        if t == "text":
             b["value"] = n.get("value") or ""
+        elif t == "table":
+            if table_same_shape(n, o):
+                b["headers"] = n.get("headers") or b.get("headers") or []
+                b["rows"] = n.get("rows") or []
+            elif fix_tables:
+                b["headers"] = n.get("headers") or []
+                b["rows"] = n.get("rows") or []
+                b["title"] = n.get("title") or b.get("title") or ""
         out.append(b)
     return out
 
 
-def count_bold(blocks, wrong_why):
-    n = sum(len(MARKED_RE.findall(b.get("value") or ""))
-            for b in blocks if (b.get("type") or "text") == "text")
+def table_repaired(new_blocks, old_blocks):
+    """How many tables this source would re-align (dropped-rowspan repair)."""
+    return sum(1 for n, o in zip(new_blocks, old_blocks)
+               if (n.get("type") or "text") == "table" and not table_same_shape(n, o))
+
+
+def count_marks(blocks, wrong_why):
+    """Emphasis runs across everything a student reads — prose and table cells."""
+    n = 0
+    for b in blocks:
+        t = b.get("type") or "text"
+        if t == "text":
+            n += len(MARKED_RE.findall(b.get("value") or ""))
+        elif t == "table":
+            for r in (b.get("rows") or []):
+                n += sum(len(MARKED_RE.findall(c or "")) for c in r)
     return n + sum(len(MARKED_RE.findall(v or "")) for v in (wrong_why or {}).values())
 
 
@@ -219,6 +286,10 @@ def main():
                     help="question PDF(s) — best effort, reads the font flags")
     ap.add_argument("--apply", action="store_true",
                     help="write the changes (default is a dry run)")
+    ap.add_argument("--fix-tables", action="store_true",
+                    help="also re-align tables whose rowspan was dropped by the "
+                         "old importer (only where the new table holds exactly "
+                         "the same distinct cell values)")
     args = ap.parse_args()
 
     sessions = [p for g in args.session for p in sorted(glob.glob(g))]
@@ -226,18 +297,19 @@ def main():
     if not sessions and not pdfs:
         sys.exit("Nothing to read. Pass --session <files> and/or --pdf <files>.")
 
-    print("777Uni — restore explanation bold\n=================================")
+    print("777Uni — restore explanation emphasis\n=====================================")
     print("1) re-parsing the source…")
     parsed = []
     if sessions:
         parsed += from_session(sessions)
     if pdfs:
         parsed += from_pdf(pdfs)
-    with_bold = [p for p in parsed if count_bold(p["blocks"], p["wrong_why"])]
-    print("   %d question(s) parsed · %d carry bold" % (len(parsed), len(with_bold)))
-    if not with_bold:
-        print("\nThe source has no bold to restore. If these are PDFs, try the "
-              "session JSON instead — its <strong> tags are explicit.")
+    with_bold = [p for p in parsed if count_marks(p["blocks"], p["wrong_why"])]
+    candidates = with_bold if not args.fix_tables else parsed
+    print("   %d question(s) parsed · %d carry emphasis" % (len(parsed), len(with_bold)))
+    if not candidates:
+        print("\nThe source has no emphasis to restore. If these are PDFs, try "
+              "the session JSON instead — its <strong> tags are explicit.")
         return
 
     key = get_key()
@@ -253,9 +325,9 @@ def main():
         index.setdefault(key_of(r.get("stem")), []).append(r)
 
     print("3) matching and patching (%s)…" % ("APPLYING" if args.apply else "dry run"))
-    updated = unmatched = mismatched = unchanged = 0
+    updated = unmatched = mismatched = unchanged = tables_fixed = 0
     problems = []
-    for p in with_bold:
+    for p in candidates:
         cands = index.get(key_of(p["stem"]), [])
         if len(cands) != 1:
             unmatched += 1
@@ -264,13 +336,19 @@ def main():
             continue
         row = cands[0]
         old = row.get("explanation_blocks") or []
-        if not blocks_match(p["blocks"], old):
+        if not blocks_match(p["blocks"], old, args.fix_tables):
             mismatched += 1
-            problems.append(("explanation differs from the source", p["src"], p["stem"][:90]))
+            why = "explanation differs from the source"
+            if not args.fix_tables and not blocks_match(p["blocks"], old, True):
+                why = "explanation differs (not a table re-align)"
+            elif not args.fix_tables:
+                why = "table shape differs — re-run with --fix-tables"
+            problems.append((why, p["src"], p["stem"][:90]))
             continue
 
         patch = {}
-        new_blocks = merged_blocks(p["blocks"], old)
+        fixed_here = table_repaired(p["blocks"], old) if args.fix_tables else 0
+        new_blocks = merged_blocks(p["blocks"], old, args.fix_tables)
         if json.dumps(new_blocks, sort_keys=True) != json.dumps(old, sort_keys=True):
             patch["explanation_blocks"] = new_blocks
 
@@ -287,18 +365,23 @@ def main():
             continue
         if not args.apply:
             updated += 1
+            tables_fixed += fixed_here
             continue
         st, bd = req("PATCH", "/rest/v1/questions?id=eq." + urllib.parse.quote(str(row["id"])),
                      key, data=json.dumps(patch).encode(),
                      headers={"Content-Type": "application/json", "Prefer": "return=minimal"})
         if st in (200, 204):
             updated += 1
+            tables_fixed += fixed_here
         else:
             problems.append(("patch failed: %s %s" % (st, bd[:80]), p["src"], p["stem"][:90]))
 
     verb = "updated" if args.apply else "would update"
-    print("   %s %d · already had bold %d · unmatched %d · content differs %d"
+    print("   %s %d · already current %d · unmatched %d · content differs %d"
           % (verb, updated, unchanged, unmatched, mismatched))
+    if args.fix_tables:
+        print("   of those, %d misaligned table(s) re-laid-out (dropped rowspan)"
+              % tables_fixed)
 
     if problems:
         print("\nSkipped (nothing was written for these):")

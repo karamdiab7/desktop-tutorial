@@ -214,7 +214,25 @@ The five issues found in live testing, all fixed and pushed:
   topic manager moved intact — add/rename/merge/delete, counts, "unlisted"
   badges (`prompts/admin-course-control.md`).
 
-### Explanation bold — capability built 2026-07-30
+### Explanation tables — 36 of 198 are misaligned (found 2026-07-30)
+Checking the tables for emphasis turned up something worse. The importer ignored
+`rowspan`, so **every row underneath a spanning cell shifted one column left**.
+In the HIV table (`mcq-6429`) that puts "EBV" under *CD4+ Cell Count* instead of
+*Pathogen*; in `mcq-6520` a drug regimen reads as a regimen *category*. The
+table looks authoritative and states a fact the source never made.
+
+- ✅ **Cause fixed** — `ExplParser._emit_row` now expands `rowspan`, repeating a
+  spanning cell down its rows at the correct column. Verified against the exact
+  shape stored today.
+- ✅ **Repair path** — `restore_bold.py --fix-tables`. It permits a shape change
+  only when the new table holds *exactly the same distinct cell values*, so a
+  rowspan repair goes through and nothing else can.
+- 🔴 **Needs you:** same as below — it can only run against the original source.
+- 🟡 **Until then the 36 stay wrong in the live bank.** If the source is gone,
+  the honest fallback is to fix them by hand in the admin table editor; I can
+  list the affected question ids on request.
+
+### Explanation bold + highlight — capability built 2026-07-30
 MCQology bolds the key term of every explanation; that emphasis never reached
 us. Cause found: `mcqology_json_to_admin.py` walked the explanation HTML and
 `<strong>`/`<b>` matched none of its cases, so the tag was dropped and only its
@@ -222,10 +240,14 @@ text survived. The PDF path had the same hole (plain `get_text()` discards the
 font).
 
 - ✅ **Both importers now capture it** — HTML tags on the JSON path, span font
-  flags on the PDF path — stored as `**markers**` in the text.
+  flags on the PDF path — stored as `**bold**` and `==highlight==` markers in
+  the text. Table cells included: `<mark>`, `bgcolor` and `background-color`
+  become highlights, while white/transparent (which MCQology sets on plain cells
+  too) correctly does not.
 - ✅ **Three renderers show it** — Question Bank, the Saved reader and the Admin
-  student-preview split the text into runs (`RecallText.runs` in `shell.js`);
-  DCLogic renders text, never HTML, so no question body is ever parsed as markup.
+  student-preview split text *and table cells* into runs (`RecallText.runs` in
+  `shell.js`, a toggle scan so `==**both**==` nests); DCLogic renders text,
+  never HTML, so no question body is ever parsed as markup.
 - ✅ **Section labels bold immediately** — a short line ending in `:`
   ("Correct Answer:") renders bold with no re-import, so the 404 existing
   explanations stop reading as run-on prose today.

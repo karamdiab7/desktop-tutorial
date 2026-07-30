@@ -135,41 +135,71 @@ The user hands over one or more MCQology question PDFs (the multi-page
 ```
 Image blocks use `src` (not `value`) — that is what the app renders.
 
-### Bold / emphasis in explanation text
-MCQology prints the key term of an explanation in **bold**, and that emphasis is
-teaching content — it is the phrase the student's eye is meant to land on.
+### Emphasis (bold + highlight) in explanations and tables
+MCQology prints the key term of an explanation in **bold** and shades cells in
+its comparison tables. Both are teaching content — they are what the student's
+eye is meant to land on.
 
-`explanationBlocks[].value` and `wrongWhy[letter]` are plain strings, so bold
-travels inside them as Markdown-style `**markers**`:
+`explanationBlocks[].value`, `explanationBlocks[].rows[][]` and
+`wrongWhy[letter]` are plain strings, so emphasis travels inside them as two
+markers:
+
+| marker | meaning |
+|---|---|
+| `**bold**` | the key term |
+| `==highlight==` | a shaded run, or a shaded table cell |
 
 ```json
 {"type":"text","value":"Loss of the **Lovibond angle** with a positive **Schamroth sign**."}
+{"type":"table","headers":["CD4+ Cell Count","Pathogen"],
+ "rows":[["**< 500/mm³**","Candida albicans"],["**< 500/mm³**","==EBV=="]]}
 ```
 
-Both importers capture it:
-- `mcqology_json_to_admin.py` reads `<strong>` / `<b>` / `<h1..h6>` from the
-  session-JSON explanation HTML (this is the accurate path — the source markup
-  is explicit);
+Where they come from:
+- `mcqology_json_to_admin.py` reads `<strong>` / `<b>` / `<h1..h6>` for bold and
+  `<mark>` / a non-blank `bgcolor` or `background-color` for highlight, in prose
+  **and** in table cells. This is the accurate path — the source markup is
+  explicit.
 - `extract_mcq.py` reads the PDF span font flags (`flags & 16`, or a font name
-  containing bold/black/heavy) — a best effort, since a PDF only carries the
-  typeface, not the author's intent.
+  containing bold/black/heavy) — a best effort, since a PDF carries the typeface
+  rather than the author's intent. It emits no tables, so bold only.
 
 Rules the scripts enforce, and any new script must too:
-- markers are attached to **explanation prose and why-wrong text only** — never
-  to the stem, the choices, or table cells;
+- markers go on **explanation prose, table cells and why-wrong text** — never on
+  the stem, the choices, or a table's `title`/`headers` (a header row already
+  renders bold; a marker there would just double up);
 - markers never affect parsing: every structural rule reads the unmarked text
-  (`unmark()`), so coverage checks and answer matching behave exactly as before;
-- an unpaired `**` is stripped rather than stored. A visible `**` on a student's
-  screen is worse than lost emphasis.
+  (`unmark()`), so coverage checks, header detection and answer matching behave
+  exactly as before;
+- a white / transparent / `none` background is the default paper, not a
+  highlight — MCQology sets it on plain cells too, and treating it as emphasis
+  would highlight whole tables;
+- an unpaired `**` or `==` is stripped rather than stored. A visible marker on a
+  student's screen is worse than lost emphasis.
 
 `shell.js` (`RecallText.runs`) turns the markers back into weighted text at
-render time. DCLogic templates render text and never HTML, so nothing from the
-database is parsed as markup — the emphasis cannot carry an injection.
+render time — a scan over toggles, so `==**both**==` nests correctly. DCLogic
+templates render text and never HTML, so nothing from the database is parsed as
+markup: the emphasis cannot carry an injection.
 
-**Re-import is the only way to restore emphasis for questions already loaded.**
-The markers must come from the source (session JSON, or the PDFs); they cannot
-be reconstructed from text already stored without guessing which words were
-bold, and guessing would teach students the wrong emphasis.
+### `rowspan` in tables
+`ExplParser` expands `rowspan` by repeating a spanning cell into the rows below
+it, at the same column (`_emit_row`). This is **not** optional polish: when it
+was ignored, every row underneath a spanning cell shifted one column left, so a
+three-column HIV table put "EBV" under *CD4+ Cell Count* instead of *Pathogen*.
+A misaligned table states a fact the source never made — worse than dropping the
+table entirely, because it looks authoritative.
+
+### Restoring either one for questions already loaded
+Both must come from the source (session JSON, or the PDFs). Neither is
+reconstructable from stored text: emphasis would mean guessing which words were
+bold, and alignment would mean guessing which cell used to span.
+
+`data/imports/restore_bold.py` does it — it re-parses the source, matches by
+stem, and patches only `explanation_blocks` / `wrong_why`, only when the text is
+identical once markers are stripped. `--fix-tables` additionally allows a table
+to change shape, but only when it holds exactly the same distinct cell values,
+which is what a rowspan repair does and nothing else.
 
 ## Hard rules
 - Never guess, change, or infer a correct answer — transcribe the PDF's.
