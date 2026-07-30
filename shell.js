@@ -138,6 +138,52 @@
     }
   };
 
+  // ---- emphasis in question content ----------------------------------------
+  // MCQology prints key terms in BOLD, and that bold carries teaching weight —
+  // it is what the student's eye is meant to land on. Our explanation blocks
+  // store plain strings, so bold travels as Markdown-style **markers** inside
+  // the text (see .claude/skills/mcq-import — the extractor reads the PDF font
+  // flags and writes them).
+  //
+  // DCLogic templates render text, never HTML, so a page cannot just drop a
+  // <b> into a binding: it would show up as literal "<b>". Instead we split a
+  // string into runs and let the template loop over them with an sc-for. This
+  // is also the safe option — nothing from the database is ever parsed as
+  // markup, so a question body can't inject anything into the page.
+  var BOLD_RE = /\*\*([^*]+)\*\*/g;
+  // A short line that is a heading in the source ("Correct Answer:",
+  // "Key point:"). These print bold in MCQology and read as run-on prose
+  // without it, so a whole-line label is emphasised even with no markers.
+  var LABEL_RE = /^[A-Z][^.!?]{0,58}:$/;
+
+  function runs(s, boldStyle, plainStyle) {
+    var str = String(s == null ? '' : s), out = [], last = 0, m;
+    var B = boldStyle || 'font-weight:600;color:#1d1d1f';
+    var P = plainStyle || '';
+    if (LABEL_RE.test(str.trim()) && str.indexOf('**') < 0) {
+      return [{ text: str, bold: true, style: B }];
+    }
+    BOLD_RE.lastIndex = 0;
+    while ((m = BOLD_RE.exec(str))) {
+      if (m.index > last) out.push({ text: str.slice(last, m.index), bold: false, style: P });
+      out.push({ text: m[1], bold: true, style: B });
+      last = BOLD_RE.lastIndex;
+    }
+    if (last < str.length) out.push({ text: str.slice(last), bold: false, style: P });
+    if (!out.length) out.push({ text: str, bold: false, style: P });
+    // an unpaired '**' is emphasis noise — never let it reach the screen
+    for (var i = 0; i < out.length; i++) out[i].text = out[i].text.split('**').join('');
+    return out.filter(function (r, n) { return r.text !== '' || n === 0; });
+  }
+
+  // For places that can only take a flat string (chips, titles, search
+  // snippets) — drop the markers rather than showing them raw.
+  function plain(s) {
+    return String(s == null ? '' : s).replace(BOLD_RE, '$1').split('**').join('');
+  }
+
+  window.RecallText = { runs: runs, plain: plain };
+
   // ---- shared study-page sidebar: structure, launch behaviour and the data it
   //      needs, in ONE place so all five pages render an identical rail. Pages
   //      supply { activePage, subjects, subjStats, resume } to build(); the ones

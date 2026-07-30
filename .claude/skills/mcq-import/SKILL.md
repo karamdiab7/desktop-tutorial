@@ -135,6 +135,42 @@ The user hands over one or more MCQology question PDFs (the multi-page
 ```
 Image blocks use `src` (not `value`) — that is what the app renders.
 
+### Bold / emphasis in explanation text
+MCQology prints the key term of an explanation in **bold**, and that emphasis is
+teaching content — it is the phrase the student's eye is meant to land on.
+
+`explanationBlocks[].value` and `wrongWhy[letter]` are plain strings, so bold
+travels inside them as Markdown-style `**markers**`:
+
+```json
+{"type":"text","value":"Loss of the **Lovibond angle** with a positive **Schamroth sign**."}
+```
+
+Both importers capture it:
+- `mcqology_json_to_admin.py` reads `<strong>` / `<b>` / `<h1..h6>` from the
+  session-JSON explanation HTML (this is the accurate path — the source markup
+  is explicit);
+- `extract_mcq.py` reads the PDF span font flags (`flags & 16`, or a font name
+  containing bold/black/heavy) — a best effort, since a PDF only carries the
+  typeface, not the author's intent.
+
+Rules the scripts enforce, and any new script must too:
+- markers are attached to **explanation prose and why-wrong text only** — never
+  to the stem, the choices, or table cells;
+- markers never affect parsing: every structural rule reads the unmarked text
+  (`unmark()`), so coverage checks and answer matching behave exactly as before;
+- an unpaired `**` is stripped rather than stored. A visible `**` on a student's
+  screen is worse than lost emphasis.
+
+`shell.js` (`RecallText.runs`) turns the markers back into weighted text at
+render time. DCLogic templates render text and never HTML, so nothing from the
+database is parsed as markup — the emphasis cannot carry an injection.
+
+**Re-import is the only way to restore emphasis for questions already loaded.**
+The markers must come from the source (session JSON, or the PDFs); they cannot
+be reconstructed from text already stored without guessing which words were
+bold, and guessing would teach students the wrong emphasis.
+
 ## Hard rules
 - Never guess, change, or infer a correct answer — transcribe the PDF's.
 - Never auto-publish a question flagged `Draft` (core failure, or unreviewed

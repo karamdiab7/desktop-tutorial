@@ -214,6 +214,31 @@ The five issues found in live testing, all fixed and pushed:
   topic manager moved intact — add/rename/merge/delete, counts, "unlisted"
   badges (`prompts/admin-course-control.md`).
 
+### Explanation bold — capability built 2026-07-30
+MCQology bolds the key term of every explanation; that emphasis never reached
+us. Cause found: `mcqology_json_to_admin.py` walked the explanation HTML and
+`<strong>`/`<b>` matched none of its cases, so the tag was dropped and only its
+text survived. The PDF path had the same hole (plain `get_text()` discards the
+font).
+
+- ✅ **Both importers now capture it** — HTML tags on the JSON path, span font
+  flags on the PDF path — stored as `**markers**` in the text.
+- ✅ **Three renderers show it** — Question Bank, the Saved reader and the Admin
+  student-preview split the text into runs (`RecallText.runs` in `shell.js`);
+  DCLogic renders text, never HTML, so no question body is ever parsed as markup.
+- ✅ **Section labels bold immediately** — a short line ending in `:`
+  ("Correct Answer:") renders bold with no re-import, so the 404 existing
+  explanations stop reading as run-on prose today.
+- ✅ **`data/imports/restore_bold.py`** — re-parses your original source and
+  patches emphasis into questions already in the database. It writes only when
+  the text is identical once markers are stripped, so it *cannot* change
+  content, ids, answers, images or student progress.
+- 🔴 **Needs you:** the inline bold inside the 404 stored explanations can only
+  come back from the **original MCQology session JSON** (or the PDFs). It is not
+  reconstructable from the stored text — that would mean guessing which words
+  were bold, and a wrong guess teaches the wrong emphasis. If you still have
+  those exports, run `restore_bold.py` (dry run first).
+
 **Immediate open items (all need YOU — I can't render React here):**
 1. **Verify the headline fix on localhost:** build a 50 Q **Unused** block,
    finish it, build another — the two must share **zero** questions.

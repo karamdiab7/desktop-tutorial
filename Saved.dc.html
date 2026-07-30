@@ -199,12 +199,12 @@
         <div style="margin-top:22px;background:#eef5ff;border-radius:12px;padding:18px 20px">
           <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#0071e3;margin-bottom:9px">Explanation</div>
           <sc-for list="{{ rd.explanation }}" as="p" hint-placeholder-count="1">
-            <p style="margin:0 0 10px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:#1d1d1f">{{ p }}</p>
+            <p style="margin:0 0 10px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:#1d1d1f"><sc-for list="{{ p.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
           </sc-for>
           <sc-if value="{{ rd.hasWhyNot }}" hint-placeholder-val="{{ false }}">
             <div style="margin-top:6px;padding-top:13px;border-top:1px solid rgba(0,113,227,.18)">
               <div style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(0,0,0,.45);margin-bottom:6px">Why the other options are wrong</div>
-              <p style="margin:0;font-size:14.5px;line-height:1.6;letter-spacing:-.18px;color:rgba(0,0,0,.7)">{{ rd.whyNot }}</p>
+              <p style="margin:0;font-size:14.5px;line-height:1.6;letter-spacing:-.18px;color:rgba(0,0,0,.7)"><sc-for list="{{ rd.whyNotRuns }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
             </div>
           </sc-if>
         </div>
@@ -273,6 +273,14 @@ class Component extends DCLogic {
     if (next) this.openReader(next.qid);
   }
 
+  // Emphasis runs for a string of question text (RecallText lives in shell.js;
+  // the fallback keeps the words if it ever fails to load).
+  runs(t) {
+    return window.RecallText
+      ? RecallText.runs(t)
+      : [{ text: String(t == null ? '' : t).split('**').join(''), bold: false, style: '' }];
+  }
+
   // Shape the RPC payload for the reader template. Explanation blocks are the
   // admin schema ({type:'text'|'image'|'table'}); the reader renders prose, so
   // text blocks are surfaced and non-text ones are named rather than dropped.
@@ -291,9 +299,12 @@ class Component extends DCLogic {
     }).filter(x => x && String(x).trim());
 
     const busy = s.readerLoading, problem = s.readerErr;
-    const explanation = problem ? [problem]
+    const explText = problem ? [problem]
       : busy ? ['Loading the explanation…']
       : (() => { const e = flat(d.explanationBlocks); return e.length ? e : ['No explanation was written for this question yet.']; })();
+    // **bold** in the stored text is MCQology's emphasis on the key terms —
+    // split into runs so the template can weight them (see RecallText/shell.js).
+    const explanation = explText.map(t => ({ text: t, runs: this.runs(t) }));
 
     const correct = String(d.correct || '').toUpperCase();
     const choices = (Array.isArray(d.choices) ? d.choices : []).map(c => {
@@ -321,7 +332,7 @@ class Component extends DCLogic {
       counter: idx > -1 ? (idx + 1) + ' of ' + (list || []).length : '',
       stem: busy ? 'Loading…' : (d.stem || row.stem || ''),
       choices, explanation,
-      hasWhyNot: !!why, whyNot: why,
+      hasWhyNot: !!why, whyNot: why, whyNotRuns: this.runs(why),
       note: row.note || '',
       onNote: (e) => this.onNote(row.rowId, e.target.value),
       noteStyle: { width: '100%', minHeight: '54px', resize: 'vertical', border: '1px solid rgba(0,0,0,.1)', borderRadius: '8px', padding: '9px 11px', fontSize: '14px', lineHeight: '1.45', letterSpacing: '-.15px', color: '#1d1d1f', background: '#fff' },

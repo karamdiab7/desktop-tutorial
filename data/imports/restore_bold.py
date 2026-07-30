@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""
+777Uni — put MCQology's BOLD back into explanations that are already in the
+database. RUN THIS LOCALLY (needs internet + your service key).
+
+The problem this solves: the first import walked the explanation HTML and threw
+<strong>/<b> away, so every explanation loaded so far is flat text. The bold in
+MCQology is not decoration — it is the key term the explanation turns on, the
+phrase a student is meant to remember. It cannot be reconstructed from the
+stored text (that would mean guessing which words were bold, and a wrong guess
+teaches the wrong emphasis), so it has to come back from the source.
+
+  Source you need: the MCQology session JSON you originally imported from
+  (the /api/questions?...session_id=... feed), or the question PDFs.
+
+What this script does:
+  1. re-parses the source with the fixed converter, which now keeps <strong>,
+     <b> and <h1..h6> as **markers** inside the text;
+  2. matches each re-parsed question to the one already in the database by stem;
+  3. patches ONLY explanation_blocks and wrong_why, and ONLY when the text is
+     identical once the markers are removed.
+
+That last rule is the safety property: this script can add emphasis and nothing
+else. If a re-parse disagrees with the stored text by even one character the
+question is skipped and reported, so a stale or wrong source file can't quietly
+rewrite the bank. Question ids, answers, images, student responses and saved
+lists are never touched.
+
+It is idempotent — re-running it changes nothing once the bold is in.
+
+------------------------------------------------------------------------------
+USAGE (from the repo folder)
+
+  1. Dry run first — shows exactly what would change, writes nothing:
+       python data/imports/restore_bold.py --session path/to/*.json
+
+  2. Apply it:
+       python data/imports/restore_bold.py --session path/to/*.json --apply
+
+  From PDFs instead (less exact — a PDF carries the typeface, not the intent):
+       python data/imports/restore_bold.py --pdf path/to/*.pdf
+
+  Key: set SUPABASE_SERVICE_KEY, or put it in data/imports/keyfile.txt
+  (git-ignored), or paste it when asked.
+------------------------------------------------------------------------------
+"""
+import argparse, glob, importlib.util, json, os, re, sys
+import urllib.parse, urllib.request, urllib.error
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+SCRIPTS = os.path.join(ROOT, ".claude", "skills", "mcq-import", "scripts")
+
+PROJECT_REF = "ylvioepdnlzkmhnsvnxs"
+URL = "https://%s.supabase.co" % PROJECT_REF
+
+MARKED_RE = re.compile(r'\*\*([^*]+)\*\*')
+
+
+def load_script(name):
+    path = os.path.join(SCRIPTS, name + ".py")
+    if not os.path.isfile(path):
+        sys.exit("Missing %s — run this from the repo folder." % path)
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def unmark(s):
+    return MARKED_RE.sub(r'\1', s or '').replace('**', '')
+
+
+def norm(s):
+    """Compare on meaning, not whitespace. Markers are stripped first, so
+    'same text, now with emphasis' compares equal."""
+    return re.sub(r'\s+', ' ', unmark(s or '')).strip()
+
+
+def key_of(stem):
+    """Match key for a question. Lowercased, punctuation-insensitive stem —
+    stable enough to pair a re-parse with its stored row, strict enough that
+    two different questions never collide."""
+    return re.sub(r'[^a-z0-9 ]+', '', norm(stem).lower())
+
+
+def get_key():
+    k = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if not k:
+        kf = os.path.join(HERE, "keyfile.txt")
+        if os.path.isfile(kf):
+            with open(kf) as f:
+                k = f.read().strip()
+    if not k:
+        try:
+            k = input("Paste your Supabase service_role key: ").strip()
+        except EOFError:
+            pass
+    if not k:
+        sys.exit("No key. Set SUPABASE_SERVICE_KEY, put it in "
+                 "data/imports/keyfile.txt, or paste it when asked.")
+    return k
+
+
+def req(method, path, key, data=None, headers=None):
+    r = urllib.request.Request(URL + path, data=data, method=method)
+    r.add_header("apikey", key)
+    r.add_header("Authorization", "Bearer " + key)
+    for k, v in (headers or {}).items():
+        r.add_header(k, v)
+    try:
+        with urllib.request.urlopen(r, timeout=60) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
+# ---------------------------------------------------------------- sources ----
+
+def from_session(paths):
+    """Re-parse MCQology session JSON with the fixed converter."""
+    conv = load_script("mcqology_json_to_admin")
+    out = []
+    for p in paths:
+        with open(p, encoding="utf-8") as f:
+            payload = json.load(f)
+        items = payload
+        for field in ("data", "questions", "items"):
+            if isinstance(items, dict) and field in items:
+                items = items[field]
+        if not isinstance(items, list):
+            print("  ! %s: no question list found, skipped" % os.path.basename(p))
+            continue
+        for q in items:
+            if not isinstance(q, dict):
+                continue
+            stem = conv.html_to_text(q.get("content", "")) or conv.html_to_text(q.get("question", ""))
+            if not stem:
+                continue
+            parser = conv.ExplParser()
+            parser.feed(q.get("explanation", "") or "")
+            out.append({"stem": stem, "blocks": parser.result(), "wrong_why": {},
+                        "src": os.path.basename(p)})
+    return out
+
+
+def from_pdf(paths):
+    """Re-parse the question PDFs, reading bold off the span font flags."""
+    ex = load_script("extract_mcq")
+    out = []
+    for p in paths:
+        try:
+            q = ex.parse_pdf(p, "", "", os.path.join(HERE, "assets"), "", False)
+        except Exception as e:
+            print("  ! %s: %s" % (os.path.basename(p), e))
+            continue
+        if not q.get("stem"):
+            continue
+        out.append({"stem": q["stem"], "blocks": q.get("explanationBlocks") or [],
+                    "wrong_why": q.get("wrongWhy") or {}, "src": os.path.basename(p)})
+    return out
+
+
+# ----------------------------------------------------------------- match -----
+
+def blocks_match(new_blocks, old_blocks):
+    """True if the two block lists are the same content — same types, same text
+    once emphasis is stripped. Anything else means the source doesn't describe
+    the stored question, and we refuse to write."""
+    if len(new_blocks) != len(old_blocks):
+        return False
+    for n, o in zip(new_blocks, old_blocks):
+        if (n.get("type") or "text") != (o.get("type") or "text"):
+            return False
+        t = n.get("type") or "text"
+        if t == "text":
+            if norm(n.get("value")) != norm(o.get("value")):
+                return False
+        elif t == "image":
+            # srcs legitimately differ: stored ones were rehosted to Supabase
+            # Storage by upload_images.py. Compare the filename only.
+            if os.path.basename((n.get("src") or "").split("?")[0]) and \
+               os.path.basename((o.get("src") or "").split("?")[0]) and \
+               norm(n.get("caption")) != norm(o.get("caption")):
+                return False
+        elif t == "table":
+            if [[norm(c) for c in r] for r in (n.get("rows") or [])] != \
+               [[norm(c) for c in r] for r in (o.get("rows") or [])]:
+                return False
+    return True
+
+
+def merged_blocks(new_blocks, old_blocks):
+    """Stored blocks with emphasis copied in from the re-parse. Everything
+    except explanation text keeps the stored value — notably image srcs, which
+    point at Supabase Storage and must not be reverted to mcqology.com."""
+    out = []
+    for n, o in zip(new_blocks, old_blocks):
+        b = dict(o)
+        if (b.get("type") or "text") == "text":
+            b["value"] = n.get("value") or ""
+        out.append(b)
+    return out
+
+
+def count_bold(blocks, wrong_why):
+    n = sum(len(MARKED_RE.findall(b.get("value") or ""))
+            for b in blocks if (b.get("type") or "text") == "text")
+    return n + sum(len(MARKED_RE.findall(v or "")) for v in (wrong_why or {}).values())
+
+
+# ------------------------------------------------------------------ main -----
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--session", nargs="*", default=[],
+                    help="MCQology session JSON file(s) — the accurate source")
+    ap.add_argument("--pdf", nargs="*", default=[],
+                    help="question PDF(s) — best effort, reads the font flags")
+    ap.add_argument("--apply", action="store_true",
+                    help="write the changes (default is a dry run)")
+    args = ap.parse_args()
+
+    sessions = [p for g in args.session for p in sorted(glob.glob(g))]
+    pdfs = [p for g in args.pdf for p in sorted(glob.glob(g))]
+    if not sessions and not pdfs:
+        sys.exit("Nothing to read. Pass --session <files> and/or --pdf <files>.")
+
+    print("777Uni — restore explanation bold\n=================================")
+    print("1) re-parsing the source…")
+    parsed = []
+    if sessions:
+        parsed += from_session(sessions)
+    if pdfs:
+        parsed += from_pdf(pdfs)
+    with_bold = [p for p in parsed if count_bold(p["blocks"], p["wrong_why"])]
+    print("   %d question(s) parsed · %d carry bold" % (len(parsed), len(with_bold)))
+    if not with_bold:
+        print("\nThe source has no bold to restore. If these are PDFs, try the "
+              "session JSON instead — its <strong> tags are explicit.")
+        return
+
+    key = get_key()
+    print("2) reading the question bank…")
+    status, body = req("GET", "/rest/v1/questions?select=id,stem,explanation_blocks,wrong_why", key)
+    if status != 200:
+        sys.exit("Could not read questions: %s %s" % (status, body[:200]))
+    rows = json.loads(body)
+    print("   %d question(s) in the database" % len(rows))
+
+    index = {}
+    for r in rows:
+        index.setdefault(key_of(r.get("stem")), []).append(r)
+
+    print("3) matching and patching (%s)…" % ("APPLYING" if args.apply else "dry run"))
+    updated = unmatched = mismatched = unchanged = 0
+    problems = []
+    for p in with_bold:
+        cands = index.get(key_of(p["stem"]), [])
+        if len(cands) != 1:
+            unmatched += 1
+            problems.append(("no unique match" if not cands else "%d rows share this stem" % len(cands),
+                             p["src"], p["stem"][:90]))
+            continue
+        row = cands[0]
+        old = row.get("explanation_blocks") or []
+        if not blocks_match(p["blocks"], old):
+            mismatched += 1
+            problems.append(("explanation differs from the source", p["src"], p["stem"][:90]))
+            continue
+
+        patch = {}
+        new_blocks = merged_blocks(p["blocks"], old)
+        if json.dumps(new_blocks, sort_keys=True) != json.dumps(old, sort_keys=True):
+            patch["explanation_blocks"] = new_blocks
+
+        old_why = row.get("wrong_why") or {}
+        new_why = dict(old_why)
+        for letter, txt in (p["wrong_why"] or {}).items():
+            if letter in old_why and norm(txt) == norm(old_why[letter]):
+                new_why[letter] = txt
+        if new_why != old_why:
+            patch["wrong_why"] = new_why
+
+        if not patch:
+            unchanged += 1
+            continue
+        if not args.apply:
+            updated += 1
+            continue
+        st, bd = req("PATCH", "/rest/v1/questions?id=eq." + urllib.parse.quote(str(row["id"])),
+                     key, data=json.dumps(patch).encode(),
+                     headers={"Content-Type": "application/json", "Prefer": "return=minimal"})
+        if st in (200, 204):
+            updated += 1
+        else:
+            problems.append(("patch failed: %s %s" % (st, bd[:80]), p["src"], p["stem"][:90]))
+
+    verb = "updated" if args.apply else "would update"
+    print("   %s %d · already had bold %d · unmatched %d · content differs %d"
+          % (verb, updated, unchanged, unmatched, mismatched))
+
+    if problems:
+        print("\nSkipped (nothing was written for these):")
+        for why, src, stem in problems[:40]:
+            print("   - [%s] %s — %s…" % (src, why, stem))
+        if len(problems) > 40:
+            print("   … and %d more" % (len(problems) - 40))
+        print("\n'content differs' usually means the source file is a different "
+              "session than the one originally imported. Nothing is lost — find "
+              "the matching export and re-run.")
+
+    if not args.apply and updated:
+        print("\nDry run only. Re-run with --apply to write these %d change(s)." % updated)
+
+
+if __name__ == "__main__":
+    main()

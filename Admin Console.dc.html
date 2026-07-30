@@ -827,7 +827,7 @@
             <div style="background:#fff;border-radius:10px;padding:16px 18px">
               <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#1a7f37;margin-bottom:10px">Explanation</div>
               <sc-for list="{{ pvBlocks }}" as="b" hint-placeholder-count="2">
-                <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 12px;font-size:14px;line-height:1.6;letter-spacing:-.15px;color:rgba(0,0,0,.8)">{{ b.value }}</p></sc-if>
+                <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 12px;font-size:14px;line-height:1.6;letter-spacing:-.15px;color:rgba(0,0,0,.8)"><sc-for list="{{ b.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p></sc-if>
                 <sc-if value="{{ b.isImage }}" hint-placeholder-val="{{ false }}"><figure style="margin:0 0 12px"><img src="{{ b.src }}" alt="" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block"><figcaption style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:5px">{{ b.caption }}</figcaption></figure></sc-if>
                 <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
                   <div style="margin:0 0 12px">
@@ -843,7 +843,7 @@
                 <div style="margin-top:6px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)">
                   <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#b25000;margin-bottom:10px">Why the other options are wrong</div>
                   <sc-for list="{{ pvWrong }}" as="w" hint-placeholder-count="3">
-                    <div style="display:flex;gap:9px;margin-bottom:9px"><span style="flex:none;width:20px;height:20px;border-radius:50%;background:#fdecec;color:#d70015;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{ w.letter }}</span><span style="font-size:13.5px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.7)">{{ w.why }}</span></div>
+                    <div style="display:flex;gap:9px;margin-bottom:9px"><span style="flex:none;width:20px;height:20px;border-radius:50%;background:#fdecec;color:#d70015;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{ w.letter }}</span><span style="font-size:13.5px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.7)"><sc-for list="{{ w.whyRuns }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></span></div>
                   </sc-for>
                 </div>
               </sc-if>
@@ -897,7 +897,7 @@
         </div>
         <sc-if value="{{ canAddChoice }}" hint-placeholder-val="{{ true }}"><button onClick="{{ addChoice }}" style="margin-bottom:16px;height:34px;padding:0 14px;border-radius:980px;border:1px dashed rgba(0,0,0,.2);background:#fff;color:#0071e3;font-size:13px;font-weight:500;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add choice</button></sc-if>
 
-        <div class="lbl">Explanation · arrange text and images in the order students see them</div>
+        <div class="lbl">Explanation · arrange text and images in the order students see them · wrap a key term in **double asterisks** to bold it</div>
         <input type="file" ref="{{ expFileRef }}" accept="image/*" multiple onChange="{{ onExpFiles }}" style="display:none">
         <div onDrop="{{ onDropExp }}" onDragOver="{{ onDragOver }}" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px">
           <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="2">
@@ -1084,12 +1084,34 @@ class Component extends DCLogic {
     }
     return !!(b.value && b.value.trim());
   }
+  // Bold emphasis. Explanation text stores MCQology's bold as **markers**; the
+  // editor shows them raw (that is how an admin types bold), the student
+  // preview must show what the student will actually see. This is the same
+  // split as RecallText in shell.js — repeated here because the console
+  // deliberately does not load the student shell (conflicting .sidenav).
+  runs(t) {
+    const str = String(t == null ? '' : t), out = [];
+    const B = 'font-weight:600;color:#1d1d1f';
+    const re = /\*\*([^*]+)\*\*/g;
+    if (/^[A-Z][^.!?]{0,58}:$/.test(str.trim()) && str.indexOf('**') < 0) return [{ text: str, style: B }];
+    let last = 0, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) out.push({ text: str.slice(last, m.index), style: '' });
+      out.push({ text: m[1], style: B });
+      last = re.lastIndex;
+    }
+    if (last < str.length) out.push({ text: str.slice(last), style: '' });
+    if (!out.length) out.push({ text: str, style: '' });
+    out.forEach(r => { r.text = r.text.split('**').join(''); });   // no stray markers on screen
+    return out.filter((r, n) => r.text !== '' || n === 0);
+  }
+
   blockView(b) {
     const headers = Array.isArray(b.headers) ? b.headers : [];
     const rows = Array.isArray(b.rows) ? b.rows : [];
     return {
       isText: b.type === 'text', isImage: b.type === 'image', isTable: b.type === 'table',
-      value: b.value || '', src: b.src || '', caption: b.caption || '',
+      value: b.value || '', runs: this.runs(b.value || ''), src: b.src || '', caption: b.caption || '',
       tableTitle: b.title || '', hasTableTitle: !!(b.title && String(b.title).trim()),
       hasTableHeader: headers.some(h => h && String(h).trim()),
       tableHeaders: headers, tableBodyRows: rows.map(r => ({ cells: r }))
@@ -2282,7 +2304,7 @@ class Component extends DCLogic {
         letterStyle: { flex: 'none', width: '24px', height: '24px', borderRadius: '50%', background: on ? '#1a7f37' : '#f0f0f4', color: on ? '#fff' : 'rgba(0,0,0,.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '600' } };
     });
     const pvBlocks = (d.explanationBlocks || []).filter(b => this.blockKeep(b)).map(b => this.blockView(b));
-    const pvWrong = wrongRows.filter(w => w.why.trim());
+    const pvWrong = wrongRows.filter(w => w.why.trim()).map(w => ({ ...w, whyRuns: this.runs(w.why) }));
 
     // lectures
     const LSTAT = { Published: ['#1a7f37', '#e5f5ea'], 'In review': ['#0071e3', '#eaf3ff'], Draft: ['rgba(0,0,0,.5)', '#f0f0f4'] };

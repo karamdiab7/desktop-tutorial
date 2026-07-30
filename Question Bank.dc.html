@@ -174,7 +174,7 @@
               <div style="padding:22px 24px">
                 <h3 style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Explanation</h3>
                 <sc-for list="{{ explParas }}" as="para" hint-placeholder-count="2">
-                  <p style="margin:0 0 12px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:rgba(0,0,0,.82)">{{ para.text }}</p>
+                  <p style="margin:0 0 12px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:rgba(0,0,0,.82)"><sc-for list="{{ para.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
                 </sc-for>
                 <sc-for list="{{ explTables }}" as="tbl" hint-placeholder-count="0">
                   <figure style="margin:6px 0 16px">
@@ -204,7 +204,7 @@
                 <div style="margin:2px 0 18px">
                   <div style="font-size:14px;font-weight:600;letter-spacing:-.2px;color:rgba(0,0,0,.72);margin-bottom:9px">Why the other options are incorrect</div>
                   <sc-for list="{{ whyNotList }}" as="w" hint-placeholder-count="3">
-                    <p style="margin:0 0 9px;font-size:14px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.62)"><b style="color:rgba(0,0,0,.82);font-weight:600">{{ w.letter }})</b> {{ w.text }}</p>
+                    <p style="margin:0 0 9px;font-size:14px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.62)"><b style="color:rgba(0,0,0,.82);font-weight:600">{{ w.letter }})</b> <sc-for list="{{ w.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
                   </sc-for>
                 </div>
                 </sc-if>
@@ -458,6 +458,16 @@ class Component extends DCLogic {
   }
 
   fmt(s) { const m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); }
+
+  // Explanation text carries **bold** on the terms MCQology emphasised. The
+  // template can't render markup, so hand it runs to loop over (RecallText in
+  // shell.js). The fallback keeps the words on screen if shell.js is missing —
+  // losing emphasis is acceptable, losing the explanation is not.
+  runs(t) {
+    return window.RecallText
+      ? RecallText.runs(t)
+      : [{ text: String(t == null ? '' : t).split('**').join(''), bold: false, style: '' }];
+  }
 
   // ---------- continuous progress autosave / resume ----------
   // A custom test gets its own key so it never collides with the subject's
@@ -781,7 +791,7 @@ class Component extends DCLogic {
     const explImages = blocks.filter(b => b && b.type === 'image' && b.src).map(b => ({ src: b.src, caption: b.caption || '' }));
     const explTables = blocks.filter(b => b && b.type === 'table' && Array.isArray(b.rows) && b.rows.length).map(b => ({ title: b.title || '', headers: b.headers || [], rows: b.rows || [] }));
     const ww = info.wrongWhy || {};
-    const whyNotList = q.choices.filter(c => c.letter !== correct && ww[c.letter] && String(ww[c.letter]).trim()).map(c => ({ letter: c.letter, name: c.text, text: String(ww[c.letter]).trim() }));
+    const whyNotList = q.choices.filter(c => c.letter !== correct && ww[c.letter] && String(ww[c.letter]).trim()).map(c => ({ letter: c.letter, name: c.text, text: String(ww[c.letter]).trim(), runs: this.runs(String(ww[c.letter]).trim()) }));
 
     const shortSubj = subjName.replace(/\s*System$/, '');
     const yourTimeSec = s.times[s.idx] || 0;
@@ -795,7 +805,7 @@ class Component extends DCLogic {
       stemFigId: 'stem-fig-' + q.qid, explFigId: 'expl-fig-' + q.qid,
       correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
       yourTime: this.fmt(yourTimeSec),
-      explParas: explanation.map(t => ({ text: t })),
+      explParas: explanation.map(t => ({ text: t, runs: this.runs(t) })),
       explImages: explImages.map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
       explTables: explTables.map(t => ({
         title: t.title || '', hasTitle: !!(t.title && t.title.trim()),

@@ -40,6 +40,101 @@ ANSWER_LINE_RE = re.compile(r'^\(?([A-Fa-f])\)?[\.\):]\s*(.*)$')
 WHYNOT_HDR_RE = re.compile(r'why\s+(the\s+)?other\s+(options?|answers?|choices?)\s+are\s+incorrect', re.I)
 WHYNOT_ITEM_RE = re.compile(r'^\(?([A-Fa-f])[\.\)]\s+(.*)$')  # "A) ...", "(A) ...", or "A. ..."
 
+# ---- bold capture -----------------------------------------------------------
+# MCQology prints the key term of an explanation in BOLD, and that emphasis is
+# teaching content: it is what the student's eye is meant to land on. PyMuPDF's
+# plain get_text() throws the font away, so we walk the span dict as well and
+# re-attach the emphasis as Markdown-style **markers** inside the stored string.
+# shell.js (RecallText.runs) turns those markers back into weighted text.
+#
+# The markers are attached ONLY to explanation prose. Every structural rule
+# below (choice letters, "Correct Answer:", percentages) keeps reading the
+# plain lines, so parsing behaviour is byte-for-byte what it was before.
+BOLD_FLAG = 1 << 4          # PyMuPDF span flag bit 4 == bold
+BOLD_FONT_RE = re.compile(r'bold|black|heavy|semibold', re.I)
+MARKED_RE = re.compile(r'\*\*([^*]+)\*\*')
+
+
+def span_is_bold(span):
+    if span.get("flags", 0) & BOLD_FLAG:
+        return True
+    return bool(BOLD_FONT_RE.search(span.get("font") or ""))
+
+
+def unmark(s):
+    # second pass: a stray, unpaired '**' is emphasis noise, not content —
+    # it must never reach a student's screen
+    return MARKED_RE.sub(r'\1', s or '').replace('**', '')
+
+
+def balanced(s):
+    """Guard: never emit a half-open marker. If the count of '**' is odd the
+    string came out of an edge case (bold spanning a line break, a stray
+    asterisk in the source), so we drop the emphasis rather than ship text
+    with a visible '**' in it."""
+    return (s or '').count('**') % 2 == 0
+
+
+def rich_lines(page):
+    """The page's lines twice over: (plain, marked). Same length, same order.
+
+    The dict walk yields the same lines as get_text() minus the blank
+    separators plain text inserts between blocks, so we align by content and
+    fall back to the plain line whenever the two disagree. Bold is a bonus —
+    it must never be able to change what text gets extracted."""
+    plain = page.get_text().split("\n")
+    marked = []
+    for block in page.get_text("dict").get("blocks", []):
+        if block.get("type") != 0:            # 0 == text block
+            continue
+        for line in block.get("lines", []):
+            buf = []
+            for sp in line.get("spans", []):
+                t = sp.get("text", "")
+                if not t:
+                    continue
+                if span_is_bold(sp) and t.strip() and "*" not in t:
+                    lead = t[:len(t) - len(t.lstrip())]
+                    trail = t[len(t.rstrip()):]
+                    buf.append(lead + "**" + t.strip() + "**" + trail)
+                else:
+                    buf.append(t)
+            marked.append("".join(buf))
+
+    out, j = [], 0
+    for p in plain:
+        if not p.strip():
+            out.append(p)
+            continue
+        while j < len(marked) and not marked[j].strip():
+            j += 1
+        if j < len(marked) and unmark(marked[j]).strip() == p.strip() and balanced(marked[j]):
+            out.append(marked[j])
+        else:
+            out.append(p)                      # disagreement -> plain wins
+        j += 1
+    return plain, out
+
+
+def _tighten(mo):
+    """Push padding whitespace outside the emphasis: '** term **' -> ' **term** '."""
+    inner = mo.group(1)
+    if not inner.strip():
+        return inner
+    return (inner[:len(inner) - len(inner.lstrip())] + '**' + inner.strip()
+            + '**' + inner[len(inner.rstrip()):])
+
+
+def tidy_markers(s):
+    """Merge '**a** **b**' into '**a b**', drop empty pairs and keep whitespace
+    outside the emphasis, so a phrase typeset as several bold spans reads as one
+    bold phrase."""
+    s = re.sub(r'\*\*(\s*)\*\*', r'\1', s or '')
+    if not balanced(s):
+        return s.replace('**', '')
+    return re.sub(r'[ \t]{2,}', ' ', MARKED_RE.sub(_tighten, s)).strip()
+
+
 CHROME_EXACT = {
     "finish & review", "auto", "aa", "tutor", "explanation", "ask the tutor",
     "discuss", "improve", "save as flashcard", "next question", "note",
@@ -150,17 +245,22 @@ def save_figures(doc, figs, out_dir, stem_id):
 
 def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=False):
     doc = fitz.open(path)
-    lines = []
+    # `lines` drives every parsing rule (unchanged); `rich` is the same text
+    # with **bold** markers, used only where prose is stored for the student.
+    lines, rich = [], []
     for page in doc:
-        lines.extend(l.rstrip() for l in page.get_text().split("\n"))
+        pl, rl = rich_lines(page)
+        lines.extend(l.rstrip() for l in pl)
+        rich.extend(l.rstrip() for l in rl)
     # drop the account-name line (a short line sitting right before "Ask the tutor")
-    cleaned = []
+    cleaned, cleaned_rich = [], []
     for i, l in enumerate(lines):
         nxt = next((lines[j].strip() for j in range(i + 1, len(lines)) if lines[j].strip()), "")
         if l.strip() and nxt.lower() == "ask the tutor" and len(l.split()) <= 3:
             continue
         cleaned.append(l)
-    lines = cleaned
+        cleaned_rich.append(rich[i] if i < len(rich) else l)
+    lines, rich = cleaned, cleaned_rich
 
     correct_idx = next((i for i, l in enumerate(lines)
                         if l.strip().lower().startswith("correct answer")), None)
@@ -227,30 +327,43 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
     paras, buf = [], []
     def flush():
         if buf:
-            paras.append(" ".join(buf).strip()); buf.clear()
-    for l in lines[expl_start:expl_end]:
-        s = l.strip()
+            paras.append(tidy_markers(" ".join(buf).strip())); buf.clear()
+    for i in range(expl_start, expl_end):
+        s = lines[i].strip()
         if s == "":
             flush(); continue
         if is_chrome(s) or s == answer_text:
             continue
-        buf.append(s)
+        buf.append((rich[i] if i < len(rich) else lines[i]).strip())
     flush()
-    paras = [p for p in paras if len(p) > 2]
+    paras = [p for p in paras if len(unmark(p)) > 2]
 
     # ---- why-not ----
     wrong_why, cur = {}, None
     wrongnot_leftover = []
     if whynot_idx is not None:
-        for l in lines[whynot_idx + 1:]:
-            s = l.strip()
+        for i in range(whynot_idx + 1, len(lines)):
+            s = lines[i].strip()
             if not s or is_chrome(s):
                 continue
+            r = (rich[i] if i < len(rich) else lines[i]).strip()
             m = WHYNOT_ITEM_RE.match(s)
             if m and m.group(1).upper() in LETTERS:
-                cur = m.group(1).upper(); wrong_why[cur] = m.group(2).strip()
+                cur = m.group(1).upper()
+                # take the marked text if the option label survived intact,
+                # otherwise keep the plain text — emphasis is never worth a
+                # mangled sentence
+                rm = WHYNOT_ITEM_RE.match(unmark(r))
+                body = m.group(2).strip()
+                if rm and rm.group(1).upper() == cur:
+                    cand = r[len(r) - len(r.lstrip()):]
+                    cand = re.sub(r'^\*{0,2}\(?[A-Fa-f][\.\)]\*{0,2}\s*', '', cand)
+                    if balanced(cand) and unmark(cand).strip() == body:
+                        body = tidy_markers(cand.strip())
+                wrong_why[cur] = body
             elif cur:
-                wrong_why[cur] = (wrong_why[cur] + " " + s).strip()
+                add = r if balanced(r) and unmark(r).strip() == s else s
+                wrong_why[cur] = tidy_markers((wrong_why[cur] + " " + add.strip()).strip())
             else:
                 # why-wrong written as unlabeled prose (no "A)"/"A." marker) — keep it
                 wrongnot_leftover.append(s)
@@ -259,7 +372,7 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
         paras.append("Why the other options are incorrect: " + " ".join(wrongnot_leftover))
 
     # ---- media detection (flag, don't fabricate) ----
-    has_table, fig_cands = detect_media(doc, ca_page, " ".join(paras))
+    has_table, fig_cands = detect_media(doc, ca_page, " ".join(unmark(p) for p in paras))
     stem_id = re.sub(r'[^a-z0-9]+', '-',
                      os.path.splitext(os.path.basename(path))[0].lower())[:24].strip('-')
     fig_paths = save_figures(doc, fig_cands, assets_dir, stem_id) if fig_cands else []
@@ -275,8 +388,10 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
     # Build a normalized blob of everything we extracted, then check that each
     # meaningful PDF line is represented. Anything left over is an "orphan"
     # (content we may have dropped) and is reported for review.
+    # markers are presentation, not content — strip them before comparing
     blob = norm(" ".join([stem] + [c["text"] for c in ordered] + [answer_text]
-                         + paras + list(wrong_why.values())))
+                         + [unmark(p) for p in paras]
+                         + [unmark(w) for w in wrong_why.values()]))
     cov_total, orphans = 0, []
     for l in lines:
         s = l.strip()
@@ -300,6 +415,8 @@ def parse_pdf(path, subject, topic, assets_dir, asset_prefix, publish_media=Fals
         orphans.append(s)
     coverage = (cov_total - len(orphans)) / cov_total if cov_total else 1.0
     val["coverage"] = round(coverage, 3)
+    val["bold_phrases"] = sum(len(MARKED_RE.findall(x))
+                              for x in paras + list(wrong_why.values()))
     val["figures_found"] = len(fig_cands)
     val["figures_extracted"] = len(fig_paths)
 

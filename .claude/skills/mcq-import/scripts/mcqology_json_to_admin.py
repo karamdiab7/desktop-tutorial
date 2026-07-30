@@ -24,6 +24,35 @@ LETTERS = "ABCDEFGH"
 STORAGE = "https://www.mcqology.com"
 
 
+MARKED_RE = re.compile(r'\*\*([^*]+)\*\*')
+
+
+def unmark(s):
+    """Drop emphasis markers. Used wherever the text is matched or compared —
+    markers are presentation, never content."""
+    return MARKED_RE.sub(r'\1', s or '').replace('**', '')
+
+
+def _tighten(mo):
+    """Push padding whitespace outside the emphasis: '** term **' -> ' **term** '."""
+    inner = mo.group(1)
+    if not inner.strip():
+        return inner
+    return (inner[:len(inner) - len(inner.lstrip())] + '**' + inner.strip()
+            + '**' + inner[len(inner.rstrip()):])
+
+
+def tidy_markers(s):
+    """Normalise the markers a tag walk produces: merge '**a** **b**' into one
+    phrase, drop empty pairs, keep whitespace out of the emphasis, and strip the
+    lot if anything came out unpaired — a visible '**' on a student's screen is
+    worse than lost emphasis."""
+    s = re.sub(r'\*\*(\s*)\*\*', r'\1', s or '')
+    if s.count('**') % 2:
+        return s.replace('**', '')
+    return MARKED_RE.sub(_tighten, s)
+
+
 def html_to_text(h):
     if not h:
         return ""
@@ -44,6 +73,14 @@ def norm_src(src):
 
 
 BLOCK_TAGS = {'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'div'}
+# MCQology bolds the key term of an explanation, and that emphasis is teaching
+# content — it is what the student's eye is meant to land on. It used to be
+# thrown away here: <strong>/<b> matched none of the cases below, so the tag
+# was dropped and only its text survived. We now carry it through as
+# Markdown-style **markers** inside the stored string; shell.js
+# (RecallText.runs) turns them back into weighted text at render time. Headings
+# count too — MCQology marks section labels with <h*>/<strong> alike.
+BOLD_TAGS = {'strong', 'b', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}
 
 
 class ExplParser(HTMLParser):
@@ -57,15 +94,56 @@ class ExplParser(HTMLParser):
         self.row = None
         self.cell = None
         self.cell_attrs = {}
+        self.bold_depth = 0
 
     def _flush(self):
         t = re.sub(r'\s+', ' ', ''.join(self.cur)).strip()
+        t = tidy_markers(t)
         if t:
             self.blocks.append({"type": "text", "value": t})
         self.cur = []
 
+    def _open_bold(self):
+        # only opens once for nested <strong><b>…</b></strong>
+        if self.bold_depth == 0:
+            self.cur.append('**')
+        self.bold_depth += 1
+
+    def _close_bold(self):
+        if self.bold_depth <= 0:
+            return
+        self.bold_depth -= 1
+        if self.bold_depth:
+            return
+        # Move trailing whitespace outside the emphasis, or "<b>term </b>here"
+        # stores as "**term **here" — the marker lands past the space and the
+        # bold run ends up carrying it.
+        tail = ''
+        while self.cur:
+            last = self.cur[-1]
+            if last == '':
+                self.cur.pop(); continue
+            kept = last.rstrip()
+            if kept == last:
+                break
+            tail = last[len(kept):] + tail
+            if kept:
+                self.cur[-1] = kept
+                break
+            self.cur.pop()
+        if self.cur and self.cur[-1] == '**':
+            self.cur.pop()                 # empty <b></b> — never opened anything
+        else:
+            self.cur.append('**')
+        if tail:
+            self.cur.append(tail)
+
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in BOLD_TAGS and not self.in_table:
+            self._open_bold()
+            if tag not in BLOCK_TAGS:
+                return
         if tag == 'img':
             self._flush()
             self.blocks.append({"type": "image", "src": norm_src(a.get('src', '')),
@@ -101,6 +179,8 @@ class ExplParser(HTMLParser):
                 self.blocks.append(finalize_table(self.table_rows))
                 self.table_rows = None
             return
+        if tag in BOLD_TAGS:
+            self._close_bold()          # close before the flush below
         if tag in BLOCK_TAGS:
             self._flush()
 
@@ -114,6 +194,8 @@ class ExplParser(HTMLParser):
     def result(self):
         if self.in_table and self.table_rows:
             self.blocks.append(finalize_table(self.table_rows))
+        while self.bold_depth > 0:      # unclosed <strong> in the source
+            self._close_bold()
         self._flush()
         return self.blocks
 
