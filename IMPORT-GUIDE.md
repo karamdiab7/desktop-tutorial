@@ -245,7 +245,19 @@ captured on the **bare** `mcqology.com` domain produced keys that never matched,
 and every figure in it was silently recorded as "not embedded". Both sides are
 fixed now, including a loose match so old captures still resolve.
 
-## The repair — step by step
+## The repair — with no PC
+
+The table misalignment does **not** need a local machine or the source export.
+Supabase Dashboard → SQL Editor → paste `supabase/manual/realign-tables.sql` →
+Run. Works from a phone. Take a backup first if you can
+(`export_questions.py`), though the script only writes `explanation_blocks` and
+skips anything ambiguous.
+
+It fixes 35 questions. **It does not restore emphasis** — bold and highlight are
+not in the database to recover, so that part still needs the source files and the
+steps below.
+
+## The repair — from the source, step by step
 
 Neither the emphasis nor the table alignment can be reconstructed from the
 stored text; both have to come back from the original session JSON. You have it.

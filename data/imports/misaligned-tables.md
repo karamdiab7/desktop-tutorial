@@ -20,7 +20,24 @@ is affected. These are the rows already in the database.
 
 ## How to repair
 
-**Preferred — from the original source, automatically:**
+**No PC, no source files needed — paste one SQL file.**
+Supabase Dashboard → SQL Editor → paste `supabase/manual/realign-tables.sql` →
+Run. It works from a phone.
+
+Nothing was deleted by the bug: the spanning value is still in the carrier row
+above, and the shift is exactly one column, so the inverse is mechanical — shift
+right, refill column 0 from the last full row. The SQL computes that against
+whatever is currently stored, skips any table where the signature is ambiguous,
+and is idempotent.
+
+Verified against a real PostgreSQL 16 instance loaded with these exact rows: it
+updates 35 questions, produces output byte-identical to the Python
+implementation across all 404 questions, leaves zero corruption signatures, and
+a second run reports `UPDATE 0`.
+
+This recovers **alignment only**. Emphasis still needs the source (below).
+
+**From the original source — recovers the bold and highlight too:**
 
 ```
 python data/imports/restore_bold.py --session path/to/session*.json --fix-tables
