@@ -45,6 +45,27 @@ once, keeping the answered copy.)
 
 ---
 
+## Read this before anything else
+
+**Never open a session JSON with the Read tool. Not to check the format, not to
+"see one question", not the small ones.** They run 0.4–30 MB and are almost
+entirely base64 image data on one line. A single Read will bury your context and
+the run ends there.
+
+The files stay outside the repo, in `Downloads\Introductory Course 4th year\`.
+That is fine and intended — you never read them, you pass their paths to the
+converter and Python does the reading. Quote every path; the folder name has
+spaces.
+
+If you need to see the shape of one, print a slice instead:
+
+```bat
+python -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); q=d['data'][0]; print(len(d['data']),'questions'); print({k:(str(v)[:200]) for k,v in q.items()})" "%SRC%\derma.json"
+```
+
+Everything below is a two-phase job. **Do phase 1, stop, and report. Do not
+start phase 2 until the user approves.**
+
 ## Task
 
 ### 0. Before anything
@@ -68,11 +89,11 @@ once, keeping the answered copy.)
 - Set the key: `set SUPABASE_SERVICE_KEY=<service_role key>`
   (or leave it in `data/imports/keyfile.txt`).
 
-### 1. Convert each topic
+### 1. PHASE 1 — convert ONE topic, then stop
 
-Output goes straight into its course/topic folder — see
-`data/courses/README.md` for the layout. Use the real course name as
-`--subject`, exactly as it appears in Admin Console.
+Start with Dermatology. It is the smallest capture (448 KB), so it fails fast if
+anything is wrong, and it still exercises the whole path: HTML → blocks, figures
+→ Supabase Storage, answer from `is_correct`.
 
 ```bat
 set SRC=%USERPROFILE%\Downloads\Introductory Course 4th year
@@ -81,22 +102,33 @@ set OUT=data\courses\introductory-4th-year
 
 python %CONV% --subject "Introductory Course 4th year" --topic "Dermatology" ^
   --out %OUT%\dermatology\questions.admin.json "%SRC%\derma.json"
-
-python %CONV% --subject "Introductory Course 4th year" --topic "Gynecology" ^
-  --out %OUT%\gynecology\questions.admin.json ^
-  "%SRC%\gynecology1.json" "%SRC%\gynecology2.json"
-
-python %CONV% --subject "Introductory Course 4th year" --topic "Pediatrics" ^
-  --out %OUT%\pediatrics\questions.admin.json ^
-  "%SRC%\PEDIATRIC1.json" "%SRC%\PEDIATRIC2.json" "%SRC%\PEDIATRIC3.json"
-
-python %CONV% --subject "Introductory Course 4th year" --topic "Surgery" ^
-  --out %OUT%\surgery\questions.admin.json ^
-  "%SRC%\SURGARY1.json" "%SRC%\SURGARY2.json"
 ```
 
-…and the same pattern for the remaining five, using the exact `--topic` strings
-from the table above:
+Then check the output — **without** opening the session file:
+
+```bat
+python -c "import json;d=json.load(open(r'data/courses/introductory-4th-year/dermatology/questions.admin.json',encoding='utf-8'));print(len(d),'questions');print('with figures:',sum(1 for q in d for b in q['explanationBlocks'] if b['type']=='image'));print('with tables:',sum(1 for q in d for b in q['explanationBlocks'] if b['type']=='table'));print('no correct letter:',[q['id'] for q in d if not q['correct']][:10]);print('SAMPLE:',json.dumps(d[0],ensure_ascii=False)[:1200])"
+python .claude\skills\mcq-import\scripts\validate_mcq.py %OUT%\dermatology\questions.admin.json
+```
+
+**Stop here and report:**
+
+- questions in the capture vs questions written out;
+- how many carry figures, and how many figures were **not embedded** (the
+  converter prints this — non-zero means that capture missed images);
+- how many carry tables;
+- anything `validate_mcq.py` flagged, and any question with no correct letter;
+- one full sample question, pasted, so the user can eyeball stem / choices /
+  correct answer / explanation / **bold** markers.
+
+Do not convert the other eight until the user approves. If the sample looks
+wrong, it is far cheaper to find out on a 448 KB file than after 150 MB.
+
+### 1b. PHASE 2 — the remaining eight (only after approval)
+
+Same command per topic, exact `--topic` strings from the table above. The
+folder slug comes from the **cleaned** topic name (`ortho.json` →
+`orthopedics/`), not the filename — `rebuild_course_manifests.py` enforces it.
 
 ```bat
 python %CONV% --subject "Introductory Course 4th year" --topic "General History and Examination" ^
@@ -115,9 +147,25 @@ python %CONV% --subject "Introductory Course 4th year" --topic "Others" ^
   --out %OUT%\others\questions.admin.json "%SRC%\others.json"
 ```
 
-Note the folder slug is derived from the **cleaned** topic name (`ortho.json` →
-`orthopedics/`), not the filename. `rebuild_course_manifests.py` in step 2
-enforces that.
+The three multi-file topics — **one run each**, all parts on the same line:
+
+```bat
+python %CONV% --subject "Introductory Course 4th year" --topic "Gynecology" ^
+  --out %OUT%\gynecology\questions.admin.json ^
+  "%SRC%\gynecology1.json" "%SRC%\gynecology2.json"
+
+python %CONV% --subject "Introductory Course 4th year" --topic "Pediatrics" ^
+  --out %OUT%\pediatrics\questions.admin.json ^
+  "%SRC%\PEDIATRIC1.json" "%SRC%\PEDIATRIC2.json" "%SRC%\PEDIATRIC3.json"
+
+python %CONV% --subject "Introductory Course 4th year" --topic "Surgery" ^
+  --out %OUT%\surgery\questions.admin.json ^
+  "%SRC%\SURGARY1.json" "%SRC%\SURGARY2.json"
+```
+
+Neurology is 30 MB and Pediatrics ~54 MB across three files — those runs upload
+a lot of figures and will take minutes. Let them finish; do not interrupt and
+retry, or you will re-upload from scratch.
 
 The converter uploads every embedded figure to the `question-images` bucket and
 stores the permanent URL, so there is no separate image step. Report per topic:
@@ -169,6 +217,8 @@ the flagged questions — tables and figures especially — and publish from the
 
 ## Rules
 
+- **Never Read a session JSON.** Pass its path to a script; let Python read it.
+- Phase 1 is one topic. Stop and report before phase 2.
 - Never change a correct answer; it comes from `options[].is_correct`.
 - Never publish a `Draft`.
 - Don't commit raw session JSONs, `keyfile.txt`, or anything from `backups/`.
