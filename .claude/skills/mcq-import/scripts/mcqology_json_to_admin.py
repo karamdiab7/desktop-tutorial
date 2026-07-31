@@ -564,7 +564,15 @@ def main():
             by_id[sid] = r
     uniq = [by_id[sid] for sid in order]
 
-    json.dump(uniq, open(args.out, "w"), ensure_ascii=False, indent=2)
+    # encoding="utf-8" is not optional: with ensure_ascii=False the explanations
+    # keep their real characters, and every reader downstream (load_questions.py,
+    # rebuild_course_manifests.py) opens with encoding="utf-8". Letting this fall
+    # back to the platform default writes cp1252 on Windows -- which crashes on
+    # the first character outside Latin-1 after the figures are already uploaded.
+    out_dir = os.path.dirname(os.path.abspath(args.out))
+    os.makedirs(out_dir, exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(uniq, f, ensure_ascii=False, indent=2)
     n_tab = sum(1 for r in uniq for b in r["explanationBlocks"] if b["type"] == "table")
     n_img = sum(1 for r in uniq for b in r["explanationBlocks"] if b["type"] == "image")
     no_correct = [r["_src_id"] for r in uniq if not r["correct"]]
