@@ -256,8 +256,8 @@
             "Delayed carotid upstroke thrill"
           ],
           [
-            "Thrill",
-            ""
+            "Carotid Pulse",
+            "Thrill"
           ]
         ]
       },
@@ -1407,12 +1407,12 @@
             "Nonspecific Symptoms: Myalgias, recent URI, fatigue, decreased exercise capacity, tachycardia"
           ],
           [
-            "Cardiac Symptoms: Heart failure (dyspnea, edema, JVD), chest pain, sudden cardiac death",
-            ""
+            "Clinical features",
+            "Cardiac Symptoms: Heart failure (dyspnea, edema, JVD), chest pain, sudden cardiac death"
           ],
           [
-            "Physical Exam: Fluid overload (elevated JVP, edema, S3), functional mitral/tricuspid regurgitation, pericardial rub",
-            ""
+            "Clinical features",
+            "Physical Exam: Fluid overload (elevated JVP, edema, S3), functional mitral/tricuspid regurgitation, pericardial rub"
           ],
           [
             "Diagnosis",
@@ -1715,36 +1715,36 @@
             "- Calcific disease (most common, age >70)"
           ],
           [
-            "- Congenital bicuspid valve (younger patients)",
-            ""
+            "Causes",
+            "- Congenital bicuspid valve (younger patients)"
           ],
           [
-            "- Rheumatic heart disease (common worldwide but rare in developed countries)",
-            ""
+            "Causes",
+            "- Rheumatic heart disease (common worldwide but rare in developed countries)"
           ],
           [
             "Clinical Manifestations",
             "- Dyspnea on exertion, decreased exercise tolerance"
           ],
           [
-            "- Angina pectoris (severe AS)",
-            ""
+            "Clinical Manifestations",
+            "- Angina pectoris (severe AS)"
           ],
           [
-            "- Syncope (severe AS)",
-            ""
+            "Clinical Manifestations",
+            "- Syncope (severe AS)"
           ],
           [
-            "- Heart failure (severe AS)",
-            ""
+            "Clinical Manifestations",
+            "- Heart failure (severe AS)"
           ],
           [
             "Physical Examination",
             "- Crescendo-decrescendo systolic murmur best heard at RUSB with radiation to carotids & axillae"
           ],
           [
-            "- Slow-rising (delayed) & weak carotid pulse",
-            ""
+            "Physical Examination",
+            "- Slow-rising (delayed) & weak carotid pulse"
           ],
           [
             "Management",
@@ -1888,56 +1888,56 @@
             "- Congenital heart disease or prosthetic valve"
           ],
           [
-            "- Previous endocarditis",
-            ""
+            "Risk Factors",
+            "- Previous endocarditis"
           ],
           [
-            "- Intravascular catheters",
-            ""
+            "Risk Factors",
+            "- Intravascular catheters"
           ],
           [
-            "- Intravenous drug use",
-            ""
+            "Risk Factors",
+            "- Intravenous drug use"
           ],
           [
             "Physical ExaminationDiagnostic Testing",
             "- New regurgitant murmur"
           ],
           [
-            "- Skin: Janeway lesions, Osler nodes",
-            ""
+            "Physical ExaminationDiagnostic Testing",
+            "- Skin: Janeway lesions, Osler nodes"
           ],
           [
-            "- Roth spots (eyes), splinter hemorrhages (nails)",
-            ""
+            "Physical ExaminationDiagnostic Testing",
+            "- Roth spots (eyes), splinter hemorrhages (nails)"
           ],
           [
-            "- Splenomegaly",
-            ""
+            "Physical ExaminationDiagnostic Testing",
+            "- Splenomegaly"
           ],
           [
-            "- ± Signs of embolic phenomenon",
-            ""
+            "Physical ExaminationDiagnostic Testing",
+            "- ± Signs of embolic phenomenon"
           ],
           [
-            "- Hematuria/proteinuria (glomerulonephritis)",
-            ""
+            "Physical ExaminationDiagnostic Testing",
+            "- Hematuria/proteinuria (glomerulonephritis)"
           ],
           [
-            "- Positive blood cultures",
-            ""
+            "Physical ExaminationDiagnostic Testing",
+            "- Positive blood cultures"
           ],
           [
-            "- TEE > TTE for detecting vegetation",
-            ""
+            "Physical ExaminationDiagnostic Testing",
+            "- TEE > TTE for detecting vegetation"
           ],
           [
             "Treatment",
             "- Acute: Empiric treatment with vancomycin"
           ],
           [
-            "- Subacute: Treatment based on culture results",
-            ""
+            "Treatment",
+            "- Subacute: Treatment based on culture results"
           ]
         ]
       },
@@ -2157,28 +2157,28 @@
             "- Rheumatic heart disease (vast majority of cases)"
           ],
           [
-            "- Age-related calcification, radiation induced",
-            ""
+            "Etiology",
+            "- Age-related calcification, radiation induced"
           ],
           [
             "Clinical presentation",
             "- Exertional dyspnea, orthopnea, paroxysmal nocturnal dyspnea, hemoptysis"
           ],
           [
-            "- Pulmonary edema ± right-sided heart failure (e.g., lower extremity edema)",
-            ""
+            "Clinical presentation",
+            "- Pulmonary edema ± right-sided heart failure (e.g., lower extremity edema)"
           ],
           [
-            "- Atrial fibrillation, increased risk for systemic embolization",
-            ""
+            "Clinical presentation",
+            "- Atrial fibrillation, increased risk for systemic embolization"
           ],
           [
             "Diagnosis",
             "- Opening snap with middiastolic rumble at the apex"
           ],
           [
-            "- Echocardiography: increased transmural flow velocity",
-            ""
+            "Diagnosis",
+            "- Echocardiography: increased transmural flow velocity"
           ],
           [
             "Treatment",
@@ -3239,8 +3239,8 @@
             "Thickening of the bronchi walls due to fluid accumulation"
           ],
           [
-            "Alveolar & interstitial edema",
-            ""
+            "Peribronchial cuffing",
+            "Alveolar & interstitial edema"
           ]
         ]
       },
@@ -3893,26 +3893,27 @@
       {
         "type": "table",
         "title": "Clinical Features of Marfan Syndrome",
-        "headers": [
-          "Skeletal",
-          "- Arachnodactyly"
-        ],
+        "headers": [],
         "rows": [
           [
-            "- Decreased upper/lower body segment ratio",
-            ""
+            "Skeletal",
+            "- Arachnodactyly"
           ],
           [
-            "- Increased arm/height ratio",
-            ""
+            "Skeletal",
+            "- Decreased upper/lower body segment ratio"
           ],
           [
-            "- Pectus deformity, scoliosis, kyphosis",
-            ""
+            "Skeletal",
+            "- Increased arm/height ratio"
           ],
           [
-            "- Joint hypermobility",
-            ""
+            "Skeletal",
+            "- Pectus deformity, scoliosis, kyphosis"
+          ],
+          [
+            "Skeletal",
+            "- Joint hypermobility"
           ],
           [
             "Ocular",
@@ -3923,8 +3924,8 @@
             "- Aortic dilation, regurgitation, or dissection"
           ],
           [
-            "- Mitral valve prolapse",
-            ""
+            "Cardiovascular",
+            "- Mitral valve prolapse"
           ],
           [
             "Pulmonary",
@@ -3935,8 +3936,8 @@
             "- Incisional or inguinal hernias"
           ],
           [
-            "- Skin striae",
-            ""
+            "Skin/fascia",
+            "- Skin striae"
           ]
         ]
       },
@@ -3962,8 +3963,8 @@
             "- Tetralogy of Fallot"
           ],
           [
-            "- Interrupted aortic arch",
-            ""
+            "DiGeorge syndrome",
+            "- Interrupted aortic arch"
           ],
           [
             "Friedreich ataxia",
@@ -3978,8 +3979,8 @@
             "- Cystic medial necrosis (eg, aortic dissection & aneurysm)"
           ],
           [
-            "- Mitral valve prolapse",
-            ""
+            "Marfan syndrome",
+            "- Mitral valve prolapse"
           ],
           [
             "Tuberous sclerosis",
@@ -3990,8 +3991,8 @@
             "- Aortic coarctation"
           ],
           [
-            "- Bicuspid aortic valve",
-            ""
+            "Turner syndrome",
+            "- Bicuspid aortic valve"
           ]
         ]
       }
@@ -4046,78 +4047,79 @@
       {
         "type": "table",
         "title": "Management of Supraventricular Tachycardia (SVT)",
-        "headers": [
-          "Stable SVT",
-          "1. Vagal Maneuvers:"
-        ],
+        "headers": [],
         "rows": [
           [
-            "- Valsalva maneuver (e.g., blowing into a syringe or holding breath)",
-            ""
+            "Stable SVT",
+            "1. Vagal Maneuvers:"
           ],
           [
-            "- Carotid massage (to stimulate the vagus nerve)",
-            ""
+            "Stable SVT",
+            "- Valsalva maneuver (e.g., blowing into a syringe or holding breath)"
           ],
           [
-            "2. Medications:",
-            ""
+            "Stable SVT",
+            "- Carotid massage (to stimulate the vagus nerve)"
           ],
           [
-            "- Adenosine (first-line treatment, usually given via IV push to restore normal rhythm)",
-            ""
+            "Stable SVT",
+            "2. Medications:"
           ],
           [
-            "- Beta-blockers (e.g., Metoprolol, Atenolol)",
-            ""
+            "Stable SVT",
+            "- Adenosine (first-line treatment, usually given via IV push to restore normal rhythm)"
           ],
           [
-            "- Calcium Channel Blockers (e.g., Verapamil, Diltiazem)",
-            ""
+            "Stable SVT",
+            "- Beta-blockers (e.g., Metoprolol, Atenolol)"
           ],
           [
-            "3. Antiarrhythmic Drugs:",
-            ""
+            "Stable SVT",
+            "- Calcium Channel Blockers (e.g., Verapamil, Diltiazem)"
           ],
           [
-            "- Flecainide or Propafenone for rhythm control (especially in cases of persistent SVT)",
-            ""
+            "Stable SVT",
+            "3. Antiarrhythmic Drugs:"
           ],
           [
-            "- Amiodarone for refractory cases",
-            ""
+            "Stable SVT",
+            "- Flecainide or Propafenone for rhythm control (especially in cases of persistent SVT)"
+          ],
+          [
+            "Stable SVT",
+            "- Amiodarone for refractory cases"
           ],
           [
             "Unstable SVT",
             "Immediate Treatment:"
           ],
           [
-            "- Synchronized cardioversion (high-energy shock) to rapidly restore normal rhythm in cases where the patient is hemodynamically unstable (e.g., hypotension, chest pain)",
-            ""
+            "Unstable SVT",
+            "- Synchronized cardioversion (high-energy shock) to rapidly restore normal rhythm in cases where the patient is hemodynamically unstable (e.g., hypotension, chest pain)"
           ],
           [
             "Chronic SVT",
             "1. Long-Term Management:"
           ],
           [
-            "- Beta-blockers (for rate control and to reduce frequency of episodes)",
-            ""
+            "Chronic SVT",
+            "- Beta-blockers (for rate control and to reduce frequency of episodes)"
           ],
           [
-            "- Verapamil/Diltiazem (Calcium channel blockers for rate control and prevention)",
-            ""
+            "Chronic SVT",
+            "- Verapamil/Diltiazem (Calcium channel blockers for rate control and prevention)"
           ],
           [
-            "2. Invasive Treatment:",
-            ""
+            "Chronic SVT",
+            "2. Invasive Treatment:"
           ],
           [
-            "- Catheter ablation (if episodes persist despite medical treatment)",
-            ""
+            "Chronic SVT",
+            "- Catheter ablation (if episodes persist despite medical treatment)"
           ],
           [
-            "- Ablation for AVNRT (especially when conservative measures fail)",
-            ""
+            "Chronic SVT",
+            "- Ablation for AVNRT (especially when conservative measures fail)"
           ]
         ]
       },
@@ -4608,36 +4610,36 @@
             "- Young patients (age <50)"
           ],
           [
-            "- Smoking (minimal other CAD risk factors)",
-            ""
+            "Clinical Presentation",
+            "- Smoking (minimal other CAD risk factors)"
           ],
           [
-            "- Recurrent chest discomfort",
-            ""
+            "Clinical Presentation",
+            "- Recurrent chest discomfort"
           ],
           [
-            "- Occurs at rest or during sleep",
-            ""
+            "Clinical Presentation",
+            "- Occurs at rest or during sleep"
           ],
           [
-            "- Spontaneous resolution <15 min",
-            ""
+            "Clinical Presentation",
+            "- Spontaneous resolution <15 min"
           ],
           [
             "Diagnosis",
             "- Ambulatory ECG: ST-segment elevation"
           ],
           [
-            "- Coronary angiography: no CAD",
-            ""
+            "Diagnosis",
+            "- Coronary angiography: no CAD"
           ],
           [
             "Treatment",
             "- Calcium channel blocker (preventive)"
           ],
           [
-            "- Sublingual nitroglycerin (abortive)",
-            ""
+            "Treatment",
+            "- Sublingual nitroglycerin (abortive)"
           ],
           [
             "Note",
@@ -4780,28 +4782,28 @@
             "- Skin: flushing, telangiectasias, cyanosis"
           ],
           [
-            "- Gastrointestinal: diarrhea, cramping",
-            ""
+            "Clinical Manifestations",
+            "- Gastrointestinal: diarrhea, cramping"
           ],
           [
-            "- Cardiac: valvular lesions (right > left side)",
-            ""
+            "Clinical Manifestations",
+            "- Cardiac: valvular lesions (right > left side)"
           ],
           [
-            "- Pulmonary: bronchospasm",
-            ""
+            "Clinical Manifestations",
+            "- Pulmonary: bronchospasm"
           ],
           [
-            "- Miscellaneous: niacin deficiency (dermatitis, diarrhea, dementia)",
-            ""
+            "Clinical Manifestations",
+            "- Miscellaneous: niacin deficiency (dermatitis, diarrhea, dementia)"
           ],
           [
             "Treatment",
             "- Octreotide for symptomatic patients & prior to surgery/anesthesia"
           ],
           [
-            "- Surgery for liver metastases",
-            ""
+            "Treatment",
+            "- Surgery for liver metastases"
           ]
         ]
       },

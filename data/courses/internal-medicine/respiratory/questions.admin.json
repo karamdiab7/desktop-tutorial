@@ -397,10 +397,10 @@
             "Inability to speak"
           ],
           [
+            "Talks in",
             "Position",
             "Prefers sitting to lying",
-            "Sits hunched over (Tripod position)",
-            ""
+            "Sits hunched over (Tripod position)"
           ],
           [
             "Mental State",
@@ -772,32 +772,32 @@
             "1-3 months after treatment started, then every 3-12 months"
           ],
           [
-            "During pregnancy, every 4-6 weeks",
-            ""
+            "How often should asthma be reviewed?",
+            "During pregnancy, every 4-6 weeks"
           ],
           [
-            "After an exacerbation, within 1 week",
-            ""
+            "How often should asthma be reviewed?",
+            "After an exacerbation, within 1 week"
           ],
           [
             "Stepping up asthma treatment",
             "Sustained step-up, for at least 2-3 months if asthma poorly controlled"
           ],
           [
-            "Important: first check for common causes (symptoms not due to asthma, incorrect inhaler technique, poor adherence)",
-            ""
+            "Stepping up asthma treatment",
+            "Important: first check for common causes (symptoms not due to asthma, incorrect inhaler technique, poor adherence)"
           ],
           [
-            "Short-term step-up, for 1-2 weeks, e.g. with viral infection or allergen exposure",
-            ""
+            "Stepping up asthma treatment",
+            "Short-term step-up, for 1-2 weeks, e.g. with viral infection or allergen exposure"
           ],
           [
             "Stepping down asthma treatment",
             "Consider step-down after good control maintained for 3 months"
           ],
           [
-            "Find each patient's minimum effective dose, that controls both symptoms and exacerbations",
-            ""
+            "Stepping down asthma treatment",
+            "Find each patient's minimum effective dose, that controls both symptoms and exacerbations"
           ]
         ]
       },
@@ -1434,10 +1434,10 @@
             "Inability to speak"
           ],
           [
+            "Talks in",
             "Position",
             "Prefers sitting to lying",
-            "Sits hunched over (Tripod position)",
-            ""
+            "Sits hunched over (Tripod position)"
           ],
           [
             "Mental State",
@@ -2571,32 +2571,32 @@
             "- Relaxation of pharyngeal muscles, leading to closure of airway."
           ],
           [
-            "- Loud snoring with periods of apnea.",
-            ""
+            "Pathophysiology",
+            "- Loud snoring with periods of apnea."
           ],
           [
             "Symptoms",
             "- Daytime somnolence"
           ],
           [
-            "- Nonrestorative sleep with frequent awakenings",
-            ""
+            "Symptoms",
+            "- Nonrestorative sleep with frequent awakenings"
           ],
           [
-            "- Morning headaches",
-            ""
+            "Symptoms",
+            "- Morning headaches"
           ],
           [
-            "- Affective & cognitive symptoms",
-            ""
+            "Symptoms",
+            "- Affective & cognitive symptoms"
           ],
           [
             "Sequelae",
             "- Systemic hypertension"
           ],
           [
-            "- Pulmonary hypertension & right-sided heart failure",
-            ""
+            "Sequelae",
+            "- Pulmonary hypertension & right-sided heart failure"
           ]
         ]
       },
@@ -2678,48 +2678,48 @@
             "- Smoking Cessation: Primary intervention, with long-term success rates of up to 25%."
           ],
           [
-            "- Reduction of Occupational and Environmental Exposure: Avoidance of dusts, fumes, and pollutants.",
-            ""
+            "1. Risk Factor Reduction",
+            "- Reduction of Occupational and Environmental Exposure: Avoidance of dusts, fumes, and pollutants."
           ],
           [
             "2. Vaccination",
             "- Influenza Vaccine: Reduces risk of respiratory infections and hospitalization."
           ],
           [
-            "- Pneumococcal Vaccine (PCV13 and PPSV23): Recommended for all patients ≥ 65 years of age.",
-            ""
+            "2. Vaccination",
+            "- Pneumococcal Vaccine (PCV13 and PPSV23): Recommended for all patients ≥ 65 years of age."
           ],
           [
             "3. Pharmacologic Therapy",
             "- Bronchodilators:"
           ],
           [
-            "- Short-acting (SABA) and Long-acting (LABA) Beta2-agonists for relief of symptoms.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Short-acting (SABA) and Long-acting (LABA) Beta2-agonists for relief of symptoms."
           ],
           [
-            "- Short-acting (SAMA) and Long-acting (LAMA) Anticholinergics for symptom control.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Short-acting (SAMA) and Long-acting (LAMA) Anticholinergics for symptom control."
           ],
           [
-            "- Combination therapy: SABA + SAMA or LABA + LAMA for more effective symptom relief.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Combination therapy: SABA + SAMA or LABA + LAMA for more effective symptom relief."
           ],
           [
-            "- Inhaled Corticosteroids (ICS): When combined with LABA for patients with frequent exacerbations.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Inhaled Corticosteroids (ICS): When combined with LABA for patients with frequent exacerbations."
           ],
           [
-            "- Methylxanthines: Less commonly used but may be considered in some cases.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Methylxanthines: Less commonly used but may be considered in some cases."
           ],
           [
-            "- Phosphodiesterase-4 Inhibitors (e.g., Roflumilast): For reducing exacerbations in severe cases.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Phosphodiesterase-4 Inhibitors (e.g., Roflumilast): For reducing exacerbations in severe cases."
           ],
           [
-            "- Mucolytic Agents (e.g., N-acetylcystein): Useful for chronic bronchitis to reduce flare-ups.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Mucolytic Agents (e.g., N-acetylcystein): Useful for chronic bronchitis to reduce flare-ups."
           ],
           [
             "4. Interventional Therapy",
@@ -2730,16 +2730,16 @@
             "- Pulmonary Rehabilitation: Exercise and physical activity programs to improve lung function and overall health."
           ],
           [
-            "- Oxygen Therapy: For patients with severe hypoxia to improve oxygen saturation (PaO2 < 55 mmHg or SpO2 < 88%).",
-            ""
+            "5. Non-Pharmacologic Treatments",
+            "- Oxygen Therapy: For patients with severe hypoxia to improve oxygen saturation (PaO2 < 55 mmHg or SpO2 < 88%)."
           ],
           [
-            "- Patient Education and Self-Management: Encouraging self-monitoring and understanding of the disease.",
-            ""
+            "5. Non-Pharmacologic Treatments",
+            "- Patient Education and Self-Management: Encouraging self-monitoring and understanding of the disease."
           ],
           [
-            "- Nutritional Support: Managing malnutrition, especially in advanced stages.",
-            ""
+            "5. Non-Pharmacologic Treatments",
+            "- Nutritional Support: Managing malnutrition, especially in advanced stages."
           ]
         ]
       },
@@ -2821,56 +2821,56 @@
             "Expectoration of blood originating from lower airways & lungs."
           ],
           [
-            "Blood Circulation in the Lungs",
-            ""
+            "Definition",
+            "Blood Circulation in the Lungs"
           ],
           [
             "1. Low Pressure (Pulmonary Circulation)",
             "- SBP = 15-20 mmHg, DBP = 5-10 mmHg"
           ],
           [
-            "- Patients with normal PAP (no PAH) rarely bleed; only 5% of massive hemoptysis",
-            ""
+            "1. Low Pressure (Pulmonary Circulation)",
+            "- Patients with normal PAP (no PAH) rarely bleed; only 5% of massive hemoptysis"
           ],
           [
             "2. High Pressure (Bronchial Circulation)",
             "- Bronchial arteries & collaterals originate from the aorta"
           ],
           [
-            "- The source of bleeding in most cases",
-            ""
+            "2. High Pressure (Bronchial Circulation)",
+            "- The source of bleeding in most cases"
           ],
           [
             "Mechanisms of Bleeding",
             "- Inflammation causing erosion of the vessel wall"
           ],
           [
-            "- Increased pressure in the vessel causing vessel size increase, aneurysm formation, and rupture",
-            ""
+            "Mechanisms of Bleeding",
+            "- Increased pressure in the vessel causing vessel size increase, aneurysm formation, and rupture"
           ],
           [
             "Severity Determination",
             "- Amount & rapidity of bleeding"
           ],
           [
-            "- Effect on gas exchange and cardio-respiratory reserve",
-            ""
+            "Severity Determination",
+            "- Effect on gas exchange and cardio-respiratory reserve"
           ],
           [
             "Massive Hemoptysis",
             "- Medical emergency (1-5% of patients)"
           ],
           [
-            "- Occurs due to asphyxiation rather than exsanguination",
-            ""
+            "Massive Hemoptysis",
+            "- Occurs due to asphyxiation rather than exsanguination"
           ],
           [
-            "- Flooding of tracheobronchial tree leading to respiratory arrest",
-            ""
+            "Massive Hemoptysis",
+            "- Flooding of tracheobronchial tree leading to respiratory arrest"
           ],
           [
-            "- Amount reported: >100 cc, 250 cc, 500 cc, 600 cc, or 1000 cc / 24 hrs",
-            ""
+            "Massive Hemoptysis",
+            "- Amount reported: >100 cc, 250 cc, 500 cc, 600 cc, or 1000 cc / 24 hrs"
           ]
         ]
       },
@@ -2952,48 +2952,48 @@
             "- Smoking Cessation: Primary intervention, with long-term success rates of up to 25%."
           ],
           [
-            "- Reduction of Occupational and Environmental Exposure: Avoidance of dusts, fumes, and pollutants.",
-            ""
+            "1. Risk Factor Reduction",
+            "- Reduction of Occupational and Environmental Exposure: Avoidance of dusts, fumes, and pollutants."
           ],
           [
             "2. Vaccination",
             "- Influenza Vaccine: Reduces risk of respiratory infections and hospitalization."
           ],
           [
-            "- Pneumococcal Vaccine (PCV13 and PPSV23): Recommended for all patients ≥ 65 years of age.",
-            ""
+            "2. Vaccination",
+            "- Pneumococcal Vaccine (PCV13 and PPSV23): Recommended for all patients ≥ 65 years of age."
           ],
           [
             "3. Pharmacologic Therapy",
             "- Bronchodilators:"
           ],
           [
-            "- Short-acting (SABA) and Long-acting (LABA) Beta2-agonists for relief of symptoms.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Short-acting (SABA) and Long-acting (LABA) Beta2-agonists for relief of symptoms."
           ],
           [
-            "- Short-acting (SAMA) and Long-acting (LAMA) Anticholinergics for symptom control.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Short-acting (SAMA) and Long-acting (LAMA) Anticholinergics for symptom control."
           ],
           [
-            "- Combination therapy: SABA + SAMA or LABA + LAMA for more effective symptom relief.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Combination therapy: SABA + SAMA or LABA + LAMA for more effective symptom relief."
           ],
           [
-            "- Inhaled Corticosteroids (ICS): When combined with LABA for patients with frequent exacerbations.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Inhaled Corticosteroids (ICS): When combined with LABA for patients with frequent exacerbations."
           ],
           [
-            "- Methylxanthines: Less commonly used but may be considered in some cases.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Methylxanthines: Less commonly used but may be considered in some cases."
           ],
           [
-            "- Phosphodiesterase-4 Inhibitors (e.g., Roflumilast): For reducing exacerbations in severe cases.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Phosphodiesterase-4 Inhibitors (e.g., Roflumilast): For reducing exacerbations in severe cases."
           ],
           [
-            "- Mucolytic Agents (e.g., N-acetylcystein): Useful for chronic bronchitis to reduce flare-ups.",
-            ""
+            "3. Pharmacologic Therapy",
+            "- Mucolytic Agents (e.g., N-acetylcystein): Useful for chronic bronchitis to reduce flare-ups."
           ],
           [
             "4. Interventional Therapy",
@@ -3004,16 +3004,16 @@
             "- Pulmonary Rehabilitation: Exercise and physical activity programs to improve lung function and overall health."
           ],
           [
-            "- Oxygen Therapy: For patients with severe hypoxia to improve oxygen saturation (PaO2 < 55 mmHg or SpO2 < 88%).",
-            ""
+            "5. Non-Pharmacologic Treatments",
+            "- Oxygen Therapy: For patients with severe hypoxia to improve oxygen saturation (PaO2 < 55 mmHg or SpO2 < 88%)."
           ],
           [
-            "- Patient Education and Self-Management: Encouraging self-monitoring and understanding of the disease.",
-            ""
+            "5. Non-Pharmacologic Treatments",
+            "- Patient Education and Self-Management: Encouraging self-monitoring and understanding of the disease."
           ],
           [
-            "- Nutritional Support: Managing malnutrition, especially in advanced stages.",
-            ""
+            "5. Non-Pharmacologic Treatments",
+            "- Nutritional Support: Managing malnutrition, especially in advanced stages."
           ]
         ]
       },
@@ -3196,26 +3196,27 @@
       {
         "type": "table",
         "title": "Complications of Pneumonia",
-        "headers": [
-          "Pulmonary",
-          "Nonresolving pneumonia"
-        ],
+        "headers": [],
         "rows": [
           [
-            "Lung Necrosis, Cavitation/Lung Abscess",
-            ""
+            "Pulmonary",
+            "Nonresolving pneumonia"
           ],
           [
-            "Parapneumonic effusion, Empyema",
-            ""
+            "Pulmonary",
+            "Lung Necrosis, Cavitation/Lung Abscess"
           ],
           [
-            "Respiratory failure, ARDS (Acute Respiratory Distress Syndrome)",
-            ""
+            "Pulmonary",
+            "Parapneumonic effusion, Empyema"
           ],
           [
-            "Pneumomediastinum, Pneumothorax",
-            ""
+            "Pulmonary",
+            "Respiratory failure, ARDS (Acute Respiratory Distress Syndrome)"
+          ],
+          [
+            "Pulmonary",
+            "Pneumomediastinum, Pneumothorax"
           ],
           [
             "Neurologic",
@@ -3226,24 +3227,24 @@
             "Leukopenia"
           ],
           [
-            "Thrombocytopenia",
-            ""
+            "Hematologic",
+            "Thrombocytopenia"
           ],
           [
-            "Hemolytic Anemia",
-            ""
+            "Hematologic",
+            "Hemolytic Anemia"
           ],
           [
             "Cardiac",
             "Acute coronary syndrome"
           ],
           [
-            "Cardiac arrhythmias",
-            ""
+            "Cardiac",
+            "Cardiac arrhythmias"
           ],
           [
-            "Endocarditis, Pericarditis",
-            ""
+            "Cardiac",
+            "Endocarditis, Pericarditis"
           ],
           [
             "Kidney",
@@ -3453,8 +3454,8 @@
             "- Anticoagulation (e.g., heparin, direct thrombin/factor Xa inhibitors)"
           ],
           [
-            "- IVC Filter (if anticoagulation is contraindicated)",
-            ""
+            "Treatment",
+            "- IVC Filter (if anticoagulation is contraindicated)"
           ]
         ]
       },

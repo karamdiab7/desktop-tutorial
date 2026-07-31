@@ -224,14 +224,14 @@
             "- Preferred acute noninvasive K+ lowering treatment"
           ],
           [
+            "Intracellular Potassium Shifting",
             "- Inhaled SABAs: Nebulized albuterol",
-            "- Adjunct to insulin (not monotherapy)",
-            ""
+            "- Adjunct to insulin (not monotherapy)"
           ],
           [
+            "Intracellular Potassium Shifting",
             "- Sodium bicarbonate: IV 8.4% solution",
-            "- Consider in severe metabolic acidosis",
-            ""
+            "- Consider in severe metabolic acidosis"
           ],
           [
             "Enhanced Potassium Elimination",
@@ -239,14 +239,14 @@
             "- Nonurgent K+ lowering - Adverse effects: GI upset, hypokalemia, intestinal necrosis (with sorbitol)"
           ],
           [
+            "Enhanced Potassium Elimination",
             "- Hemodialysis: Most effective for refractory cases",
-            "- Preferred for end-stage renal failure or oliguria",
-            ""
+            "- Preferred for end-stage renal failure or oliguria"
           ],
           [
+            "Enhanced Potassium Elimination",
             "- Loop diuretics: e.g., furosemide",
-            "- For volume overload, monitor fluid and electrolytes",
-            ""
+            "- For volume overload, monitor fluid and electrolytes"
           ]
         ]
       },
@@ -904,50 +904,51 @@
       {
         "type": "table",
         "title": "Prerenal Acute Kidney Injury",
-        "headers": [
-          "Etiology",
-          "- Decreased renal perfusion"
-        ],
+        "headers": [],
         "rows": [
           [
-            "- True volume depletion",
-            ""
+            "Etiology",
+            "- Decreased renal perfusion"
           ],
           [
-            "- Decreased EABV (eg, heart failure, cirrhosis)",
-            ""
+            "Etiology",
+            "- True volume depletion"
           ],
           [
-            "- Displacement of intravascular fluid (eg, sepsis, pancreatitis)",
-            ""
+            "Etiology",
+            "- Decreased EABV (eg, heart failure, cirrhosis)"
           ],
           [
-            "- Bilateral renal artery stenosis with ACE inhibition",
-            ""
+            "Etiology",
+            "- Displacement of intravascular fluid (eg, sepsis, pancreatitis)"
           ],
           [
-            "- Afferent arteriole vasoconstriction (eg, NSAIDs)",
-            ""
+            "Etiology",
+            "- Bilateral renal artery stenosis with ACE inhibition"
+          ],
+          [
+            "Etiology",
+            "- Afferent arteriole vasoconstriction (eg, NSAIDs)"
           ],
           [
             "Clinical Features",
             "- Increase in serum creatinine (eg, 50% from baseline)"
           ],
           [
-            "- Decreased urine output",
-            ""
+            "Clinical Features",
+            "- Decreased urine output"
           ],
           [
-            "- Blood urea nitrogen/creatinine ratio >20:1",
-            ""
+            "Clinical Features",
+            "- Blood urea nitrogen/creatinine ratio >20:1"
           ],
           [
-            "- Fractional excretion of sodium <1%",
-            ""
+            "Clinical Features",
+            "- Fractional excretion of sodium <1%"
           ],
           [
-            "- Unremarkable (\"bland\") urine sediment",
-            ""
+            "Clinical Features",
+            "- Unremarkable (\"bland\") urine sediment"
           ],
           [
             "Treatment",

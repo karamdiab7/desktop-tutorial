@@ -251,24 +251,24 @@
             "Oral thrush"
           ],
           [
+            "< 500/mm³",
             "EBV",
-            "Oral hairy leukoplakia",
-            ""
+            "Oral hairy leukoplakia"
           ],
           [
+            "< 500/mm³",
             "HHV-8",
-            "Kaposi sarcoma (localized)",
-            ""
+            "Kaposi sarcoma (localized)"
           ],
           [
+            "< 500/mm³",
             "HPV",
-            "Squamous cell carcinoma (anus, cervix, oropharynx)",
-            ""
+            "Squamous cell carcinoma (anus, cervix, oropharynx)"
           ],
           [
+            "< 500/mm³",
             "Mycobacterium tuberculosis",
-            "Reactivation of latent TB",
-            ""
+            "Reactivation of latent TB"
           ],
           [
             "< 200/mm³",
@@ -276,24 +276,24 @@
             "Fever, weight loss, fatigue, cough, dyspnea"
           ],
           [
+            "< 200/mm³",
             "HIV",
-            "Dementia, nephropathy",
-            ""
+            "Dementia, nephropathy"
           ],
           [
+            "< 200/mm³",
             "JC virus (reactivation)",
-            "Progressive multifocal leukoencephalopathy",
-            ""
+            "Progressive multifocal leukoencephalopathy"
           ],
           [
+            "< 200/mm³",
             "HHV-8",
-            "Kaposi sarcoma (disseminated)",
-            ""
+            "Kaposi sarcoma (disseminated)"
           ],
           [
+            "< 200/mm³",
             "Pneumocystis jirovecii",
-            "Pneumocystis pneumonia",
-            ""
+            "Pneumocystis pneumonia"
           ],
           [
             "< 100/mm³",
@@ -301,39 +301,39 @@
             "Bacillary angiomatosis"
           ],
           [
+            "< 100/mm³",
             "Candida albicans",
-            "Esophagitis",
-            ""
+            "Esophagitis"
           ],
           [
+            "< 100/mm³",
             "CMV",
-            "Colitis, Retinitis, Esophagitis, Pneumonitis",
-            ""
+            "Colitis, Retinitis, Esophagitis, Pneumonitis"
           ],
           [
+            "< 100/mm³",
             "Cryptococcus neoformans",
-            "Meningitis",
-            ""
+            "Meningitis"
           ],
           [
+            "< 100/mm³",
             "Cryptosporidium spp",
-            "Chronic diarrhea",
-            ""
+            "Chronic diarrhea"
           ],
           [
+            "< 100/mm³",
             "EBV",
-            "B-cell lymphoma",
-            ""
+            "B-cell lymphoma"
           ],
           [
+            "< 100/mm³",
             "Mycobacterium avium-intracellulare",
-            "Nonspecific symptoms (fever, night sweats)",
-            ""
+            "Nonspecific symptoms (fever, night sweats)"
           ],
           [
+            "< 100/mm³",
             "Toxoplasma gondii",
-            "Brain abscesses",
-            ""
+            "Brain abscesses"
           ]
         ]
       },
@@ -639,16 +639,16 @@
             "3HP"
           ],
           [
+            "Short Regimens",
             "Isoniazid + Rifampin (once daily) ± Pyridoxine",
             "3 months",
-            "3HR",
-            ""
+            "3HR"
           ],
           [
+            "Short Regimens",
             "Rifampin (once daily)",
             "4 months",
-            "4R",
-            ""
+            "4R"
           ],
           [
             "Long Regimens",
@@ -657,10 +657,10 @@
             "6H"
           ],
           [
+            "Long Regimens",
             "Isoniazid (once daily) ± Pyridoxine",
             "9 months",
-            "9H",
-            ""
+            "9H"
           ]
         ]
       },
@@ -1066,32 +1066,32 @@
             "- Low cost & rapid (minutes to hours)"
           ],
           [
-            "- Low sensitivity due to high burden (>10,000/ml of organisms)",
-            ""
+            "AFB smear microscopy",
+            "- Low sensitivity due to high burden (>10,000/ml of organisms)"
           ],
           [
-            "- Cannot differentiate TB from non-TB mycobacteria",
-            ""
+            "AFB smear microscopy",
+            "- Cannot differentiate TB from non-TB mycobacteria"
           ],
           [
             "Nucleic acid amplification testing",
             "- Higher cost & slightly less rapid (1-2 days)"
           ],
           [
-            "- Higher sensitivity (only ~10 bacilli/ml required for positive test)",
-            ""
+            "Nucleic acid amplification testing",
+            "- Higher sensitivity (only ~10 bacilli/ml required for positive test)"
           ],
           [
-            "- Can differentiate TB from non-TB mycobacteria",
-            ""
+            "Nucleic acid amplification testing",
+            "- Can differentiate TB from non-TB mycobacteria"
           ],
           [
             "Sputum culture",
             "- Gold standard, quantitative & allows for drug sensitivity testing"
           ],
           [
-            "- Slow: takes 3-8 weeks",
-            ""
+            "Sputum culture",
+            "- Slow: takes 3-8 weeks"
           ]
         ]
       },

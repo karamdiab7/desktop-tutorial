@@ -1,0 +1,43 @@
+{
+  "slug": "internal-medicine",
+  "name": "Internal Medicine",
+  "subject": "Internal Medicine",
+  "topics": [
+    {
+      "slug": "cardiology",
+      "name": "Cardiology",
+      "questions": 92
+    },
+    {
+      "slug": "gastrointestinal",
+      "name": "Gastrointestinal",
+      "questions": 87
+    },
+    {
+      "slug": "infectious-disease",
+      "name": "Infectious Disease",
+      "questions": 26
+    },
+    {
+      "slug": "nephrology",
+      "name": "Nephrology",
+      "questions": 49
+    },
+    {
+      "slug": "others",
+      "name": "Others",
+      "questions": 20
+    },
+    {
+      "slug": "respiratory",
+      "name": "Respiratory",
+      "questions": 73
+    },
+    {
+      "slug": "rheumatology",
+      "name": "Rheumatology",
+      "questions": 52
+    }
+  ],
+  "questions": 399
+}

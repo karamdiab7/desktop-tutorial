@@ -91,8 +91,19 @@ sees a question once the site has actually fetched it.
 The green button shows `captured / total`. **Wait until those match** before
 clicking, or you download a partial session that looks complete.
 
-Output: one file per session, `mcqology_session_<id>.json`, containing every
-question in order plus every figure embedded as base64.
+**Two buttons — pick the right one:**
+
+| Button | Contents | Use it for |
+|---|---|---|
+| **Full session** | questions **+ every figure as base64** | a **new import**. The only export carrying the pictures. Tens of MB. |
+| **Text only** | questions, no figures | a **repair**, or any time the file has to be sent somewhere. ~50× smaller. |
+
+Emphasis and table structure live entirely in the `explanation` HTML, so the
+text-only file loses nothing a repair needs — but it has no figures, so never
+use it to import new questions.
+
+Output: one file per session, `mcqology_session_<id>.json` (or `…_text.json`),
+containing every question in order.
 
 > **Why this step can't be skipped or shortcut:** the `explanation` field is
 > saved as raw HTML. `<strong>`, `<mark>`, `bgcolor` and `rowspan` all live in
@@ -105,9 +116,15 @@ question in order plus every figure embedded as base64.
 export SUPABASE_SERVICE_KEY=...        # Windows: set SUPABASE_SERVICE_KEY=...
 python .claude/skills/mcq-import/scripts/mcqology_json_to_admin.py \
   --subject "Internal Medicine" --topic "Cardiology" \
-  --out /tmp/cardiology.admin.json \
+  --out data/courses/internal-medicine/cardiology/questions.admin.json \
   path/to/mcqology_session_*.json
 ```
+
+Write it straight into its course/topic folder — one topic per file. See
+[`data/courses/README.md`](data/courses/README.md) for the layout and how to add
+a new course. Afterwards run
+`python data/imports/rebuild_course_manifests.py`, which refreshes the manifest
+and fails if a file has landed in the wrong folder.
 
 This is where the content actually gets built:
 

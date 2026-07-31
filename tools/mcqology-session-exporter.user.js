@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MCQology Session Exporter (777Uni)
 // @namespace    777uni
-// @version      3.2
+// @version      3.3
 // @description  Downloads a whole question session as ONE self-contained JSON: all questions/pages in order, plus every figure embedded as base64.
 // @match        https://www.mcqology.com/*
 // @match        https://mcqology.com/*
@@ -20,6 +20,17 @@
 //
 // Output shape — what those scripts expect:
 //   { data: [question, ...], images: {src: dataURI}, meta: {...}, session_id }
+//
+// TWO BUTTONS, and picking the wrong one wastes a capture:
+//   FULL      — questions + every figure as base64. Use for a NEW import; it is
+//               the only export carrying the pictures. Tens of MB.
+//   TEXT ONLY — questions without the figures. Use when someone else is running
+//               the repair for you, or when you need to send the file anywhere.
+//               ~50x smaller, and loses nothing a repair needs: emphasis and
+//               table structure live entirely in the `explanation` HTML.
+//
+// Changes in 3.3:
+//   - added the TEXT ONLY button (see above).
 //
 // Changes in 3.2:
 //   - figure keys use the canonical www origin. They are looked up by the
@@ -118,26 +129,90 @@
       .catch(function () { return null; });
   }
 
+  function mergedFor(sid) {
+    var out = [];
+    Object.keys(store[sid] || {}).map(Number).sort(function (a, b) { return a - b; })
+      .forEach(function (p) { out = out.concat(store[sid][String(p)]); });
+    return out;
+  }
+
+  function download(payload, name) {
+    var blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    return blob.size;
+  }
+
+  function mb(bytes) {
+    return bytes > 1048576 ? (bytes / 1048576).toFixed(1) + ' MB'
+                           : Math.round(bytes / 1024) + ' KB';
+  }
+
+  // TEXT-ONLY export. Same shape as the full one, minus the base64 figures, and
+  // carrying only the fields the repair actually reads.
+  //
+  // Why it exists: the full export embeds every figure as base64, which puts a
+  // session into the tens of megabytes — fine for a local import, far too big to
+  // hand to someone over chat. Emphasis and table structure live entirely in the
+  // `explanation` HTML, so dropping the images loses nothing for a repair and
+  // shrinks the file by ~50x.
+  //
+  // Use this one when someone else is going to run restore_bold.py for you.
+  // Use the FULL export when you are importing new questions, because that is
+  // the only one carrying the figures.
+  function liteFor(merged) {
+    return merged.map(function (q) {
+      return {
+        id: q.id,
+        content: q.content,
+        question: q.question,
+        explanation: q.explanation,      // the raw HTML — the whole point
+        year: q.year,
+        options: (q.options || []).map(function (o) {
+          return { text: o.text, is_correct: o.is_correct };
+        })
+      };
+    });
+  }
+
   function showButton(sid) {
     function place() {
       if (!document.body) { setTimeout(place, 300); return; }
+      var wrap = document.getElementById('mcq-export-wrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'mcq-export-wrap';
+        wrap.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:2147483647;display:flex;flex-direction:column;gap:6px;align-items:flex-start';
+        document.body.appendChild(wrap);
+      }
+      var base = 'padding:12px 16px;color:#fff;border:none;border-radius:10px;font:600 14px system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer';
       var btn = document.getElementById('mcq-export-btn');
+      var lite = document.getElementById('mcq-export-lite');
       if (!btn) {
         btn = document.createElement('button');
         btn.id = 'mcq-export-btn';
-        btn.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:2147483647;padding:12px 16px;background:#22bb77;color:#fff;border:none;border-radius:10px;font:600 14px system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer';
-        document.body.appendChild(btn);
+        btn.style.cssText = base + ';background:#22bb77';
+        wrap.appendChild(btn);
       }
-      var pages = Object.keys(store[sid] || {});
-      var count = pages.reduce(function (n, p) { return n + store[sid][p].length; }, 0);
+      if (!lite) {
+        lite = document.createElement('button');
+        lite.id = 'mcq-export-lite';
+        lite.style.cssText = base + ';background:#3b7dd8;padding:9px 14px;font-size:13px';
+        wrap.appendChild(lite);
+      }
+
+      var count = mergedFor(sid).length;
       var total = (metaStore[sid] || {}).total;
-      // showing captured vs total makes a half-paged session obvious BEFORE
-      // it gets downloaded and imported as if it were the whole thing
-      btn.textContent = '⬇ Download session ' + sid + ' (' + count
-        + (total ? ' / ' + total : '') + ' Q)';
+      // captured vs total makes a half-paged session obvious BEFORE it is
+      // downloaded and imported as if it were the whole thing
+      btn.textContent = '⬇ Full session ' + sid + ' (' + count
+        + (total ? ' / ' + total : '') + ' Q) + figures';
+      lite.textContent = '⬇ Text only (small — for a repair)';
+
       btn.onclick = function () {
-        var merged = [];
-        pages.map(Number).sort(function (a, b) { return a - b; }).forEach(function (p) { merged = merged.concat(store[sid][String(p)]); });
+        var merged = mergedFor(sid);
         var urls = figureUrls(merged);
         btn.disabled = true;
         btn.textContent = '⏳ fetching ' + urls.length + ' figures…';
@@ -148,15 +223,22 @@
             btn.textContent = '⏳ figures ' + (++done) + '/' + urls.length;
           });
         })).then(function () {
-          var payload = { data: merged, images: images, meta: metaStore[sid] || {}, session_id: sid };
-          var blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'mcqology_session_' + sid + '.json';
-          document.body.appendChild(a); a.click(); a.remove();
+          var size = download({ data: merged, images: images,
+                                meta: metaStore[sid] || {}, session_id: sid },
+                              'mcqology_session_' + sid + '.json');
           btn.disabled = false;
-          btn.textContent = '✅ downloaded (' + count + ' Q, ' + Object.keys(images).length + ' figures)';
+          btn.textContent = '✅ full: ' + count + ' Q, '
+            + Object.keys(images).length + ' figures, ' + mb(size);
         });
+      };
+
+      lite.onclick = function () {
+        var merged = mergedFor(sid);
+        var size = download({ data: liteFor(merged), meta: metaStore[sid] || {},
+                              session_id: sid, lite: true },
+                            'mcqology_session_' + sid + '_text.json');
+        lite.textContent = '✅ text only: ' + count + ' Q, ' + mb(size);
+        setTimeout(function () { lite.textContent = '⬇ Text only (small — for a repair)'; }, 6000);
       };
     }
     place();

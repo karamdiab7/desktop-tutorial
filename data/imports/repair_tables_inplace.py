@@ -125,7 +125,8 @@ def repair(headers, rows):
 def from_imports():
     """The repo's *.admin.json files — what was loaded into the bank."""
     out = []
-    for f in sorted(glob.glob(os.path.join(HERE, "*.admin.json"))):
+    pattern = os.path.join(HERE, "..", "courses", "*", "*", "questions.admin.json")
+    for f in sorted(glob.glob(os.path.normpath(pattern))):
         for q in json.load(open(f, encoding="utf-8")):
             out.append({"id": q.get("id"), "blocks": q.get("explanationBlocks") or [],
                         "src": os.path.basename(f)})
@@ -168,10 +169,13 @@ def main():
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--from-imports", action="store_true",
-                   help="read data/imports/*.admin.json (no key, no network)")
+                   help="read data/courses/*/*/questions.admin.json (no key, no network)")
     g.add_argument("--from-db", action="store_true",
                    help="read the live question bank (needs the service key)")
     ap.add_argument("--sql", help="write guarded UPDATE statements here")
+    ap.add_argument("--write-files", action="store_true",
+                    help="with --from-imports: fix the question files in place, so "
+                         "a future re-import cannot reintroduce the corruption")
     ap.add_argument("--verbose", action="store_true", help="show every repaired table")
     args = ap.parse_args()
 
@@ -210,6 +214,33 @@ def main():
         print("\nrefused %d table(s) — these need the original export or a manual fix:" % len(refused))
         for qid, why in refused:
             print("   - %s: %s" % (qid, why))
+
+    if args.write_files:
+        if not args.from_imports:
+            sys.exit("--write-files only applies to --from-imports.")
+        pattern = os.path.join(HERE, "..", "courses", "*", "*", "questions.admin.json")
+        touched = 0
+        for path in sorted(glob.glob(os.path.normpath(pattern))):
+            rows = json.load(open(path, encoding="utf-8"))
+            changed = False
+            for q in rows:
+                for b in (q.get("explanationBlocks") or []):
+                    if (b.get("type") or "text") != "table":
+                        continue
+                    if not looks_corrupted(b.get("rows") or []):
+                        continue
+                    h, r, _ = repair(b.get("headers") or [], b.get("rows") or [])
+                    if r is None:
+                        continue
+                    b["headers"], b["rows"] = h, r
+                    changed = True
+            if changed:
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(rows, f, ensure_ascii=False, indent=2)
+                    f.write("\n")
+                touched += 1
+        print("\nrewrote %d question file(s) — a re-import can no longer "
+              "reintroduce the corruption" % touched)
 
     if args.sql and stmts:
         with open(args.sql, "w", encoding="utf-8") as f:

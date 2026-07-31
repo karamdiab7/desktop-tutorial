@@ -1,13 +1,17 @@
 import json, os
 
+# Content moved to data/courses/<course>/<topic>/questions.admin.json — see
+# data/courses/README.md. Kept as an explicit list rather than a glob because
+# the topic_ids below are positional to it.
+C = "data/courses/internal-medicine/%s/questions.admin.json"
 FILES = [
-    ("Rheumatology",       "data/imports/rheumatology.admin.json"),
-    ("Nephrology",         "data/imports/nephrology.admin.json"),
-    ("Infectious Disease", "data/imports/infectious-disease.admin.json"),
-    ("Cardiology",         "data/imports/cardiology.admin.json"),
-    ("Respiratory",        "data/imports/respiratory.admin.json"),
-    ("Gastrointestinal",   "data/imports/gi.admin.json"),
-    ("Others",             "data/imports/others.admin.json"),
+    ("Rheumatology",       C % "rheumatology"),
+    ("Nephrology",         C % "nephrology"),
+    ("Infectious Disease", C % "infectious-disease"),
+    ("Cardiology",         C % "cardiology"),
+    ("Respiratory",        C % "respiratory"),
+    ("Gastrointestinal",   C % "gastrointestinal"),
+    ("Others",             C % "others"),
 ]
 TOPIC_IDS = {
     "Rheumatology":       "ddba94bf-ef14-4ab1-b5c4-a89d100dac04",

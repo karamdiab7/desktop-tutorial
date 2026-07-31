@@ -229,28 +229,28 @@
             "• Start antivirals urgently"
           ],
           [
+            "Absolute Indications (Always Treat)",
             "Chronic HBV + cirrhosis",
             "Yes (always)",
-            "• Regardless of ALT or HBV DNA",
-            ""
+            "• Regardless of ALT or HBV DNA"
           ],
           [
+            "Absolute Indications (Always Treat)",
             "HBV reactivation",
             "Yes",
-            "• Increase in HBV DNA or HBsAg reappearance",
-            ""
+            "• Increase in HBV DNA or HBsAg reappearance"
           ],
           [
+            "Absolute Indications (Always Treat)",
             "Immunosuppression",
             "Yes (prophylaxis)",
-            "• Before chemotherapy or biologics",
-            ""
+            "• Before chemotherapy or biologics"
           ],
           [
+            "Absolute Indications (Always Treat)",
             "Coinfection (HIV/HCV)",
             "Yes",
-            "• Include HBV-active therapy",
-            ""
+            "• Include HBV-active therapy"
           ],
           [
             "Active Disease (Treat Based on Activity)",
@@ -265,22 +265,22 @@
             "• HBeAg+ • HBV DNA >10⁷ IU/mL • Normal ALT • Treat if: age >40, fibrosis ≥F2, inflammation"
           ],
           [
+            "Conditional / Selective Treatment",
             "Indeterminate phase",
             "Individualized",
-            "• Borderline ALT/DNA • Treat if: age >40, platelets <180k, fibrosis F3–F4",
-            ""
+            "• Borderline ALT/DNA • Treat if: age >40, platelets <180k, fibrosis F3–F4"
           ],
           [
+            "Conditional / Selective Treatment",
             "Family history of HCC",
             "Consider early",
-            "• Higher long-term cancer risk",
-            ""
+            "• Higher long-term cancer risk"
           ],
           [
+            "Conditional / Selective Treatment",
             "High transmission risk",
             "Consider",
-            "• High viral load with risk exposure (unprotected sex, injection drug use, healthcare work)",
-            ""
+            "• High viral load with risk exposure (unprotected sex, injection drug use, healthcare work)"
           ],
           [
             "Special Situations",
@@ -1149,24 +1149,24 @@
             "Protein levels (> 2.5 g/dL)"
           ],
           [
+            "Ascitic fluid total protein levels",
             "- Right heart failure- Early Budd-Chiari syndrome",
-            "- Peritoneal carcinomatosis- Pancreatitis- Tuberculosis- Chylous ascites (not secondary to cirrhosis)",
-            ""
+            "- Peritoneal carcinomatosis- Pancreatitis- Tuberculosis- Chylous ascites (not secondary to cirrhosis)"
           ],
           [
+            "Ascitic fluid total protein levels",
             "Protein levels (< 2.5 g/dL)",
-            "Protein levels (< 2.5 g/dL)",
-            ""
+            "Protein levels (< 2.5 g/dL)"
           ],
           [
+            "Ascitic fluid total protein levels",
             "- Cirrhosis",
-            "- Nephrotic syndrome",
-            ""
+            "- Nephrotic syndrome"
           ],
           [
+            "Ascitic fluid total protein levels",
             "- Severe liver metastases - Late Budd-Chiari syndrome",
-            "- Severe malnutrition",
-            ""
+            "- Severe malnutrition"
           ]
         ]
       },
@@ -1378,8 +1378,8 @@
             "- Esophageal strictures. - Chronic blood loss. (IDA) - Barrett’s epithelium. - Adenocarcinoma."
           ],
           [
-            "Management",
-            ""
+            "Complications",
+            "Management"
           ],
           [
             "1. Lifestyle modification",
@@ -1660,28 +1660,28 @@
             "• Start antivirals urgently"
           ],
           [
+            "Absolute Indications (Always Treat)",
             "Chronic HBV + cirrhosis",
             "Yes (always)",
-            "• Regardless of ALT or HBV DNA",
-            ""
+            "• Regardless of ALT or HBV DNA"
           ],
           [
+            "Absolute Indications (Always Treat)",
             "HBV reactivation",
             "Yes",
-            "• Increase in HBV DNA or HBsAg reappearance",
-            ""
+            "• Increase in HBV DNA or HBsAg reappearance"
           ],
           [
+            "Absolute Indications (Always Treat)",
             "Immunosuppression",
             "Yes (prophylaxis)",
-            "• Before chemotherapy or biologics",
-            ""
+            "• Before chemotherapy or biologics"
           ],
           [
+            "Absolute Indications (Always Treat)",
             "Coinfection (HIV/HCV)",
             "Yes",
-            "• Include HBV-active therapy",
-            ""
+            "• Include HBV-active therapy"
           ],
           [
             "Active Disease (Treat Based on Activity)",
@@ -1696,22 +1696,22 @@
             "• HBeAg+ • HBV DNA >10⁷ IU/mL • Normal ALT • Treat if: age >40, fibrosis ≥F2, inflammation"
           ],
           [
+            "Conditional / Selective Treatment",
             "Indeterminate phase",
             "Individualized",
-            "• Borderline ALT/DNA • Treat if: age >40, platelets <180k, fibrosis F3–F4",
-            ""
+            "• Borderline ALT/DNA • Treat if: age >40, platelets <180k, fibrosis F3–F4"
           ],
           [
+            "Conditional / Selective Treatment",
             "Family history of HCC",
             "Consider early",
-            "• Higher long-term cancer risk",
-            ""
+            "• Higher long-term cancer risk"
           ],
           [
+            "Conditional / Selective Treatment",
             "High transmission risk",
             "Consider",
-            "• High viral load with risk exposure (unprotected sex, injection drug use, healthcare work)",
-            ""
+            "• High viral load with risk exposure (unprotected sex, injection drug use, healthcare work)"
           ],
           [
             "Special Situations",
@@ -2637,78 +2637,79 @@
       {
         "type": "table",
         "title": "Common complications of cirrhosis",
-        "headers": [
-          "Portal Hypertension Complications",
-          "Ascites"
-        ],
+        "headers": [],
         "rows": [
           [
-            "Esophageal varices → GI bleed",
-            ""
+            "Portal Hypertension Complications",
+            "Ascites"
           ],
           [
-            "Spontaneous bacterial peritonitis",
-            ""
+            "Portal Hypertension Complications",
+            "Esophageal varices → GI bleed"
           ],
           [
-            "Hepatorenal syndrome (HRS)",
-            ""
+            "Portal Hypertension Complications",
+            "Spontaneous bacterial peritonitis"
           ],
           [
-            "Hyponatremia",
-            ""
+            "Portal Hypertension Complications",
+            "Hepatorenal syndrome (HRS)"
+          ],
+          [
+            "Portal Hypertension Complications",
+            "Hyponatremia"
           ],
           [
             "Cardiopulmonary Complications",
             "Hepatopulmonary syndrome"
           ],
           [
-            "Portopulmonary hypertension",
-            ""
+            "Cardiopulmonary Complications",
+            "Portopulmonary hypertension"
           ],
           [
-            "Hepatic hydrothorax",
-            ""
+            "Cardiopulmonary Complications",
+            "Hepatic hydrothorax"
           ],
           [
-            "Cirrhotic cardiomyopathy",
-            ""
+            "Cardiopulmonary Complications",
+            "Cirrhotic cardiomyopathy"
           ],
           [
             "Hemostatic Abnormalities (Coagulopathy)",
             "Increased bleeding risk"
           ],
           [
-            "Coagulopathy",
-            ""
+            "Hemostatic Abnormalities (Coagulopathy)",
+            "Coagulopathy"
           ],
           [
-            "PVT (Portal Vein Thrombosis)",
-            ""
+            "Hemostatic Abnormalities (Coagulopathy)",
+            "PVT (Portal Vein Thrombosis)"
           ],
           [
             "Metabolic Complications",
             "Hepatic encephalopathy"
           ],
           [
-            "Jaundice",
-            ""
+            "Metabolic Complications",
+            "Jaundice"
           ],
           [
-            "Secondary hyperparathyroidism",
-            ""
+            "Metabolic Complications",
+            "Secondary hyperparathyroidism"
           ],
           [
-            "Relative adrenal insufficiency",
-            ""
+            "Metabolic Complications",
+            "Relative adrenal insufficiency"
           ],
           [
-            "Diabetes mellitus secondary to liver disease",
-            ""
+            "Metabolic Complications",
+            "Diabetes mellitus secondary to liver disease"
           ],
           [
-            "Nutritional deficiencies",
-            ""
+            "Metabolic Complications",
+            "Nutritional deficiencies"
           ],
           [
             "Malignancy",
@@ -2811,8 +2812,8 @@
             "- Esophageal strictures. - Chronic blood loss. (IDA) - Barrett’s epithelium. - Adenocarcinoma."
           ],
           [
-            "Management",
-            ""
+            "Complications",
+            "Management"
           ],
           [
             "1. Lifestyle modification",
@@ -3096,8 +3097,8 @@
             "- Esophageal strictures. - Chronic blood loss. (IDA) - Barrett’s epithelium. - Adenocarcinoma."
           ],
           [
-            "Management",
-            ""
+            "Complications",
+            "Management"
           ],
           [
             "1. Lifestyle modification",
@@ -3199,24 +3200,24 @@
             "- Fever, nausea, right upper quadrant pain"
           ],
           [
-            "- Jaundice, hepatomegaly",
-            ""
+            "Clinical Presentation",
+            "- Jaundice, hepatomegaly"
           ],
           [
             "Diagnostic Testing",
             "- Elevated liver transaminases (>1,000 U/L)"
           ],
           [
-            "- Anti-Hepatitis A Serology:",
-            ""
+            "Diagnostic Testing",
+            "- Anti-Hepatitis A Serology:"
           ],
           [
-            "- Anti-HAV IgM: Indicates acute infection or recent infection. The presence of IgM is used to diagnose an active infection.",
-            ""
+            "Diagnostic Testing",
+            "- Anti-HAV IgM: Indicates acute infection or recent infection. The presence of IgM is used to diagnose an active infection."
           ],
           [
-            "- Anti-HAV IgG: Indicates past infection or vaccination. This antibody is present in individuals who have immunity to the virus.",
-            ""
+            "Diagnostic Testing",
+            "- Anti-HAV IgG: Indicates past infection or vaccination. This antibody is present in individuals who have immunity to the virus."
           ],
           [
             "Management",
@@ -3312,19 +3313,19 @@
             "Protein levels (> 2.5 g/dL)"
           ],
           [
+            "Ascitic fluid total protein levels",
             "- Right heart failure- Early Budd-Chiari syndrome",
-            "- Peritoneal carcinomatosis- Pancreatitis- Tuberculosis- Chylous ascites (not secondary to cirrhosis)",
-            ""
+            "- Peritoneal carcinomatosis- Pancreatitis- Tuberculosis- Chylous ascites (not secondary to cirrhosis)"
           ],
           [
+            "Ascitic fluid total protein levels",
             "Protein levels (< 2.5 g/dL)",
-            "Protein levels (< 2.5 g/dL)",
-            ""
+            "Protein levels (< 2.5 g/dL)"
           ],
           [
+            "Ascitic fluid total protein levels",
             "- Cirrhosis - Severe liver metastases - Late Budd-Chiari syndrome",
-            "- Nephrotic syndrome - Severe malnutrition",
-            ""
+            "- Nephrotic syndrome - Severe malnutrition"
           ]
         ]
       },
@@ -6591,8 +6592,8 @@
             "- Esophageal strictures. - Chronic blood loss. (IDA) - Barrett’s epithelium. - Adenocarcinoma."
           ],
           [
-            "Management",
-            ""
+            "Complications",
+            "Management"
           ],
           [
             "1. Lifestyle modification",
@@ -7281,8 +7282,8 @@
             "- Esophageal strictures. - Chronic blood loss. (IDA) - Barrett’s epithelium. - Adenocarcinoma."
           ],
           [
-            "Management",
-            ""
+            "Complications",
+            "Management"
           ],
           [
             "1. Lifestyle modification",

@@ -84,7 +84,8 @@ It reports missing/invalid answers, empty stems, malformed tables, and
 duplicate stems across the whole batch. Fix HIGH/MED findings before loading.
 
 ### Staged batch (as of this branch)
-`data/imports/*.admin.json` holds **399 questions across 7 topics** under
+`data/courses/<course>/<topic>/questions.admin.json` holds **399 questions
+across 7 topics** under
 subject **Internal Medicine** (`7cece2df-7fd8-49e8-87ef-75e56c6ae4fc`):
 Rheumatology 52, Nephrology 49, Infectious Disease 26, Cardiology 92,
 Respiratory 73, Gastrointestinal 87, Others 20. All passed QA.
@@ -92,7 +93,8 @@ Respiratory 73, Gastrointestinal 87, Others 20. All passed QA.
 **Best way to load (any batch, cheap + repeatable):** run the local loader —
 `python data/imports/load_questions.py` with `SUPABASE_SERVICE_KEY` set. It is
 file-driven (auto-creates subjects/topics by name, upserts every
-`*.admin.json`), so future batches need zero code changes — just drop the new
+`questions.admin.json` under `data/courses/`), so future batches need zero code
+changes — just drop the new
 files in and re-run. The question bytes go straight from disk to the database,
 never through an AI context, which is what kept the earlier chat/agent-based
 loads hitting token and usage limits. `--dry-run` validates without touching
