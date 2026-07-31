@@ -17,21 +17,27 @@ files (~1–2 MB total) belong in the repo.
 
 ## The captures
 
-`Downloads\Introductory Course 4th year\` — 13 files, one course, 11 topics.
-Three topics were captured across several files and **must be passed to a single
-converter run each**, or the second half becomes a separate, duplicated import:
+`Downloads\Introductory Course 4th year\` — **13 files → 9 topics**. Gynecology,
+Pediatrics and Surgery were each captured across several files and **must be
+passed to a single converter run each**, or the extra parts import as a
+separate, duplicated set.
 
-| Topic | File(s) |
-|---|---|
-| Dermatology | `derma.json` |
-| General History and Examination | `GENERAL HISTORY AND EXAMINATION.json` |
-| Gynecology | `gynecology1.json` **+** `gynecology2.json` |
-| Internal Medicine | `INTERNAL MED.json` |
-| Neurology | `neurology.json` |
-| Orthopedics | `ortho.json` |
-| Others | `others.json` |
-| Pediatrics | `PEDIATRIC1.json` **+** `PEDIATRIC2.json` **+** `PEDIATRIC3.json` |
-| Surgery | `SURGARY1.json` **+** `SURGARY2.json` |
+The `--topic` column below is exact. Those strings are what
+`supabase/manual/create-topics-introductory-4th-year.sql` creates, and the
+importer matches on the name — a mismatch loads questions with no `topic_id`,
+and they never appear under the course.
+
+| `--topic` (exact) | File(s) | Filename said |
+|---|---|---|
+| `General History and Examination` | `GENERAL HISTORY AND EXAMINATION.json` | shouty |
+| `Internal Medicine` | `INTERNAL MED.json` | abbreviated |
+| `Surgery` | `SURGARY1.json` **+** `SURGARY2.json` | misspelt |
+| `Pediatrics` | `PEDIATRIC1.json` **+** `PEDIATRIC2.json` **+** `PEDIATRIC3.json` | singular |
+| `Gynecology` | `gynecology1.json` **+** `gynecology2.json` | |
+| `Neurology` | `neurology.json` | |
+| `Orthopedics` | `ortho.json` | shorthand |
+| `Dermatology` | `derma.json` | shorthand |
+| `Others` | `others.json` | |
 
 (The converter de-duplicates by source id across the files it is given, so a
 question captured twice — once before and once after it was answered — lands
@@ -43,10 +49,20 @@ once, keeping the answered copy.)
 
 ### 0. Before anything
 
-- Confirm the course and every topic above already exist in Admin Console →
-  Courses. The importer maps the `--subject` / `--topic` **strings** onto rows
-  that must already be there; if they are missing the questions load with no
-  `subject_id` and never appear under the course. Names must match exactly.
+- The course exists; the nine topics are created by
+  `supabase/manual/create-topics-introductory-4th-year.sql`, run in the Supabase
+  SQL editor. **Confirm they are there before importing** — the importer maps
+  the `--subject` / `--topic` strings onto rows that must already exist, and
+  questions imported against a missing topic get no `topic_id` and never appear
+  under the course:
+
+  ```bat
+  python data\imports\export_questions.py --out %TEMP%\existing.json
+  ```
+  or just look at Admin Console → Courses → the course → Topics. Expect exactly
+  the nine names in the table above, spelled that way.
+- Use the exact `--subject` name as it appears in `public.subjects`, not the
+  folder name on disk.
 - `git pull origin claude/test-wqbg7q`
 - Back up first: `python data/imports/export_questions.py --out backups/before-4th-year.json`
 - Set the key: `set SUPABASE_SERVICE_KEY=<service_role key>`
@@ -79,8 +95,29 @@ python %CONV% --subject "Introductory Course 4th year" --topic "Surgery" ^
   "%SRC%\SURGARY1.json" "%SRC%\SURGARY2.json"
 ```
 
-…and the same pattern for General History and Examination, Internal Medicine,
-Neurology, Orthopedics, Others.
+…and the same pattern for the remaining five, using the exact `--topic` strings
+from the table above:
+
+```bat
+python %CONV% --subject "Introductory Course 4th year" --topic "General History and Examination" ^
+  --out %OUT%\general-history-and-examination\questions.admin.json "%SRC%\GENERAL HISTORY AND EXAMINATION.json"
+
+python %CONV% --subject "Introductory Course 4th year" --topic "Internal Medicine" ^
+  --out %OUT%\internal-medicine\questions.admin.json "%SRC%\INTERNAL MED.json"
+
+python %CONV% --subject "Introductory Course 4th year" --topic "Neurology" ^
+  --out %OUT%\neurology\questions.admin.json "%SRC%\neurology.json"
+
+python %CONV% --subject "Introductory Course 4th year" --topic "Orthopedics" ^
+  --out %OUT%\orthopedics\questions.admin.json "%SRC%\ortho.json"
+
+python %CONV% --subject "Introductory Course 4th year" --topic "Others" ^
+  --out %OUT%\others\questions.admin.json "%SRC%\others.json"
+```
+
+Note the folder slug is derived from the **cleaned** topic name (`ortho.json` →
+`orthopedics/`), not the filename. `rebuild_course_manifests.py` in step 2
+enforces that.
 
 The converter uploads every embedded figure to the `question-images` bucket and
 stores the permanent URL, so there is no separate image step. Report per topic:
