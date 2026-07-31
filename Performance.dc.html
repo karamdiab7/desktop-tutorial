@@ -125,7 +125,10 @@
         <div style="display:flex;flex-direction:column;gap:15px">
           <sc-for list="{{ systems }}" as="sys" hint-placeholder-count="8">
             <div style="display:flex;align-items:center;gap:14px">
-              <span style="width:130px;flex:none;font-size:14px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ sys.name }}</span>
+              <span style="width:130px;flex:none;display:flex;flex-direction:column;gap:1px;min-width:0">
+                <span style="font-size:14px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ sys.name }}</span>
+                <sc-if value="{{ sys.showCourse }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.05px;color:rgba(0,0,0,.42);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ sys.course }}</span></sc-if>
+              </span>
               <div style="flex:1;height:22px;border-radius:6px;background:#ececf0;overflow:hidden;position:relative">
                 <span style="{{ sys.barStyle }}"></span>
               </div>
@@ -273,9 +276,19 @@ class Component extends DCLogic {
         p: Math.round(((t.items_correct || 0) / t.items_answered) * 100), done: t.items_answered + ' done' }))
       .sort((a, b) => a.p - b.p);
     const colorFor = (p) => p < 50 ? red : p < 62 ? amber : p < 75 ? blue : green;
+    // Two courses can legitimately use the same topic name — "Others" exists in
+    // both Internal Medicine and the Introductory course, and they are entirely
+    // different question sets. The rows are already scoped by subject_id, but
+    // the label was just the topic, so they read as one topic listed twice.
+    // Name the course on any topic that appears in more than one.
+    const topicCourses = {};
+    sysData.forEach(s => {
+      (topicCourses[s.name] = topicCourses[s.name] || new Set()).add(s.subject || '');
+    });
     // every row is actionable: the point of this page is "what do I study next"
     const systems = sysData.map(s => ({
       name: s.name, pct: s.p + '%', done: s.done, color: colorFor(s.p),
+      course: s.subject || '', showCourse: (topicCourses[s.name] || { size: 1 }).size > 1,
       barStyle: { position: 'absolute', left: 0, top: 0, height: '100%', width: s.p + '%', background: colorFor(s.p), borderRadius: '6px' },
       practise: () => this.practiseTopic(s.subjectId, s.subject, s.name),
       practiseStyle: { flex: 'none', height: '28px', padding: '0 12px', borderRadius: '980px', border: '1px solid rgba(0,0,0,.14)', background: '#fff', color: '#0071e3', fontSize: '12.5px', fontWeight: '600', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' }
