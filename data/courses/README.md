@@ -66,10 +66,10 @@ a folder renames nothing in the app.
 
 - **Tooling** — `data/imports/` (import, repair and export scripts, plus the
   historical `load_*.sql` and working files under `_work/`).
-- **Figures** — `data/imports/assets/`. They are already hosted on Supabase
-  Storage and the questions reference the permanent URLs, so the local copies
-  are a historical record. `upload_images.py` resolves paths relative to that
-  folder, which is why they have not moved.
+- **Figures** — [`assets/imported/`](../../assets/imported/README.md), filed by
+  course and topic exactly like this folder. Read its README before renaming
+  anything there: the Supabase Storage object keys predate the reshuffle and are
+  pinned in `storage-keys.json`.
 - **Raw session captures** — deliberately not committed. They are large, and a
   copy of the paid content in git is a liability even in a private repo. Keep
   them wherever you keep your own backups.

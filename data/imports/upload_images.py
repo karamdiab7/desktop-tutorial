@@ -8,7 +8,8 @@ like `assets/imported/cardiology/xyz.png`, which don't resolve to anything the
 website can load, so images appear broken. This script:
 
   1. creates a PUBLIC storage bucket "question-images" (if missing),
-  2. uploads every image under data/imports/assets/ to it,
+  2. uploads every image under assets/imported/ to it, under its pinned
+     Storage key (see assets/imported/storage-keys.json),
   3. re-hosts the few remote hot-linked images (osmosis/AHA/Facebook) too,
   4. rewrites every question's image src in the database to the permanent
      Supabase Storage URL — so images load on localhost AND in production.
@@ -31,11 +32,29 @@ import os, sys, glob, json, hashlib, mimetypes, urllib.request, urllib.error
 PROJECT_REF = "ylvioepdnlzkmhnsvnxs"
 URL = "https://%s.supabase.co" % PROJECT_REF
 BUCKET = "question-images"
-ASSETS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
-# repo-root assets/imported/ is where newer figures land (commit 9d3403d);
-# index it too so those files upload — data/imports/assets wins on collisions
+# Repo-root assets/imported/ is the ONE figure tree. data/imports/assets used to
+# hold a byte-identical duplicate of all 228 files; it was removed rather than
+# kept in sync, since "two copies, one wins on collision" is a bug waiting to
+# happen.
 REPO_ASSETS_DIR = os.path.normpath(os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "imported"))
+
+# Figures are filed under <course>/<topic>/ to mirror data/courses/. Their
+# Supabase Storage object keys, however, were minted from the OLD flat layout
+# (`cardiology/x.png`, `infectious_v2/y.png`) and the database already points at
+# those URLs. Deriving a key from the new path would upload 230 duplicates and
+# leave every question pointing at the originals, so the historical keys are
+# pinned in a manifest beside the files. New figures — anything not listed —
+# take a key matching their path.
+KEYMAP_FILE = os.path.join(REPO_ASSETS_DIR, "storage-keys.json")
+
+
+def load_keymap():
+    try:
+        with open(KEYMAP_FILE, encoding="utf-8") as f:
+            return json.load(f).get("keys", {})
+    except Exception:
+        return {}
 LOCAL_PREFIX = "assets/imported/"           # how the DB references local images
 PUBLIC_BASE = "%s/storage/v1/object/public/%s/" % (URL, BUCKET)
 
@@ -140,23 +159,31 @@ def main():
 
     # --- upload every local asset, keyed by its path relative to assets/ ---
     print("2) uploading local images…")
+    keymap = load_keymap()
     disk = {}          # relpath -> full path
     by_base = {}       # basename -> relpath (fallback resolver)
-    # repo assets first so data/imports/assets overrides on duplicate relpaths
-    for root in (REPO_ASSETS_DIR, ASSETS_DIR):
-        if not os.path.isdir(root):
-            continue
-        for p in glob.glob(os.path.join(root, "**", "*"), recursive=True):
-            if not os.path.isfile(p):
+    if os.path.isdir(REPO_ASSETS_DIR):
+        for p in glob.glob(os.path.join(REPO_ASSETS_DIR, "**", "*"), recursive=True):
+            if not os.path.isfile(p) or p.endswith("storage-keys.json"):
                 continue
-            rel = os.path.relpath(p, root).replace(os.sep, "/")
+            rel = os.path.relpath(p, REPO_ASSETS_DIR).replace(os.sep, "/")
             disk[rel] = p; by_base[os.path.basename(p)] = rel
-    up = 0
+
+    def storage_key(rel):
+        """The object key this file lives under. Pinned for anything already
+        uploaded, so a re-run overwrites rather than duplicating."""
+        return keymap.get(rel, rel)
+
+    up, pinned = 0, 0
     for rel, p in disk.items():
+        key = storage_key(rel)
+        if key != rel:
+            pinned += 1
         with open(p, "rb") as f:
-            if upload(rel, f.read(), os.path.splitext(p)[1]):
+            if upload(key, f.read(), os.path.splitext(p)[1]):
                 up += 1
-    print("   uploaded/refreshed %d local images" % up)
+    print("   uploaded/refreshed %d local images (%d under pinned legacy keys)"
+          % (up, pinned))
 
     # --- read the whole question bank (service key can read locked columns) ---
     print("3) reading questions…")
@@ -176,12 +203,15 @@ def main():
         if src.startswith(PUBLIC_BASE):
             return None  # already hosted
         if src.startswith(LOCAL_PREFIX):
+            # The URL must name the object KEY, which for anything uploaded
+            # before the course/topic reshuffle is the old flat path — not the
+            # file's current location. Always resolve through storage_key().
             tail = src[len(LOCAL_PREFIX):]
             if tail in disk:
-                return PUBLIC_BASE + tail
+                return PUBLIC_BASE + storage_key(tail)
             base = os.path.basename(tail)
             if base in by_base:
-                return PUBLIC_BASE + by_base[base]
+                return PUBLIC_BASE + storage_key(by_base[base])
             unresolved.append((qid, src, "no local file")); return None
         if src.startswith("http"):
             if src in remote_cache:
