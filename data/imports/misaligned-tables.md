@@ -74,3 +74,40 @@ would not be detected here — and a source table that genuinely has a blank fin
 cell would be. Treat 35 as the working list, not a proof. Running
 `restore_bold.py --fix-tables` against the real source is what settles it: it
 compares every table and reports exactly which ones differ.
+
+---
+
+## Status: APPLIED to the live database — 2026-07-31
+
+Run from the web session over the Supabase connector.
+
+1. `backup.questions_pre_realign` — snapshot of all 404 rows' `explanation_blocks`
+   taken first. It sits in a `backup` schema, **not** `public`: PostgREST only
+   serves configured schemas, so it is unreachable from the API. Verified 0
+   grants to `anon`/`authenticated`. Keep it until the tables look right in the
+   app, then drop it.
+2. Preview matched the prediction exactly — 35 questions: Cardiology 10,
+   Gastrointestinal 11, Respiratory 9, Infectious Disease 3, Nephrology 2.
+3. `UPDATE 35`.
+
+Verified after applying, against the live data:
+
+| Check | Result |
+|---|---|
+| tables still showing the corruption signature | **0** of 201 |
+| re-running would change anything | **0** (idempotent) |
+| questions whose distinct table-cell set changed | **0** of 185 |
+
+That last one is the real integrity proof: comparing every distinct non-empty
+cell (rows **and** headers) against the backup, not one value was lost or gained
+anywhere. A rowspan repair only re-positions cells and repeats the carrier, so
+an identical set is exactly what a correct repair must produce. Five questions
+did move values between `headers` and `rows` — the intended header-row
+demotion — and those net to zero across both.
+
+The helper functions were dropped afterwards; the backup was kept.
+
+**Emphasis is still missing.** Bold and highlight are not in the database to
+recover — only 2 questions carry any marker, and those are incidental. That part
+needs the original MCQology export via `restore_bold.py`. Section labels
+("Correct Answer:") render bold from the client-side rule on 343 questions.
