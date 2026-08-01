@@ -3958,16 +3958,6 @@
         "value": "The image shows a **jaundiced patient** with yellowish discoloration of the **skin and sclera**, which is a hallmark of **liver failure and hepatic dysfunction**. This occurs due to accumulation of **bilirubin** in tissues when the liver cannot adequately metabolize or excrete it."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/45853872a559a21d.webp",
-        "caption": "person with jaundice experiencing yellow skin and eyes"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/64d7342cb0a5b811.jpg",
-        "caption": "ASCITES"
-      },
-      {
         "type": "table",
         "title": "Signs suggesting liver failure",
         "headers": [],
@@ -4003,6 +3993,16 @@
             ""
           ]
         ]
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/45853872a559a21d.webp",
+        "caption": "person with jaundice experiencing yellow skin and eyes"
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/64d7342cb0a5b811.jpg",
+        "caption": "ASCITES"
       },
       {
         "type": "image",
