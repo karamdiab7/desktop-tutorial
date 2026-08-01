@@ -403,10 +403,21 @@ def main():
 
     key = get_key()
     print("2) reading the question bank…")
-    status, body = req("GET", "/rest/v1/questions?select=id,stem,explanation_blocks,wrong_why", key)
-    if status != 200:
-        sys.exit("Could not read questions: %s %s" % (status, body[:200]))
-    rows = json.loads(body)
+    # PostgREST caps a response at 1000 rows and says nothing about it. Unpaged,
+    # this read stopped at 1000 while the bank held more, so every question past
+    # the cap kept its lost emphasis and the run still reported success. Page.
+    rows, offset, PAGE = [], 0, 500
+    while True:
+        status, body = req(
+            "GET", "/rest/v1/questions?select=id,stem,explanation_blocks,wrong_why"
+            "&order=id&offset=%d&limit=%d" % (offset, PAGE), key)
+        if status != 200:
+            sys.exit("Could not read questions: %s %s" % (status, body[:200]))
+        page = json.loads(body)
+        rows.extend(page)
+        if len(page) < PAGE:
+            break
+        offset += PAGE
     print("   %d question(s) in the database" % len(rows))
 
     by_qid = {str(r.get("id")): r for r in rows}

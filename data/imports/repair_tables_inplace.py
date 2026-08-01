@@ -146,15 +146,26 @@ def from_db():
             pass
     if not key:
         sys.exit("No key. Set SUPABASE_SERVICE_KEY or use --from-imports.")
-    r = urllib.request.Request(
-        URL + "/rest/v1/questions?select=id,explanation_blocks&order=id", method="GET")
-    r.add_header("apikey", key)
-    r.add_header("Authorization", "Bearer " + key)
-    try:
-        with urllib.request.urlopen(r, timeout=60) as resp:
-            rows = json.loads(resp.read())
-    except urllib.error.HTTPError as e:
-        sys.exit("Read failed: %s %s" % (e.code, e.read()[:200]))
+    # PostgREST caps a response at 1000 rows silently, so an unpaged read left
+    # every question past the cap with its misaligned table while the run still
+    # printed a clean summary. A repair that quietly skips most of the bank is
+    # worse than no repair: it reports the problem solved.
+    rows, offset, PAGE = [], 0, 500
+    while True:
+        r = urllib.request.Request(
+            URL + "/rest/v1/questions?select=id,explanation_blocks&order=id"
+            "&offset=%d&limit=%d" % (offset, PAGE), method="GET")
+        r.add_header("apikey", key)
+        r.add_header("Authorization", "Bearer " + key)
+        try:
+            with urllib.request.urlopen(r, timeout=60) as resp:
+                page = json.loads(resp.read())
+        except urllib.error.HTTPError as e:
+            sys.exit("Read failed: %s %s" % (e.code, e.read()[:200]))
+        rows.extend(page)
+        if len(page) < PAGE:
+            break
+        offset += PAGE
     return [{"id": x["id"], "blocks": x.get("explanation_blocks") or [], "src": "database"}
             for x in rows]
 

@@ -77,6 +77,14 @@ KNOWN_TOPIC_IDS = {
 
 def get_key():
     k = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+    if not k:
+        # The git-ignored file every other script in this folder already reads.
+        # Being the one that ignored it meant the import alone stopped to prompt,
+        # which is exactly what breaks an unattended or scripted run.
+        kf = os.path.join(IMPORTS_DIR, "keyfile.txt")
+        if os.path.isfile(kf):
+            with open(kf) as f:
+                k = f.read().strip()
     if not k and not DRY:
         try:
             k = input("Paste your Supabase service_role key: ").strip()
