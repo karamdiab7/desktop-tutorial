@@ -818,7 +818,18 @@
           <div style="background:#f5f5f7;border-radius:12px;padding:20px;margin-bottom:18px">
             <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4);margin-bottom:10px">Student preview</div>
             <div style="font-size:16px;line-height:1.5;letter-spacing:-.2px;color:#1d1d1f;margin-bottom:14px">{{ pvStem }}</div>
-            <sc-if value="{{ pvHasImage }}" hint-placeholder-val="{{ false }}"><img src="{{ pvImage }}" alt="" style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid rgba(0,0,0,.08);margin-bottom:14px;display:block"></sc-if>
+            <sc-if value="{{ pvHasImage }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+                <sc-for list="{{ pvImages }}" as="pi" hint-placeholder-count="1">
+                  <figure style="margin:0">
+                    <img src="{{ pi.src }}" alt="" style="max-width:100%;max-height:200px;border-radius:10px;border:1px solid rgba(0,0,0,.08);display:block">
+                    <sc-if value="{{ pi.hasCaption }}" hint-placeholder-val="{{ false }}">
+                      <figcaption style="margin-top:5px;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.5)">{{ pi.caption }}</figcaption>
+                    </sc-if>
+                  </figure>
+                </sc-for>
+              </div>
+            </sc-if>
             <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
               <sc-for list="{{ pvChoices }}" as="c" hint-placeholder-count="4">
                 <div style="{{ c.style }}"><span style="{{ c.letterStyle }}">{{ c.letter }}</span><span style="font-size:14px;letter-spacing:-.15px">{{ c.text }}</span></div>
@@ -2782,7 +2793,12 @@ class Component extends DCLogic {
       addText: () => this.addText(), addTable: () => this.addTable(), openExpFiles: () => this.openExpFiles(), onExpFiles: (e) => this.onExpFiles(e), onDropExp: (e) => this.onDropExp(e),
       wrongRows, hasWrongRows: wrongRows.length > 0,
       qStatusOptions,
-      pvStem: d.stem || '(no stem yet)', pvImage: d.image, pvHasImage: !!(d.image && d.image.length),
+      pvStem: d.stem || '(no stem yet)', pvImage: d.image,
+      // Preview shows every question figure, like the student runner does — a
+      // "which of these three charts" question previewed with one chart looks
+      // fine and is not.
+      pvHasImage: !!(d.images && d.images.length),
+      pvImages: (d.images || []).map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
       pvChoices, pvBlocks, pvWrong, pvHasWrong: pvWrong.length > 0,
       dSubject: d.subject, onDSubject: (e) => this.patchQ({ subject: e.target.value, topic: this.firstTopic(e.target.value), _addingTopic: false }),
       topicOptions: (() => {

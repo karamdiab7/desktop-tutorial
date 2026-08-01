@@ -28,6 +28,14 @@
 --      this SECURITY DEFINER RPC rather than selecting the table, so a new
 --      column is invisible to it until named here. Left out, the editor would
 --      load a question, show no figures, and wipe them on the next save.
+--   4. get_saved_question_full() — same shape, same omission: it builds a fixed
+--      JSON object, so a saved multi-figure question came back with only its
+--      first figure.
+--
+-- Every one of these three read paths had to be named explicitly. That is the
+-- lesson worth keeping: adding the column is the easy part; each RPC and grant
+-- that does not know about it fails SILENTLY, rendering an empty figure rather
+-- than an error.
 --
 -- SAFETY
 --   * additive — `image` is kept and still holds the first figure, so anything
@@ -73,6 +81,49 @@ begin
       'updated', floor(extract(epoch from q.updated_at) * 1000)
     ) order by q.updated_at desc), '[]'::jsonb)
     from public.questions q
+  );
+end;
+$function$;
+
+create or replace function public.get_saved_question_full(p_question_id text)
+returns jsonb
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+declare
+  uid    uuid := (select auth.uid());
+  q      public.questions;
+  earned boolean;
+begin
+  if uid is null then
+    raise exception 'You must be signed in.' using errcode = '28000';
+  end if;
+
+  select * into q from public.questions where id = p_question_id;
+  if not found or q.status <> 'Published' then
+    return null;
+  end if;
+
+  select
+       exists (select 1 from public.saved_questions sq
+                where sq.user_id = uid and sq.question_id = q.id)
+    or exists (select 1 from public.question_responses qr
+                where qr.user_id = uid and qr.question_id = q.id)
+    or exists (select 1 from public.attempt_items ai
+                 join public.attempts a on a.id = ai.attempt_id
+                where a.user_id = uid and ai.question_id = q.id)
+  into earned;
+
+  if not earned then
+    return null;
+  end if;
+
+  return jsonb_build_object(
+    'id', q.id, 'subject', q.subject, 'topic', q.topic, 'status', q.status,
+    'stem', q.stem, 'choices', q.choices, 'image', q.image, 'images', q.images,
+    'difficulty', q.difficulty,
+    'correct', q.correct, 'explanationBlocks', q.explanation_blocks, 'wrongWhy', q.wrong_why
   );
 end;
 $function$;
