@@ -527,7 +527,7 @@ def fallback_correct_from_explanation(explanation_html, ordered):
     return letter
 
 
-def validate_row(row, blocks, n_missing_figures):
+def validate_row(row, blocks, n_missing_figures, accepted_blank=False):
     """What the conversion itself can vouch for. `confidence` is "fail" only for
     things that make a question unusable, "review" for a human-eyeball pass, and
     "high" for a clean one. Nothing here changes what publishes -- every row
@@ -537,9 +537,14 @@ def validate_row(row, blocks, n_missing_figures):
     letters = {c["letter"] for c in row["choices"]}
     if not row["stem"]:
         notes.append("empty stem"); conf = "fail"
-    if len(row["choices"]) < 2:
+    if len(row["choices"]) < 2 and not accepted_blank:
         notes.append("only %d choice(s)" % len(row["choices"])); conf = "fail"
-    if not row["correct"]:
+    if not row["correct"] and accepted_blank:
+        # Reviewed: this one is meant to have no answer.
+        notes.append("no answer, accepted on review — the explanation makes the "
+                     "point without naming an option")
+        if conf == "high": conf = "review"
+    elif not row["correct"]:
         notes.append("no correct answer in source (is_correct unset, and the "
                      "explanation did not state one)"); conf = "fail"
     elif row["correct"] not in letters:
@@ -571,12 +576,19 @@ def convert(q, subject, topic, images, missing, host, overrides=None):
     # the fallback refuses (stale letter, letter outside the option list, no
     # wording to corroborate). It only ever fills a blank -- an answer already
     # found above wins -- so this can never change a correct answer.
-    answer_from = ""
+    answer_from, accepted_blank = "", False
     if not correct and overrides:
         ov = overrides.get(str(q.get("id")))
         if ov and ov.get("letter") in [c["letter"] for c in ordered]:
             correct = ov["letter"]
             answer_from = "reviewed override — " + (ov.get("why") or "")
+        elif ov and ov.get("letter") is None:
+            # Reviewed and deliberately left unanswered: some captured items
+            # are not really multiple-choice, and their explanation makes the
+            # point without naming an option. Recorded so the question stops
+            # being reported as a defect on every future run.
+            accepted_blank = True
+            answer_from = "accepted blank — " + (ov.get("why") or "")
     blocks = ExplParser()
     try:
         blocks.feed(q.get("explanation", "") or "")
@@ -604,7 +616,7 @@ def convert(q, subject, topic, images, missing, host, overrides=None):
     }
     if answer_from:
         row["_answer_from"] = answer_from
-    row["_validation"] = validate_row(row, exp, n_missing_figures)
+    row["_validation"] = validate_row(row, exp, n_missing_figures, accepted_blank)
     return row
 
 

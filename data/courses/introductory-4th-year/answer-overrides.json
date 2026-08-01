@@ -16,7 +16,12 @@
     "from is_correct or from the fallback, the override is ignored. It can never",
     "change a correct answer.",
     "",
-    "Keyed by MCQology source id (the digits, without the mcq- prefix)."
+    "Keyed by MCQology source id (the digits, without the mcq- prefix).",
+    "",
+    "An entry with \"letter\": null means the opposite — reviewed and DELIBERATELY",
+    "left unanswered. Some captured items are not really multiple-choice, and",
+    "their explanation makes the point without naming an option. Recording that",
+    "here stops them being reported as defects on every future run."
   ],
 
   "21056": {
@@ -34,6 +39,10 @@
   "21531": {
     "letter": "A",
     "why": "explanation prints 'A) Mongolian spot' and refers to image A; the options are bare image labels, so there is no wording for the fallback to corroborate against"
+  },
+  "21357": {
+    "letter": null,
+    "why": "not a multiple-choice question — the stem asks 'Give 2 rules to insure proper blood pressure measurement' and the single option reads 'Choose it'. The explanation covers the point without naming an option, so it is left unanswered on purpose"
   },
   "21841": {
     "letter": "C",

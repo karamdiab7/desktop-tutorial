@@ -2167,11 +2167,11 @@
     "wrongWhy": {},
     "_src_id": 21357,
     "_year": "2023",
+    "_answer_from": "accepted blank — not a multiple-choice question — the stem asks 'Give 2 rules to insure proper blood pressure measurement' and the single option reads 'Choose it'. The explanation covers the point without naming an option, so it is left unanswered on purpose",
     "_validation": {
-      "confidence": "fail",
+      "confidence": "review",
       "notes": [
-        "only 1 choice(s)",
-        "no correct answer in source (is_correct unset, and the explanation did not state one)"
+        "no answer, accepted on review — the explanation makes the point without naming an option"
       ],
       "figures_missing": 0
     }
