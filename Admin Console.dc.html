@@ -1365,7 +1365,12 @@ class Component extends DCLogic {
       status: q.status || 'Published',
       stem: q.stem || '',
       choices: Array.isArray(q.choices) && q.choices.length ? q.choices : [{ letter: 'A', text: '' }, { letter: 'B', text: '' }],
-      correct: q.correct || 'A',
+      // NOT `|| 'A'`. A question with no answer yet — the import flags several —
+      // would open with A silently pre-selected, and saving anything else about
+      // it (a caption, a typo in the stem) would commit A as the correct answer.
+      // That is how a wrong answer reaches a paid bank without anyone deciding
+      // it. Blank instead: saveQ() then refuses until a human picks one.
+      correct: q.correct || '',
       image: q.image || '',
       // Figures shown with the stem. Older rows have only the single `image`
       // column, so fold it in when the list is empty rather than losing it.

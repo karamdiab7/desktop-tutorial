@@ -4,22 +4,18 @@ Generated from the converted files. Search a question by its **id** in Admin Con
 
 | Flag | Questions | Blocking? |
 |---|---|---|
-| No correct answer | 7 | yes — cannot be answered |
+| No correct answer | 3 | yes — cannot be answered |
 | Figure already broken | 27 | yes — renders as a dead image |
 | Figure hotlinked, still live | 56 | no — will rot, rehost |
 
-## A. No correct answer (7)
+## A. No correct answer (3)
 
 The capture carried no `options[].is_correct`, and the explanation either names nothing or names something that cannot be trusted. The answer has to be supplied by hand.
 
 | id | topic | explanation says | why it was not accepted | stem |
 |---|---|---|---|---|
 | `mcq-21357` | general-history-and-examination | (explanation names no answer) | only one option, the placeholder "Choose it" — broken at source | Give 2 rules to insure proper blood pressure measurement. |
-| `mcq-21056` | gynecology | A) Amenorrhea. | says A, but option A is Oligomenorrhea; the wording names B | When a 46-year-old woman presents complaining of the absent menstrual  |
-| `mcq-21591` | gynecology | E) Narrow pelvis | says E, but the question has only A–D; the wording names D | All the following conditions can cause fundal height to be less than d |
 | `mcq-20992` | pediatrics | (explanation names no answer) | explanation names no answer at all | Which of the following is NOT a symptom of respiratory distress syndro |
-| `mcq-21531` | pediatrics | A) Mongolian spot | options are bare image labels, so the letter cannot be corroborated | One of the following is a normally seen rash in children: |
-| `mcq-21905` | pediatrics | D) Abnormal | says D, but the question has only A–B; the wording names B | A spleen palpable 4 cm under the ribs on the left side of the body is  |
 | `mcq-21841` | surgery | C) Deep vein thrombosis (they said that the answer is confirmed by the doctor) | answer text trails into commentary, below the 0.3 match threshold | The feature shown in the image is suggestive for: |
 
 ## B. Figure already broken (27 questions)

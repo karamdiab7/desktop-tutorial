@@ -557,7 +557,7 @@ def validate_row(row, blocks, n_missing_figures):
     return {"confidence": conf, "notes": notes, "figures_missing": n_missing_figures}
 
 
-def convert(q, subject, topic, images, missing, host):
+def convert(q, subject, topic, images, missing, host, overrides=None):
     opts = q.get("options", [])
     ordered = [{"letter": LETTERS[i], "text": html_to_text(o.get("text", ""))}
                for i, o in enumerate(opts)]
@@ -567,6 +567,16 @@ def convert(q, subject, topic, images, missing, host):
             correct = LETTERS[i]; break
     if not correct:
         correct = fallback_correct_from_explanation(q.get("explanation", ""), ordered)
+    # A reviewed answer read out of the explanation by a person, for the cases
+    # the fallback refuses (stale letter, letter outside the option list, no
+    # wording to corroborate). It only ever fills a blank -- an answer already
+    # found above wins -- so this can never change a correct answer.
+    answer_from = ""
+    if not correct and overrides:
+        ov = overrides.get(str(q.get("id")))
+        if ov and ov.get("letter") in [c["letter"] for c in ordered]:
+            correct = ov["letter"]
+            answer_from = "reviewed override — " + (ov.get("why") or "")
     blocks = ExplParser()
     try:
         blocks.feed(q.get("explanation", "") or "")
@@ -592,6 +602,8 @@ def convert(q, subject, topic, images, missing, host):
         "explanationBlocks": exp, "wrongWhy": {},
         "_src_id": q.get("id"), "_year": q.get("year"),
     }
+    if answer_from:
+        row["_answer_from"] = answer_from
     row["_validation"] = validate_row(row, exp, n_missing_figures)
     return row
 
@@ -602,6 +614,10 @@ def main():
     ap.add_argument("--subject", required=True)
     ap.add_argument("--topic", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--answers", default="",
+                    help="JSON of reviewed answers for questions the fallback "
+                         "refuses: {\"<src_id>\": {\"letter\": \"B\", \"why\": \"...\"}}. "
+                         "Only ever fills a blank; never changes an answer.")
     ap.add_argument("--assets", default="", help="[--local] dir to write decoded figure files")
     ap.add_argument("--asset-prefix", default="", help="[--local] path prefix stored in image blocks")
     ap.add_argument("--local", action="store_true",
@@ -630,8 +646,14 @@ def main():
         images.update(j.get("images", {}) or {})
         total = (j.get("meta") or {}).get("total", total)
 
+    overrides = {}
+    if args.answers:
+        overrides = {k: v for k, v in
+                     json.load(open(args.answers, encoding="utf-8")).items()
+                     if not k.startswith("_") and isinstance(v, dict)}
+
     missing = []
-    out = [convert(q, args.subject, args.topic, images, missing, host)
+    out = [convert(q, args.subject, args.topic, images, missing, host, overrides)
            for q in data]
     # de-dupe by source id, preserve first-seen order, but when the same
     # question appears in multiple files (e.g. exported before vs after the
@@ -672,6 +694,9 @@ def main():
         conf[c] = conf.get(c, 0) + 1
     print("confidence: " + " | ".join("%s %d" % (k, conf.get(k, 0))
                                       for k in ("high", "review", "fail")))
+    n_ov = sum(1 for r in uniq if str(r.get("_answer_from", "")).startswith("reviewed override"))
+    if n_ov:
+        print(f"answers from reviewed overrides: {n_ov}")
     print(f"missing correct answer: {no_correct if no_correct else 'none'}")
     if missing:
         print("figures NOT embedded (need the browser export to include them):")

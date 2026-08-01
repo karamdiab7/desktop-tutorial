@@ -17824,7 +17824,7 @@
         "text": "D"
       }
     ],
-    "correct": "",
+    "correct": "A",
     "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/pediatrics/3435332fa5179ec2.png",
     "images": [
       {
@@ -17878,11 +17878,10 @@
     "wrongWhy": {},
     "_src_id": 21531,
     "_year": "2022",
+    "_answer_from": "reviewed override — explanation prints 'A) Mongolian spot' and refers to image A; the options are bare image labels, so there is no wording for the fallback to corroborate against",
     "_validation": {
-      "confidence": "fail",
-      "notes": [
-        "no correct answer in source (is_correct unset, and the explanation did not state one)"
-      ],
+      "confidence": "high",
+      "notes": [],
       "figures_missing": 0
     }
   },
@@ -24093,7 +24092,7 @@
         "text": "Abnormal"
       }
     ],
-    "correct": "",
+    "correct": "B",
     "image": "",
     "images": [],
     "explanationBlocks": [
@@ -24144,10 +24143,10 @@
     "wrongWhy": {},
     "_src_id": 21905,
     "_year": "2021",
+    "_answer_from": "reviewed override — explanation prints 'D) Abnormal' but the question has only A-B; its wording names option B (Abnormal)",
     "_validation": {
-      "confidence": "fail",
+      "confidence": "review",
       "notes": [
-        "no correct answer in source (is_correct unset, and the explanation did not state one)",
         "table present — check the columns line up"
       ],
       "figures_missing": 0

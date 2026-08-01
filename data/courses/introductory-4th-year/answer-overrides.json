@@ -1,0 +1,38 @@
+{
+  "_readme": [
+    "Answers a human read out of the question's own explanation, for questions",
+    "where MCQology set no options[].is_correct and the converter's automatic",
+    "fallback refuses to guess.",
+    "",
+    "The fallback is deliberately strict: it wants the explanation's letter to",
+    "exist among the choices AND its wording to match that option. In these four",
+    "the printed LETTER is stale -- it points outside the option list, or at a",
+    "different option than the wording it introduces -- while the WORDING names",
+    "exactly one real option. That is a judgement a person makes, not a script,",
+    "which is why they live here rather than being pattern-matched.",
+    "",
+    "Each was reviewed against the option list and approved before being added.",
+    "An override only ever FILLS A BLANK: if a question already has an answer,",
+    "from is_correct or from the fallback, the override is ignored. It can never",
+    "change a correct answer.",
+    "",
+    "Keyed by MCQology source id (the digits, without the mcq- prefix)."
+  ],
+
+  "21056": {
+    "letter": "B",
+    "why": "explanation prints 'A) Amenorrhea' but option A is Oligomenorrhea; its wording names option B (Amenorrhea)"
+  },
+  "21591": {
+    "letter": "D",
+    "why": "explanation prints 'E) Narrow pelvis' but the question has only A-D; its wording names option D (Narrow pelvis)"
+  },
+  "21905": {
+    "letter": "B",
+    "why": "explanation prints 'D) Abnormal' but the question has only A-B; its wording names option B (Abnormal)"
+  },
+  "21531": {
+    "letter": "A",
+    "why": "explanation prints 'A) Mongolian spot' and refers to image A; the options are bare image labels, so there is no wording for the fallback to corroborate against"
+  }
+}
