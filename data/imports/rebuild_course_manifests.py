@@ -32,7 +32,11 @@ def main():
     if not os.path.isdir(COURSES):
         sys.exit("No %s directory." % COURSES)
 
-    problems, total_q = [], 0
+    # Question ids are the primary key in public.questions, so the same id in two
+    # files does not error on import -- the second row overwrites the first and a
+    # topic silently loses a question. Checked across every course, not just
+    # within one, because the key is global.
+    problems, total_q, seen_ids = [], 0, {}
     for course_slug in sorted(os.listdir(COURSES)):
         cdir = os.path.join(COURSES, course_slug)
         if not os.path.isdir(cdir):
@@ -67,6 +71,19 @@ def main():
             if missing:
                 problems.append("%s/%s: %d question(s) with no stem" %
                                 (course_slug, topic_slug, len(missing)))
+
+            here = "%s/%s" % (course_slug, topic_slug)
+            for q in rows:
+                qid = q.get("id")
+                if not qid:
+                    continue
+                if qid in seen_ids:
+                    problems.append(
+                        "duplicate question id %s — in both %s and %s; it is the "
+                        "primary key, so importing both silently drops one"
+                        % (qid, seen_ids[qid], here))
+                else:
+                    seen_ids[qid] = here
 
             topics.append({"slug": topic_slug, "name": name, "questions": len(rows)})
             total_q += len(rows)

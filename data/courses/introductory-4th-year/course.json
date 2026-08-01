@@ -1,0 +1,53 @@
+{
+  "slug": "introductory-4th-year",
+  "name": "Introductory Course 4th year",
+  "subject": "Introductory Course 4th year",
+  "topics": [
+    {
+      "slug": "dermatology",
+      "name": "Dermatology",
+      "questions": 1
+    },
+    {
+      "slug": "general-history-and-examination",
+      "name": "General History and Examination",
+      "questions": 53
+    },
+    {
+      "slug": "gynecology",
+      "name": "Gynecology",
+      "questions": 140
+    },
+    {
+      "slug": "internal-medicine",
+      "name": "Internal Medicine",
+      "questions": 54
+    },
+    {
+      "slug": "neurology",
+      "name": "Neurology",
+      "questions": 37
+    },
+    {
+      "slug": "orthopedics",
+      "name": "Orthopedics",
+      "questions": 8
+    },
+    {
+      "slug": "others",
+      "name": "Others",
+      "questions": 36
+    },
+    {
+      "slug": "pediatrics",
+      "name": "Pediatrics",
+      "questions": 206
+    },
+    {
+      "slug": "surgery",
+      "name": "Surgery",
+      "questions": 105
+    }
+  ],
+  "questions": 640
+}

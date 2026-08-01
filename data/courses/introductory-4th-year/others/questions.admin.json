@@ -1,0 +1,3267 @@
+[
+  {
+    "id": "mcq-21001",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "What should you wear when dealing with a patient with multi-drug resistant pathogens?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Gloves and gown"
+      },
+      {
+        "letter": "B",
+        "text": "Face shield and gloves"
+      },
+      {
+        "letter": "C",
+        "text": "Gown and mask"
+      },
+      {
+        "letter": "D",
+        "text": "Gloves and goggles"
+      },
+      {
+        "letter": "E",
+        "text": "Mask and face shield"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Gloves and gown**"
+      },
+      {
+        "type": "table",
+        "title": "Transmission-Based Precautions",
+        "headers": [],
+        "rows": [
+          [
+            "**Contact Precautions**",
+            "**MDROs (MRSA, VRE, CRE), Clostridioides difficile, Norovirus, Scabies Core PPE Components:** Gloves and gown"
+          ],
+          [
+            "**Droplet Precautions**",
+            "**Influenza, Neisseria meningitidis, Bordetella pertussis Core PPE Components:** Surgical face mask"
+          ],
+          [
+            "**Airborne Precautions**",
+            "**Mycobacterium tuberculosis, Measles, Varicella Core PPE Components:** N95 respirator (or PAPR)"
+          ],
+          [
+            "**Abbreviations**",
+            "**MDROs** = Multidrug-resistant organisms **MRSA** = Methicillin-resistant Staphylococcus aureus **VRE** = Vancomycin-resistant enterococci **CRE** = Carbapenem-resistant Enterobacterales **N95** = Respirator mask that filters at least 95% of airborne particles **PAPR** = Powered Air-Purifying Respirator **AIIR** = Airborne Infection Isolation Room"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "In hospital infection control, patients colonized or infected with epidemiologically significant **multi-drug resistant organisms (MDROs)**—such as Methicillin-Resistant Staphylococcus aureus (MRSA), Vancomycin-Resistant Enterococcus (VRE), and Carbapenem-Resistant Enterobacteriaceae (CRE)—require the strict implementation of **Contact Precautions** alongside standard precautions."
+      },
+      {
+        "type": "text",
+        "value": "MDROs are primarily transmitted via the hands of healthcare personnel or through indirect contact with contaminated environmental surfaces and patient-care equipment (fomites). The standard Personal Protective Equipment (PPE) mandated by the Centers for Disease Control and Prevention (CDC) and the World Health Organization (WHO) for contact precautions consists of:"
+      },
+      {
+        "type": "text",
+        "value": "**Gloves:** Donned upon entering the patient's room to prevent direct hand contamination."
+      },
+      {
+        "type": "text",
+        "value": "**Gown:** A clean, non-sterile, fluid-resistant gown donned upon room entry to protect clothing and skin from direct contact with the patient or infectious material in the immediate environment."
+      },
+      {
+        "type": "text",
+        "value": "Both items must be removed and discarded safely into designated biohazard receptacles, followed immediately by thorough **hand hygiene** (using alcohol-based rub or soap and water), before exiting the patient's isolation room to prevent the horizontal transmission of resistant strains to other hospital wards."
+      },
+      {
+        "type": "text",
+        "value": "**Choice B (Face shield and gloves):** While gloves are essential for contact isolation, a face shield is not routinely required for everyday interactions with an MDRO patient. Face shields or protective eyewear are only indicated under standard precautions if a specific clinical procedure carries an active, predictable risk of generating splashes or sprays of blood, body fluids, or secretions (e.g., endotracheal suctioning or wound irrigation)."
+      },
+      {
+        "type": "text",
+        "value": "**Choice C (Gown and mask):** While a gown is necessary to prevent body/clothing contamination from contact-based pathogens, a standard surgical mask is not part of routine contact precautions. A mask would only be added if the patient had a concurrent respiratory infection requiring droplet isolation, or during an aerosol-generating procedure. Neglecting gloves leaves the primary vector of horizontal transmission (the clinician's hands) completely exposed."
+      },
+      {
+        "type": "text",
+        "value": "**Choice D (Gloves and goggles):** Gloves are vital for contact protection, but goggles are designated as eye protection against fluid splashes. They do not protect the healthcare worker's clothing or torso from picking up surface-bound multi-drug resistant bacteria from the patient's bed linens or skin, leaving a high risk of tracking the pathogen to the next patient."
+      },
+      {
+        "type": "text",
+        "value": "**Choice E (Mask and face shield):** This combination is designed to provide comprehensive mucosal protection against respiratory droplets or liquid splashes. It leaves the hands and clothing completely unprotected against contact with physical surfaces, which is the exact mechanism by which multi-drug resistant strains spread through a clinical unit."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "The cornerstone of **Contact Precautions** for patients with multi-drug resistant organisms (MDROs) is the routine use of **gloves and a gown** upon entering the patient care environment. This protocol physically shields the clinician's skin and clothing from contact with resistant bacteria, minimizing the risk of environmental cross-contamination."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21001,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21002",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "What should you do when dealing with an extinguisher?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Aim, pull, squeeze, sweep"
+      },
+      {
+        "letter": "B",
+        "text": "Pull, aim, sweep, squeeze"
+      },
+      {
+        "letter": "C",
+        "text": "Aim, squeeze, pull, sweep"
+      },
+      {
+        "letter": "D",
+        "text": "Pull, aim, squeeze, sweep"
+      },
+      {
+        "letter": "E",
+        "text": "Sweep, aim, pull, squeeze"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**D) Pull, aim, squeeze, sweep**"
+      },
+      {
+        "type": "table",
+        "title": "How to Use a Fire Extinguisher (PASS Method)",
+        "headers": [],
+        "rows": [
+          [
+            "**P - Pull**",
+            "• Pull out the safety pin • Breaks the seal • Unlocks the handle • Gets the extinguisher ready"
+          ],
+          [
+            "**A - Aim**",
+            "• Point at the base of the fire • Do not aim at flames or smoke • Aim at the fuel (where the fire starts)"
+          ],
+          [
+            "**S - Squeeze**",
+            "• Press the handle • Releases the fire-fighting spray • Controls the flow"
+          ],
+          [
+            "**S - Sweep**",
+            "• Move side to side • Cover the whole fire area • Helps stop the fire from coming back"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "In institutional hospital emergency response and occupational safety, the standard protocol for operating a fire extinguisher is designated by the universally accepted acronym **PASS**. This sequential mnemonic outlines the specific physical actions required to safely and effectively discharge a portable fire extinguisher during an incipient-stage fire:"
+      },
+      {
+        "type": "text",
+        "value": "**P - Pull: Pull the pin** located at the top of the extinguisher. This action breaks the tamper seal and unlocks the operating lever, allowing the handle to be depressed."
+      },
+      {
+        "type": "text",
+        "value": "**A - Aim: Aim low** at the base of the fire, not at the flames themselves. Suppressing the fuel source at the bottom is critical to interrupting the chemical chain reaction of combustion."
+      },
+      {
+        "type": "text",
+        "value": "**S - Squeeze: Squeeze the handle** or lever to compress the internal mechanism and release the pressurized extinguishing agent (such as dry chemical powder, $CO_2$, or water)."
+      },
+      {
+        "type": "text",
+        "value": "**S - Sweep: Sweep from side to side** moving across the base of the fire. Maintain a safe distance (typically 6–8 feet) and continue sweeping until the fire is completely extinguished or the tank is empty."
+      },
+      {
+        "type": "text",
+        "value": "Within a healthcare facility, the PASS protocol is tightly integrated with the overall hospital fire response plan, often summarized by the overarching acronym **RACE**: **R**escue anyone in immediate danger, **A**ctivate the fire alarm, **C**onstain the fire by closing doors, and **E**xtinguish/Evacuate using the **PASS** method."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/93489b6b2fea9f86.jpg",
+        "caption": "Pull Aim Squeeze Sweep Stock Illustrations – 49 Pull Aim ..."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21002,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21003",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Where is smoking allowed in a hospital?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Designated area in the psychiatric ward under specific circumstances"
+      },
+      {
+        "letter": "B",
+        "text": "Smoking is not allowed under any circumstances in the hospital"
+      },
+      {
+        "letter": "C",
+        "text": "E-cigarettes are allowed"
+      },
+      {
+        "letter": "D",
+        "text": "Smoking is allowed anywhere in the hospital"
+      },
+      {
+        "letter": "E",
+        "text": "Designated outdoor smoking ventilation zones only"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A. Designated area in the psychiatric ward under specific circumstances**"
+      },
+      {
+        "type": "text",
+        "value": "While modern public health laws and hospital accreditation bodies (such as the Joint Commission or local healthcare design standards) mandate strictly smoke-free environments across healthcare facilities to reduce second-hand smoke exposure and minimize fire hazards, specialized exceptions exist within **acute inpatient psychiatric units and long-term mental health facilities**."
+      },
+      {
+        "type": "text",
+        "value": "Inpatient psychiatric settings frequently manage patients experiencing severe acute psychosis, major substance withdrawal, or profound psychological distress. In these highly controlled medical environments, nicotine serves as a powerful modifier of central nervous system neurochemistry:"
+      },
+      {
+        "type": "text",
+        "value": "**Neurochemical and Metabolic Nuance:** Nicotine acts as an agonist at nicotinic acetylcholine receptors, stimulating the release of dopamine and serotonin, which many psychiatric patients utilize as a maladaptive coping mechanism for severe anxiety or agitation."
+      },
+      {
+        "type": "text",
+        "value": "**Pharmacokinetic Interactions:** Abrupt nicotine cessation triggers severe withdrawal that can mimic or exacerbate acute agitation, potentially escalating to patient aggression or a clinical emergency. Furthermore, hydrocarbons in tobacco smoke induce the hepatic enzyme **cytochrome P450 (CYP) 1A2**. Sudden cessation of smoking removes this enzyme induction, causing a rapid, hazardous increase in the serum levels of certain antipsychotic medications metabolized by CYP1A2 (most notably **clozapine** and **olanzapine**), predisposing the patient to acute drug toxicity."
+      },
+      {
+        "type": "text",
+        "value": "Consequently, to maintain clinical safety, prevent violent escalations, and manage complex behavioral emergencies, specific regulatory guidelines permit designated, highly monitored smoking areas within psychiatric wards under strict medical supervision and clinical criteria."
+      },
+      {
+        "type": "text",
+        "value": "**Choice B (Smoking is not allowed under any circumstances in the hospital):** It reflects standard institutional policy across nearly all general medical and surgical wards. However, it fails to account for the unique administrative and clinical exceptions carved out for inpatient psychiatric and behavioral health units to preserve immediate environmental safety and prevent severe drug-interaction alterations."
+      },
+      {
+        "type": "text",
+        "value": "**Choice C (E-cigarettes are allowed):** Electronic nicotine delivery systems (ENDS) are prohibited inside health facilities. While they do not generate combustible ambient smoke, they release aerosols containing volatile organic compounds and fine particulates. Furthermore, they are unregulated in terms of exact delivery dosages, making them inappropriate for institutional containment or medical management."
+      },
+      {
+        "type": "text",
+        "value": "**Choice D (Smoking is allowed anywhere in the hospital):** This is an obsolete historical practice. Permitting unrestricted smoking inside a modern medical facility is universally banned due to the catastrophic risk of fire in environments utilizing pressurized, highly supplemental oxygen systems, alongside the obvious systemic health hazards to vulnerable patients."
+      },
+      {
+        "type": "text",
+        "value": "**Choice E (Designated outdoor smoking ventilation zones only):** While many hospital campuses feature designated outdoor smoking spaces for staff or visitors away from main entryways, this option is sub-optimal because it does not address the internal clinical reality of an acute, involuntarily detained psychiatric patient who cannot safely or legally leave locked units to access the outdoors."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "While modern medical facilities enforce strict smoke-free campus policies, narrow regulatory exemptions permit **designated smoking areas within inpatient psychiatric units under restricted circumstances**. This exception prevents acute withdrawal-induced behavioral crises and mitigates dangerous pharmacokinetic fluctuations in antipsychotic medications (like clozapine) metabolized by the tobacco-induced **CYP1A2** enzyme pathway."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21003,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21004",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "For blood transfusion, the profile of infectious diseases that is done in Jordan according to WHO is:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "HBsAg, Herpes, HIV, HCV, Syphilis"
+      },
+      {
+        "letter": "B",
+        "text": "HRsAg, Rubella, HIV, HCV, Syphilis"
+      },
+      {
+        "letter": "C",
+        "text": "HBsAg, HIV, HCV, Syphilis"
+      },
+      {
+        "letter": "D",
+        "text": "HBsAg, Anti-HBc, HIV, HCV, Syphilis"
+      },
+      {
+        "letter": "E",
+        "text": "HBsAg, CMV, HIV, HCV, Syphilis"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**D. HBsAg, Anti-HBc, HIV, HCV, Syphilis**"
+      },
+      {
+        "type": "table",
+        "title": "infectious disease testing",
+        "headers": [
+          "Infection",
+          "Test",
+          "Purpose / Notes"
+        ],
+        "rows": [
+          [
+            "**HIV**",
+            "HIV Ag-Ab (4th generation)",
+            "Detects both HIV antibodies and p24 antigen; early detection of infection."
+          ],
+          [
+            "**Hepatitis B**",
+            "HBsAg + HBcAb (core antibody)",
+            "HBsAg indicates active infection; HBcAb indicates past or ongoing infection."
+          ],
+          [
+            "**Hepatitis C**",
+            "HCV Ag-Ab",
+            "Detects antibodies to HCV and HCV antigen for current infection."
+          ],
+          [
+            "**Syphilis**",
+            "RPR / VDRL (screening) + TPHA / FTA-ABS (confirmatory)",
+            "Screening and confirmation of Treponema pallidum infection."
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "The **World Health Organization (WHO)** mandates that all blood donations must be screened for key **transfusion-transmitted infections (TTIs)** to ensure blood safety. These include **HIV**, **Hepatitis B virus (HBV)**, **Hepatitis C virus (HCV)**, and **Syphilis (Treponema pallidum)**."
+      },
+      {
+        "type": "text",
+        "value": "In **Jordan**, blood bank protocols follow WHO standards and further strengthen **HBV detection** by adding **Anti-HBc (Hepatitis B core antibody)** in addition to **HBsAg (Hepatitis B surface antigen)**."
+      },
+      {
+        "type": "text",
+        "value": "The inclusion of **Anti-HBc** helps detect **occult HBV infection**, where **HBsAg may be negative** but infection is still present. This significantly reduces the risk of **post-transfusion hepatitis B transmission**."
+      },
+      {
+        "type": "text",
+        "value": "**Choice A (HBsAg, Herpes, HIV, HCV, Syphilis):** Herpes Simplex Virus (HSV-1 and HSV-2) is not a standard transfusion-transmitted infection screened in blood banks. HSV typically causes localized mucosal or cutaneous infections, exhibits brief viremic phases, and is not transmitted efficiently via blood components, making routine donor screening unnecessary and cost-prohibitive."
+      },
+      {
+        "type": "text",
+        "value": "**Choice B (HRsAg, Rubella, HIV, HCV, Syphilis):** \"HRsAg\" is an erroneous medical acronym (likely a typographical distractor for HBsAg). Furthermore, Rubella virus screening is standard in antenatal care to prevent congenital rubella syndrome, but it is not included in routine adult blood donation screening protocols as it does not pose a primary blood-borne transfusion hazard."
+      },
+      {
+        "type": "text",
+        "value": "**Choice C (HBsAg, HIV, HCV, Syphilis):** This represents the baseline, absolute minimum international standard core screening profile recommended by the WHO for low-resource settings. However, it is an incomplete answer for the specific national protocol implemented in Jordan, which advances safety by mandating the addition of **Anti-HBc** to eliminate occult HBV transmission risks."
+      },
+      {
+        "type": "text",
+        "value": "**Choice E (HBsAg, CMV, HIV, HCV, Syphilis):** Cytomegalovirus (CMV) screening is not performed on general, allogeneic blood donor pools. Instead, CMV-seronegative blood units are selected on an ad-hoc, targeted basis for specifically highly vulnerable populations, such as low-birth-weight neonates, intrauterine transfusions, or severely immunocompromised transplant recipients. For general populations, leukoreduction (leukocyte depletion) is considered functionally equivalent to CMV-seronegative selection."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "The national blood transfusion protocol in Jordan screens donors for **HBsAg, Anti-HBc, HIV, HCV, and Syphilis**. The addition of **Anti-HBc** to standard **HBsAg** testing is an advanced safety mechanism designed to identify and exclude donors with occult or latent Hepatitis B infections that would otherwise bypass isolated surface antigen assays."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21004,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21005",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "One of the following is associated with droplet transmission. Which one?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Influenza"
+      },
+      {
+        "letter": "B",
+        "text": "Tuberculosis"
+      },
+      {
+        "letter": "C",
+        "text": "Pseudomonas"
+      },
+      {
+        "letter": "D",
+        "text": "Malaria"
+      },
+      {
+        "letter": "E",
+        "text": "Salmonella"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A. Influenza**"
+      },
+      {
+        "type": "table",
+        "title": "Major Patterns of Transmission of Healthcare-Associated Germs",
+        "headers": [],
+        "rows": [
+          [
+            "**Direct Contact**",
+            "• **Reservoir/Source:** Patients, health-care workers • **Transmission:** Direct physical contact (e.g., shaking hands, giving a bath, abdominal palpation, contact with blood or body fluids through skin lesions) • **Examples of Germs:** Staphylococcus aureus, Gram-negative rods, respiratory viruses, HAV, HBV, HIV **• PPE:** Gloves + gown"
+          ],
+          [
+            "**Indirect Contact**",
+            "• **Reservoir/Source:** Medical devices, equipment, endoscopes, objects (e.g., shared toys in pediatric wards) • **Transmission:** Spread through an intermediate object (e.g., not changing gloves between patients, sharing a stethoscope) • **Examples of Germs: Salmonella spp**., **Pseudomonas spp**., Acinetobacter spp., Stenotrophomonas maltophilia, Respiratory Syncytial Virus (RSV) **• PPE:** Gloves + gown"
+          ],
+          [
+            "**Droplet**",
+            "• **Reservoir/Source:** Patients, health-care workers • **Transmission:** Large respiratory droplets (>5 µm) over short distances (e.g., sneezing, talking, coughing, suctioning) • **Examples of Germs: Influenza virus**, Staphylococcus aureus, Neisseria meningitidis, SARS-associated coronavirus **• PPE:** Surgical mask"
+          ],
+          [
+            "**Airborne**",
+            "• **Reservoir/Source:** Patients, health-care workers, hot water, dust • **Transmission:** Droplet nuclei (<5 µm) or dust particles remain suspended in air and spread within a room or over long distances • **Examples of Germs: Mycobacterium tuberculosis**, Legionella spp. **• PPE:** N95 + negative pressure"
+          ],
+          [
+            "**Common Vehicle**",
+            "• **Reservoir/Source:** Food, water, medications • **Transmission:** Contaminated inanimate vehicle infects multiple patients (e.g., contaminated drinking water, unsafe injections) • **Examples of Germs: Salmonella spp**., HIV, HBV, Gram-negative rods"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "In hospital infection control and epidemiology, pathogens are classified by their primary mode of transmission to determine the appropriate **Transmission-Based Precautions**. **Droplet transmission** occurs when an infected individual coughs, sneezes, or talks, generating large-particle respiratory aerosols (strictly defined as **>5 μm** in diameter)."
+      },
+      {
+        "type": "text",
+        "value": "Because of their large size and mass, these droplets do not remain suspended in the air for long periods; they travel short distances—typically **≤3 to 6 feet (∼1 to 2 meters)**—before gravity pulls them down onto the **mucosal surfaces (nasal, oral, or conjunctival)** of a susceptible host."
+      },
+      {
+        "type": "text",
+        "value": "The **Influenza virus** is a classic example of a respiratory pathogen primarily transmitted via **large droplets**. Managing a hospitalized patient with influenza requires **standard precautions plus Droplet Precautions**, which include placing the patient in a **private room** (or cohorting with patients infected with the same pathogen) and requiring healthcare workers to wear a **standard surgical mask** upon entering the room."
+      },
+      {
+        "type": "text",
+        "value": "**Choice B (Tuberculosis):** Mycobacterium tuberculosis is the definitive prototype for **airborne transmission** (**droplet nuclei ≤5 μm**). Unlike influenza droplets, desiccated tubercle bacilli remain suspended in the air for hours and can travel through ventilation systems. Prevention requires an **N95 respirator** and a **negative-pressure isolation room** to prevent spread into public areas."
+      },
+      {
+        "type": "text",
+        "value": "**Choice C (Pseudomonas):** Pseudomonas aeruginosa is an opportunistic, water-loving Gram-negative rod primarily spread via **contact transmission** (direct contact with contaminated water, medical equipment, or healthcare workers’ hands). In high-risk settings such as ICUs or burn units, **Contact Precautions** are used."
+      },
+      {
+        "type": "text",
+        "value": "**Choice D (Malaria):** Plasmodium species are transmitted exclusively via a **vector-borne mechanism** through the bite of an infected female **Anopheles mosquito**. It is not transmitted via respiratory droplets or aerosols."
+      },
+      {
+        "type": "text",
+        "value": "**Choice E (Salmonella):** Non-typhoidal Salmonella species are transmitted via the **fecal–oral route**, typically through ingestion of contaminated food or water. Hospitalized patients with active diarrhea may require **Contact Precautions** to prevent environmental contamination."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "**Droplet transmission** involves large respiratory particles (**>5 μm**) that travel short distances (**≤6 feet**) and deposit on mucosal surfaces, requiring a **surgical mask** (e.g., **Influenza**). In contrast, **airborne transmission** involves smaller particles (**≤5 μm**) that remain suspended in air, requiring an **N95 respirator and negative-pressure room** (e.g., **Tuberculosis**)."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21005,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21006",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "All of the following are high-alert medications, except:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Insulin"
+      },
+      {
+        "letter": "B",
+        "text": "Neuromuscular blocking agent"
+      },
+      {
+        "letter": "C",
+        "text": "LMWH (Low molecular weight heparin)"
+      },
+      {
+        "letter": "D",
+        "text": "3% Sodium chloride"
+      },
+      {
+        "letter": "E",
+        "text": "5% Dextrose"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**E. 5% Dextrose**"
+      },
+      {
+        "type": "table",
+        "title": "High-Alert Medications",
+        "headers": [],
+        "rows": [
+          [
+            "Category / Type",
+            "Medication (Class or Specific)",
+            "Route / Form / Notes"
+          ],
+          [
+            "Adrenergic agonists",
+            "Epinephrine, Phenylephrine, Norepinephrine",
+            "IV"
+          ],
+          [
+            "Adrenergic antagonists",
+            "Propranolol, Metoprolol, Labetalol",
+            "IV"
+          ],
+          [
+            "Anesthetic agents",
+            "Propofol, Ketamine",
+            "IV / inhaled"
+          ],
+          [
+            "Antiarrhythmics",
+            "Lidocaine, Amiodarone",
+            "IV"
+          ],
+          [
+            "Anticoagulants",
+            "Heparin, Warfarin",
+            "IV / oral"
+          ],
+          [
+            "Chemotherapeutic agents",
+            "Methotrexate",
+            "Oral / parenteral"
+          ],
+          [
+            "Oral hypoglycemics",
+            "(e.g., sulfonylureas, metformin)",
+            "Oral"
+          ],
+          [
+            "Inotropes",
+            "Digoxin, Milrinone",
+            "IV"
+          ],
+          [
+            "Sedation agents",
+            "Midazolam, chloral hydrate",
+            "IV / oral"
+          ],
+          [
+            "Opioids",
+            "morphine, fentanyl, others",
+            "IV / oral / transdermal"
+          ],
+          [
+            "Neuromuscular blockers",
+            "Succinylcholine",
+            "IV"
+          ],
+          [
+            "Colchicine",
+            "Colchicine",
+            "Injection / oral"
+          ],
+          [
+            "Insulin",
+            "Insulin",
+            "SC / IV"
+          ],
+          [
+            "Magnesium sulfate",
+            "Magnesium sulfate",
+            "IV injection"
+          ],
+          [
+            "Oxytocin",
+            "Oxytocin",
+            "IV"
+          ],
+          [
+            "Nitroprusside",
+            "Nitroprusside",
+            "IV infusion"
+          ],
+          [
+            "Potassium chloride",
+            "Potassium chloride",
+            "IV (high-risk infusion)"
+          ],
+          [
+            "Promethazine",
+            "Promethazine",
+            "IV"
+          ],
+          [
+            "Sodium chloride (concentrated)",
+            "Sodium chloride",
+            "IV injection (hypertonic forms)"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "According to the **Institute for Safe Medication Practices (ISMP)**, **high-alert medications** are drugs that bear a heightened risk of causing significant patient harm when they are used in error. Although the consequences of an error with these medications are not necessarily more common, the absolute severity of the resulting injury or systemic complications is significantly higher."
+      },
+      {
+        "type": "text",
+        "value": "**Dextrose 5% in water (D5W)** is an isotonic, non-hypertonic maintenance fluid that rapidly distributes into total body water as the glucose is metabolized, leaving free water. It is classified as a standard maintenance and vehicle solution, not a high-alert medication. In contrast, **hypertonic dextrose solutions** (such as **Dextrose 20%** or greater intended for central line administration) are designated as high-alert due to risks of severe tissue necrosis, thrombophlebitis, and rapid osmotic shifts if administered improperly."
+      },
+      {
+        "type": "text",
+        "value": "**Choice A (Insulin):** Insulin (both subcutaneous and intravenous) is universally designated as a high-alert medication. Errors in dosing, concentration selection, or failure to adjust for nutritional intake frequently lead to severe, life-threatening **hypoglycemia**, which can precipitate seizures, irreversible encephalopathy, or death."
+      },
+      {
+        "type": "text",
+        "value": "**Choice B (Neuromuscular blocking agent):** Agents like succinylcholine, rocuronium, or vecuronium are high-alert medications because accidental administration outside of a controlled, mechanically ventilated setting results in immediate **respiratory paralysis** and asphyxiation while the patient remains completely conscious."
+      },
+      {
+        "type": "text",
+        "value": "**Choice C (LMWH [Low molecular weight heparin]):** All antithrombotics and anticoagulants (including enoxaparin and dalteparin) are classified as high-alert medications. Dosing calculations based on weight or renal function errors run a narrow therapeutic window, predisposing patients to catastrophic hidden internal hemorrhage or retroperitoneal bleeding."
+      },
+      {
+        "type": "text",
+        "value": "**Choice D (Sodium chloride 3%):** Hypertonic saline is an archetype of high-alert concentrated electrolytes. Inadvertent boluses or rapid infusion rates can provoke irreversible **osmotic demyelination syndrome (ODS)** or severe fluid shifts leading to acute pulmonary edema. It is strictly banned from general hospital ward floor stocks."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "**High-alert medications** require institutional safeguards (such as independent double-checks and restricted access) due to their potential to cause severe, catastrophic patient harm during an operational error. Isotonic maintenance solutions like **Dextrose 5%** are not high-alert, whereas hypertonic electrolytes, insulins, anticoagulants, and paralytics carry this formal designation."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21006,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21007",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "A 45-year-old patient with severe anemia presents with a hemoglobin of 7 g/dl. The attending physician orders one unit of packed red blood cells (RBCs) to be transfused, and hemoglobin levels are planned to be checked post-transfusion.\n\nThe hemoglobin will increase by adding one unit of RBC by how much?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "2.5 g/dl"
+      },
+      {
+        "letter": "B",
+        "text": "2 g/dl"
+      },
+      {
+        "letter": "C",
+        "text": "1.5 g/dl"
+      },
+      {
+        "letter": "D",
+        "text": "1 g/dl"
+      },
+      {
+        "letter": "E",
+        "text": "0.5 g/dl"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**D. 1 g/dl**"
+      },
+      {
+        "type": "table",
+        "title": "Blood Components",
+        "headers": [
+          "Blood Component",
+          "Volume / Composition",
+          "Storage / Shelf-life",
+          "Indications",
+          "Key Notes / Dose"
+        ],
+        "rows": [
+          [
+            "**Whole Blood**",
+            "• **~450 ml** • Unseparated blood",
+            "• **Rarely used today** • Reserved for emergencies",
+            "• **Acute massive hemorrhage** in adults",
+            "• Most donations are **separated into components**"
+          ],
+          [
+            "**Packed Red Cells (PRBCs)**",
+            "• **250 ± 50 ml** • Plasma removed • Hb **~20 g/100 ml** • PCV **55–75%**",
+            "• **Refrigerated** • Shelf-life **~35–42 days**",
+            "• **Massive blood loss** • **Anemia of chronic disease** • Hemoglobinopathies • Perioperative Hb **<7 g/dL**",
+            "• **1 unit ↑ Hb ~1 g/dL** • **Not needed if Hb >10 g/dL**"
+          ],
+          [
+            "**Platelets**",
+            "• Whole blood unit: **~55 × 10⁹** • Apheresis unit: **~240 × 10⁹**",
+            "• **Room temperature** • **Constant agitation** • Shelf-life **5 days**",
+            "• Bleeding due to **thrombocytopenia** • **Platelet dysfunction** • Prophylaxis if platelets **<20 × 10³/μL**",
+            "• **1 dose ↑ ~30 × 10⁹/μL (1 hr)** • Infusion in **~15 min**"
+          ],
+          [
+            "**Fresh Frozen Plasma (FFP)**",
+            "• **150 ± 50 ml** • All plasma proteins",
+            "• **Frozen −18 to −30°C** • Shelf-life **~1 year** • Thaw use within **24 hrs**",
+            "• **Coagulopathy correction**: • Warfarin excess • Vitamin K deficiency • Liver disease • DIC • Dilutional coagulopathy • Factor XI deficiency • TTP",
+            "• Dose: **15 ml/kg (~3–5 units)**"
+          ],
+          [
+            "**Cryoprecipitate**",
+            "• **25 ± 5 ml per bag** • Usually **10 units pooled**",
+            "• Use within **6 hrs of thawing**",
+            "• **Fibrinogen replacement** • **vWD** • **Hemophilia A** • **DIC bleeding** • Uremic platelet dysfunction",
+            "• **10 bags ≈ 2 g fibrinogen** • ↑ fibrinogen ~**70 mg/dL** • Infuse **rapidly**"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "In standard transfusion medicine, a single unit of standard **packed red blood cells (PRBCs)** has a volume of approximately 250–300 mL and contains roughly 50–60g of pure hemoglobin. For an average-sized adult (70 kg) with an intact, stable blood volume, infusing one unit of PRBCs will predictably raise the systemic **hemoglobin (Hb) concentration by approximately 1 g/dL** and the overall **hematocrit (Hct) by roughly 3%**."
+      },
+      {
+        "type": "text",
+        "value": "**Choice A (2.5 g/dl):** An increase of **2.5 g/dL** after a single unit of **packed red blood cells (PRBCs)** is generally **physiologically implausible in adults**. Achieving such a large rise would require either a **massive transfusion effect** or a patient with an **extremely low blood volume**, such as an **infant or neonate**, where **weight-based transfusion dosing (10–15 mL/kg)** is used instead of standard adult units."
+      },
+      {
+        "type": "text",
+        "value": "**Choice B (2 g/dl):** An increase of **2 g/dL** is typically expected after transfusion of **two units of PRBCs**, not one. Historically, clinicians often ordered \"**two units of PRBCs**\" by default, but modern **restrictive transfusion strategies** recommend a \"**one-unit transfusion followed by reassessment**\" approach in **hemodynamically stable, non-bleeding patients**."
+      },
+      {
+        "type": "text",
+        "value": "**Choice C (1.5 g/dl):** While a **1.5 g/dL increase** may occasionally occur in patients who are **significantly volume-depleted or hemoconcentrated** at the time of transfusion, the standard teaching is that **one unit of PRBCs raises hemoglobin by approximately 1 g/dL** in an average adult."
+      },
+      {
+        "type": "text",
+        "value": "**Choice E (0.5 g/dl):** A minimal post-transfusion increase of only **0.5 g/dL** may suggest **incomplete transfusion**, **hemodilution in a fluid-overloaded patient**, **ongoing occult hemorrhage** (e.g., **gastrointestinal bleeding**), or an **acute hemolytic transfusion reaction** leading to destruction of transfused red blood cells."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "In an average-sized adult, administration of one unit of packed red blood cells (PRBCs) predictably increases the systemic hemoglobin concentration by **1 g/dL** and the hematocrit by **3%**. Modern guidelines emphasize a restrictive threshold, recommending transfusion only when hemoglobin falls below 7 g/dL in stable, asymptomatic patients."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21007,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21008",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "The prescribing physician must sign the verbal and telephone order when the emergency is over, not more than:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "8 hours"
+      },
+      {
+        "letter": "B",
+        "text": "24 hours"
+      },
+      {
+        "letter": "C",
+        "text": "2 hours"
+      },
+      {
+        "letter": "D",
+        "text": "48 hours"
+      },
+      {
+        "letter": "E",
+        "text": "12 hours"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B. 24 hours**"
+      },
+      {
+        "type": "table",
+        "title": "",
+        "headers": [
+          "Order Type",
+          "When Used",
+          "Requirement",
+          "Time to Sign"
+        ],
+        "rows": [
+          [
+            "Verbal order",
+            "Emergency/urgent situations",
+            "Read back confirmation required",
+            "**Within 24 hours**"
+          ],
+          [
+            "Telephone order",
+            "Remote urgent communication",
+            "Read-back + documentation",
+            "**Within 24 hours**"
+          ],
+          [
+            "Written order",
+            "Routine care",
+            "Direct physician documentation",
+            "Immediate"
+          ],
+          [
+            "STAT order",
+            "Immediate action required",
+            "No delay allowed",
+            "Immediate execution"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "Verbal and telephone orders are permitted only in **urgent or emergency clinical situations** to avoid delay in patient care. However, because they are more prone to **communication and transcription errors**, they require **timely authentication**."
+      },
+      {
+        "type": "text",
+        "value": "The prescribing physician must **review and sign the order within 24 hours** (institutional policy may vary slightly, but **24 hours is the standard exam answer** in most medical licensing contexts)."
+      },
+      {
+        "type": "text",
+        "value": "This ensures:"
+      },
+      {
+        "type": "text",
+        "value": "Legal validity of the order"
+      },
+      {
+        "type": "text",
+        "value": "Documentation accuracy"
+      },
+      {
+        "type": "text",
+        "value": "Patient safety and medico-legal accountability"
+      },
+      {
+        "type": "text",
+        "value": "**Choice A (hours 8):** While an 8-hour window corresponds to a standard nursing or resident shift change—making it an ideal timeframe to close out open charts before handing over care—it is not the official regulatory maximum mandate. Utilizing an overly restrictive 8-hour hard limit would heavily penalize physicians attending to back-to-back surgical cases or prolonged multi-patient emergencies."
+      },
+      {
+        "type": "text",
+        "value": "**Choice C (hours 2):** A 2-hour window is often required for the documentation of a complete operative report or a post-anesthesia evaluation. However, forcing a physician to physically or electronically sign a verbal order within 2 hours of an emergency is logistically unfeasible in critical care settings, making this distractor incorrect."
+      },
+      {
+        "type": "text",
+        "value": "**Choice D (hours 48):** A 48-hour window is occasionally the maximum grace period granted for peripheral elements of chart completion, such as finalizing a discharge summary or dictating long-form consultation notes. For high-risk elements like unsigned medication or restraint orders, waiting 48 hours introduces an unacceptable delay in institutional safety checkpoints."
+      },
+      {
+        "type": "text",
+        "value": "**Choice E (hours 12):** Twelve hours is a common benchmark used for re-evaluating certain clinical protocols (such as continuous telemetry reviews or renewing certain types of non-emergent behavioral restraints). It is not the standard legal or regulatory deadline enforced globally for verifying emergency telephone orders."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "Emergency verbal and telephone orders carry a high risk of medical error and require a mandatory \"read-back\" verification by the receiving nurse. To comply with institutional quality and legal standards, the ordering clinician must officially authenticate and countersign the order within a strict **24-hour** window."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21008,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21009",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "A 29-year-old nurse is assigned to care for a patient with suspected pulmonary tuberculosis. Before entering the patient’s room, she wears a mask, gloves, and gown as part of standard infection control measures.\n\nWhy do we use PPE?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "To protect healthcare providers"
+      },
+      {
+        "letter": "B",
+        "text": "To protect patients and their relatives"
+      },
+      {
+        "letter": "C",
+        "text": "To meet hospital policy requirements"
+      },
+      {
+        "letter": "D",
+        "text": "To avoid contamination of equipment"
+      },
+      {
+        "letter": "E",
+        "text": "To satisfy legal and regulatory mandates"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A. To protect healthcare providers**"
+      },
+      {
+        "type": "table",
+        "title": "Personal protective equipment (PPE)",
+        "headers": [],
+        "rows": [
+          [
+            "**Definition**",
+            "A collection of physical barriers to protect against and/or prevent the transmission of microbiological, chemical, and/or radiological hazards"
+          ],
+          [
+            "**Purpose**",
+            "**Prevents the spread of infection between patients and healthcare personnel (HCP)**"
+          ],
+          [
+            "**Examples**",
+            "Gloves, gowns, masks, face shields, respirators"
+          ],
+          [
+            "**General Principles**",
+            "- Work from clean to dirty areas - Change gloves and gowns: • When heavily soiled • Before using shared or portable equipment • Upon leaving a patient's room - Perform hand hygiene before and after PPE use"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "**Personal Protective Equipment (PPE)** in a clinical setting refers to specialized clothing or equipment worn by healthcare workers to protect against **infectious agents** and **bodily fluids**. The primary target of protection for any piece of PPE is the **wearer (the healthcare provider)**."
+      },
+      {
+        "type": "text",
+        "value": "In the case of **Mycobacterium tuberculosis**, transmission occurs via **airborne droplet nuclei (≤5 μm in size)**, which can remain suspended in the air for prolonged periods. When a healthcare worker uses PPE—specifically an **N95 respirator (or higher-level protection)** along with **gloves and a gown**—the primary function is to prevent inhalation of these infectious particles into the **alveolar spaces**, thereby reducing the risk of **latent or active tuberculosis infection**."
+      },
+      {
+        "type": "text",
+        "value": "Although **source control** (such as placing a **surgical mask on the patient**) helps protect others, the PPE worn by clinical staff primarily functions as a **barrier protecting the healthcare provider** from infection."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/98ce735e7264696b.jpg",
+        "caption": "1 Introduction | Personal Protective Equipment and Personal Protective  Technology Product Standardization for a Resilient Public Health Supply  Chain: Proceedings of a Workshop | The National Academies Press"
+      },
+      {
+        "type": "text",
+        "value": "**Choice B (To protect patients and their relatives):** While sterile gowns and gloves are used in surgical theaters or reverse isolation (neutropenic precautions) to protect highly vulnerable patients from a provider's flora, standard PPE donned before entering a known infectious isolation room—like a tuberculosis suite—is intended to protect the staff member. Patient source control is achieved by placing a mask on the patient or using negative-pressure ventilation. Thus, this is secondary or incorrect in this context."
+      },
+      {
+        "type": "text",
+        "value": "**Choice C (To meet hospital policy requirements):** Although hospitals strictly enforce mandatory infection control protocols, these policies are a bureaucratic mechanism rather than the fundamental clinical or biological purpose of the equipment. The underlying rationale for the policy itself is to prevent occupational acquisition of hazardous pathogens."
+      },
+      {
+        "type": "text",
+        "value": "**Choice D (To avoid contamination of equipment):** Environmental safety and equipment decontamination are handled via surface antiseptics, barrier films, and architectural controls (like UV germicidal irradiation). PPE is anatomically engineered to shield the human body's mucosal membranes, skin, and respiratory tract, not static equipment."
+      },
+      {
+        "type": "text",
+        "value": "**Choice E (To satisfy legal and regulatory mandates):** Regulatory bodies (such as OSHA or equivalent national health ministries) mandate PPE access to enforce workplace safety. However, this is an administrative consequence rather than the direct, primary clinical objective of donning the gear, making it a suboptimal distractor."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21009,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21027",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Direct Coombs test is used for detection of:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Allo antibodies"
+      },
+      {
+        "letter": "B",
+        "text": "Auto antibody"
+      },
+      {
+        "letter": "C",
+        "text": "Both allo and auto antibodies"
+      },
+      {
+        "letter": "D",
+        "text": "Auto antibodies, but sometimes allo"
+      },
+      {
+        "letter": "E",
+        "text": "None of them"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B) Auto antibody**"
+      },
+      {
+        "type": "text",
+        "value": "The **Direct Coombs test** detects **autoantibodies or complement proteins bound directly to the surface of the patient’s red blood cells**, which is a hallmark of **autoimmune hemolytic anemia (AIHA)**. It helps distinguish **immune-mediated hemolysis** from other causes of anemia. **Alloantibodies**, which occur in response to transfusion or pregnancy, are usually detected by the **Indirect Coombs test**. Direct Coombs positivity indicates that the patient’s immune system is targeting **their own red blood cells**, leading to **premature destruction and hemolysis**."
+      },
+      {
+        "type": "table",
+        "title": "Direct vs. Indirect Coombs Test",
+        "headers": [
+          "Feature",
+          "Direct Coombs Test (DAT)",
+          "Indirect Coombs Test (IAT)"
+        ],
+        "rows": [
+          [
+            "**Definition**",
+            "Detects antibodies that are **directly attached to the surface of RBCs**",
+            "Detects **free (unbound) antibodies** present in the patient’s serum"
+          ],
+          [
+            "**Positive Result Indicates**",
+            "Patient’s RBCs are coated with autoantibodies and/or complement causing hemolysis",
+            "Presence of circulating anti-RBC antibodies in serum that may cause **HDFN** (Hemolytic Disease of the Newborn) or **transfusion reactions**"
+          ],
+          [
+            "**Etiologies / Causes**",
+            "- Autoimmune hemolytic anemia - Alloimmune hemolytic anemia - Hemolytic disease of the newborn (HDN) - Drug-induced autoimmune hemolytic anemia (e.g., methyldopa, penicillin, cephalosporins, NSAIDs, immunotherapy, chemotherapy)",
+            "- Blood typing - Antibody screening (esp. for **Rh-negative mothers**)"
+          ],
+          [
+            "**Clinical Utility**",
+            "Used to **diagnose hemolysis** due to antibodies bound to RBCs",
+            "Used to **screen blood compatibility** and prevent transfusion reactions or HDFN"
+          ],
+          [
+            "**Main Difference**",
+            "Detects **cell-bound antibodies**",
+            "Detects **serum antibodies (not bound)**"
+          ]
+        ]
+      },
+      {
+        "type": "image",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Coombs_test_schematic.png/800px-Coombs_test_schematic.png",
+        "caption": "undefined"
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/b57e07a782d0c517.jpg",
+        "caption": "Direct and indirect Coombs tests"
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "**Choice A) Allo antibodies** – Alloantibodies are detected by the **Indirect Coombs test**, not the direct test. **Choice C) Both allo and auto antibodies** – The Direct Coombs test specifically detects **bound autoantibodies**, not alloantibodies. **Choice D) Auto antibodies, but sometimes allo** – The test does not reliably detect alloantibodies; indirect testing is required. **Choice E) None of them** – The test is specifically designed to detect **autoantibodies**; this choice is incorrect."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21027,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up",
+        "1 figure(s) not embedded — will render broken"
+      ],
+      "figures_missing": 1
+    }
+  },
+  {
+    "id": "mcq-21028",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "When should you recap a needle?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "You should never recap a needle"
+      },
+      {
+        "letter": "B",
+        "text": "When you have a helper"
+      },
+      {
+        "letter": "C",
+        "text": "If the disposal is immediate"
+      },
+      {
+        "letter": "D",
+        "text": "Only if wearing gloves"
+      },
+      {
+        "letter": "E",
+        "text": "Only after disinfecting the area"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) You should never recap a needle**"
+      },
+      {
+        "type": "text",
+        "value": "**Recapping needles** significantly increases the risk of **needle-stick injuries** and transmission of **bloodborne pathogens** such as **HIV, HBV, and HCV**. The safest practice is to immediately **dispose of used needles** into an approved **sharps container** without recapping. This is a key principle of **universal precautions** and **infection control** in healthcare settings, ensuring both healthcare worker and patient safety."
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "**Choice B) When you have a helper** – Assistance does not eliminate the risk of injury; recapping is still unsafe. **Choice C) If the disposal is immediate** – Immediate disposal is correct; recapping before disposal is unnecessary and risky. **Choice D) Only if wearing gloves** – Gloves do not prevent needle-stick injuries or infection. **Choice E) Only after disinfecting the area** – Disinfection does not make recapping safe; sharps should go directly into a container."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21028,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21029",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Which of the following has the highest risk of healthcare-associated infections?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "HIV"
+      },
+      {
+        "letter": "B",
+        "text": "HBV"
+      },
+      {
+        "letter": "C",
+        "text": "HCV"
+      },
+      {
+        "letter": "D",
+        "text": "Syphilis"
+      },
+      {
+        "letter": "E",
+        "text": "Influenza"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B) HBV**"
+      },
+      {
+        "type": "text",
+        "value": "**Hepatitis B virus (HBV)** poses the **highest risk of transmission** after percutaneous or mucosal exposure in healthcare settings due to its **high viral load** and stability outside the body. The risk of infection after a **needle-stick injury** from an HBV-positive source can reach **up to 30% in unvaccinated individuals**. In comparison, **HCV** has an estimated transmission risk of 1.8–10%, **HIV** 0.3%, and **syphilis** is very rarely transmitted through occupational exposure. Vaccination against HBV is highly effective and forms a cornerstone of **infection prevention in healthcare workers**."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/60d92351d2d2fccf.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "**Choice A) HIV** – The transmission risk after needle-stick injury is approximately 0.3%, much lower than HBV. **Choice C) HCV** – Transmission risk is higher than HIV but still lower than HBV (1.8–10%). **Choice D) Syphilis** – Rarely transmitted via occupational exposure, primarily spreads through sexual contact. **Choice E) Influenza** – Transmitted via droplets, not primarily a bloodborne occupational risk in healthcare settings."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21029,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21030",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "All of the following are considered PPE except:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Gloves"
+      },
+      {
+        "letter": "B",
+        "text": "Uniform"
+      },
+      {
+        "letter": "C",
+        "text": "Face shield"
+      },
+      {
+        "letter": "D",
+        "text": "Shoe cover"
+      },
+      {
+        "letter": "E",
+        "text": "Gown"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B) Uniform**"
+      },
+      {
+        "type": "text",
+        "value": "**Gloves** are used to protect hands from direct contact with infectious material **(Choice A)**, **face shields** protect the eyes and face from splashes and droplets **(Choice C)**, **shoe covers** prevent contamination of footwear in sterile or high-risk areas **(Choice D)**, and **gowns** protect skin and clothing from exposure to pathogens **(Choice E)**. In contrast, a **uniform** is standard work attire worn by healthcare staff but is **not classified as PPE**, as it does not provide barrier protection against infectious agents and is not intended to be a protective measure in itself. PPE is designed specifically to **prevent exposure to infectious material**, whereas uniforms serve professional and identification purposes."
+      },
+      {
+        "type": "table",
+        "title": "Types of PPE and Proper Use",
+        "headers": [],
+        "rows": [
+          [
+            "**Gloves**",
+            "- Anticipated exposure to body fluids or infectious material - Contact with mucous membranes - Contact with nonintact skin - Handling chemicals - During aerosol-generating procedures ==- Working with or around patients on **contact precautions**=="
+          ],
+          [
+            "**Gowns**",
+            "- Anticipated clothing/body exposure to blood or body fluids - During aerosol-generating procedures ==- Working with or around patients on **contact precautions**=="
+          ],
+          [
+            "**Masks (surgical/medical)**",
+            "- Anticipated exposure to respiratory secretions - Risk of sprays/splashes of blood or body fluids - Should also be worn by **coughing patients** - During aerosol-generating procedures - During procedures requiring **sterile technique**  ==- Working with or around patients on **droplet precautions**=="
+          ],
+          [
+            "**Respirators (N95, elastomeric, PAPR)**",
+            "- During aerosol-generating procedures with certain pathogens - Working with or around patients on **airborne precautions**"
+          ],
+          [
+            "**Face Protection (face shield, goggles)**",
+            "- Anticipated exposure to respiratory secretions - Risk of sprays/splashes of blood or body fluids - During aerosol-generating procedures"
+          ]
+        ]
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/9155a1d0e689172b.png",
+        "caption": ""
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21030,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21031",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Rarest blood group?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "A+"
+      },
+      {
+        "letter": "B",
+        "text": "AB+"
+      },
+      {
+        "letter": "C",
+        "text": "AB-"
+      },
+      {
+        "letter": "D",
+        "text": "O+"
+      },
+      {
+        "letter": "E",
+        "text": "B+"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**C) AB-**"
+      },
+      {
+        "type": "text",
+        "value": "The **rarest blood group** in the general population is **AB negative**, found in less than 1% of people worldwide. Individuals with AB negative blood can receive red blood cells from **AB-, A-, B-, or O- donors**, but can only donate red blood cells to **AB+ or AB- recipients**. Blood group rarity has important implications for **emergency transfusions** and **blood bank inventory management**, making AB negative highly valuable. **A+**, **O+**, and **B+** are among the most common blood groups, and **AB+** is also more frequent than AB-."
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "**Choice A) A+** – A common blood type found in roughly 30% of the population, making it easy to find for transfusions. **Choice B) AB+** – While less common than A+ or O+, it is not the rarest and is found in 3–5% of people. **Choice D) O+** – The most common blood type worldwide, frequently used in emergency transfusions. **Choice E) B+** – More common than AB-, found in about 8–10% of the population depending on region."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21031,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21032",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "First thing you should know about infection control?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Hand washing"
+      },
+      {
+        "letter": "B",
+        "text": "Vaccination"
+      },
+      {
+        "letter": "C",
+        "text": "Use of personal protective equipment (PPE)"
+      },
+      {
+        "letter": "D",
+        "text": "Isolation of infected patients"
+      },
+      {
+        "letter": "E",
+        "text": "Disinfection of hospital surfaces"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Hand washing**"
+      },
+      {
+        "type": "text",
+        "value": "The cornerstone of **infection control** is **proper hand hygiene**, which includes washing with soap and water or using alcohol-based hand sanitizers. This simple intervention significantly reduces the transmission of **bacteria, viruses, and fungi** within healthcare settings and is effective regardless of the type of pathogen. Hand washing must be performed before and after **patient contact**, after handling body fluids, and after touching contaminated objects. While other measures such as PPE, isolation, and surface disinfection are important, they do not match the universal applicability and impact of hand hygiene."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/1bab1ac2a823f425.png",
+        "caption": ""
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/cc497baa25b5cca9.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "**Choice B) Vaccination** – Protects against specific pathogens like hepatitis B or influenza but does not prevent the broad range of infections encountered in hospitals. **Choice C) Use of personal protective equipment (PPE)** – Essential for barrier protection but ineffective if hand hygiene is neglected before and after use. **Choice D) Isolation of infected patients** – Limits spread from known cases but does not address transmission from asymptomatic carriers or unrecognized infections. **Choice E) Disinfection of hospital surfaces** – Reduces environmental contamination but cannot stop direct transmission via contaminated hands of healthcare workers."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21032,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21033",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Transmission of health care-associated pathogens from one patient to another:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Sick patients near them"
+      },
+      {
+        "letter": "B",
+        "text": "Health care workers hands"
+      },
+      {
+        "letter": "C",
+        "text": "Washing machine"
+      },
+      {
+        "letter": "D",
+        "text": "Bed sheets"
+      },
+      {
+        "letter": "E",
+        "text": "Food"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B) Health care workers hands**"
+      },
+      {
+        "type": "text",
+        "value": "The most common mode of **health care-associated infection (HAI) transmission** is through the **hands of health care workers**. When proper **hand hygiene** is not performed between patient contacts, microorganisms such as **MRSA, VRE, C. difficile, and gram-negative bacilli** can easily spread from one patient to another. Hand hygiene with **alcohol-based rubs or soap and water** is the single most effective measure to prevent cross-transmission and reduce the incidence of hospital-acquired infections."
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "A) **Sick patients near them** – patient proximity alone does not usually spread infection without a vector like contaminated hands or equipment."
+      },
+      {
+        "type": "text",
+        "value": "C) **Washing machine** – while laundry can harbor pathogens, hospital protocols ensure **disinfection**, so it is not the primary route of transmission."
+      },
+      {
+        "type": "text",
+        "value": "D) **Bed sheets** – can become contaminated but are secondary reservoirs; direct transfer by **hands** remains the critical factor."
+      },
+      {
+        "type": "text",
+        "value": "E) **Food** – foodborne pathogens may cause outbreaks, but this is not the main route for **hospital-acquired infections**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21033,
+    "_year": "2024",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21043",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "A set of infection control practices used to prevent transmission of diseases is a definition of:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Standard precaution"
+      },
+      {
+        "letter": "B",
+        "text": "Policies"
+      },
+      {
+        "letter": "C",
+        "text": "Hand hygiene"
+      },
+      {
+        "letter": "D",
+        "text": "Quarantine"
+      },
+      {
+        "letter": "E",
+        "text": "Isolation"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Standard precaution**"
+      },
+      {
+        "type": "text",
+        "value": "**Standard precautions** consist of **infection control practices applied to all patients**, regardless of their diagnosis, to **prevent the transmission of infectious diseases (Choice A)**. These include **hand hygiene, use of personal protective equipment (PPE), safe injection practices, respiratory hygiene, and proper handling of contaminated equipment or surfaces**. **Policies** refer to **institutional rules or guidelines** that guide behavior but are **not the direct practices themselves (Choice B)**. Measures like **quarantine, isolation, and hand hygiene** are parts of broader infection control strategies but are considered **components within standard precautions**, not the full definition."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21043,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21045",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "When dealing with a patient with a multidrug-resistant pathogen, you should wear:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Gloves and gown"
+      },
+      {
+        "letter": "B",
+        "text": "Eye goggles"
+      },
+      {
+        "letter": "C",
+        "text": "Sterile unit"
+      },
+      {
+        "letter": "D",
+        "text": "Rebreather mask"
+      },
+      {
+        "letter": "E",
+        "text": "Surgical cap"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Gloves and gown**"
+      },
+      {
+        "type": "text",
+        "value": "When caring for patients with **multidrug-resistant organisms (MDROs)**, **contact precautions** are recommended, which include **wearing gloves and gowns** to prevent transmission via **hands and clothing**. This helps protect both healthcare workers and other patients from contamination. **Eye protection, sterile units, and rebreather masks** are not required for routine care of MDRO patients unless there is a **risk of splashes or aerosol-generating procedures**. Proper hand hygiene is also essential before and after patient contact."
+      },
+      {
+        "type": "table",
+        "title": "Types of isolation precautions",
+        "headers": [
+          "Precaution Type",
+          "Transmission Method",
+          "Examples / Indications",
+          "Healthcare Personnel (HCP) PPE",
+          "Special Considerations"
+        ],
+        "rows": [
+          [
+            "**Contact Precautions**",
+            "Direct contact with body fluids or contaminated surfaces (fomites)",
+            "==- Drug-resistant pathogens (MRSA, VRE)== - Enteric infections (C. difficile, E. coli O157:H7) - Skin conditions (scabies, impetigo, varicella, draining abscesses)",
+            "==Gloves and gowns **even if direct contact not expected**==",
+            "- Dedicate medical equipment to one patient; disinfect if reused - Emphasize hand hygiene"
+          ],
+          [
+            "**Droplet Precautions**",
+            "Large respiratory droplets (>5 μm) via coughing, sneezing, or talking",
+            "- Neisseria meningitidis - Bordetella pertussis ==- Influenza, Parainfluenza, Adenovirus== - Haemophilus influenzae type B - Mycoplasma pneumoniae - Rubella",
+            "Mask when within 6 feet of patient; patient wears mask during transport",
+            "- Standard hand hygiene - Limit patient movement; mask patient if transported"
+          ],
+          [
+            "**Airborne Precautions**",
+            "Aerosolized particles (<5 μm) that remain suspended in air",
+            "- Tuberculosis - Varicella",
+            "Fitted N95 respirator or PAPR when entering room; patient wears surgical mask during transport",
+            "- Patient in Airborne Infection Isolation Room (AIIR) with negative pressure - Frequent air changes (6–12 cycles/hour) - HEPA filtration of outgoing air"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "**Choice B) Eye goggles** – Only needed if there is a risk of **splashes of bodily fluids**; not required for routine MDRO contact. **Choice C) Sterile unit** – Sterile attire is used in **surgical procedures**, not for routine MDRO care. **Choice D) Rebreather mask** – Respiratory protection is only required for **airborne pathogens**, not for standard MDRO contact. **Choice E) Surgical cap** – Caps are used in **operating rooms** and sterile procedures, not for routine contact precautions."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21045,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21046",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Which of the following is transmitted by droplets?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Chickenpox"
+      },
+      {
+        "letter": "B",
+        "text": "Tuberculosis"
+      },
+      {
+        "letter": "C",
+        "text": "Influenza"
+      },
+      {
+        "letter": "D",
+        "text": "Measles"
+      },
+      {
+        "letter": "E",
+        "text": "Hepatitis A"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**C) Influenza**"
+      },
+      {
+        "type": "text",
+        "value": "**Influenza** is primarily transmitted through **respiratory droplets** produced when an infected person **coughs, sneezes, or talks**. Droplet precautions in healthcare include **mask use, eye protection, and patient isolation** to prevent transmission. In contrast, **chickenpox and measles** are transmitted via **airborne particles**, which can remain suspended in the air, and **tuberculosis** is spread via **airborne droplet nuclei**, requiring airborne precautions. **Hepatitis A** is transmitted through the **fecal-oral route**, not droplets."
+      },
+      {
+        "type": "table",
+        "title": "Major patterns of transmission of healthcare-associated germs",
+        "headers": [
+          "Mode of Transmission",
+          "Reservoir / Source",
+          "Transmission Dynamics",
+          "Examples of Germs"
+        ],
+        "rows": [
+          [
+            "**Direct contact**",
+            "Patients, health-care workers",
+            "Direct physical contact between source and patient (e.g., shaking hands, giving a bath, abdominal palpation, contact with blood or body fluids through skin lesions)",
+            "Staphylococcus aureus, Gram-negative rods, respiratory viruses, HAV, HBV, HIV"
+          ],
+          [
+            "**Indirect contact**",
+            "Medical devices, equipment, endoscopes, objects (shared toys in pediatric wards)",
+            "Transmission via an intermediate object (usually inanimate); e.g., not changing gloves between patients, sharing stethoscope",
+            "==Salmonella spp, Pseudomonas spp,== Acinetobacter spp, S. maltophilia, Respiratory Syncytial Virus"
+          ],
+          [
+            "**Droplet**",
+            "Patients, health-care workers",
+            "Transmission via large particle droplets (>5 µm) through the air over short distances; e.g., sneezing, talking, coughing, suctioning",
+            "==Influenza virus==, Staphylococcus aureus, Neisseria meningitidis, SARS-associated coronavirus"
+          ],
+          [
+            "**Airborne**",
+            "Patients, health-care workers, hot water, dust",
+            "Propagation of germs in nuclei (<5 µm) from droplets or dust, airborne in the same room or over long distances; e.g., breathing",
+            "==Mycobacterium tuberculosis==, Legionella spp"
+          ],
+          [
+            "**Common vehicle**",
+            "Food, water, medication",
+            "Contaminated inanimate vehicle transmits microbial agent to multiple patients; e.g., drinking contaminated water, unsafe injection",
+            "==Salmonella spp==, HIV, HBV, Gram-negative rods"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "**Choice A) Chickenpox** – Transmitted via **airborne route**, not droplet; requires airborne precautions. **Choice B) Tuberculosis** – Spread by **airborne droplet nuclei**, not large respiratory droplets. **Choice D) Measles** – Highly contagious via **airborne transmission**, not droplets. **Choice E) Hepatitis A** – Spread through **fecal-oral contamination**, not respiratory droplets."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21046,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21048",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Which blood borne pathogen has the greatest risk of exposure to healthcare workers?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "HIV"
+      },
+      {
+        "letter": "B",
+        "text": "HBV"
+      },
+      {
+        "letter": "C",
+        "text": "HCV"
+      },
+      {
+        "letter": "D",
+        "text": "Hepatitis A"
+      },
+      {
+        "letter": "E",
+        "text": "HTLV-1"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B) HBV**"
+      },
+      {
+        "type": "text",
+        "value": "**Hepatitis B virus (HBV)** poses the **highest occupational transmission risk to healthcare workers (Choice B)**, especially if the source patient is **HBeAg positive**, with transmission rates up to **30% without prophylaxis**. **HIV (Choice A)** carries a much lower transmission risk of about **0.3% per needlestick**, while **HCV (Choice C)** has a risk of around **1.8%**. **Hepatitis A (Choice D)** is not transmitted through blood but via the **fecal-oral route**, and **HTLV-1 (Choice E)** is rare and less efficiently transmitted. HBV risk can be significantly reduced through **vaccination and post-exposure prophylaxis with HBIG**."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/60d92351d2d2fccf.png",
+        "caption": ""
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21048,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21069",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Regarding the handling of sensitive patient information, all of the following are correct except:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Not expose the information without the patient’s approval"
+      },
+      {
+        "letter": "B",
+        "text": "If the patient is non-communicable, ask their carers and family"
+      },
+      {
+        "letter": "C",
+        "text": "Explore all sensitive information to confirm the truth"
+      },
+      {
+        "letter": "D",
+        "text": "The patient’s privacy is your top priority"
+      },
+      {
+        "letter": "E",
+        "text": "Share information only when legally or ethically required"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**C) Explore all sensitive information to confirm the truth**"
+      },
+      {
+        "type": "text",
+        "value": "When dealing with **sensitive patient information**, healthcare professionals must follow **strict confidentiality principles**, ensuring **information is not disclosed without the patient’s consent** ((**Choice C**)) if the patient is **unable to communicate**, limited disclosure to authorized carers or family members may be appropriate, but only to the extent necessary for care ((**Choice C**)) **patient privacy remains a top priority** in all circumstances ((**Choice C**)) actively probing into all sensitive matters merely to “confirm the truth” is neither ethically justified nor legally supported, and violates the principle of **respect for autonomy and confidentiality** ((**Choice C**))"
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21069,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21096",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "“Let us review what you have told me,” this is called?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Summation"
+      },
+      {
+        "letter": "B",
+        "text": "Reframing"
+      },
+      {
+        "letter": "C",
+        "text": "Reflection"
+      },
+      {
+        "letter": "D",
+        "text": "Interpretation"
+      },
+      {
+        "letter": "E",
+        "text": "Clarification"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**C) Reflection**"
+      },
+      {
+        "type": "text",
+        "value": "**Reflection** is a **communication technique** in which the listener **mirrors back or summarizes** what the speaker has said, helping to **confirm understanding, show empathy, and encourage further discussion**. By saying, “Let us review what you have told me,” the speaker ensures they have **accurately understood the patient or client**, and it provides an opportunity for clarification or elaboration. Reflection is widely used in **counseling, medical interviews, and therapeutic conversations** to strengthen the interaction."
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "A) **Summation** – involves **summarizing all key points at the end** of a session, not immediate mirroring of statements."
+      },
+      {
+        "type": "text",
+        "value": "B) **Reframing** – changes the **perspective or context** of what was said, not simply reflecting it back."
+      },
+      {
+        "type": "text",
+        "value": "D) **Interpretation** – involves providing a **meaning or explanation** beyond what the speaker said, rather than echoing it."
+      },
+      {
+        "type": "text",
+        "value": "E) **Clarification** – focuses on **asking for more details or explanation**, not reflecting what was already said."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21096,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21122",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "About paternalism all are true except:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Focus here is on care rather than autonomy"
+      },
+      {
+        "letter": "B",
+        "text": "Doctor is the expert, and the patient is expected to cooperate"
+      },
+      {
+        "letter": "C",
+        "text": "Patient’s role is passive"
+      },
+      {
+        "letter": "D",
+        "text": "Doctor is like a close friend to the patient"
+      },
+      {
+        "letter": "E",
+        "text": "It emphasizes a hierarchical doctor–patient relationship"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**D) Doctor is like a close friend to the patient**"
+      },
+      {
+        "type": "text",
+        "value": "Paternalism in the doctor–patient relationship is characterized by a focus on **care rather than autonomy** (Choice A), where the **doctor is viewed as the expert** and makes decisions in the perceived best interest of the patient while the patient is expected to cooperate (Choice B), the **patient’s role is passive** in this model (Choice C) because the doctor dominates the decision-making process, and the relationship emphasizes a **hierarchical structure between doctor and patient** (Choice E), this approach can be useful in emergencies or when patients lack decision-making capacity, but it is criticized in modern medical ethics because it undermines **patient autonomy** and shared decision-making."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/9d971be5bc1b2996.png",
+        "caption": "The Ethics of Withholding and Withdrawing Mechanical Ventilation |  Anesthesia Key"
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21122,
+    "_year": "2020",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21123",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Not true about cryoprecipitate is:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Rich source of fibrinogen"
+      },
+      {
+        "letter": "B",
+        "text": "Contains factor VIII"
+      },
+      {
+        "letter": "C",
+        "text": "Contains von Willebrand factor"
+      },
+      {
+        "letter": "D",
+        "text": "Indicated for hemophilia B"
+      },
+      {
+        "letter": "E",
+        "text": "Used in DIC with hypofibrinogenemia"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**D) Indicated for hemophilia B**"
+      },
+      {
+        "type": "text",
+        "value": "Cryoprecipitate is a **blood product derived from plasma** that is a concentrated source of **fibrinogen** (Choice A), it contains significant amounts of **factor VIII** (Choice B), and it also provides **von Willebrand factor** (Choice C), making it useful in certain bleeding disorders, it is commonly used in **disseminated intravascular coagulation with hypofibrinogenemia** (Choice E) because it can rapidly replenish fibrinogen levels, however, it is not used for **hemophilia B**, since hemophilia B is due to **factor IX deficiency**, and cryoprecipitate does not contain factor IX, instead, hemophilia B is treated with **factor IX concentrate**, additionally, cryoprecipitate is also used in congenital or acquired hypofibrinogenemia, uremic bleeding, and sometimes as part of massive transfusion protocols."
+      },
+      {
+        "type": "table",
+        "title": "Blood Component Therapy",
+        "headers": [
+          "Component",
+          "Indication / Use",
+          "Dosage Effect",
+          "Special Notes"
+        ],
+        "rows": [
+          [
+            "**Erythrocytes (RBCs)**",
+            "Increase **O₂-carrying capacity** in anemia or acute blood loss",
+            "1 unit ↑ hemoglobin by ~1 g/dL in a 70-kg patient",
+            "- Rarely indicated if Hb > 10 g/dL - Usually indicated if Hb < 7 g/dL - If Hb 7–10 g/dL → assess clinical status - Chronic anemia better tolerated than acute loss"
+          ],
+          [
+            "**Platelets**",
+            "Control bleeding due to **low count** (quantitative) or **abnormal function** (qualitative)",
+            "1 concentrate ↑ platelet count by ~5,000–10,000/μL",
+            "- Stable pt: transfuse if platelet count < 10,000–50,000/μL - Bleeding pt: transfuse if platelet count < 50,000/μL"
+          ],
+          [
+            "**Cryoprecipitate**",
+            "Treat bleeding in **fibrinogen < 100 mg/dL**",
+            "Provides factor VIII & von Willebrand factor",
+            "==Often used in congenital or acquired fibrinogen deficiencies=="
+          ],
+          [
+            "**Fresh Frozen Plasma (FFP)**",
+            "Replace multiple **clotting factors**",
+            "Higher levels of factors V & VIII than stored plasma",
+            "- Indications: clotting factor deficiencies, warfarin overdose, TTP, DIC, C1 esterase inhibitor deficiency, massive RBC transfusion ==- **Not for volume expansion** (infection risk)=="
+          ],
+          [
+            "**Stored Plasma**",
+            "Coagulation factor replacement (less factor V & VIII than FFP)",
+            "—",
+            "Used when FFP not available; slower correction of deficits"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21123,
+    "_year": "2020",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21128",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Blood preservative suitable for 35 days storage:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "CPDA"
+      },
+      {
+        "letter": "B",
+        "text": "EDTA"
+      },
+      {
+        "letter": "C",
+        "text": "Heparin"
+      },
+      {
+        "letter": "D",
+        "text": "Citrate"
+      },
+      {
+        "letter": "E",
+        "text": "Sodium fluoride"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) CPDA**"
+      },
+      {
+        "type": "text",
+        "value": "**CPDA (Citrate-Phosphate-Dextrose-Adenine)** is an **anticoagulant and preservative solution** used for **whole blood storage**, it provides **citrate to prevent clotting, phosphate as a buffer, dextrose for RBC metabolism, and adenine to maintain ATP levels**, allowing **red blood cells to remain viable for up to 35 days** under refrigerated conditions, making it the standard choice for **blood banking and transfusions**."
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "B) **EDTA** is an **anticoagulant** used for **hematology tests** but not suitable for long-term blood storage."
+      },
+      {
+        "type": "text",
+        "value": "C) **Heparin** prevents clotting but does not preserve **RBC viability for extended periods**."
+      },
+      {
+        "type": "text",
+        "value": "D) **Citrate** alone is used in **short-term storage or during transfusions** but not for 35-day preservation."
+      },
+      {
+        "type": "text",
+        "value": "E) **Sodium fluoride** is used as a **glycolysis inhibitor in glucose measurement**, not for blood storage."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21128,
+    "_year": "2020",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21671",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "About sensitive information, what is false?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Share all sensitive information with patient to gain truth"
+      },
+      {
+        "letter": "B",
+        "text": "You should take permission from patient before you tell third party about sexual abuse"
+      },
+      {
+        "letter": "C",
+        "text": "You should tell the teenager that you want to talk with his parents"
+      },
+      {
+        "letter": "D",
+        "text": "Confidentiality should be your priority"
+      },
+      {
+        "letter": "E",
+        "text": "Limit sharing information to only those involved in care"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Share all sensitive information with patient to gain truth**"
+      },
+      {
+        "type": "text",
+        "value": "In medical ethics and communication, handling sensitive information requires establishing trust, maintaining confidentiality, and focusing strictly on clinically relevant boundaries."
+      },
+      {
+        "type": "text",
+        "value": "A clinician does not \"share all sensitive information with a patient to gain truth.\" The patient is the primary source of their own sensitive data, and the provider's role is to gather necessary medical history compassionately, not to dump external sensitive disclosures onto the patient or interrogate them to \"gain truth.\" Probing or sharing irrelevant details violates the patient-centered relationship."
+      },
+      {
+        "type": "text",
+        "value": "The remaining choices reflect standard, true ethical practices regarding patient privacy and communication:"
+      },
+      {
+        "type": "text",
+        "value": "**(Choice B) You should take permission from patient before you tell third party about sexual abuse:** This is generally true. Patient autonomy and safety are paramount. Except in cases involving minors, vulnerable adults, or mandated public safety tracking laws, an adult patient's consent must be secured before disclosing experiences of abuse to outside parties to preserve safety and trust."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice C) You should tell the teenager that you want to talk with his parents:** This is a true practice of therapeutic transparency. When managing adolescent patients, maintaining a bridge of trust means openly discussing when and why parental involvement is clinically or legally necessary, rather than going behind the minor's back."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice D) Confidentiality should be your priority:** This is a core tenant of medical ethics. Safeguarding a patient's sensitive disclosures ensures they feel secure sharing honest historical data vital to proper diagnostic assessment."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice E) Limit sharing information to only those involved in care:** This is standard practice under the **\"circle of care\"** framework. Patient information must only be disseminated to direct care team members who require the data for immediate medical management."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "Ethical management of sensitive information centers on **confidentiality**, **patient autonomy**, and **clinical relevance**. Communicating with patients regarding sensitive matters should build a therapeutic alliance rather than serve as an adversarial attempt to extract or impose information."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21671,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21672",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Which of the following is not part of patient rights?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Inform the physician if he didn’t take the drug"
+      },
+      {
+        "letter": "B",
+        "text": "Know all information about its medical condition and all personal information"
+      },
+      {
+        "letter": "C",
+        "text": "The information is confidential, even after a patient’s death"
+      },
+      {
+        "letter": "D",
+        "text": "Always obtain consent before undertaking any examination or investigation"
+      },
+      {
+        "letter": "E",
+        "text": "Right to refuse treatment"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B) Know all information about its medical condition and all personal information**"
+      },
+      {
+        "type": "text",
+        "value": "**Patient rights** include **informing the physician about medication adherence** (Choice A), **maintaining confidentiality of medical information even after death** (Choice C), **obtaining informed consent before examinations or investigations** (Choice D), and **the right to refuse treatment** (Choice E), **but patients are not automatically entitled to all personal information of others or unrestricted access to every detail beyond what is necessary for their care, making choice B incorrect**"
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21672,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21679",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "FFP is an indication to all of the following except:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "TTP"
+      },
+      {
+        "letter": "B",
+        "text": "DIC or dilutional coagulopathy"
+      },
+      {
+        "letter": "C",
+        "text": "Factor XIII deficiency"
+      },
+      {
+        "letter": "D",
+        "text": "Factor XI deficiency"
+      },
+      {
+        "letter": "E",
+        "text": "All of the above"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**E) All of the above**"
+      },
+      {
+        "type": "table",
+        "title": "Blood Components",
+        "headers": [
+          "Blood Component",
+          "Volume / Composition",
+          "Storage / Shelf-life",
+          "Indications",
+          "Key Notes / Dose"
+        ],
+        "rows": [
+          [
+            "**Whole Blood**",
+            "• **~450 ml** • Unseparated blood",
+            "• **Rarely used today** • Reserved for emergencies",
+            "• **Acute massive hemorrhage** in adults",
+            "• Most donations are **separated into components**"
+          ],
+          [
+            "**Packed Red Cells (PRBCs)**",
+            "• **250 ± 50 ml** • Plasma removed • Hb **~20 g/100 ml** • PCV **55–75%**",
+            "• **Refrigerated** • Shelf-life **~35–42 days**",
+            "• **Massive blood loss** • **Anemia of chronic disease** • Hemoglobinopathies • Perioperative Hb **<7 g/dL**",
+            "• **1 unit ↑ Hb ~1 g/dL** • **Not needed if Hb >10 g/dL**"
+          ],
+          [
+            "**Platelets**",
+            "• Whole blood unit: **~55 × 10⁹** • Apheresis unit: **~240 × 10⁹**",
+            "• **Room temperature** • **Constant agitation** • Shelf-life **5 days**",
+            "• Bleeding due to **thrombocytopenia** • **Platelet dysfunction** • Prophylaxis if platelets **<20 × 10³/μL**",
+            "• **1 dose ↑ ~30 × 10⁹/μL (1 hr)** • Infusion in **~15 min**"
+          ],
+          [
+            "**Fresh Frozen Plasma (FFP)**",
+            "• **150 ± 50 ml** • All plasma proteins",
+            "• **Frozen −18 to −30°C** • Shelf-life **~1 year** • Thaw use within **24 hrs**",
+            "• **Coagulopathy correction**: • Warfarin excess • Vitamin K deficiency • Liver disease • DIC • Dilutional coagulopathy • Factor XI deficiency • TTP",
+            "• Dose: **15 ml/kg (~3–5 units)**"
+          ],
+          [
+            "**Cryoprecipitate**",
+            "• **25 ± 5 ml per bag** • Usually **10 units pooled**",
+            "• Use within **6 hrs of thawing**",
+            "• **Fibrinogen replacement** • **vWD** • **Hemophilia A** • **DIC bleeding** • Uremic platelet dysfunction",
+            "• **10 bags ≈ 2 g fibrinogen** • ↑ fibrinogen ~**70 mg/dL** • Infuse **rapidly**"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "**Fresh frozen plasma** contains all the proteins, specialized elements, and coagulation factors of the human clotting cascade, including fibrinogen, antithrombin, protein C, protein S, and factors II, V, VII, IX, X, XI, and XIII. Because it serves as a comprehensive volume replacement for clotting factor depletion, it is clinically indicated in a wide variety of mixed and isolated coagulopathies. It is used to manage massive hemorrhage, reverse warfarin toxicity when prothrombin complex concentrate is unavailable, correct dilution deficits during massive transfusions, and provide missing components in specific inherited or acquired factor deficiencies."
+      },
+      {
+        "type": "text",
+        "value": "(Choice A) **Thrombotic thrombocytopenic purpura** is managed primarily with **therapeutic plasma exchange**, utilizing fresh frozen plasma as the replacement fluid to replenish the missing or deficient ADAMTS13 metalloprotease enzyme."
+      },
+      {
+        "type": "text",
+        "value": "(Choice B) **Disseminated intravascular coagulation** and **dilutional coagulopathy** involve widespread depletion or dilution of multiple clotting factors, which is directly corrected by administering the comprehensive factor profile found within fresh frozen plasma."
+      },
+      {
+        "type": "text",
+        "value": "(Choice C) **Factor XIII deficiency** can be temporarily managed with fresh frozen plasma to deliver functional transglutaminase enzymes when virus-inactivated factor concentrates or cryoprecipitate are completely inaccessible."
+      },
+      {
+        "type": "text",
+        "value": "(Choice D) **Factor XI deficiency** requires fresh frozen plasma replacement during major surgeries or active bleeding episodes because specific recombinant factor XI concentrates are not universally available in standard blood banks."
+      },
+      {
+        "type": "text",
+        "value": "(Choice E)"
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "**Fresh frozen plasma** is a comprehensive blood product containing **all coagulation factors** of the clotting cascade, making it an appropriate therapeutic intervention for managing **thrombotic thrombocytopenic purpura**, **disseminated intravascular coagulation**, and rare **isolated factor deficiencies**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21679,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21701",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Apheresis platelet count?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "240 × 10^9"
+      },
+      {
+        "letter": "B",
+        "text": "150 × 10^9"
+      },
+      {
+        "letter": "C",
+        "text": "55 × 10^9"
+      },
+      {
+        "letter": "D",
+        "text": "400 × 10^9"
+      },
+      {
+        "letter": "E",
+        "text": "30 × 10^9"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) 240 × 10^9**"
+      },
+      {
+        "type": "text",
+        "value": "Platelet products derived for transfusion are typically collected via two major modalities: **whole blood donation** (where platelets are separated as a random donor buffy coat or platelet-rich plasma unit) and **apheresis** (single-donor platelets)."
+      },
+      {
+        "type": "text",
+        "value": "An **apheresis platelet unit** is collected using an automated cell separator machine that selectively filters out platelets and a small amount of plasma from a single donor while returning the red blood cells and remaining leukocytes back into the donor's circulation. According to international regulatory standards—such as the **Council of Europe (EDQM)** guidelines widely utilized across many medical board curricula—a standard single unit of apheresis platelets must contain a minimum therapeutic threshold of **≥200×109 to 240×109 platelets per unit**. A single apheresis collection is highly efficient, providing a substantial dose equivalent to 4 to 6 pooled whole blood-derived random platelet concentrates."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "A standard single **apheresis platelet unit** prepares a complete adult therapeutic dose, containing a target minimum yield of **240×109 platelets** per unit under European/EDQM guidelines, compared to a single **whole blood-derived random concentrate** which contains approximately **55×109 platelets**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21701,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21702",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Centrifugation of blood according to gravity from top to bottom?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Plasma, platelets, RBCs"
+      },
+      {
+        "letter": "B",
+        "text": "Platelets, plasma, RBCs"
+      },
+      {
+        "letter": "C",
+        "text": "Plasma, RBCs, platelets"
+      },
+      {
+        "letter": "D",
+        "text": "RBCs, platelets, plasma"
+      },
+      {
+        "letter": "E",
+        "text": "Platelets, RBCs, plasma"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Plasma, platelets, RBCs**"
+      },
+      {
+        "type": "text",
+        "value": "**Centrifugation of whole blood** separates its constituent components based on their relative densities (specific gravities). When an anticoagulated blood sample is subjected to centrifugal force, the components migrate and settle into distinct layers along a density gradient, with the densest cells packing at the bottom and the least dense liquid rising to the top."
+      },
+      {
+        "type": "text",
+        "value": "**Top Layer (Plasma):** Liquid plasma is the least dense component of blood (specific gravity ≈1.025). It remains at the very top of the tube, constituting about 55% of the total blood volume."
+      },
+      {
+        "type": "text",
+        "value": "**Middle Layer (Buffy Coat / Platelets & WBCs):** Immediately below the plasma lies a thin, whitish-gray layer known as the **buffy coat**. This layer contains **platelets** (specific gravity ≈1.040) and white blood cells (specific gravity ≈1.065), which are intermediate in density."
+      },
+      {
+        "type": "text",
+        "value": "**Bottom Layer (Red Blood Cells):** Erythrocytes (RBCs) are the densest cellular elements (specific gravity ≈1.090) due to their high iron-containing hemoglobin content. Consequently, they sediment at the very bottom of the tube, making up about 45% of the volume."
+      },
+      {
+        "type": "text",
+        "value": "Therefore, the correct physical arrangement from **top (lowest density) to bottom (highest density)** is **plasma, platelets (buffy coat), and RBCs**."
+      },
+      {
+        "type": "image",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/1/11/Blood-centrifugation-scheme.png",
+        "caption": "A diagram of a test tube showing three layers, with plasma on top, red blood cells on bottom, and a thin layer, called the buffy coat, in between"
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "Centrifugation separates anticoagulated whole blood by density. From **top (least dense) to bottom (most dense)**, the settled layers are **plasma**, the **buffy coat** (containing white blood cells and platelets), and packed **red blood cells (RBCs)**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21702,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "1 figure(s) not embedded — will render broken"
+      ],
+      "figures_missing": 1
+    }
+  },
+  {
+    "id": "mcq-21703",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Platelet storage method and duration?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "5 days, at room temperature"
+      },
+      {
+        "letter": "B",
+        "text": "1 year, at −18°C to −30°C"
+      },
+      {
+        "letter": "C",
+        "text": "5 days, at 4°C"
+      },
+      {
+        "letter": "D",
+        "text": "1 week, at room temperature"
+      },
+      {
+        "letter": "E",
+        "text": "2 days, at 37°C"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) 5 days, at room temperature**"
+      },
+      {
+        "type": "table",
+        "title": "Storage and Shelf Life of Blood Components",
+        "headers": [
+          "Blood Component",
+          "Storage Temperature",
+          "Shelf Life"
+        ],
+        "rows": [
+          [
+            "**Whole Blood**",
+            "**1–6°C**",
+            "**35 days** (up to 42 days with some preservative solutions)"
+          ],
+          [
+            "**Packed Red Blood Cells (PRBCs/RBCs)**",
+            "**1–6°C**",
+            "**35–42 days** (depending on anticoagulant-preservative solution)"
+          ],
+          [
+            "**Platelets**",
+            "**20–24°C** with continuous gentle agitation",
+            "**5 days** (up to 7 days in some countries with bacterial testing)"
+          ],
+          [
+            "**Fresh Frozen Plasma (FFP)**",
+            "**≤ −18°C**",
+            "**1 year**"
+          ],
+          [
+            "**Cryoprecipitate**",
+            "**≤ −18°C**",
+            "**1 year**"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "**Platelet concentrates** are essential blood components used to treat or prevent bleeding in patients with thrombocytopenia or platelet dysfunction. Unlike other major blood components, platelets must be stored under very specific environmental conditions to maintain their structural integrity and physiological viability (the \"platelet storage lesion\")."
+      },
+      {
+        "type": "text",
+        "value": "According to standard blood banking and regulatory guidelines (such as the FDA and AABB), platelets must be stored at **room temperature (20°C to 24°C)** under **continuous gentle agitation**. Continuous agitation on a mechanical rotator or agitator is critical to ensure adequate gas exchange (O2​ and CO2​) across the gas-permeable plastic storage bag, preventing localized hypoxia, lactic acidosis, and subsequent platelet activation or death."
+      },
+      {
+        "type": "text",
+        "value": "Because they are stored at ambient room temperatures, platelets carry a significantly higher risk of bacterial proliferation compared to refrigerated or frozen blood products. To mitigate the risk of transfusion-transmitted bacterial infections, their maximum allowable shelf life is strictly capped at **5 days** from the time of collection."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice B) 1 year, at −18°C to −30°C:** This temperature range and shelf life are standard for **Fresh Frozen Plasma (FFP)** and cryoprecipitate. Freezing platelets under standard protocols causes severe structural membrane damage and rapid clearance by the recipient's reticuloendothelial system upon transfusion."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice C) 5 days, at 4°C:** Refrigeration (2°C to 6°C) is the standard storage protocol for **Packed Red Blood Cells (PRBCs)**. Exposing platelets to cold temperatures induces irreversible structural changes (\"cold-induced activation\"), which causes them to be rapidly cleared from circulation by hepatic macrophages following transfusion, rendering them therapeutically ineffective for restoring circulating platelet counts."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice D) 1 week, at room temperature:** While storing platelets at room temperature is correct, extending the duration to 1 week (7 days) exceeds the standard 5-day safety limit. A 7-day storage window dramatically elevates the risk of life-threatening bacterial contamination."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice E) 2 days, at 37°C:** A temperature of 37°C represents physiological body temperature. Storing blood components at this elevated temperature would promote rapid bacterial overgrowth and accelerated protein/cellular degradation within hours."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "**Platelet concentrates** must be stored at **room temperature (20°C to 24°C)** with **continuous agitation** to preserve functionality. Due to the risk of bacterial overgrowth at ambient temperatures, their shelf life is strictly limited to a maximum of **5 days**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21703,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21704",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Why should health care professionals wear PPE?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "To protect themselves"
+      },
+      {
+        "letter": "B",
+        "text": "To not have to wash hands frequently"
+      },
+      {
+        "letter": "C",
+        "text": "To reduce hospital costs"
+      },
+      {
+        "letter": "D",
+        "text": "To avoid patient interaction"
+      },
+      {
+        "letter": "E",
+        "text": "To improve patient recovery"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) To protect themselves**"
+      },
+      {
+        "type": "text",
+        "value": "**Personal Protective Equipment (PPE)**—which includes items such as gloves, medical gowns, face shields, surgical masks, and respirators—serves as a primary physical barrier in infection control. The fundamental purpose of PPE in a healthcare setting is to **protect healthcare professionals** from exposure to infectious agents, hazardous biological materials, and chemical substances during the course of clinical duty."
+      },
+      {
+        "type": "text",
+        "value": "By preventing direct contact with blood, bodily fluids, respiratory droplets, and airborne pathogens, PPE mitigates the risk of occupational transmission of diseases (such as hepatitis, tuberculosis, or respiratory viruses). While PPE also plays an indirect role in preventing the cross-contamination of pathogens from providers to vulnerable patients, its primary regulatory and design mandate is to act as a shield to secure the safety of the individual wearing it."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice B) To not have to wash hands frequently:** Wearing PPE is never a substitute for hand hygiene. Hand hygiene must be performed rigorously before donning and immediately after doffing PPE, as pathogens can easily be transferred to skin or mucosal surfaces during the removal process."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice C) To reduce hospital costs:** Procurement, stocking, and proper disposal of specialized disposable PPE components represent a substantial ongoing operational expense for healthcare facilities, rather than a cost-reduction strategy."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice D) To avoid patient interaction:** PPE is intentionally designed to facilitate safe, direct clinical evaluation and bedside care for infectious or compromised patients, ensuring that essential patient-provider interaction can safely proceed."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice E) To improve patient recovery:** While maintaining a sterile environment indirectly protects patients from nosocomial (hospital-acquired) infections, PPE itself does not directly modulate or accelerate a patient's biological recovery process."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "The primary objective of **Personal Protective Equipment (PPE)** is to **protect healthcare workers** by creating a physical barrier against infectious materials and hazardous fluids. It must always be paired with proper **hand hygiene** protocols."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21704,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21705",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Question about sensitive information. One is false",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Not expose the information without the patient's approval"
+      },
+      {
+        "letter": "B",
+        "text": "If the patient was non-communicable, ask their carers and family"
+      },
+      {
+        "letter": "C",
+        "text": "Explore all sensitive information to confirm the truth"
+      },
+      {
+        "letter": "D",
+        "text": "The patient privacy is your top priority"
+      },
+      {
+        "letter": "E",
+        "text": "Share the information with colleagues to ensure accuracy"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**C) Explore all sensitive information to confirm the truth**"
+      },
+      {
+        "type": "text",
+        "value": "Handling sensitive patient information (such as substance use, sexual history, or mental health details) requires a strict adherence to medical ethics, specifically the principles of **autonomy, confidentiality, and beneficence**."
+      },
+      {
+        "type": "text",
+        "value": "Gathering sensitive information must always be patient-centered, non-judgmental, and bounded by **clinical relevance**. Forcefully probing or exploring all sensitive details purely to cross-examine the patient or \"confirm the truth\" is unethical. It breaches the therapeutic alliance, violates patient boundaries, and serves no legitimate medical purpose if the details do not directly impact the diagnosis, safety, or management plan. Clinicians should only ask sensitive questions that are necessary for care, ensuring they explain why the information is needed to build trust."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice A) Not expose the information without the patient's approval:** This is a true statement representing the core of **patient confidentiality**. Except under strict, legally mandated exceptions (e.g., duty to warn, child abuse, or specific reportable public health hazards), information disclosed within the doctor-patient relationship must not be shared without explicit consent."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice B) If the patient was non-communicable, ask their carers and family:** This is a true and necessary clinical practice. If a patient is incapacitated, altered, or otherwise unable to communicate, obtaining a collateral history from family members, legal surrogates, or primary caregivers is critical to ensuring patient safety and providing accurate treatment."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice D) The patient privacy is your top priority:** This is a true statement. Safeguarding privacy is essential to professional medical standards and ensures that patients feel secure enough to reveal honest, critical medical histories without fear of stigma or exposure."
+      },
+      {
+        "type": "text",
+        "value": "**(Choice E) Share the information with colleagues to ensure accuracy:** This is considered a true statement within the context of the **\"circle of care.\"** Discussing case details with senior consultants, members of the direct treating team, or multidisciplinary colleagues is an standard and appropriate practice to ensure diagnostic accuracy and optimize patient outcomes."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "Discussing sensitive data must always be guided by **clinical necessity and relevance**. Interrogating a patient or exploring non-essential sensitive information simply to \"confirm the truth\" is an ethical violation that destroys rapport, whereas maintaining privacy, obtaining surrogate history when necessary, and consulting within the circle of care are standard medical practices."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21705,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21737",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "At which temperature is Cryoprecipitate stored?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "−30°C"
+      },
+      {
+        "letter": "B",
+        "text": "−80°C"
+      },
+      {
+        "letter": "C",
+        "text": "0°C"
+      },
+      {
+        "letter": "D",
+        "text": "−18°C"
+      },
+      {
+        "letter": "E",
+        "text": "−40°C"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**D) −18°C**"
+      },
+      {
+        "type": "table",
+        "title": "Storage and Shelf Life of Blood Components",
+        "headers": [
+          "Blood Component",
+          "Storage Temperature",
+          "Shelf Life"
+        ],
+        "rows": [
+          [
+            "**Whole Blood**",
+            "**1–6°C**",
+            "**35 days** (up to 42 days with some preservative solutions)"
+          ],
+          [
+            "**Packed Red Blood Cells (PRBCs/RBCs)**",
+            "**1–6°C**",
+            "**35–42 days** (depending on anticoagulant-preservative solution)"
+          ],
+          [
+            "**Platelets**",
+            "**20–24°C** with continuous gentle agitation",
+            "**5 days** (up to 7 days in some countries with bacterial testing)"
+          ],
+          [
+            "**Fresh Frozen Plasma (FFP)**",
+            "**≤ −18°C**",
+            "**1 year**"
+          ],
+          [
+            "**Cryoprecipitate**",
+            "**≤ −18°C**",
+            "**1 year**"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "**Cryoprecipitate** is a concentrated blood product prepared from **fresh frozen plasma (FFP)**. The manufacturing process involves slowly thawing FFP at refrigerated temperatures (1°C to 6°C), which causes a cold-insoluble precipitate to form. After centrifugation, this supernatant-depleted precipitate is harvested and refrozen. According to **AABB and FDA regulatory guidelines**, cryoprecipitate must be maintained in a frozen state at a temperature of **−18°C or colder** to ensure the preservation and structural integrity of essential **labile clotting factors**, particularly **Factor VIII, von Willebrand factor (vWF), fibrinogen, and Factor XIII**."
+      },
+      {
+        "type": "text",
+        "value": "Proper frozen storage at this critical temperature threshold prevents the spontaneous degradation of these coagulation proteins, maintaining a shelf life of up to **one year** from the date of collection. Once the product is needed for clinical transfusion (e.g., in cases of massive hemorrhage or hypofibrinogenemia), it is thawed in a specialized 37°C water bath. Post-thaw, it must never be refrozen or refrigerated, but rather kept at **room temperature** (20°C to 24°C) to prevent reprecipitation of the active clotting proteins, and administered within a strict time window."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "**Cryoprecipitate** must be stored frozen at a minimum temperature of **−18°C or colder** to preserve essential coagulation factors, including **fibrinogen, Factor VIII, and von Willebrand factor**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21737,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21864",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Regarding history taking, which of the following is false:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Observing non-verbal clues to reveal anxiety and stress"
+      },
+      {
+        "letter": "B",
+        "text": "Socializing with the patient is important to encourage confidentiality"
+      },
+      {
+        "letter": "C",
+        "text": "Start the dialogue with open-ended questions"
+      },
+      {
+        "letter": "D",
+        "text": "Any information provided to you about the patient is highly confidential"
+      },
+      {
+        "letter": "E",
+        "text": "Utilize targeted closed-ended questions to clarify specific details"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B) Socializing with the patient is important to encourage the confidentiality**"
+      },
+      {
+        "type": "text",
+        "value": "Establishing an effective **patient-physician relationship** during history taking relies on **trust**, **empathy**, and professional boundaries. While building rapport is crucial to make the patient comfortable, **socializing with the patient** through overly casual interactions can compromise professional objectivity. Furthermore, **confidentiality** is an ethical and legal mandate rooted in **patient autonomy** and legal frameworks, rather than a byproduct of social familiarity. It is guaranteed through explicit professional assurance and secure data practices, which reassure the patient that their sensitive data remains protected."
+      },
+      {
+        "type": "text",
+        "value": "Using structured communication methods optimizes data collection. Maintaining **patient privacy** creates a secure environment that encourages open disclosure. Initiating the interview with **open-ended questions** allows the patient to explain their primary concerns in their own words, preventing clinician bias. Meanwhile, observing **body language** provides essential clues regarding emotional states like **anxiety**. Once the patient finishes their narrative, moving to focused **closed-ended questions** helps clarify specific details to refine the differential diagnosis."
+      },
+      {
+        "type": "text",
+        "value": "(Choice A) **Ensuring patient privacy** establishes the foundation of a secure clinical environment, which is legally mandated to protect sensitive personal data."
+      },
+      {
+        "type": "text",
+        "value": "(Choice B) **Patient body language** serves as an important non-verbal cue that alerts clinicians to unexpressed emotional distress or anxiety."
+      },
+      {
+        "type": "text",
+        "value": "(Choice C) **Starting the dialogue with open-ended questions** is the standard technique to foster a comprehensive, unbiased patient narrative."
+      },
+      {
+        "type": "text",
+        "value": "(Choice E) **Utilizing targeted closed-ended questions** allows the clinician to efficiently narrow down specifics and fill in missing diagnostic gaps."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "Successful **history taking** requires maintaining clear **professional boundaries**; **confidentiality** is an ethical requirement driven by **patient autonomy** and professional standards, not by social interaction."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21864,
+    "_year": "2021",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21873",
+    "subject": "Introductory Course 4th year",
+    "topic": "Others",
+    "status": "Draft",
+    "stem": "Which of the following is the least important consideration in a clinical encounter?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Any information provided to you about the patient is highly confidential"
+      },
+      {
+        "letter": "B",
+        "text": "Data leak or breach may put someone at serious harm or death"
+      },
+      {
+        "letter": "C",
+        "text": "Intimate relationship between the patient and the doctor"
+      },
+      {
+        "letter": "D",
+        "text": "Informed consent before procedures"
+      },
+      {
+        "letter": "E",
+        "text": "Respect for patient autonomy"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**C) Intimate relationship between the patient and the doctor**"
+      },
+      {
+        "type": "text",
+        "value": "In medical ethics and professional conduct, maintaining appropriate **professional boundaries** is an absolute requirement. An **intimate (romantic or sexual) relationship** between a physician and a patient represents a severe ethical breach and a violation of professional boundaries due to the inherent power imbalance in the therapeutic relationship. Therefore, encouraging, pursuing, or considering an intimate relationship is completely inappropriate and is the **least important (and entirely excluded)** consideration in a proper clinical encounter."
+      },
+      {
+        "type": "text",
+        "value": "(Choice A) **Patient confidentiality** is a fundamental cornerstone of the patient-physician relationship. Protecting a patient's private medical information is a core legal and ethical obligation that fosters trust and open communication."
+      },
+      {
+        "type": "text",
+        "value": "(Choice B) A **data leak or breach** of sensitive health information can lead to severe real-world consequences, including discrimination, psychological trauma, social stigmatization, or even physical harm or death (e.g., in cases involving domestic violence or sensitive societal contexts). Preventing breaches is a top priority in healthcare management."
+      },
+      {
+        "type": "text",
+        "value": "(Choice D) **Informed consent** is an essential legal and ethical requirement before performing any clinical intervention or procedure. It ensures that the patient fully understands the indications, risks, benefits, and alternatives of a proposed treatment."
+      },
+      {
+        "type": "text",
+        "value": "(Choice E) **Respect for patient autonomy** is one of the four foundational pillars of biomedical ethics. It dictates that a competent patient has the moral right to make independent, self-directed decisions about their own healthcare, including the right to accept or refuse medical treatments."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "**Maintaining strict professional boundaries is vital in medicine.** While patient confidentiality, data protection, informed consent, and autonomy are essential ethical pillars of a clinical encounter, an **intimate relationship between a doctor and a patient** is highly unethical and strictly prohibited."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21873,
+    "_year": "2021",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  }
+]

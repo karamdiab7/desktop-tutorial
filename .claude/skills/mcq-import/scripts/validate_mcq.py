@@ -38,15 +38,27 @@ def main():
     data = json.load(open(args.json))
     key = load_key(args.answer_key) if args.answer_key else {}
 
-    ready, review, failed, key_conflicts, low_cov = [], [], [], [], []
+    # A batch from a converter that writes no _validation cannot be judged here.
+    # Treating "no metadata" as "failed" condemned every row of every JSON-path
+    # batch, and a gate that fails everything is the same as no gate -- it gets
+    # ignored. Say so once, and exit non-zero without inventing 655 failures.
+    if data and not any("_validation" in q for q in data):
+        print("no _validation metadata in this batch — cannot judge; "
+              "run the converter that emits it")
+        sys.exit(1)
+
+    ready, review, failed, key_conflicts, low_cov, unknown = [], [], [], [], [], []
     for q in data:
-        v = q.get("_validation", {})
-        conf = v.get("confidence", "fail")
+        v = q.get("_validation")
+        conf = v.get("confidence", "unknown") if v is not None else "unknown"
+        v = v or {}
         src = q.get("_source", q.get("id", "?"))
         cov = v.get("coverage")
         if cov is not None and cov < 0.99:
             low_cov.append((src, cov, v.get("orphans", [])))
-        if conf == "fail":
+        if conf == "unknown":
+            unknown.append(src)
+        elif conf == "fail":
             failed.append((src, v.get("notes", [])))
         elif q.get("status") == "Published":
             ready.append(src)
@@ -69,6 +81,8 @@ def main():
     print(f"  ✅ ready to publish (clean, no media)   : {len(ready)}")
     print(f"  🟡 needs a review pass (tables/figures) : {len(review)}")
     print(f"  ❌ failed core validation               : {len(failed)}")
+    if unknown:
+        print(f"  ❓ no _validation block (not judged)     : {len(unknown)}")
     if key:
         print(f"  🔑 answer-key conflicts                 : {len(key_conflicts)}")
 

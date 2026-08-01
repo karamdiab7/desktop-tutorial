@@ -1,0 +1,722 @@
+[
+  {
+    "id": "mcq-21124",
+    "subject": "Introductory Course 4th year",
+    "topic": "Orthopedics",
+    "status": "Draft",
+    "stem": "Hallux valgus refers to:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Big toe moves laterally"
+      },
+      {
+        "letter": "B",
+        "text": "Big toe moves medially"
+      },
+      {
+        "letter": "C",
+        "text": "Little toe moves laterally"
+      },
+      {
+        "letter": "D",
+        "text": "Little toe moves medially"
+      },
+      {
+        "letter": "E",
+        "text": "Big toe is stiff and immobile"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Big toe moves laterally**"
+      },
+      {
+        "type": "text",
+        "value": "**Hallux valgus** is a **deformity of the first metatarsophalangeal joint** in which the **big toe (hallux) deviates laterally toward the second toe**, often accompanied by a **bony prominence on the medial side of the foot (bunion)**, it is commonly associated with **tight footwear, genetic predisposition, or biomechanical abnormalities** and may cause **pain, difficulty walking, and shoe fitting issues**."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/7be564edb24420c9.png",
+        "caption": "Hallux Varus - FootEducation"
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "B) **Big toe moves medially** describes **hallux varus**, not valgus."
+      },
+      {
+        "type": "text",
+        "value": "C) **Little toe moves laterally** may be seen in **tailor’s bunion**, not hallux valgus."
+      },
+      {
+        "type": "text",
+        "value": "D) **Little toe moves medially** is not associated with hallux valgus."
+      },
+      {
+        "type": "text",
+        "value": "E) **Big toe is stiff and immobile** may occur in **hallux rigidus**, not hallux valgus."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21124,
+    "_year": "2020",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21131",
+    "subject": "Introductory Course 4th year",
+    "topic": "Orthopedics",
+    "status": "Draft",
+    "stem": "Adam’s bending test is used to test for:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Scoliosis"
+      },
+      {
+        "letter": "B",
+        "text": "Meniscus"
+      },
+      {
+        "letter": "C",
+        "text": "Cruciate ligament"
+      },
+      {
+        "letter": "D",
+        "text": "Kyphosis"
+      },
+      {
+        "letter": "E",
+        "text": "Lordosis"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Scoliosis**"
+      },
+      {
+        "type": "text",
+        "value": "**Adam’s forward bending test** is a **screening tool for scoliosis**, where the patient bends forward at the waist with arms hanging, allowing the examiner to observe for **asymmetry in the rib cage or lumbar region**, which indicates **spinal rotation associated with scoliosis**, it is simple, non-invasive, and commonly used in **school screenings and clinical evaluation of spinal deformities**."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/38d51ee7ca58a6a9.jpg",
+        "caption": "Adams Forward Bend Test - WikiSM (Sports Medicine Wiki)"
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "B) **Meniscus** injuries are evaluated using **McMurray’s or Apley’s tests**, not Adam’s test."
+      },
+      {
+        "type": "text",
+        "value": "C) **Cruciate ligament** injuries are assessed with **Lachman test or anterior/posterior drawer tests**."
+      },
+      {
+        "type": "text",
+        "value": "D) **Kyphosis** is assessed by observing **excessive thoracic curvature**, often visible without forward bending."
+      },
+      {
+        "type": "text",
+        "value": "E) **Lordosis** refers to **excessive lumbar curvature**, evaluated through posture observation rather than Adam’s test."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21131,
+    "_year": "2020",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21227",
+    "subject": "Introductory Course 4th year",
+    "topic": "Orthopedics",
+    "status": "Draft",
+    "stem": "Describe the sign observed in the image shown.",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Knee swelling"
+      },
+      {
+        "letter": "B",
+        "text": "Joint deformity"
+      },
+      {
+        "letter": "C",
+        "text": "Muscle atrophy"
+      },
+      {
+        "letter": "D",
+        "text": "Skin erythema"
+      },
+      {
+        "letter": "E",
+        "text": "Knee instability"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Knee swelling**"
+      },
+      {
+        "type": "text",
+        "value": "**Knee swelling** is observed as an **enlargement around the joint**, often due to **fluid accumulation, inflammation, or injury**. It can indicate conditions like **arthritis, trauma, or infection**, and is a key finding in **musculoskeletal examination**."
+      },
+      {
+        "type": "text",
+        "value": "**Why Other Options Are Incorrect:**"
+      },
+      {
+        "type": "text",
+        "value": "B) **Joint deformity** involves **abnormal alignment or shape**, not just swelling. C) **Muscle atrophy** is **loss of muscle bulk**, not visible as joint swelling. D) **Skin erythema** is **redness of the skin**, which may accompany swelling but is not the main sign here. E) **Knee instability** is assessed by **movement tests**, not visible swelling alone."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21227,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21636",
+    "subject": "Introductory Course 4th year",
+    "topic": "Orthopedics",
+    "status": "Draft",
+    "stem": "False about gait:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Stance is when the first foot is above (off) the ground"
+      },
+      {
+        "letter": "B",
+        "text": "In swing phase; the foot is above (off) the ground"
+      },
+      {
+        "letter": "C",
+        "text": "Stance phase occupies about 60% of the gait cycle"
+      },
+      {
+        "letter": "D",
+        "text": "Swing phase occupies about 40% of the gait cycle"
+      },
+      {
+        "letter": "E",
+        "text": "Double support occurs when both feet are on the ground"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Stance is when the first foot is above (off) the ground**"
+      },
+      {
+        "type": "table",
+        "title": "Biomechanics of the Gait Cycle Summary Table",
+        "headers": [
+          "Feature",
+          "Stance Phase",
+          "Swing Phase",
+          "Double Support"
+        ],
+        "rows": [
+          [
+            "**Foot Status**",
+            "**In contact with the ground** (weight-bearing)",
+            "**Above (off) the ground** (non-weight-bearing)",
+            "**Both feet simultaneously** on the ground"
+          ],
+          [
+            "**Cycle Percentage**",
+            "Approximately **60%** of normal gait",
+            "Approximately **40%** of normal gait",
+            "Employs roughly **20%** of the cycle total"
+          ],
+          [
+            "**Primary Function**",
+            "Shock absorption, pelvis stabilization, forward propulsion",
+            "Foot clearance, limb advancement, preparation for next heel strike",
+            "Transitional stabilization during weight transfer between limbs"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "The **gait cycle** is defined as the time interval or sequence of motions occurring between two consecutive initial contacts of the same foot. It is fundamentally divided into two primary intervals: the **stance phase** and the **swing phase**. The stance phase refers strictly to the period during which the reference foot remains **in contact with the ground**, bearing the body's weight. Therefore, stating that the foot is above or off the ground during stance is factually incorrect."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/ef46d95a09d0e7d0.jpg",
+        "caption": "Gait Analysis | Musculoskeletal Key"
+      },
+      {
+        "type": "text",
+        "value": "(Choice B) In the **swing phase**, the reference limb is unweighted and the **foot is lifted above (off) the ground**, executing forward advancement to prepare for the subsequent heel strike."
+      },
+      {
+        "type": "text",
+        "value": "(Choice C) During standard walking velocities, the **stance phase occupies about 60% of the gait cycle**, ensuring adequate structural support and progression time for the contralateral swinging limb."
+      },
+      {
+        "type": "text",
+        "value": "(Choice D) The **swing phase occupies about 40% of the gait cycle**, representing the accelerated movement portion required to advance the leg forward."
+      },
+      {
+        "type": "text",
+        "value": "(Choice E) **Double support occurs when both feet are on the ground** simultaneously, serving as a biomechanical transition zone that occurs twice per cycle (at the beginning and end of stance)."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "The **stance phase** constitutes **60%** of the standard gait cycle and requires the **foot to be in contact with the ground**, whereas the **swing phase** constitutes **40%** and involves the **foot being lifted off the ground**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21636,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21674",
+    "subject": "Introductory Course 4th year",
+    "topic": "Orthopedics",
+    "status": "Draft",
+    "stem": "A patient came with knee pain. Why should we ask about past medical history?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "To know how the medical condition or chronic condition affects the musculoskeletal system"
+      },
+      {
+        "letter": "B",
+        "text": "To determine eye color"
+      },
+      {
+        "letter": "C",
+        "text": "To check favorite foods"
+      },
+      {
+        "letter": "D",
+        "text": "To find out family income"
+      },
+      {
+        "letter": "E",
+        "text": "To record hair type"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) To know how the medical condition or chronic condition affects the musculoskeletal system**"
+      },
+      {
+        "type": "text",
+        "value": "Obtaining a comprehensive **past medical history** is an essential step when evaluating a patient presenting with musculoskeletal complaints like knee pain. Many systemic chronic diseases directly manifest as joint pathology or increase a patient's vulnerability to secondary musculoskeletal damage. For instance, metabolic disorders such as **diabetes mellitus** predispose patients to joint infections or peripheral neuropathies that alter joint biomechanics, while chronic inflammatory conditions like **psoriasis**, **inflammatory bowel disease**, or **gout** directly trigger joint inflammation. Identifying these underlying medical conditions helps clinicians differentiate between simple mechanical strain and complex systemic arthropathies."
+      },
+      {
+        "type": "text",
+        "value": "(Choice B) Determining a patient's **eye color** is a superficial physical characteristic that has no clinical utility or structural relevance to assessing or diagnosing acute or chronic knee pain pathologies."
+      },
+      {
+        "type": "text",
+        "value": "(Choice C) Checking a patient's **favorite foods** does not provide objective diagnostic clarity regarding joint pathology, although general long-term nutritional patterns can broadly impact metabolic diseases like gout."
+      },
+      {
+        "type": "text",
+        "value": "(Choice D) Finding out **family income** represents socioeconomic data rather than past medical history, and while it impacts healthcare access, it does not mechanically or pathologically alter musculoskeletal tissue physiology."
+      },
+      {
+        "type": "text",
+        "value": "(Choice E) Recording **hair type** is a genetic, cosmetic feature that bears no anatomical or physiological relationship to structural joint deterioration, ligamentous injury, or systemic musculoskeletal disease processes."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "A thorough **past medical history** allows clinicians to determine how existing **systemic or chronic medical conditions** impact the **musculoskeletal system**, aiding in the differentiation between localized mechanical injuries and systemic arthropathies."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21674,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21684",
+    "subject": "Introductory Course 4th year",
+    "topic": "Orthopedics",
+    "status": "Draft",
+    "stem": "First area affected in osteoarthritis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Bone"
+      },
+      {
+        "letter": "B",
+        "text": "Tendon"
+      },
+      {
+        "letter": "C",
+        "text": "Synovial fluid"
+      },
+      {
+        "letter": "D",
+        "text": "Ligament"
+      },
+      {
+        "letter": "E",
+        "text": "Cartilage"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**E) Cartilage**"
+      },
+      {
+        "type": "text",
+        "value": "**Osteoarthritis** is primarily characterized as a degenerative disease of the **articular cartilage**. The pathogenesis initiates within the superficial layer of the articular cartilage, where mechanical stress and biochemical changes lead to chondrocyte injury, matrix degradation, and depletion of proteoglycans. This loss of structural integrity causes fibrillation, flaking, and erosion of the cartilage surface. Although osteoarthritis eventually progresses to involve the entire joint complex, including subchondral bone remodeling and mild secondary synovitis, the **initial structural insult** and primary site of degeneration reside strictly within the **hyaline cartilage tissue**."
+      },
+      {
+        "type": "image",
+        "src": "https://apps.uworld.com/media/L38309.jpg",
+        "caption": "Osteoarthritis - Rheumatology & Orthopedics | UWorld Medical Library"
+      },
+      {
+        "type": "text",
+        "value": "(Choice A) Subchondral **bone** changes, including osteosclerosis, subchondral cysts, and osteophyte formation, occur **secondary to the loss** of the protective, shock-absorbing articular cartilage layer above it."
+      },
+      {
+        "type": "text",
+        "value": "(Choice B) **Tendons** are extra-articular collagenous structures that stabilize joints and transmit muscle forces; they can develop **secondary strain** due to altered joint mechanics but are not the primary site of osteoarthritis."
+      },
+      {
+        "type": "text",
+        "value": "(Choice C) **Synovial fluid** volume and composition may become altered **secondary to low-grade inflammation** induced by shed cartilage fragments, but synovial changes do not initiate the degenerative cascade."
+      },
+      {
+        "type": "text",
+        "value": "(Choice D) Intra-articular and extra-articular **ligaments** undergo mechanical stress and remodeling as a **consequence of joint misalignment** and joint space narrowing, representing a late secondary manifestation rather than the initial site of disease."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "**Osteoarthritis** is a degenerative joint disease where the **initial structural pathology** begins with the breakdown, degradation, and loss of **articular cartilage**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21684,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "1 figure(s) not embedded — will render broken"
+      ],
+      "figures_missing": 1
+    }
+  },
+  {
+    "id": "mcq-21685",
+    "subject": "Introductory Course 4th year",
+    "topic": "Orthopedics",
+    "status": "Draft",
+    "stem": "What is the test used for ACL?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "McMurray test"
+      },
+      {
+        "letter": "B",
+        "text": "Lachman test"
+      },
+      {
+        "letter": "C",
+        "text": "Posterior drawer test"
+      },
+      {
+        "letter": "D",
+        "text": "Apprehension test"
+      },
+      {
+        "letter": "E",
+        "text": "None of the above"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**B) Lachman test**"
+      },
+      {
+        "type": "table",
+        "title": "Special Tests for Joints",
+        "headers": [
+          "Joint / Condition",
+          "Special Test",
+          "Purpose / Target Structure"
+        ],
+        "rows": [
+          [
+            "**Knee**",
+            "Anterior Drawer Test",
+            "Assess integrity of **ACL**"
+          ],
+          [
+            "**Knee**",
+            "Lachman Test",
+            "Assess integrity of **ACL**"
+          ],
+          [
+            "**Knee**",
+            "Posterior Drawer Test",
+            "Assess integrity of **PCL**"
+          ],
+          [
+            "**Knee**",
+            "McMurray Test",
+            "Detect **meniscus injury**"
+          ],
+          [
+            "**Knee**",
+            "Patella Ballottement Test",
+            "Detect **knee effusion**"
+          ],
+          [
+            "**Knee**",
+            "Patella Apprehension Test",
+            "Assess for **patellar instability / dislocation tendency**"
+          ],
+          [
+            "**Shoulder**",
+            "Apprehension Test",
+            "Assess for **anterior shoulder instability**"
+          ],
+          [
+            "**Developmental Dysplasia of the Hip (DDH)**",
+            "Barlow Test",
+            "Detect **hip instability / dislocation**"
+          ],
+          [
+            "**Developmental Dysplasia of the Hip (DDH)**",
+            "Ortolani Test",
+            "Detect **hip dislocation / reducibility**"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "The **anterior cruciate ligament** provides primary stabilization against anterior tibial translation relative to the femur. The **Lachman test** is performed with the knee flexed to approximately 20 to 30 degrees while stabilizing the distal femur and applying a firm anterior force to the proximal tibia. A positive test is characterized by **increased anterior translation** of the tibia relative to the femur or the **absence of a firm, crisp endpoint**, demonstrating compromised structural integrity of the ligament. This mechanical assessment isolates the anterior cruciate ligament more effectively than tests performed at higher angles of flexion, minimizing the secondary stabilizing influence of the posterior horn of the medial meniscus."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/a1e98803cba9e035.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "(Choice A) The **McMurray test** evaluates the structural integrity of the **medial and lateral menisci** by attempting to reproduce a palpable or audible click accompanied by pain during combined passive knee flexion, extension, and external or internal axial rotation."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/ae3f2c095556c804.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "(Choice C) The **posterior drawer test** evaluates the integrity of the **posterior cruciate ligament** by assessing for abnormal posterior tibial displacement when a backward force is applied to the proximal tibia with the knee bent to 90 degrees."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/97272fafb0ff936c.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "(Choice D) The **apprehension test** evaluates **patellar structural translation** or glenohumeral instability by applying a lateral displacement force, reproducing a subluxation sensation that elicits protective quadriceps or rotator cuff muscle guarding."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/c07d64d020840257.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "The **Lachman test** is the most sensitive clinical physical examination maneuver to detect an **anterior cruciate ligament** tear, identified by **increased anterior tibial translation** and a **soft or absent endpoint**."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21685,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "review",
+      "notes": [
+        "table present — check the columns line up"
+      ],
+      "figures_missing": 0
+    }
+  },
+  {
+    "id": "mcq-21686",
+    "subject": "Introductory Course 4th year",
+    "topic": "Orthopedics",
+    "status": "Draft",
+    "stem": "Patient diagnosed with ACL damage, which of the following is part of social history?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Ask about the building where he lives"
+      },
+      {
+        "letter": "B",
+        "text": "To know if any drugs affect his condition"
+      },
+      {
+        "letter": "C",
+        "text": "Ask about the site of pain"
+      },
+      {
+        "letter": "D",
+        "text": "Ask about schedule of sleep"
+      },
+      {
+        "letter": "E",
+        "text": "Ask about occupation and physical activity"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Ask about the building where he lives**"
+      },
+      {
+        "type": "text",
+        "value": "A comprehensive social history evaluates environmental, occupational, and lifestyle factors that directly impact a patient's treatment plan, safety, and recovery logistics. For a patient with an acute anterior cruciate ligament injury, assessing the physical living environment—such as inquiring about the **specific building layout**, multi-level stairs, or availability of an elevator—is a crucial component of the **social history**. This information directly guides immediate orthopedic management, determines home mobility assistance needs, and ensures a **safe post-injury or postoperative discharge process**."
+      },
+      {
+        "type": "text",
+        "value": "(Choice B) Inquiring about **pharmacological substances**, prescription medications, or over-the-counter agents that could impact the underlying pathology or interact with future therapeutic regimens is documented under the **medication history** and **past medical history**."
+      },
+      {
+        "type": "text",
+        "value": "(Choice C) Defining the specific **anatomical localization**, intensity, duration, and aggravating factors of musculoskeletal discomfort is a fundamental element of the **history of present illness**."
+      },
+      {
+        "type": "text",
+        "value": "(Choice D) Documenting daily **sleep schedules**, quality of rest, or underlying sleep disturbances is classified within the **review of systems** or basic lifestyle habits rather than structural social determinants."
+      },
+      {
+        "type": "text",
+        "value": "(Choice E) Investigating **employment responsibilities** and recreational athletic involvement also represents an element of the social history, focusing primarily on **long-term functional goals** and baseline physical activity levels rather than immediate architectural barriers at home."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "Assessing the **physical living environment** and architectural barriers of a patient with a mobility-limiting injury is a vital component of the **social history** that ensures safe discharge planning."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21686,
+    "_year": "2023",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  }
+]

@@ -452,7 +452,12 @@ def save_embedded_images(exp, images, missing, host):
 
 
 CORRECT_HDR_RE = re.compile(r'correct\s+answer', re.I)
-LETTER_TEXT_RE = re.compile(r'([A-Fa-f])\)\s*([^\n]*)')
+# Some sessions print "A) text", others "B. text", so both separators are
+# accepted -- but the letter MUST start a token and be followed by whitespace.
+# The obvious widening, ([A-Fa-f])[).]\s*(...), reads the E of "e.g." as the
+# answer, which is how a wrong answer reaches a paid question bank. Rejects
+# "e.g.", "Fig. 2", "approx. 5cm", "vitamin B.12"; accepts "A)", "B.", "<p>E.".
+LETTER_TEXT_RE = re.compile(r'(?:^|[\s>])([A-Fa-f])[).]\s+(\S[^\n]*)')
 
 
 def match_score(a, b):
@@ -469,21 +474,58 @@ def fallback_correct_from_explanation(explanation_html, ordered):
     text actually matches that option before trusting it."""
     if not explanation_html or not ordered:
         return ""
-    m = CORRECT_HDR_RE.search(explanation_html)
+    # Search the TEXT, not the markup. Sessions that write the heading as
+    # "Correct&nbsp;Answer" defeat \s+ on raw HTML -- the entity is six literal
+    # characters there -- so the header was silently never found and the answer
+    # was dropped even though the explanation stated it plainly.
+    text = html_to_text(explanation_html)
+    m = CORRECT_HDR_RE.search(text)
     if not m:
         return ""
-    window = html_to_text(explanation_html[m.end():m.end() + 400])
+    window = text[m.end():m.end() + 400]
     lm = LETTER_TEXT_RE.search(window)
     if not lm:
         return ""
     letter = lm.group(1).upper()
     quoted = lm.group(2).strip()
+    if LETTERS.index(letter) >= len(ordered):
+        return ""  # names a letter this question doesn't have -- stale explanation
     opt = next((o for o in ordered if o["letter"] == letter), None)
     if not opt:
         return ""
     if quoted and match_score(quoted, opt["text"]) < 0.3:
         return ""  # stated letter's text doesn't match that option -- don't trust it
     return letter
+
+
+def validate_row(row, blocks, n_missing_figures):
+    """What the conversion itself can vouch for. `confidence` is "fail" only for
+    things that make a question unusable, "review" for a human-eyeball pass, and
+    "high" for a clean one. Nothing here changes what publishes -- every row
+    still lands as Draft -- it exists so validate_mcq.py has something real to
+    judge instead of treating absent metadata as failure."""
+    notes, conf = [], "high"
+    letters = {c["letter"] for c in row["choices"]}
+    if not row["stem"]:
+        notes.append("empty stem"); conf = "fail"
+    if len(row["choices"]) < 2:
+        notes.append("only %d choice(s)" % len(row["choices"])); conf = "fail"
+    if not row["correct"]:
+        notes.append("no correct answer in source (is_correct unset, and the "
+                     "explanation did not state one)"); conf = "fail"
+    elif row["correct"] not in letters:
+        notes.append("correct letter %s not among choices" % row["correct"]); conf = "fail"
+
+    if not [b for b in blocks if b["type"] == "text" and (b.get("value") or "").strip()]:
+        notes.append("no explanation text")
+        if conf == "high": conf = "review"
+    if [b for b in blocks if b["type"] == "table"]:
+        notes.append("table present — check the columns line up")
+        if conf == "high": conf = "review"
+    if n_missing_figures:
+        notes.append("%d figure(s) not embedded — will render broken" % n_missing_figures)
+        if conf == "high": conf = "review"
+    return {"confidence": conf, "notes": notes, "figures_missing": n_missing_figures}
 
 
 def convert(q, subject, topic, images, missing, host):
@@ -502,8 +544,10 @@ def convert(q, subject, topic, images, missing, host):
     except Exception:
         pass
     exp = blocks.result() or [{"type": "text", "value": ""}]
+    before = len(missing)
     save_embedded_images(exp, images, missing, host)
-    return {
+    n_missing_figures = len(missing) - before
+    row = {
         "id": "mcq-" + str(q.get("id")),
         "subject": subject, "topic": topic, "status": "Draft",
         "stem": html_to_text(q.get("content", "")) or html_to_text(q.get("question", "")),
@@ -511,6 +555,8 @@ def convert(q, subject, topic, images, missing, host):
         "explanationBlocks": exp, "wrongWhy": {},
         "_src_id": q.get("id"), "_year": q.get("year"),
     }
+    row["_validation"] = validate_row(row, exp, n_missing_figures)
+    return row
 
 
 def main():
@@ -580,6 +626,12 @@ def main():
     print(f"figures hosted on: {where}")
     print(f"table blocks: {n_tab} | image blocks: {n_img} "
           f"(figures embedded & hosted: {n_img - len(missing)}, not embedded: {len(missing)})")
+    conf = {}
+    for r in uniq:
+        c = r["_validation"]["confidence"]
+        conf[c] = conf.get(c, 0) + 1
+    print("confidence: " + " | ".join("%s %d" % (k, conf.get(k, 0))
+                                      for k in ("high", "review", "fail")))
     print(f"missing correct answer: {no_correct if no_correct else 'none'}")
     if missing:
         print("figures NOT embedded (need the browser export to include them):")

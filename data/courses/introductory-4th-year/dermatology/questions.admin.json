@@ -1,0 +1,84 @@
+[
+  {
+    "id": "mcq-21644",
+    "subject": "Introductory Course 4th year",
+    "topic": "Dermatology",
+    "status": "Draft",
+    "stem": "One of these causes non-blanchable skin erythema:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Hemorrhage"
+      },
+      {
+        "letter": "B",
+        "text": "Coagulation factors defect"
+      },
+      {
+        "letter": "C",
+        "text": "Dilated capillaries"
+      },
+      {
+        "letter": "D",
+        "text": "Allergic urticaria"
+      },
+      {
+        "letter": "E",
+        "text": "Local vasodilation"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "**Correct Answer:**"
+      },
+      {
+        "type": "text",
+        "value": "**A) Hemorrhage**"
+      },
+      {
+        "type": "text",
+        "value": "Cutaneous lesions are clinically evaluated using **diascopy**, where pressure is applied to the skin to observe for blanching. Erythema caused by localized microvascular changes features intravascular blood contained entirely within the endothelial borders, allowing the blood to be mechanically displaced outward. Conversely, a **non-blanchable** red or purple lesion indicates a localized **hemorrhage** where erythrocytes have extravasated from disrupted vascular walls into the surrounding dermal parenchyma. These lesions present as petechiae or purpura and do not fade or whiten when pressure is applied because the stagnant, extravascular blood cannot be forced back into circulation."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/dermatology/19fdae0d9f22c2d3.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "(Choice B) A **coagulation factors defect**, such as hemophilia, leads to systemic bleeding tendencies that characteristically manifest as deep hematomas or hemarthrosis rather than primary, localized non-blanchable superficial erythema."
+      },
+      {
+        "type": "text",
+        "value": "(Choice C) Erythema driven by **dilated capillaries** maintains full endothelial wall integrity, meaning the pooling blood within the lumen is easily compressed out of the vessels and readily blanches under a clear slide."
+      },
+      {
+        "type": "text",
+        "value": "(Choice D) **Allergic urticaria** involves transient endothelial gap formation driven by mast cell histamine release, resulting in localized dermal edema and transient hyperemia that completely blanches upon palpation."
+      },
+      {
+        "type": "text",
+        "value": "(Choice E) Hyperemia driven by acute **local vasodilation** increases localized blood flow through patent, intact arterioles and capillary beds, which characteristically whitens or blanches upon direct application of pressure."
+      },
+      {
+        "type": "text",
+        "value": "**Educational Objective**"
+      },
+      {
+        "type": "text",
+        "value": "Non-blanchable skin lesions indicate a localized **hemorrhage** with **extravasation of erythrocytes** into the dermis, distinguishing purpura and petechiae from vascular dilation."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 21644,
+    "_year": "2022",
+    "_validation": {
+      "confidence": "high",
+      "notes": [],
+      "figures_missing": 0
+    }
+  }
+]
