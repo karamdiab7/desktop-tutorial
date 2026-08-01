@@ -1,8 +1,10 @@
 {
   "_readme": [
-    "Answers a human read out of the question's own explanation, for questions",
-    "where MCQology set no options[].is_correct and the converter's automatic",
-    "fallback refuses to guess.",
+    "Answers supplied by a human reviewer, for questions where MCQology set no",
+    "options[].is_correct and the converter's automatic fallback refuses to",
+    "guess. Most were read out of the question's own explanation; where the",
+    "explanation names no option, the entry says so and the answer is the course",
+    "owner's own, recorded as such.",
     "",
     "The fallback is deliberately strict: it wants the explanation's letter to",
     "exist among the choices AND its wording to match that option. In these four",
@@ -24,6 +26,10 @@
     "here stops them being reported as defects on every future run."
   ],
 
+  "20992": {
+    "letter": "A",
+    "why": "\"Which of the following is NOT a symptom of respiratory distress syndrome?\" — the explanation names no option, so this is the course owner's answer, given on review: grunting, tachypnea, sternal retractions and nasal flaring are all signs of respiratory distress; snoring is not"
+  },
   "21056": {
     "letter": "B",
     "why": "explanation prints 'A) Amenorrhea' but option A is Oligomenorrhea; its wording names option B (Amenorrhea)"

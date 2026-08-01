@@ -260,7 +260,7 @@
         "text": "Nasal flaring"
       }
     ],
-    "correct": "",
+    "correct": "A",
     "image": "",
     "images": [],
     "explanationBlocks": [
@@ -361,10 +361,10 @@
     "wrongWhy": {},
     "_src_id": 20992,
     "_year": "2024",
+    "_answer_from": "reviewed override — \"Which of the following is NOT a symptom of respiratory distress syndrome?\" — the explanation names no option, so this is the course owner's answer, given on review: grunting, tachypnea, sternal retractions and nasal flaring are all signs of respiratory distress; snoring is not",
     "_validation": {
-      "confidence": "fail",
+      "confidence": "review",
       "notes": [
-        "no correct answer in source (is_correct unset, and the explanation did not state one)",
         "table present — check the columns line up"
       ],
       "figures_missing": 0
