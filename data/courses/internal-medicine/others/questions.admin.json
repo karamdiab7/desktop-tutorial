@@ -1,9 +1,633 @@
 [
   {
+    "id": "mcq-49240",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "A 48-year-old patient with advanced HIV presents for a follow-up after being diagnosed with Mycobacterium avium complex (MAC). Ten days ago, he was started on a multi-drug antimicrobial regimen. He now reports new-onset right upper quadrant pain, and laboratory investigations reveal a significant elevation in liver enzymes, with an AST of 120 U/L and a markedly elevated ALT of 1030 U/L.\n\nWhich of the following drugs in his regimen is the most likely cause of this hepatotoxicity?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Azithromycin"
+      },
+      {
+        "letter": "B",
+        "text": "Ethambutol"
+      },
+      {
+        "letter": "C",
+        "text": "Rifampin"
+      },
+      {
+        "letter": "D",
+        "text": "Amikacin"
+      },
+      {
+        "letter": "E",
+        "text": "Clarithromycin"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Rifampin"
+      },
+      {
+        "type": "text",
+        "value": "The treatment of Mycobacterium avium complex (MAC) typically involves a combination of a macrolide (clarithromycin or azithromycin), ethambutol, and often a rifamycin such as rifampin or rifabutin. Among these agents, rifampin is a well-known cause of hepatotoxicity and is frequently associated with an asymptomatic rise in liver enzymes or, in more severe cases, clinical hepatitis. Rifampin acts as a potent inducer of the cytochrome P450 system, and its metabolism can lead to the accumulation of toxic metabolites that cause hepatocellular damage, characteristically presenting with a significant elevation in ALT and AST shortly after the initiation of therapy."
+      },
+      {
+        "type": "table",
+        "title": "Common tuberculosis (TB) medications and their associated side effects",
+        "headers": [],
+        "rows": [
+          [
+            "Isoniazid (INH)",
+            "Vitamin B6 deficiency (peripheral neuropathy, sideroblastic anemia), hepatotoxicity, drug interactions (CYP450 inhibition), drug-induced lupus INH overdose can lead to seizures (often refractory to benzodiazepines)"
+          ],
+          [
+            "Rifampin (RIF)",
+            "Minor hepatotoxicity, orange discoloration of body fluids (urine, sweat, tears), drug interactions (CYP450 induction)"
+          ],
+          [
+            "Pyrazinamide (PZA)",
+            "Hepatotoxicity, hyperuricemia"
+          ],
+          [
+            "Ethambutol (EMB)",
+            "Optic neuropathy (red-green color blindness or ↓ visual acuity, typically reversible)"
+          ],
+          [
+            "Streptomycin (STM)",
+            "Nephrotoxicity, neuromuscular blockade (absolute contraindication with myasthenia gravis),ototoxicity (especially with loop diuretics), teratogenicity."
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Azithromycin is a macrolide that is generally well-tolerated; while it can rarely cause cholestatic jaundice, it is much less frequently associated with such a dramatic and rapid elevation of ALT compared to rifampin."
+      },
+      {
+        "type": "text",
+        "value": "B) Ethambutol is primarily associated with optic neuritis (painless loss of visual acuity and red-green color blindness) rather than hepatotoxicity, making it an unlikely cause of elevated liver enzymes."
+      },
+      {
+        "type": "text",
+        "value": "D) Amikacin is an aminoglycoside used in severe or resistant MAC cases; its primary toxicities are nephrotoxicity and ototoxicity, not hepatic injury."
+      },
+      {
+        "type": "text",
+        "value": "E) Clarithromycin is a common component of MAC therapy and can cause GI upset or rare liver injury, but rifampin remains the most classically hepatotoxic agent in this multi-drug combination."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 49240,
+    "_year": "2025"
+  },
+  {
+    "id": "mcq-49417",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Most common site of prostate cancer metastasis:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Lung"
+      },
+      {
+        "letter": "B",
+        "text": "Liver"
+      },
+      {
+        "letter": "C",
+        "text": "Bone"
+      },
+      {
+        "letter": "D",
+        "text": "Brain"
+      },
+      {
+        "letter": "E",
+        "text": "None of the above"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Bone"
+      },
+      {
+        "type": "text",
+        "value": "Prostate cancer has a strong organ tropism for the skeletal system, making Bone the most common site of distant metastasis. These metastatic lesions are characteristically osteoblastic (sclerotic) rather than osteolytic, meaning they are associated with increased bone density and new bone formation on imaging. The axial skeleton, including the vertebrae and pelvic girdle, is most frequently involved, often leading to complications such as bone pain, pathologic fractures, and spinal cord compression. This spread occurs primarily through hematogenous dissemination, often via the Batson venous plexus, which provides a direct, valveless connection between the prostatic venous plexus and the vertebral venous system."
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A. Lung While prostate cancer can spread to the lungs as multiple pulmonary nodules, this typically occurs in advanced stages of the disease and is significantly less common than osseous metastasis."
+      },
+      {
+        "type": "text",
+        "value": "B. Liver The liver is considered a less common, visceral site of metastasis for prostate adenocarcinoma and usually represents a more aggressive or late-stage manifestation of the malignancy."
+      },
+      {
+        "type": "text",
+        "value": "D. Brain Brain metastasis is exceedingly rare in patients with prostate cancer, appearing in only a very small percentage of cases and typically in the context of widely disseminated disease."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 49417,
+    "_year": "2025"
+  },
+  {
+    "id": "mcq-49418",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Screening of cervical cancer:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Pap smear"
+      },
+      {
+        "letter": "B",
+        "text": "Cervical biopsy"
+      },
+      {
+        "letter": "C",
+        "text": "HPV DNA testing"
+      },
+      {
+        "letter": "D",
+        "text": "Colposcopy"
+      },
+      {
+        "letter": "E",
+        "text": "Endometrial biopsy"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "A) Pap smear"
+      },
+      {
+        "type": "text",
+        "value": "The Pap smear (Papanicolaou test) is the most widely used and successful screening tool for the early detection of cervical cancer and its precursor lesions, such as cervical intraepithelial neoplasia (CIN). During the procedure, cells are scraped from the transformation zone of the cervix and examined for cytological abnormalities; this allows for the identification of dysplastic changes before they progress to invasive carcinoma. While HPV DNA testing is now frequently co-tested or used as a primary screen in many guidelines due to its high sensitivity for high-risk human papillomavirus strains, the Pap smear remains a foundational element of preventative women's health. It is important to distinguish that screening is applied to an asymptomatic population to identify those at risk, whereas diagnostic tests are used to confirm the disease once an abnormality is found."
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "B. Cervical biopsy is a diagnostic procedure, not a screening tool; it is performed after an abnormal screening result (like a high-grade Pap smear) to provide a definitive histopathological diagnosis of cervical cancer or dysplasia."
+      },
+      {
+        "type": "text",
+        "value": "C. HPV DNA testing is an excellent screening modality that identifies the presence of high-risk viral types, but within the context of this specific two-option comparison, the Pap smear is the classic and historically primary cytological screening method."
+      },
+      {
+        "type": "text",
+        "value": "D. Colposcopy is a diagnostic procedure that involves a detailed examination of the cervix under magnification, usually triggered by an abnormal Pap smear or positive HPV result, to identify specific areas for biopsy."
+      },
+      {
+        "type": "text",
+        "value": "E. Endometrial biopsy is used to evaluate the uterine lining for endometrial hyperplasia or cancer, typically in cases of abnormal uterine bleeding, and is not used for the screening of cervical malignancies."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 49418,
+    "_year": "2025"
+  },
+  {
+    "id": "mcq-49419",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "\"M” in TNM staging refers to:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Mitotic activity"
+      },
+      {
+        "letter": "B",
+        "text": "Margins"
+      },
+      {
+        "letter": "C",
+        "text": "Metastasis"
+      },
+      {
+        "letter": "D",
+        "text": "Mucosal invasion"
+      },
+      {
+        "letter": "E",
+        "text": "Morphology"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Metastasis"
+      },
+      {
+        "type": "text",
+        "value": "The TNM staging system is the most widely used tool for determining the extent of malignancy, where \"M\" specifically assesses the presence or absence of distant metastasis. In this system, M0 signifies that the cancer has not spread to distant organs, while M1 indicates that the tumor has metastasized to remote sites such as the liver, lungs, bone, or brain. This parameter is the most significant prognostic factor in most cancers, as the presence of distant metastasis often shifts the stage to Stage IV, typically transitioning the goal of treatment from curative to palliative. Understanding the M status is critical for oncologists to decide between local therapies like surgery and radiation versus systemic therapies like chemotherapy or immunotherapy."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/cb6a13e6bb38b660.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A. Mitotic activity is a component of histological grading (how aggressive the cells look under a microscope), such as in the Nottingham Grading System for breast cancer, but it is not a part of the TNM staging anatomical classification."
+      },
+      {
+        "type": "text",
+        "value": "B. Margins refer to the distance between the tumor and the edge of the surgically resected tissue; while surgical margins are vital for determining the success of an operation and the need for adjuvant therapy, they do not represent the M in TNM."
+      },
+      {
+        "type": "text",
+        "value": "D. Mucosal invasion describes the depth of the primary tumor, which is actually evaluated under the \"T\" (Tumor) category of the TNM system, specifically looking at how far the neoplasm has penetrated through the layers of an organ."
+      },
+      {
+        "type": "text",
+        "value": "E. Morphology refers to the form and structure of the cancer cells, which helps in determining the histological type (e.g., adenocarcinoma vs. squamous cell carcinoma) but is not the definition of the M category in staging."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 49419,
+    "_year": "2025"
+  },
+  {
+    "id": "mcq-49420",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Tumor cachexia means:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Muscle wasting and weight loss due to cancer"
+      },
+      {
+        "letter": "B",
+        "text": "Increased appetite and weight gain"
+      },
+      {
+        "letter": "C",
+        "text": "Accumulation of adipose tissue"
+      },
+      {
+        "letter": "D",
+        "text": "Localized tumor growth without systemic effects"
+      },
+      {
+        "letter": "E",
+        "text": "Improvement in nutritional status following chemotherapy"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "A) Muscle wasting and weight loss due to cancer"
+      },
+      {
+        "type": "text",
+        "value": "Tumor cachexia is a complex multifactorial syndrome characterized by an ongoing loss of skeletal muscle mass, with or without loss of fat mass, that cannot be fully reversed by conventional nutritional support. Driven by a systemic inflammatory response, the condition involves the release of pro-inflammatory cytokines such as Tumor Necrosis Factor-alpha (TNF-α)—historically called cachectin—Interleukin-1 (IL-1), and Interleukin-6 (IL-6). these mediators shift the body into a highly catabolic state, increasing basal metabolic rate and promoting proteolysis through the ubiquitin-proteasome pathway. Clinically, this manifests as profound weight loss, anorexia, fatigue, and anemia, significantly decreasing the patient's quality of life, reducing the tolerance to anticancer therapies, and accounting for nearly 20% to 30% of all cancer-related deaths."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/a101af54349c8b36.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "B. Increased appetite and weight gain is the opposite of the clinical presentation of cachexia, which is defined by anorexia (loss of appetite) and a progressive negative energy balance."
+      },
+      {
+        "type": "text",
+        "value": "C. Accumulation of adipose tissue is incorrect because cachexia is marked by the wasting of both adipose tissue and skeletal muscle due to increased lipolysis and metabolic dysfunction."
+      },
+      {
+        "type": "text",
+        "value": "D. Localized tumor growth without systemic effects is wrong because cachexia is a systemic paraneoplastic syndrome that affects the entire body's metabolism and organ function far beyond the site of the primary tumor."
+      },
+      {
+        "type": "text",
+        "value": "E. Improvement in nutritional status following chemotherapy is incorrect as cachexia often worsens during chemotherapy due to treatment-induced nausea, stomatitis, and the ongoing inflammatory burden of the disease."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 49420,
+    "_year": "2025"
+  },
+  {
+    "id": "mcq-52511",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "All of the following pairs of diseases and nutritional deficiency causes are true EXCEPT:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Niacin deficiency and Pellagra"
+      },
+      {
+        "letter": "B",
+        "text": "Vitamin E deficiency and Hemolytic anemia and Ataxia"
+      },
+      {
+        "letter": "C",
+        "text": "Vitamin A and Liver damage, hyperostosis, and teratogenicity"
+      },
+      {
+        "letter": "D",
+        "text": "Vitamins C and Scurvy"
+      },
+      {
+        "letter": "E",
+        "text": "Vitamin B12 and Megaloblastic Anemia"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Vitamin A and Liver damage, hyperostosis, and teratogenicity"
+      },
+      {
+        "type": "text",
+        "value": "Nutritional deficiencies produce characteristic disease states based on specific vitamin functions. Niacin (Vitamin B3) deficiency causes pellagra, characterized by the 4 Ds: dermatitis, diarrhea, dementia, and death (Choice A). Vitamin E deficiency causes hemolytic anemia through oxidative damage to red blood cells and spinocerebellar ataxia due to neuronal degeneration (Choice B). Vitamin C deficiency results in scurvy, a condition of impaired collagen synthesis manifesting as bleeding gums, poor wound healing, and bone abnormalities (Choice D). Vitamin B12 deficiency leads to megaloblastic anemia from impaired DNA synthesis and neurological complications (Choice E). However, regarding Vitamin A, while excessive vitamin A supplementation (hypervitaminosis A) causes liver damage, hyperostosis, and teratogenicity, these effects are associated with vitamin A toxicity from overdose, not from vitamin A deficiency. Vitamin A deficiency instead causes night blindness, xerophthalmia (dry eyes), and corneal ulceration, which are the characteristic manifestations of inadequate vitamin A status. The distinction between deficiency and toxicity effects is critical in understanding vitamin A pathology."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/c37f3d4c85ae2dc7.jpg",
+        "caption": "Vitamins - Knowledge @ AMBOSS"
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 52511,
+    "_year": "2020"
+  },
+  {
+    "id": "mcq-52551",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Which of the following can be given safely in pregnancy?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Imatinib"
+      },
+      {
+        "letter": "B",
+        "text": "Thalidomide"
+      },
+      {
+        "letter": "C",
+        "text": "Warfarin"
+      },
+      {
+        "letter": "D",
+        "text": "Methotrexate"
+      },
+      {
+        "letter": "E",
+        "text": "Heparin"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "E) Heparin"
+      },
+      {
+        "type": "text",
+        "value": "Heparin (both unfractionated and low-molecular-weight) is safe in pregnancy because it is a large, highly polar molecule that does not cross the placental barrier due to inability to penetrate trophoblastic tissue. Heparin is therefore the anticoagulant of choice during pregnancy, particularly for DVT/PE prophylaxis and treatment, prosthetic heart valve anticoagulation, and antiphospholipid syndrome management."
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Imatinib - While useful for chronic myeloid leukemia (CML) and gastrointestinal stromal tumors (GISTs), it causes severe fetal complications and must be avoided in pregnancy."
+      },
+      {
+        "type": "text",
+        "value": "B) Thalidomide - Despite historical use and current role in multiple myeloma and certain cancers, it remains absolutely teratogenic and is contraindicated in pregnancy with strict Risk Evaluation and Mitigation Strategy (REMS) programs."
+      },
+      {
+        "type": "text",
+        "value": "C) Warfarin - While it may be necessary postpartum or before conception, it should be replaced with heparin during pregnancy, especially the first and third trimesters."
+      },
+      {
+        "type": "text",
+        "value": "D) Methotrexate - Used for cancer, autoimmune diseases, and ectopic pregnancy, but is highly teratogenic and requires contraception during and after therapy."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 52551,
+    "_year": "2020"
+  },
+  {
+    "id": "mcq-52558",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Indications for the use of beta blockers include all the following EXCEPT:",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Anxiety"
+      },
+      {
+        "letter": "B",
+        "text": "Hypertension"
+      },
+      {
+        "letter": "C",
+        "text": "Bronchial asthma"
+      },
+      {
+        "letter": "D",
+        "text": "Ischemic heart disease"
+      },
+      {
+        "letter": "E",
+        "text": "Migraine"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Bronchial asthma"
+      },
+      {
+        "type": "text",
+        "value": "Beta blockers are a class of medications that antagonize beta-adrenergic receptors, thereby inhibiting the effects of catecholamines on various tissues. They are frequently used to manage the physical symptoms of Anxiety (Choice A), such as tremors and tachycardia, by blocking peripheral sympathetic activity. In cardiovascular medicine, they remain a staple for treating Hypertension (Choice B) and Ischemic heart disease (Choice D), where they reduce myocardial oxygen demand by lowering the heart rate and contractility. Additionally, certain beta blockers like propranolol are first-line agents for the prophylaxis of Migraine (Choice E) headaches. However, Bronchial asthma (Choice C) is a major contraindication for non-selective beta blockers because blocking beta-2 receptors in the lungs leads to bronchoconstriction and can precipitate a life-threatening asthma attack. While cardioselective agents exist, they still carry a risk of losing selectivity at higher doses, making the presence of reactive airway disease a critical factor in avoiding this drug class."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 52558,
+    "_year": "2020"
+  },
+  {
+    "id": "mcq-52561",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Which of the following vaccines is an inactivated toxin (toxoid) form?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Typhoid"
+      },
+      {
+        "letter": "B",
+        "text": "Meningococcal A and C"
+      },
+      {
+        "letter": "C",
+        "text": "Japanese encephalitis"
+      },
+      {
+        "letter": "D",
+        "text": "Pertussis"
+      },
+      {
+        "letter": "E",
+        "text": "Tetanus"
+      }
+    ],
+    "correct": "E",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "E) Tetanus"
+      },
+      {
+        "type": "text",
+        "value": "A toxoid is a vaccine made from a toxin that has been treated (usually with heat or chemicals like formaldehyde) to suppress its toxicity while remaining immunogenic. Tetanus is caused by the bacterium Clostridium tetani, which releases a potent neurotoxin called tetanospasmin. The vaccine utilizes an inactivated version of this specific toxin to stimulate the production of antibodies that can neutralize the active toxin should an infection occur. The Diphtheria vaccine is the other common example of a toxoid-based immunization."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/72344e62f2d68939.png",
+        "caption": ""
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A. Typhoid: The injectable vaccine is a capsular polysaccharide vaccine (Vi), while the oral version (Ty21a) is a live-attenuated vaccine."
+      },
+      {
+        "type": "text",
+        "value": "B. Meningococcal A and C: These are polysaccharide or conjugate vaccines that target the outer capsule of the Neisseria meningitidis bacteria."
+      },
+      {
+        "type": "text",
+        "value": "C. Japanese encephalitis: Modern versions of this vaccine are typically inactivated (killed) virus vaccines or live-attenuated versions."
+      },
+      {
+        "type": "text",
+        "value": "D. Pertussis: The modern acellular pertussis vaccine (aP) contains purified components of the bacteria (like pertussis toxoid combined with other proteins), but the question asks for the classic \"toxoid form\" representative, which is historically and primarily defined by Tetanus and Diphtheria."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 52561,
+    "_year": "2020"
+  },
+  {
     "id": "mcq-5284",
     "subject": "Internal Medicine",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is a type 1 hypersensitivity reaction?",
     "choices": [
       {
@@ -29,6 +653,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -75,7 +700,7 @@
       },
       {
         "type": "image",
-        "src": "assets/imported/internal-medicine/others/12379f6714eb8a01.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/12379f6714eb8a01.png",
         "caption": "Hypersensitivity Reactions Flashcards | Quizlet"
       },
       {
@@ -120,10 +745,248 @@
     "_year": "2023"
   },
   {
+    "id": "mcq-53210",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Which of the following statements is incorrect regarding the Gell and Coombs classification of hypersensitivity reactions?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "IgE-mediated allergic reactions are classified as type I hypersensitivity"
+      },
+      {
+        "letter": "B",
+        "text": "Type IV hypersensitivity is delayed-type hypersensitivity and can occur in contact dermatitis"
+      },
+      {
+        "letter": "C",
+        "text": "Autoimmune diseases are found in all types of hypersensitivity reactions"
+      },
+      {
+        "letter": "D",
+        "text": "Incompatible blood transfusion reaction is an example of type II hypersensitivity"
+      },
+      {
+        "letter": "E",
+        "text": "SLE is mainly an example of type III hypersensitivity"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct answer:"
+      },
+      {
+        "type": "text",
+        "value": "C) Autoimmune diseases are found in all types of hypersensitivity reactions"
+      },
+      {
+        "type": "text",
+        "value": "Gell and Coombs classification divides hypersensitivity reactions into four distinct immune-mediated pathways. Type I hypersensitivity is an IgE-mediated allergic reaction (Choice A) characterized by the cross-linking of IgE on mast cells and basophils, leading to the immediate release of vasoactive amines like histamine, which causes conditions like anaphylaxis and asthma, but it does not typically manifest as true autoimmune diseases because it targets foreign environmental antigens. Type II hypersensitivity involves cytotoxic IgG or IgM antibodies binding to fixed antigens on specific cell surfaces or tissues, which activates the complement cascade or phagocytosis, directly causing cell destruction as seen during an incompatible blood transfusion reaction (Choice D) or in conditions like autoimmune hemolytic anemia. Type III hypersensitivity is mediated by the systemic deposition of soluble immune complexes (antigen-antibody aggregates) in blood vessels and tissues, triggering complement activation and subsequent neutrophilic inflammation, with systemic lupus erythematosus (SLE) serving as a classic example (Choice E) where anti-DNA complexes cause widespread tissue damage. Type IV hypersensitivity is a delayed-type hypersensitivity reaction (Choice B) that is uniquely T-cell mediated rather than antibody-mediated, where sensitized T lymphocytes release cytokines or exert direct cytotoxicity upon re-exposure to an antigen, a classic clinical manifestation of which occurs in contact dermatitis from poison ivy or nickel allergy."
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/3eb57cd039e9c8fc.png",
+        "caption": ""
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53210,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53214",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Mutations in BRCA1 and BRCA2 are most strongly associated with an increased risk of which of the following cancers?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Prostate Cancer"
+      },
+      {
+        "letter": "B",
+        "text": "Lung Cancer"
+      },
+      {
+        "letter": "C",
+        "text": "Colon Cancer"
+      },
+      {
+        "letter": "D",
+        "text": "Breast & Ovary Cancer"
+      },
+      {
+        "letter": "E",
+        "text": "Pancreatic Cancer"
+      }
+    ],
+    "correct": "D",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "D) Breast & Ovary Cancer"
+      },
+      {
+        "type": "text",
+        "value": "Mutations in the BRCA1 and BRCA2 genes are most strongly and classically associated with a significantly elevated lifetime risk of developing hereditary breast and ovarian cancer. These two genes are crucial tumor suppressor genes that encode proteins involved in the homologous recombination pathway, which repairs double-stranded breaks in cellular DNA to maintain genomic stability. When a person inherits a germline mutation in either gene, their cells lose a vital mechanism for repairing DNA damage, leading to the rapid accumulation of genetic errors and an increased propensity for malignant transformation. Women carrying a BRCA1 or BRCA2 mutation face a lifetime risk of breast cancer of up to 70%, and a lifetime risk of ovarian cancer ranging from 15% to 45%, which heavily contrasts with the much lower baseline risks found in the general population and necessitates aggressive screening or prophylactic surgical interventions."
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "A) Prostate Cancer is incorrect because while male carriers of BRCA2 mutations do have a moderately increased risk of developing more aggressive forms of prostate cancer, this correlation is far less dominant and carries a significantly lower absolute lifetime incidence compared to the definitive risks established for breast and ovarian malignancies."
+      },
+      {
+        "type": "text",
+        "value": "B) Lung Cancer is incorrect because the development of lung cancer is overwhelmingly driven by environmental carcinogens, primarily tobacco smoke exposure, and does not have a strong, proven pathognomonic link to inherited germline mutations in the BRCA1 or BRCA2 tumor suppressor pathways."
+      },
+      {
+        "type": "text",
+        "value": "C) Colon Cancer is incorrect because hereditary forms of colorectal cancer are characteristically driven by mutations in mismatch repair genes as seen in Lynch syndrome (HNPCC) or the APC gene in Familial Adenomatous Polyposis (FAP), rather than being primary manifestations of BRCA defects."
+      },
+      {
+        "type": "text",
+        "value": "E) Pancreatic Cancer is incorrect because although BRCA2 mutations are known to impart a modest increase in the relative risk of pancreatic malignancies, this association represents a secondary phenotype that is much less common than the stark, primary risk of developing breast and ovarian tumors."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53214,
+    "_year": "2026"
+  },
+  {
+    "id": "mcq-53233",
+    "subject": "Internal Medicine",
+    "topic": "Others",
+    "status": "Published",
+    "stem": "Which of the following is an example of a type I hypersensitivity reaction?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Bee sting"
+      },
+      {
+        "letter": "B",
+        "text": "Hemolytic anemia"
+      },
+      {
+        "letter": "C",
+        "text": "Contact dermatitis"
+      },
+      {
+        "letter": "D",
+        "text": "SLE"
+      },
+      {
+        "letter": "E",
+        "text": "Serum sickness"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Correct Answer:"
+      },
+      {
+        "type": "text",
+        "value": "A) Bee sting"
+      },
+      {
+        "type": "text",
+        "value": "A Bee sting is a classic example of a type I hypersensitivity reaction, which is an immediate, IgE-mediated immune response. Upon re-exposure to the bee venom allergen, specific IgE antibodies bound to the surface of mast cells and basophils become cross-linked, triggering rapid degranulation and the release of potent vasoactive mediators like histamine, which can lead to local wheal-and-flare reactions or systemic anaphylaxis."
+      },
+      {
+        "type": "table",
+        "title": "Hypersensitivity Types",
+        "headers": [
+          "Type",
+          "Alternative Name",
+          "Immune Mediator",
+          "Onset Time",
+          "Key Mechanism",
+          "Classic Examples"
+        ],
+        "rows": [
+          [
+            "Type I",
+            "Immediate (Allergic)",
+            "IgE antibodies",
+            "Seconds to minutes",
+            "Ag crosses-links IgE on mast cells/basophils, releasing histamine.",
+            "Anaphylaxis, Asthma, Hay fever (Allergic rhinitis), Bee sting reactions"
+          ],
+          [
+            "Type II",
+            "Cytotoxic (Antibody-mediated)",
+            "IgG or IgM antibodies",
+            "Hours to days",
+            "Antibodies bind to cell-surface antigens, leading to phagocytosis or cell lysis.",
+            "Autoimmune hemolytic anemia, Rh incompatibility (Erythroblastosis fetalis), Blood transfusion reactions"
+          ],
+          [
+            "Type III",
+            "Immune Complex-mediated",
+            "IgG or IgM + Antigen complexes",
+            "Hours to days",
+            "Ag-Ab complexes deposit in tissues/vessels, activating complement and attracting neutrophils.",
+            "Systemic Lupus Erythematosus (SLE), Rheumatoid Arthritis, Serum sickness, Post-streptococcal glomerulonephritis"
+          ],
+          [
+            "Type IV",
+            "Delayed-Type (Cell-mediated)",
+            "T-cells (Th1, Th17, or CD8+)",
+            "2 to 3 days (Delayed)",
+            "Sensitized T-lymphocytes release cytokines or directly attack host cells (No antibodies involved).",
+            "Contact dermatitis (Poison ivy/nickel), Tuberculin skin test (PPD), Type 1 Diabetes, Graft vs. Host disease"
+          ]
+        ]
+      },
+      {
+        "type": "text",
+        "value": "Why Other Options Are Incorrect:"
+      },
+      {
+        "type": "text",
+        "value": "B) Hemolytic anemia is an example of a type II hypersensitivity reaction, where IgG or IgM antibodies prematurely target and bind to antigens located directly on the surface of host red blood cells, leading to complement activation and cell destruction."
+      },
+      {
+        "type": "text",
+        "value": "C) Contact dermatitis represents a type IV hypersensitivity reaction, which is a delayed-type, cell-mediated response driven by sensitized T lymphocytes rather than antibodies, typically manifesting 48 to 72 hours after skin exposure to an allergen like poison ivy or nickel."
+      },
+      {
+        "type": "text",
+        "value": "D) SLE (Systemic Lupus Erythematosus) is a classic type III hypersensitivity reaction, which is mediated by the tissue deposition of soluble antigen-antibody immune complexes that subsequently activate the complement cascade and recruit neutrophils, causing widespread vascular and parenchymal inflammation."
+      },
+      {
+        "type": "text",
+        "value": "E) Serum sickness is another clinical example of a systemic type III hypersensitivity reaction caused by the formation and tissue deposition of circulating immune complexes following the administration of foreign proteins, leading to fever, rash, and arthralgias."
+      }
+    ],
+    "wrongWhy": {},
+    "_src_id": 53233,
+    "_year": "2026"
+  },
+  {
     "id": "mcq-6506",
     "subject": "Internal Medicine",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following statements is false about hypersensitivity reactions?",
     "choices": [
       {
@@ -149,6 +1012,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -222,7 +1086,7 @@
     "id": "mcq-6524",
     "subject": "Internal Medicine",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is a cause of anaphylactoid (non-IgE mediated) mast cell degranulation?",
     "choices": [
       {
@@ -248,6 +1112,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -305,7 +1170,7 @@
     "id": "mcq-7887",
     "subject": "Internal Medicine",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A patient is seeking advice on smoking cessation and the healthcare provider is reviewing key facts about the effectiveness and benefits of quitting smoking. The healthcare provider is evaluating the statements to identify the one that is incorrect.\n\nWhich of the following is wrong about smoking cessation?",
     "choices": [
       {
@@ -331,6 +1196,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -373,7 +1239,7 @@
     "id": "mcq-7890",
     "subject": "Internal Medicine",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the maximum allowed dose of acetaminophen in 24 hours for a normal liver and kidney function in adults?",
     "choices": [
       {
@@ -399,6 +1265,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -465,7 +1332,7 @@
     "id": "mcq-8007",
     "subject": "Internal Medicine",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A pregnant woman receives the COVID-19 vaccine and develops a rash all over her body and becomes hypotensive. The healthcare provider is considering the most appropriate management for this situation.\n\nWhat is the appropriate management to give her?",
     "choices": [
       {
@@ -491,6 +1358,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -552,7 +1420,7 @@
     "id": "mcq-8018",
     "subject": "Internal Medicine",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is NOT a feature of Vitamin B12 deficiency?",
     "choices": [
       {
@@ -578,6 +1446,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -593,7 +1462,7 @@
       },
       {
         "type": "image",
-        "src": "assets/imported/internal-medicine/others/13b5358526d51f4d.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/others/13b5358526d51f4d.jpg",
         "caption": "Vitamin B12 deficiency fact sheet"
       },
       {
@@ -683,7 +1552,7 @@
     "id": "mcq-8025",
     "subject": "Internal Medicine",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A healthcare provider is evaluating a patient for palliative therapy and is considering the appropriate understanding and applications of palliative care.\n\nWhich of the following is true regarding palliative therapy?",
     "choices": [
       {
@@ -709,6 +1578,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -746,855 +1616,5 @@
     "wrongWhy": {},
     "_src_id": 8025,
     "_year": "2024"
-  },
-  {
-    "id": "mcq-49240",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "A 48-year-old patient with advanced HIV presents for a follow-up after being diagnosed with Mycobacterium avium complex (MAC). Ten days ago, he was started on a multi-drug antimicrobial regimen. He now reports new-onset right upper quadrant pain, and laboratory investigations reveal a significant elevation in liver enzymes, with an AST of 120 U/L and a markedly elevated ALT of 1030 U/L.\n\nWhich of the following drugs in his regimen is the most likely cause of this hepatotoxicity?",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Azithromycin"
-      },
-      {
-        "letter": "B",
-        "text": "Ethambutol"
-      },
-      {
-        "letter": "C",
-        "text": "Rifampin"
-      },
-      {
-        "letter": "D",
-        "text": "Amikacin"
-      },
-      {
-        "letter": "E",
-        "text": "Clarithromycin"
-      }
-    ],
-    "correct": "C",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "C) Rifampin"
-      },
-      {
-        "type": "text",
-        "value": "The treatment of Mycobacterium avium complex (MAC) typically involves a combination of a macrolide (clarithromycin or azithromycin), ethambutol, and often a rifamycin such as rifampin or rifabutin. Among these agents, rifampin is a well-known cause of hepatotoxicity and is frequently associated with an asymptomatic rise in liver enzymes or, in more severe cases, clinical hepatitis. Rifampin acts as a potent inducer of the cytochrome P450 system, and its metabolism can lead to the accumulation of toxic metabolites that cause hepatocellular damage, characteristically presenting with a significant elevation in ALT and AST shortly after the initiation of therapy."
-      },
-      {
-        "type": "table",
-        "title": "Common tuberculosis (TB) medications and their associated side effects",
-        "headers": [],
-        "rows": [
-          [
-            "Isoniazid (INH)",
-            "Vitamin B6 deficiency (peripheral neuropathy, sideroblastic anemia), hepatotoxicity, drug interactions (CYP450 inhibition), drug-induced lupus INH overdose can lead to seizures (often refractory to benzodiazepines)"
-          ],
-          [
-            "Rifampin (RIF)",
-            "Minor hepatotoxicity, orange discoloration of body fluids (urine, sweat, tears), drug interactions (CYP450 induction)"
-          ],
-          [
-            "Pyrazinamide (PZA)",
-            "Hepatotoxicity, hyperuricemia"
-          ],
-          [
-            "Ethambutol (EMB)",
-            "Optic neuropathy (red-green color blindness or ↓ visual acuity, typically reversible)"
-          ],
-          [
-            "Streptomycin (STM)",
-            "Nephrotoxicity, neuromuscular blockade (absolute contraindication with myasthenia gravis),ototoxicity (especially with loop diuretics), teratogenicity."
-          ]
-        ]
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "A) Azithromycin is a macrolide that is generally well-tolerated; while it can rarely cause cholestatic jaundice, it is much less frequently associated with such a dramatic and rapid elevation of ALT compared to rifampin."
-      },
-      {
-        "type": "text",
-        "value": "B) Ethambutol is primarily associated with optic neuritis (painless loss of visual acuity and red-green color blindness) rather than hepatotoxicity, making it an unlikely cause of elevated liver enzymes."
-      },
-      {
-        "type": "text",
-        "value": "D) Amikacin is an aminoglycoside used in severe or resistant MAC cases; its primary toxicities are nephrotoxicity and ototoxicity, not hepatic injury."
-      },
-      {
-        "type": "text",
-        "value": "E) Clarithromycin is a common component of MAC therapy and can cause GI upset or rare liver injury, but rifampin remains the most classically hepatotoxic agent in this multi-drug combination."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 49240,
-    "_year": "2025"
-  },
-  {
-    "id": "mcq-49417",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Most common site of prostate cancer metastasis:",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Lung"
-      },
-      {
-        "letter": "B",
-        "text": "Liver"
-      },
-      {
-        "letter": "C",
-        "text": "Bone"
-      },
-      {
-        "letter": "D",
-        "text": "Brain"
-      },
-      {
-        "letter": "E",
-        "text": "None of the above"
-      }
-    ],
-    "correct": "C",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "C) Bone"
-      },
-      {
-        "type": "text",
-        "value": "Prostate cancer has a strong organ tropism for the skeletal system, making Bone the most common site of distant metastasis. These metastatic lesions are characteristically osteoblastic (sclerotic) rather than osteolytic, meaning they are associated with increased bone density and new bone formation on imaging. The axial skeleton, including the vertebrae and pelvic girdle, is most frequently involved, often leading to complications such as bone pain, pathologic fractures, and spinal cord compression. This spread occurs primarily through hematogenous dissemination, often via the Batson venous plexus, which provides a direct, valveless connection between the prostatic venous plexus and the vertebral venous system."
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "A. Lung While prostate cancer can spread to the lungs as multiple pulmonary nodules, this typically occurs in advanced stages of the disease and is significantly less common than osseous metastasis."
-      },
-      {
-        "type": "text",
-        "value": "B. Liver The liver is considered a less common, visceral site of metastasis for prostate adenocarcinoma and usually represents a more aggressive or late-stage manifestation of the malignancy."
-      },
-      {
-        "type": "text",
-        "value": "D. Brain Brain metastasis is exceedingly rare in patients with prostate cancer, appearing in only a very small percentage of cases and typically in the context of widely disseminated disease."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 49417,
-    "_year": "2025"
-  },
-  {
-    "id": "mcq-49418",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Screening of cervical cancer:",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Pap smear"
-      },
-      {
-        "letter": "B",
-        "text": "Cervical biopsy"
-      },
-      {
-        "letter": "C",
-        "text": "HPV DNA testing"
-      },
-      {
-        "letter": "D",
-        "text": "Colposcopy"
-      },
-      {
-        "letter": "E",
-        "text": "Endometrial biopsy"
-      }
-    ],
-    "correct": "A",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "A) Pap smear"
-      },
-      {
-        "type": "text",
-        "value": "The Pap smear (Papanicolaou test) is the most widely used and successful screening tool for the early detection of cervical cancer and its precursor lesions, such as cervical intraepithelial neoplasia (CIN). During the procedure, cells are scraped from the transformation zone of the cervix and examined for cytological abnormalities; this allows for the identification of dysplastic changes before they progress to invasive carcinoma. While HPV DNA testing is now frequently co-tested or used as a primary screen in many guidelines due to its high sensitivity for high-risk human papillomavirus strains, the Pap smear remains a foundational element of preventative women's health. It is important to distinguish that screening is applied to an asymptomatic population to identify those at risk, whereas diagnostic tests are used to confirm the disease once an abnormality is found."
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "B. Cervical biopsy is a diagnostic procedure, not a screening tool; it is performed after an abnormal screening result (like a high-grade Pap smear) to provide a definitive histopathological diagnosis of cervical cancer or dysplasia."
-      },
-      {
-        "type": "text",
-        "value": "C. HPV DNA testing is an excellent screening modality that identifies the presence of high-risk viral types, but within the context of this specific two-option comparison, the Pap smear is the classic and historically primary cytological screening method."
-      },
-      {
-        "type": "text",
-        "value": "D. Colposcopy is a diagnostic procedure that involves a detailed examination of the cervix under magnification, usually triggered by an abnormal Pap smear or positive HPV result, to identify specific areas for biopsy."
-      },
-      {
-        "type": "text",
-        "value": "E. Endometrial biopsy is used to evaluate the uterine lining for endometrial hyperplasia or cancer, typically in cases of abnormal uterine bleeding, and is not used for the screening of cervical malignancies."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 49418,
-    "_year": "2025"
-  },
-  {
-    "id": "mcq-49419",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "\"M” in TNM staging refers to:",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Mitotic activity"
-      },
-      {
-        "letter": "B",
-        "text": "Margins"
-      },
-      {
-        "letter": "C",
-        "text": "Metastasis"
-      },
-      {
-        "letter": "D",
-        "text": "Mucosal invasion"
-      },
-      {
-        "letter": "E",
-        "text": "Morphology"
-      }
-    ],
-    "correct": "C",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "C) Metastasis"
-      },
-      {
-        "type": "text",
-        "value": "The TNM staging system is the most widely used tool for determining the extent of malignancy, where \"M\" specifically assesses the presence or absence of distant metastasis. In this system, M0 signifies that the cancer has not spread to distant organs, while M1 indicates that the tumor has metastasized to remote sites such as the liver, lungs, bone, or brain. This parameter is the most significant prognostic factor in most cancers, as the presence of distant metastasis often shifts the stage to Stage IV, typically transitioning the goal of treatment from curative to palliative. Understanding the M status is critical for oncologists to decide between local therapies like surgery and radiation versus systemic therapies like chemotherapy or immunotherapy."
-      },
-      {
-        "type": "image",
-        "src": "assets/imported/internal-medicine/others/cb6a13e6bb38b660.png",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "A. Mitotic activity is a component of histological grading (how aggressive the cells look under a microscope), such as in the Nottingham Grading System for breast cancer, but it is not a part of the TNM staging anatomical classification."
-      },
-      {
-        "type": "text",
-        "value": "B. Margins refer to the distance between the tumor and the edge of the surgically resected tissue; while surgical margins are vital for determining the success of an operation and the need for adjuvant therapy, they do not represent the M in TNM."
-      },
-      {
-        "type": "text",
-        "value": "D. Mucosal invasion describes the depth of the primary tumor, which is actually evaluated under the \"T\" (Tumor) category of the TNM system, specifically looking at how far the neoplasm has penetrated through the layers of an organ."
-      },
-      {
-        "type": "text",
-        "value": "E. Morphology refers to the form and structure of the cancer cells, which helps in determining the histological type (e.g., adenocarcinoma vs. squamous cell carcinoma) but is not the definition of the M category in staging."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 49419,
-    "_year": "2025"
-  },
-  {
-    "id": "mcq-49420",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Tumor cachexia means:",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Muscle wasting and weight loss due to cancer"
-      },
-      {
-        "letter": "B",
-        "text": "Increased appetite and weight gain"
-      },
-      {
-        "letter": "C",
-        "text": "Accumulation of adipose tissue"
-      },
-      {
-        "letter": "D",
-        "text": "Localized tumor growth without systemic effects"
-      },
-      {
-        "letter": "E",
-        "text": "Improvement in nutritional status following chemotherapy"
-      }
-    ],
-    "correct": "A",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "A) Muscle wasting and weight loss due to cancer"
-      },
-      {
-        "type": "text",
-        "value": "Tumor cachexia is a complex multifactorial syndrome characterized by an ongoing loss of skeletal muscle mass, with or without loss of fat mass, that cannot be fully reversed by conventional nutritional support. Driven by a systemic inflammatory response, the condition involves the release of pro-inflammatory cytokines such as Tumor Necrosis Factor-alpha (TNF-α)—historically called cachectin—Interleukin-1 (IL-1), and Interleukin-6 (IL-6). these mediators shift the body into a highly catabolic state, increasing basal metabolic rate and promoting proteolysis through the ubiquitin-proteasome pathway. Clinically, this manifests as profound weight loss, anorexia, fatigue, and anemia, significantly decreasing the patient's quality of life, reducing the tolerance to anticancer therapies, and accounting for nearly 20% to 30% of all cancer-related deaths."
-      },
-      {
-        "type": "image",
-        "src": "assets/imported/internal-medicine/others/a101af54349c8b36.png",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "B. Increased appetite and weight gain is the opposite of the clinical presentation of cachexia, which is defined by anorexia (loss of appetite) and a progressive negative energy balance."
-      },
-      {
-        "type": "text",
-        "value": "C. Accumulation of adipose tissue is incorrect because cachexia is marked by the wasting of both adipose tissue and skeletal muscle due to increased lipolysis and metabolic dysfunction."
-      },
-      {
-        "type": "text",
-        "value": "D. Localized tumor growth without systemic effects is wrong because cachexia is a systemic paraneoplastic syndrome that affects the entire body's metabolism and organ function far beyond the site of the primary tumor."
-      },
-      {
-        "type": "text",
-        "value": "E. Improvement in nutritional status following chemotherapy is incorrect as cachexia often worsens during chemotherapy due to treatment-induced nausea, stomatitis, and the ongoing inflammatory burden of the disease."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 49420,
-    "_year": "2025"
-  },
-  {
-    "id": "mcq-52511",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "All of the following pairs of diseases and nutritional deficiency causes are true EXCEPT:",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Niacin deficiency and Pellagra"
-      },
-      {
-        "letter": "B",
-        "text": "Vitamin E deficiency and Hemolytic anemia and Ataxia"
-      },
-      {
-        "letter": "C",
-        "text": "Vitamin A and Liver damage, hyperostosis, and teratogenicity"
-      },
-      {
-        "letter": "D",
-        "text": "Vitamins C and Scurvy"
-      },
-      {
-        "letter": "E",
-        "text": "Vitamin B12 and Megaloblastic Anemia"
-      }
-    ],
-    "correct": "C",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "C) Vitamin A and Liver damage, hyperostosis, and teratogenicity"
-      },
-      {
-        "type": "text",
-        "value": "Nutritional deficiencies produce characteristic disease states based on specific vitamin functions. Niacin (Vitamin B3) deficiency causes pellagra, characterized by the 4 Ds: dermatitis, diarrhea, dementia, and death (Choice A). Vitamin E deficiency causes hemolytic anemia through oxidative damage to red blood cells and spinocerebellar ataxia due to neuronal degeneration (Choice B). Vitamin C deficiency results in scurvy, a condition of impaired collagen synthesis manifesting as bleeding gums, poor wound healing, and bone abnormalities (Choice D). Vitamin B12 deficiency leads to megaloblastic anemia from impaired DNA synthesis and neurological complications (Choice E). However, regarding Vitamin A, while excessive vitamin A supplementation (hypervitaminosis A) causes liver damage, hyperostosis, and teratogenicity, these effects are associated with vitamin A toxicity from overdose, not from vitamin A deficiency. Vitamin A deficiency instead causes night blindness, xerophthalmia (dry eyes), and corneal ulceration, which are the characteristic manifestations of inadequate vitamin A status. The distinction between deficiency and toxicity effects is critical in understanding vitamin A pathology."
-      },
-      {
-        "type": "image",
-        "src": "assets/imported/internal-medicine/others/c37f3d4c85ae2dc7.jpg",
-        "caption": "Vitamins - Knowledge @ AMBOSS"
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 52511,
-    "_year": "2020"
-  },
-  {
-    "id": "mcq-52551",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Which of the following can be given safely in pregnancy?",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Imatinib"
-      },
-      {
-        "letter": "B",
-        "text": "Thalidomide"
-      },
-      {
-        "letter": "C",
-        "text": "Warfarin"
-      },
-      {
-        "letter": "D",
-        "text": "Methotrexate"
-      },
-      {
-        "letter": "E",
-        "text": "Heparin"
-      }
-    ],
-    "correct": "E",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "E) Heparin"
-      },
-      {
-        "type": "text",
-        "value": "Heparin (both unfractionated and low-molecular-weight) is safe in pregnancy because it is a large, highly polar molecule that does not cross the placental barrier due to inability to penetrate trophoblastic tissue. Heparin is therefore the anticoagulant of choice during pregnancy, particularly for DVT/PE prophylaxis and treatment, prosthetic heart valve anticoagulation, and antiphospholipid syndrome management."
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "A) Imatinib - While useful for chronic myeloid leukemia (CML) and gastrointestinal stromal tumors (GISTs), it causes severe fetal complications and must be avoided in pregnancy."
-      },
-      {
-        "type": "text",
-        "value": "B) Thalidomide - Despite historical use and current role in multiple myeloma and certain cancers, it remains absolutely teratogenic and is contraindicated in pregnancy with strict Risk Evaluation and Mitigation Strategy (REMS) programs."
-      },
-      {
-        "type": "text",
-        "value": "C) Warfarin - While it may be necessary postpartum or before conception, it should be replaced with heparin during pregnancy, especially the first and third trimesters."
-      },
-      {
-        "type": "text",
-        "value": "D) Methotrexate - Used for cancer, autoimmune diseases, and ectopic pregnancy, but is highly teratogenic and requires contraception during and after therapy."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 52551,
-    "_year": "2020"
-  },
-  {
-    "id": "mcq-52558",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Indications for the use of beta blockers include all the following EXCEPT:",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Anxiety"
-      },
-      {
-        "letter": "B",
-        "text": "Hypertension"
-      },
-      {
-        "letter": "C",
-        "text": "Bronchial asthma"
-      },
-      {
-        "letter": "D",
-        "text": "Ischemic heart disease"
-      },
-      {
-        "letter": "E",
-        "text": "Migraine"
-      }
-    ],
-    "correct": "C",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "C) Bronchial asthma"
-      },
-      {
-        "type": "text",
-        "value": "Beta blockers are a class of medications that antagonize beta-adrenergic receptors, thereby inhibiting the effects of catecholamines on various tissues. They are frequently used to manage the physical symptoms of Anxiety (Choice A), such as tremors and tachycardia, by blocking peripheral sympathetic activity. In cardiovascular medicine, they remain a staple for treating Hypertension (Choice B) and Ischemic heart disease (Choice D), where they reduce myocardial oxygen demand by lowering the heart rate and contractility. Additionally, certain beta blockers like propranolol are first-line agents for the prophylaxis of Migraine (Choice E) headaches. However, Bronchial asthma (Choice C) is a major contraindication for non-selective beta blockers because blocking beta-2 receptors in the lungs leads to bronchoconstriction and can precipitate a life-threatening asthma attack. While cardioselective agents exist, they still carry a risk of losing selectivity at higher doses, making the presence of reactive airway disease a critical factor in avoiding this drug class."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 52558,
-    "_year": "2020"
-  },
-  {
-    "id": "mcq-52561",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Which of the following vaccines is an inactivated toxin (toxoid) form?",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Typhoid"
-      },
-      {
-        "letter": "B",
-        "text": "Meningococcal A and C"
-      },
-      {
-        "letter": "C",
-        "text": "Japanese encephalitis"
-      },
-      {
-        "letter": "D",
-        "text": "Pertussis"
-      },
-      {
-        "letter": "E",
-        "text": "Tetanus"
-      }
-    ],
-    "correct": "E",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "E) Tetanus"
-      },
-      {
-        "type": "text",
-        "value": "A toxoid is a vaccine made from a toxin that has been treated (usually with heat or chemicals like formaldehyde) to suppress its toxicity while remaining immunogenic. Tetanus is caused by the bacterium Clostridium tetani, which releases a potent neurotoxin called tetanospasmin. The vaccine utilizes an inactivated version of this specific toxin to stimulate the production of antibodies that can neutralize the active toxin should an infection occur. The Diphtheria vaccine is the other common example of a toxoid-based immunization."
-      },
-      {
-        "type": "image",
-        "src": "assets/imported/internal-medicine/others/72344e62f2d68939.png",
-        "caption": ""
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "A. Typhoid: The injectable vaccine is a capsular polysaccharide vaccine (Vi), while the oral version (Ty21a) is a live-attenuated vaccine."
-      },
-      {
-        "type": "text",
-        "value": "B. Meningococcal A and C: These are polysaccharide or conjugate vaccines that target the outer capsule of the Neisseria meningitidis bacteria."
-      },
-      {
-        "type": "text",
-        "value": "C. Japanese encephalitis: Modern versions of this vaccine are typically inactivated (killed) virus vaccines or live-attenuated versions."
-      },
-      {
-        "type": "text",
-        "value": "D. Pertussis: The modern acellular pertussis vaccine (aP) contains purified components of the bacteria (like pertussis toxoid combined with other proteins), but the question asks for the classic \"toxoid form\" representative, which is historically and primarily defined by Tetanus and Diphtheria."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 52561,
-    "_year": "2020"
-  },
-  {
-    "id": "mcq-53210",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Which of the following statements is incorrect regarding the Gell and Coombs classification of hypersensitivity reactions?",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "IgE-mediated allergic reactions are classified as type I hypersensitivity"
-      },
-      {
-        "letter": "B",
-        "text": "Type IV hypersensitivity is delayed-type hypersensitivity and can occur in contact dermatitis"
-      },
-      {
-        "letter": "C",
-        "text": "Autoimmune diseases are found in all types of hypersensitivity reactions"
-      },
-      {
-        "letter": "D",
-        "text": "Incompatible blood transfusion reaction is an example of type II hypersensitivity"
-      },
-      {
-        "letter": "E",
-        "text": "SLE is mainly an example of type III hypersensitivity"
-      }
-    ],
-    "correct": "C",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct answer:"
-      },
-      {
-        "type": "text",
-        "value": "C) Autoimmune diseases are found in all types of hypersensitivity reactions"
-      },
-      {
-        "type": "text",
-        "value": "Gell and Coombs classification divides hypersensitivity reactions into four distinct immune-mediated pathways. Type I hypersensitivity is an IgE-mediated allergic reaction (Choice A) characterized by the cross-linking of IgE on mast cells and basophils, leading to the immediate release of vasoactive amines like histamine, which causes conditions like anaphylaxis and asthma, but it does not typically manifest as true autoimmune diseases because it targets foreign environmental antigens. Type II hypersensitivity involves cytotoxic IgG or IgM antibodies binding to fixed antigens on specific cell surfaces or tissues, which activates the complement cascade or phagocytosis, directly causing cell destruction as seen during an incompatible blood transfusion reaction (Choice D) or in conditions like autoimmune hemolytic anemia. Type III hypersensitivity is mediated by the systemic deposition of soluble immune complexes (antigen-antibody aggregates) in blood vessels and tissues, triggering complement activation and subsequent neutrophilic inflammation, with systemic lupus erythematosus (SLE) serving as a classic example (Choice E) where anti-DNA complexes cause widespread tissue damage. Type IV hypersensitivity is a delayed-type hypersensitivity reaction (Choice B) that is uniquely T-cell mediated rather than antibody-mediated, where sensitized T lymphocytes release cytokines or exert direct cytotoxicity upon re-exposure to an antigen, a classic clinical manifestation of which occurs in contact dermatitis from poison ivy or nickel allergy."
-      },
-      {
-        "type": "image",
-        "src": "assets/imported/internal-medicine/others/3eb57cd039e9c8fc.png",
-        "caption": ""
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 53210,
-    "_year": "2026"
-  },
-  {
-    "id": "mcq-53214",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Mutations in BRCA1 and BRCA2 are most strongly associated with an increased risk of which of the following cancers?",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Prostate Cancer"
-      },
-      {
-        "letter": "B",
-        "text": "Lung Cancer"
-      },
-      {
-        "letter": "C",
-        "text": "Colon Cancer"
-      },
-      {
-        "letter": "D",
-        "text": "Breast & Ovary Cancer"
-      },
-      {
-        "letter": "E",
-        "text": "Pancreatic Cancer"
-      }
-    ],
-    "correct": "D",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "D) Breast & Ovary Cancer"
-      },
-      {
-        "type": "text",
-        "value": "Mutations in the BRCA1 and BRCA2 genes are most strongly and classically associated with a significantly elevated lifetime risk of developing hereditary breast and ovarian cancer. These two genes are crucial tumor suppressor genes that encode proteins involved in the homologous recombination pathway, which repairs double-stranded breaks in cellular DNA to maintain genomic stability. When a person inherits a germline mutation in either gene, their cells lose a vital mechanism for repairing DNA damage, leading to the rapid accumulation of genetic errors and an increased propensity for malignant transformation. Women carrying a BRCA1 or BRCA2 mutation face a lifetime risk of breast cancer of up to 70%, and a lifetime risk of ovarian cancer ranging from 15% to 45%, which heavily contrasts with the much lower baseline risks found in the general population and necessitates aggressive screening or prophylactic surgical interventions."
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "A) Prostate Cancer is incorrect because while male carriers of BRCA2 mutations do have a moderately increased risk of developing more aggressive forms of prostate cancer, this correlation is far less dominant and carries a significantly lower absolute lifetime incidence compared to the definitive risks established for breast and ovarian malignancies."
-      },
-      {
-        "type": "text",
-        "value": "B) Lung Cancer is incorrect because the development of lung cancer is overwhelmingly driven by environmental carcinogens, primarily tobacco smoke exposure, and does not have a strong, proven pathognomonic link to inherited germline mutations in the BRCA1 or BRCA2 tumor suppressor pathways."
-      },
-      {
-        "type": "text",
-        "value": "C) Colon Cancer is incorrect because hereditary forms of colorectal cancer are characteristically driven by mutations in mismatch repair genes as seen in Lynch syndrome (HNPCC) or the APC gene in Familial Adenomatous Polyposis (FAP), rather than being primary manifestations of BRCA defects."
-      },
-      {
-        "type": "text",
-        "value": "E) Pancreatic Cancer is incorrect because although BRCA2 mutations are known to impart a modest increase in the relative risk of pancreatic malignancies, this association represents a secondary phenotype that is much less common than the stark, primary risk of developing breast and ovarian tumors."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 53214,
-    "_year": "2026"
-  },
-  {
-    "id": "mcq-53233",
-    "subject": "Internal Medicine",
-    "topic": "Others",
-    "status": "Draft",
-    "stem": "Which of the following is an example of a type I hypersensitivity reaction?",
-    "choices": [
-      {
-        "letter": "A",
-        "text": "Bee sting"
-      },
-      {
-        "letter": "B",
-        "text": "Hemolytic anemia"
-      },
-      {
-        "letter": "C",
-        "text": "Contact dermatitis"
-      },
-      {
-        "letter": "D",
-        "text": "SLE"
-      },
-      {
-        "letter": "E",
-        "text": "Serum sickness"
-      }
-    ],
-    "correct": "A",
-    "image": "",
-    "explanationBlocks": [
-      {
-        "type": "text",
-        "value": "Correct Answer:"
-      },
-      {
-        "type": "text",
-        "value": "A) Bee sting"
-      },
-      {
-        "type": "text",
-        "value": "A Bee sting is a classic example of a type I hypersensitivity reaction, which is an immediate, IgE-mediated immune response. Upon re-exposure to the bee venom allergen, specific IgE antibodies bound to the surface of mast cells and basophils become cross-linked, triggering rapid degranulation and the release of potent vasoactive mediators like histamine, which can lead to local wheal-and-flare reactions or systemic anaphylaxis."
-      },
-      {
-        "type": "table",
-        "title": "Hypersensitivity Types",
-        "headers": [
-          "Type",
-          "Alternative Name",
-          "Immune Mediator",
-          "Onset Time",
-          "Key Mechanism",
-          "Classic Examples"
-        ],
-        "rows": [
-          [
-            "Type I",
-            "Immediate (Allergic)",
-            "IgE antibodies",
-            "Seconds to minutes",
-            "Ag crosses-links IgE on mast cells/basophils, releasing histamine.",
-            "Anaphylaxis, Asthma, Hay fever (Allergic rhinitis), Bee sting reactions"
-          ],
-          [
-            "Type II",
-            "Cytotoxic (Antibody-mediated)",
-            "IgG or IgM antibodies",
-            "Hours to days",
-            "Antibodies bind to cell-surface antigens, leading to phagocytosis or cell lysis.",
-            "Autoimmune hemolytic anemia, Rh incompatibility (Erythroblastosis fetalis), Blood transfusion reactions"
-          ],
-          [
-            "Type III",
-            "Immune Complex-mediated",
-            "IgG or IgM + Antigen complexes",
-            "Hours to days",
-            "Ag-Ab complexes deposit in tissues/vessels, activating complement and attracting neutrophils.",
-            "Systemic Lupus Erythematosus (SLE), Rheumatoid Arthritis, Serum sickness, Post-streptococcal glomerulonephritis"
-          ],
-          [
-            "Type IV",
-            "Delayed-Type (Cell-mediated)",
-            "T-cells (Th1, Th17, or CD8+)",
-            "2 to 3 days (Delayed)",
-            "Sensitized T-lymphocytes release cytokines or directly attack host cells (No antibodies involved).",
-            "Contact dermatitis (Poison ivy/nickel), Tuberculin skin test (PPD), Type 1 Diabetes, Graft vs. Host disease"
-          ]
-        ]
-      },
-      {
-        "type": "text",
-        "value": "Why Other Options Are Incorrect:"
-      },
-      {
-        "type": "text",
-        "value": "B) Hemolytic anemia is an example of a type II hypersensitivity reaction, where IgG or IgM antibodies prematurely target and bind to antigens located directly on the surface of host red blood cells, leading to complement activation and cell destruction."
-      },
-      {
-        "type": "text",
-        "value": "C) Contact dermatitis represents a type IV hypersensitivity reaction, which is a delayed-type, cell-mediated response driven by sensitized T lymphocytes rather than antibodies, typically manifesting 48 to 72 hours after skin exposure to an allergen like poison ivy or nickel."
-      },
-      {
-        "type": "text",
-        "value": "D) SLE (Systemic Lupus Erythematosus) is a classic type III hypersensitivity reaction, which is mediated by the tissue deposition of soluble antigen-antibody immune complexes that subsequently activate the complement cascade and recruit neutrophils, causing widespread vascular and parenchymal inflammation."
-      },
-      {
-        "type": "text",
-        "value": "E) Serum sickness is another clinical example of a systemic type III hypersensitivity reaction caused by the formation and tissue deposition of circulating immune complexes following the administration of foreign proteins, leading to fever, rash, and arthralgias."
-      }
-    ],
-    "wrongWhy": {},
-    "_src_id": 53233,
-    "_year": "2026"
   }
 ]

@@ -1,10 +1,304 @@
 [
   {
+    "id": "mcq-aps-01",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
+    "status": "Published",
+    "stem": "Which of the following conditions is most commonly associated with Antiphospholipid Syndrome (APS)?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "SLE (Systemic Lupus Erythematosus)"
+      },
+      {
+        "letter": "B",
+        "text": "RA (Rheumatoid Arthritis)"
+      },
+      {
+        "letter": "C",
+        "text": "IBD (Inflammatory Bowel Disease)"
+      },
+      {
+        "letter": "D",
+        "text": "Ankylosing spondylitis"
+      },
+      {
+        "letter": "E",
+        "text": "Hashimoto's thyroiditis"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "Antiphospholipid syndrome (APS) is an autoimmune disorder characterized by an increased risk of thrombosis and pregnancy-related complications (e.g., recurrent miscarriages) due to the presence of antiphospholipid antibodies (e.g., lupus anticoagulant, anticardiolipin antibodies)."
+      },
+      {
+        "type": "text",
+        "value": "While APS can occur as a primary condition, it is most frequently associated with other autoimmune diseases, with systemic lupus erythematosus (SLE) being the most common associated condition. Up to 40% of patients with SLE have antiphospholipid antibodies, and a significant proportion of these patients will eventually develop clinical manifestations of APS."
+      }
+    ],
+    "wrongWhy": {
+      "B": "RA (Rheumatoid Arthritis) can be associated with secondary APS, but this association is much less frequent than the association with SLE.",
+      "C": "IBD (Inflammatory Bowel Disease) is an inflammatory condition of the gastrointestinal tract and is not typically linked to the production of antiphospholipid antibodies.",
+      "D": "Ankylosing spondylitis is a seronegative spondyloarthropathy primarily involving the axial skeleton and is not a common cause or association of APS.",
+      "E": "Hashimoto's thyroiditis is an autoimmune thyroid disease that, while common, does not have a strong clinical or epidemiological association with antiphospholipid syndrome."
+    }
+  },
+  {
+    "id": "mcq-fmf-04",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
+    "status": "Published",
+    "stem": "A patient presents with recurrent fever and abdominal pain. The physician is trying to identify the most useful diagnostic clue to guide further investigation.\n\nWhat will guide you in the diagnosis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Family history of brother with a similar condition"
+      },
+      {
+        "letter": "B",
+        "text": "Family history of lupus"
+      },
+      {
+        "letter": "C",
+        "text": "Diabetes"
+      },
+      {
+        "letter": "D",
+        "text": "Recent travel to an endemic area"
+      },
+      {
+        "letter": "E",
+        "text": "History of recent surgery"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "The patient’s presentation of recurrent fever and abdominal pain is highly suggestive of Familial Mediterranean Fever (FMF), a hereditary autoinflammatory disorder characterized by episodic, self-limiting attacks of fever and painful polyserositis (most commonly peritonitis causing abdominal pain)."
+      },
+      {
+        "type": "text",
+        "value": "FMF is an autosomal recessive condition caused by mutations in the MEFV gene, so a family history of a sibling (such as a brother) with a similar condition is the most significant diagnostic clue. This genetic link is particularly strong in eastern Mediterranean populations (e.g., Jordan, Syria, Turkey), where carrier frequency is high. Recognizing this familial pattern narrows the differential to a specific inherited fever syndrome and can prevent unnecessary procedures such as appendectomy."
+      },
+      {
+        "type": "table",
+        "title": "Familial Mediterranean Fever (FMF)",
+        "headers": [
+          "",
+          "Details"
+        ],
+        "rows": [
+          [
+            "Definition",
+            "Autosomal recessive autoinflammatory disease characterized by recurrent fever and serositis attacks."
+          ],
+          [
+            "Onset",
+            "90% have their first attack before age 20. Each attack lasts 6–96 hours, sudden and acute."
+          ],
+          [
+            "Genetics",
+            "Mutations in MEFV gene on chromosome 16 (short arm); encodes pyrin/marenostrin (in neutrophils/monocytes), regulating inflammation. Most common mutations: M694V, V726A. M694V linked to more severe disease and amyloidosis."
+          ],
+          [
+            "Clinical features",
+            "Abdominal pain 95% (acute abdomen, peritonitis); monoarthritis 75% (knees, ankles, wrists); pleuritis/chest pain 30% (usually unilateral); pericarditis rare (1%). Can occur with fever or as fever alone."
+          ],
+          [
+            "Diagnosis clue",
+            "Recurrent episodes of fever with serosal inflammation, especially with relevant ethnicity and positive genetic test."
+          ],
+          [
+            "Treatment",
+            "Colchicine: aborts ~60% of attacks, reduces severity/frequency, prevents amyloidosis (the most serious complication). Dose 1–2 mg/day. NSAIDs may help during acute attacks."
+          ]
+        ]
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/q4_fmf.png",
+        "caption": "Familial Mediterranean Fever — overview (background, symptoms, diagnosis, causes, treatment)."
+      }
+    ],
+    "wrongWhy": {
+      "B": "Family history of lupus increases the risk for SLE, which can cause serositis and fever, but SLE follows a more chronic, multisystem course (rash, joint pain, renal involvement) rather than the discrete, self-limited episodes seen in FMF.",
+      "C": "Diabetes is a risk factor for various infections and vascular complications, but it does not specifically explain recurrent, self-resolving fever and abdominal pain episodes.",
+      "D": "Recent travel to an endemic area is a key clue for infections like malaria or typhoid, but these usually present with continuous or progressive illness rather than the long-standing recurrent episodic pattern of FMF.",
+      "E": "History of recent surgery would raise suspicion for postoperative complications (abscess, adhesions, infection), but would not explain recurrent episodes over a long period."
+    }
+  },
+  {
+    "id": "mcq-oa-05",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
+    "status": "Published",
+    "stem": "A 65-year-old female presents with bilateral knee pain, no morning stiffness, and a pain score of 6/10. The pain is relieved by rest and aggravated by movement.\n\nWhat is the next step in the management of this patient?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Investigate further for RA (Rheumatoid Arthritis)"
+      },
+      {
+        "letter": "B",
+        "text": "Start acetaminophen every 6 hours as needed"
+      },
+      {
+        "letter": "C",
+        "text": "Prescribe strong analgesic (tramadol)"
+      },
+      {
+        "letter": "D",
+        "text": "Start corticosteroids"
+      },
+      {
+        "letter": "E",
+        "text": "Discharge home"
+      }
+    ],
+    "correct": "B",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "The presentation of bilateral knee pain aggravated by movement and relieved by rest, in a patient over 50 with no morning stiffness, is highly characteristic of osteoarthritis (OA). Management of OA follows a stepwise approach, beginning with nonpharmacological measures (weight loss, exercise) and progressing to pharmacological therapy for pain control."
+      },
+      {
+        "type": "text",
+        "value": "While NSAIDs (topical or oral) are often first-line pharmacological treatment, acetaminophen remains a suitable option, especially considering the WHO pain ladder and individual patient risk profiles. In this question, initiating a scheduled analgesic like acetaminophen is the most appropriate next step to manage the patient’s 6/10 pain before escalating to stronger agents."
+      },
+      {
+        "type": "table",
+        "title": "Osteoarthritis vs Rheumatoid arthritis",
+        "headers": [
+          "Category",
+          "Osteoarthritis",
+          "Rheumatoid arthritis"
+        ],
+        "rows": [
+          [
+            "Pathogenesis",
+            "Mechanical wear-and-tear destroys articular cartilage (degenerative) → inflammation with inadequate repair (chondrocyte-mediated).",
+            "Autoimmune inflammation induces pannus (proliferative granulation tissue) that erodes cartilage and bone."
+          ],
+          [
+            "Predisposing factors",
+            "Age, female, obesity, joint trauma.",
+            "Female, HLA-DR4, HLA-DRB1, tobacco smoking. Rheumatoid factor (IgM anti-IgG Fc, ~80%), anti-CCP antibody."
+          ],
+          [
+            "Presentation",
+            "Pain in weight-bearing joints after use (end of day), improving with rest. Asymmetric. Knee cartilage loss begins medially (“bowlegged”). No systemic symptoms.",
+            "Pain, swelling, morning stiffness >1 hour, improving with use. Symmetric. Systemic symptoms (fever, fatigue, weight loss). Extra-articular manifestations common."
+          ],
+          [
+            "Joint findings",
+            "Osteophytes, joint space narrowing (asymmetric), subchondral sclerosis and cysts, loose bodies. Noninflammatory synovial fluid (WBC <2000/mm³). Heberden (DIP) and Bouchard (PIP) nodes, 1st CMC; not MCP.",
+            "Erosions, juxta-articular osteopenia, soft-tissue swelling, subchondral cysts, symmetric joint space narrowing. Deformities: cervical subluxation, ulnar deviation, swan neck, boutonniere. Involves MCP, PIP, wrist; not DIP or 1st CMC."
+          ],
+          [
+            "Treatment",
+            "Activity modification, acetaminophen, NSAIDs, intra-articular glucocorticoids.",
+            "NSAIDs, glucocorticoids, DMARDs (methotrexate, sulfasalazine), biologics (e.g., TNF-α inhibitors)."
+          ]
+        ]
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/q5_oa.png",
+        "caption": "Stepwise management of osteoarthritis."
+      }
+    ],
+    "wrongWhy": {
+      "A": "Investigating further for RA is unnecessary because the patient lacks RA hallmarks such as prolonged morning stiffness (typically >1 hour).",
+      "C": "Prescribing a strong analgesic (tramadol) is inappropriate at this stage; opioids should be reserved for short-term relief in patients who have failed or cannot tolerate NSAIDs and acetaminophen, due to dependence and adverse-effect risks.",
+      "D": "Starting corticosteroids is not the standard next step for routine OA; intra-articular glucocorticoid injections can give short-term relief of localized flares, but systemic corticosteroids are not indicated for osteoarthritis.",
+      "E": "Discharging home without a management plan or analgesia is inappropriate, as the patient is symptomatic with a significant 6/10 pain score requiring intervention."
+    }
+  },
+  {
+    "id": "mcq-pm-03",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
+    "status": "Published",
+    "stem": "A 40-year-old woman presents with muscle weakness, difficulty climbing stairs, and muscle pain. Laboratory results show elevated muscle enzymes. The physician suspects polymyositis and is deciding on the most useful diagnostic test.\n\nWhich of the following tests is the most useful for diagnosing polymyositis?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Elevated creatinine kinase"
+      },
+      {
+        "letter": "B",
+        "text": "ESR (Erythrocyte Sedimentation Rate)"
+      },
+      {
+        "letter": "C",
+        "text": "CRP (C-Reactive Protein)"
+      },
+      {
+        "letter": "D",
+        "text": "MRI of the muscles"
+      },
+      {
+        "letter": "E",
+        "text": "None of the above"
+      }
+    ],
+    "correct": "A",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "In the initial evaluation of suspected idiopathic inflammatory myopathies such as polymyositis (PM) or dermatomyositis (DM), measurement of muscle enzymes is the most useful first-line diagnostic step. Creatinine kinase (CK) is typically elevated 2–100 times normal in active disease, reflecting significant skeletal muscle damage and necrosis."
+      },
+      {
+        "type": "text",
+        "value": "While a muscle biopsy remains the gold standard for definitive diagnosis (showing cell-mediated inflammatory infiltrates involving CD8+ T cells in the endomysium for PM), elevated CK levels are highly sensitive and provide crucial biochemical evidence to support the clinical suspicion of an inflammatory myopathy in a patient with symmetric proximal muscle weakness."
+      },
+      {
+        "type": "table",
+        "title": "Polymyositis",
+        "headers": [
+          "",
+          "Features"
+        ],
+        "rows": [
+          [
+            "Clinical presentation",
+            "Symmetrical proximal muscle weakness; increasing difficulty climbing stairs, getting up from a chair, carrying heavy objects"
+          ],
+          [
+            "Pathologic features",
+            "Elevated muscle enzymes (CK, aldolase); autoantibodies (ANA, anti–Jo-1); biopsy: endomysial mononuclear infiltrate, patchy necrosis"
+          ],
+          [
+            "Associated complications",
+            "Interstitial lung disease; myocarditis"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "B": "ESR is a nonspecific marker of systemic inflammation that may be normal or only mildly elevated in polymyositis, making it far less useful than CK for targeted diagnosis.",
+      "C": "CRP is another acute-phase reactant that, like ESR, does not specifically reflect muscle injury and may remain normal despite active myositis.",
+      "D": "MRI of the muscles helps identify muscle edema/inflammation and can guide biopsy site selection, but it is not the primary diagnostic test for identifying myositis.",
+      "E": "“None of the above” is incorrect because elevated creatinine kinase is indeed the most useful standard laboratory test among the choices provided."
+    }
+  },
+  {
     "id": "mcq-rheumatology-001",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "Which of the following conditions is most commonly associated with Antiphospholipid Syndrome (APS)?",
+    "status": "Published",
+    "stem": "Which of the following conditions is most commonly associated with Antiphospholipid Syndrome (APS)?",
     "choices": [
       {
         "letter": "A",
@@ -29,6 +323,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -50,8 +345,8 @@
     "id": "mcq-rheumatology-002",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A patient who has been treated for rheumatoid arthritis is prescribed medications. Two weeks later, she develops fever, hematuria, proteinuria, and hypertension. What diagnosis should be considered in this case?",
+    "status": "Published",
+    "stem": "A patient who has been treated for rheumatoid arthritis is prescribed medications. Two weeks later, she develops fever, hematuria, proteinuria, and hypertension. What diagnosis should be considered in this case?",
     "choices": [
       {
         "letter": "A",
@@ -76,6 +371,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -129,8 +425,8 @@
     "id": "mcq-rheumatology-003",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 40-year-old woman presents with muscle weakness, difficulty climbing stairs, and muscle pain. Laboratory results show elevated muscle enzymes. The physician suspects polymyositis and is deciding on the most useful diagnostic test. Which of the following tests is the most useful for diagnosing polymyositis?",
+    "status": "Published",
+    "stem": "A 40-year-old woman presents with muscle weakness, difficulty climbing stairs, and muscle pain. Laboratory results show elevated muscle enzymes. The physician suspects polymyositis and is deciding on the most useful diagnostic test. Which of the following tests is the most useful for diagnosing polymyositis?",
     "choices": [
       {
         "letter": "A",
@@ -155,6 +451,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -194,8 +491,8 @@
     "id": "mcq-rheumatology-004",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A patient presents with recurrent fever and abdominal pain. The physician is trying to identify the most useful diagnostic clue to guide further investigation. What will guide you in the diagnosis?",
+    "status": "Published",
+    "stem": "A patient presents with recurrent fever and abdominal pain. The physician is trying to identify the most useful diagnostic clue to guide further investigation. What will guide you in the diagnosis?",
     "choices": [
       {
         "letter": "A",
@@ -220,6 +517,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -264,15 +562,15 @@
       "B": "Family history of lupus increases the risk for systemic lupus erythematosus (SLE), which can cause serositis and fever, but SLE typically follows a more chronic, multisystem course (with rash, joint pain, or renal involvement) rather than the discrete, self-limited episodes of fever and abdominal pain seen in FMF.",
       "C": "Diabetes is a risk factor for various infections and vascular complications, but it does not specifically explain a pattern of recurrent, self- resolving fever and abdominal pain episodes.",
       "D": "Recent travel to an endemic area is a critical clue for infectious diseases like malaria or typhoid fever, but these conditions usually present with a more continuous or progressive illness rather than the long-standing recurrent episodic pattern characteristic of FMF.",
-      "E": "History of recent surgery would raise suspicion for postoperative complications such as abscess, adhesions, or infection, but it would not explain a history of recurrent episodes over a long period.  "
+      "E": "History of recent surgery would raise suspicion for postoperative complications such as abscess, adhesions, or infection, but it would not explain a history of recurrent episodes over a long period.  "
     }
   },
   {
     "id": "mcq-rheumatology-005",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 65-year-old female presents with bilateral knee pain, no morning stiffness, and a pain score of 6/10. The pain is relieved by rest and aggravated by movement. What is the next step in the management of this patient?",
+    "status": "Published",
+    "stem": "A 65-year-old female presents with bilateral knee pain, no morning stiffness, and a pain score of 6/10. The pain is relieved by rest and aggravated by movement. What is the next step in the management of this patient?",
     "choices": [
       {
         "letter": "A",
@@ -297,6 +595,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -340,7 +639,7 @@
       }
     ],
     "wrongWhy": {
-      "A": "Investigate further for RA (Rheumatoid Arthritis) is unnecessary because the patient lacks the hallmark features of RA, such as prolonged morning stiffness (typically > 1 hour) and inflammatory pain that improves with activity; her mechanical pain pattern (worse with use) point clearly to OA.  ",
+      "A": "Investigate further for RA (Rheumatoid Arthritis) is unnecessary because the patient lacks the hallmark features of RA, such as prolonged morning stiffness (typically > 1 hour) and inflammatory pain that improves with activity; her mechanical pain pattern (worse with use) point clearly to OA.  ",
       "C": "Prescribe strong analgesic (tramadol) is inappropriate at this stage because opioids should only be used for short-term relief in patients who have failed or cannot tolerate NSAIDs and acetaminophen due to the high risk of dependence and adverse effects.",
       "D": "Start corticosteroids is not the standard next step for routine OA management; while intraarticular glucocorticoid injections can be used for short-term relief of localized flares, systemic corticosteroids are not indicated for osteoarthritis.",
       "E": "Discharge home without providing a management plan or analgesia is inappropriate, as the patient is symptomatic with a significant pain score of 6/10 that requires clinical intervention."
@@ -350,8 +649,8 @@
     "id": "mcq-rheumatology-006",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A nonsmoker female presents with nasolabial folds, Raynaud's phenomenon, and progressive shortness of breath (SOB). Her blood pressure is normal at 130/80, and a chest X-ray shows no abnormalities. Based on these findings, what could be the underlying cause of her shortness of breath?",
+    "status": "Published",
+    "stem": "A nonsmoker female presents with nasolabial folds, Raynaud's phenomenon, and progressive shortness of breath (SOB). Her blood pressure is normal at 130/80, and a chest X-ray shows no abnormalities. Based on these findings, what could be the underlying cause of her shortness of breath?",
     "choices": [
       {
         "letter": "A",
@@ -376,6 +675,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -447,15 +747,15 @@
       "A": "Asthma This condition typically presents with episodic wheezing and cough rather than progressive, persistent shortness of breath, and it does not explain the associated systemic findings like Raynaud's phenomenon or skin changes.",
       "B": "COPD Chronic obstructive pulmonary disease is primarily a disease of smokers, and while this patient is a nonsmoker, the lack of obstructive symptoms or hyperinflation on chest X-ray makes this diagnosis highly unlikely.",
       "D": "Anemia While anemia can cause shortness of breath and pale skin, it would not account for the Raynaud's phenomenon or the characteristic facial skin changes (loss of nasolabial folds/skin tightening) seen in this patient.",
-      "E": "Esophageal dysmotility Although this is a component of the CREST syndrome (systemic sclerosis), it causes dysphagia (difficulty swallowing) or acid reflux rather than being a direct cause of progressive shortness of breath.  "
+      "E": "Esophageal dysmotility Although this is a component of the CREST syndrome (systemic sclerosis), it causes dysphagia (difficulty swallowing) or acid reflux rather than being a direct cause of progressive shortness of breath.  "
     }
   },
   {
     "id": "mcq-rheumatology-007",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 34-year-old female presents to the clinic with a history of recurrent deep vein thrombosis (DVTs) despite normal coagulopathy screening. Her DVTs have occurred several times over the past few years, and standard tests for clotting disorders have not identified any underlying cause. The physician is considering other potential causes of her recurrent thromboses. What would be an important question to ask in her medical history?",
+    "status": "Published",
+    "stem": "A 34-year-old female presents to the clinic with a history of recurrent deep vein thrombosis (DVTs) despite normal coagulopathy screening. Her DVTs have occurred several times over the past few years, and standard tests for clotting disorders have not identified any underlying cause. The physician is considering other potential causes of her recurrent thromboses. What would be an important question to ask in her medical history?",
     "choices": [
       {
         "letter": "A",
@@ -480,6 +780,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -493,7 +794,7 @@
     "wrongWhy": {
       "B": "History of recent surgery or trauma are classic risk factors for acute DVT (due to immobilization and endothelial injury), but they do not explain a pattern of recurrent thromboses over several years in the absence of a chronic predisposing condition.",
       "C": "Family history of cancer might suggest an inherited cancer syndrome (e.g., Lynch syndrome), but malignancy typically causes Trousseau syndrome (migratory thrombophlebitis) or a single DVT event rather than the specific pattern associated with Behcet disease.",
-      "D": "Recent use of hormonal contraceptives is a common cause of venous thromboembolism in young women due to the procoagulant effects of estrogen, but it would not typically result in \"recurrent\" events if the medication was identified and discontinued after the first episode.  ",
+      "D": "Recent use of hormonal contraceptives is a common cause of venous thromboembolism in young women due to the procoagulant effects of estrogen, but it would not typically result in \"recurrent\" events if the medication was identified and discontinued after the first episode.  ",
       "E": "History of smoking is a major cardiovascular risk factor that contributes to atherosclerosis and arterial thrombosis, but it is not a primary cause of recurrent deep vein thrombosis in a young patient with a normal clotting profile."
     }
   },
@@ -501,8 +802,8 @@
     "id": "mcq-rheumatology-008",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 32-year-old female presents with symptoms consistent with systemic lupus erythematosus (SLE), including chest pain, malar rash, peri-orbital edema, and ankle edema. Her laboratory results show proteinuria (albumin-to- creatinine ratio [ACR] of 3.6), decreased C3 levels, and normal C4 levels. Given these clinical and laboratory findings, what would be the most likely finding on kidney biopsy?",
+    "status": "Published",
+    "stem": "A 32-year-old female presents with symptoms consistent with systemic lupus erythematosus (SLE), including chest pain, malar rash, peri-orbital edema, and ankle edema. Her laboratory results show proteinuria (albumin-to- creatinine ratio [ACR] of 3.6), decreased C3 levels, and normal C4 levels. Given these clinical and laboratory findings, what would be the most likely finding on kidney biopsy?",
     "choices": [
       {
         "letter": "A",
@@ -527,6 +828,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -605,7 +907,7 @@
       }
     ],
     "wrongWhy": {
-      "B": "IgA nephropathy typically presents with recurrent episodes of painless gross hematuria, often following an upper respiratory infection, and is associated with mesangial IgA deposits and normal serum complement levels.  ",
+      "B": "IgA nephropathy typically presents with recurrent episodes of painless gross hematuria, often following an upper respiratory infection, and is associated with mesangial IgA deposits and normal serum complement levels.  ",
       "C": "Anti-GBM disease results in rapidly progressive glomerulonephritis with linear IgG deposits along the glomerular basement membrane and typically normal complement levels rather than the low C3 seen here.",
       "D": "Focal segmental glomerulosclerosis (FSGS) causes nephrotic syndrome with segmental sclerosis and hyalinosis on biopsy and is usually idiopathic or secondary to HIV, heroin use, or obesity rather than SLE.",
       "E": "Minimal change disease is the most common cause of nephrotic syndrome in children and shows effacement of podocyte foot processes on electron microscopy with normal findings on light microscopy and normal complement levels."
@@ -615,7 +917,7 @@
     "id": "mcq-rheumatology-009",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 23-year-old female with a known history of systemic lupus erythematosus (SLE) develops hypertension. What investigations should be ordered to evaluate the cause of her hypertension?",
     "choices": [
       {
@@ -641,6 +943,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -676,7 +979,7 @@
     "id": "mcq-rheumatology-010",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 20-year-old female presents with generalized body pains and fever for the last 4 weeks. Her laboratory results show an elevated ESR of 70 mm/hr, low serum albumin, leukopenia, and thrombocytopenia (platelet count of 50,000). A blood film shows no abnormal cells, and a chest X-ray is normal. What is the most likely diagnosis in this case?",
     "choices": [
       {
@@ -702,6 +1005,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -850,7 +1154,7 @@
     "id": "mcq-rheumatology-011",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 26-year-old female presents with joint pain, a facial rash, and daily fever for the past 4 weeks. Blood tests show an elevated ESR and positive ANA. Which of the following would NOT help in diagnosing systemic lupus erythematosus (SLE)?",
     "choices": [
       {
@@ -876,6 +1180,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1024,7 +1329,7 @@
     "id": "mcq-rheumatology-012",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 40-year-old woman presents with proximal muscle weakness, a raised CPK level, and a skin rash on her face and hands. The muscle weakness is more severe in the proximal muscles (3/5), but her distal muscles remain normal (5/5). What is the most likely diagnosis?",
     "choices": [
       {
@@ -1050,6 +1355,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1096,14 +1402,14 @@
       "A": "Congenital muscle disease typically presents in infancy or early childhood with persistent motor delays and would not explain the sudden onset of an inflammatory skin rash and acute CPK elevation in a 40-year-old patient.",
       "B": "Hyperthyroidism can cause thyrotoxic myopathy with proximal muscle weakness, but the creatine kinase levels are characteristically normal or low due to increased metabolic clearance, and it does not cause a malar or hand rash.",
       "C": "Osteoporosis is a disorder of low bone mass and microarchitectural deterioration of bone tissue that leads to an increased risk of fractures, but it does not affect muscle strength, muscle enzymes, or the skin.",
-      "E": "Osteomalacia is caused by vitamin D deficiency leading to softening of the bones and can manifest with proximal muscle weakness and bone pain, but it is not associated with elevated CPK or cutaneous inflammation.  "
+      "E": "Osteomalacia is caused by vitamin D deficiency leading to softening of the bones and can manifest with proximal muscle weakness and bone pain, but it is not associated with elevated CPK or cutaneous inflammation.  "
     }
   },
   {
     "id": "mcq-rheumatology-013",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 32-year-old male of Mediterranean descent presents with recurrent episodes of fever, abdominal pain, and joint inflammation. Which of the following is NOT typically seen in Familial Mediterranean Fever (FMF)?",
     "choices": [
       {
@@ -1129,6 +1435,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1175,8 +1482,8 @@
     "id": "mcq-rheumatology-014",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 21-year-old male presents with a history of recurrent episodes of uveitis, knee arthritis, and oral and genital ulcers. Which of the following conditions is most likely?",
+    "status": "Published",
+    "stem": "A 21-year-old male presents with a history of recurrent episodes of uveitis, knee arthritis, and oral and genital ulcers. Which of the following conditions is most likely?",
     "choices": [
       {
         "letter": "A",
@@ -1201,6 +1508,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1215,14 +1523,14 @@
       "B": "Systemic lupus erythematosus can cause oral ulcers, arthritis, and uveitis, but it characteristically presents with a malar rash, renal disease, or serositis, and the hallmark genital ulcerations of Behcet disease are not a typical feature.",
       "C": "Rheumatoid arthritis primarily manifests as a symmetrical polyarthritis of the small joints (e.g., MCP and PIP joints) with prolonged morning stiffness and would not explain the presence of recurrent genital ulcers or uveitis.",
       "D": "Polymyositis is an inflammatory myopathy defined by symmetrical proximal muscle weakness and elevated muscle enzymes (e.g., creatine kinase), rather than a condition presenting with mucocutaneous ulcers and ocular inflammation.",
-      "E": "Crohn's disease is an inflammatory bowel disease that can present with extraintestinal manifestations such as oral ulcers, uveitis, and arthritis, but it is primarily characterized by gastrointestinal symptoms (e.g., chronic diarrhea, abdominal pain) and lacks the specific recurrent genital ulcerations seen in Behcet disease.  "
+      "E": "Crohn's disease is an inflammatory bowel disease that can present with extraintestinal manifestations such as oral ulcers, uveitis, and arthritis, but it is primarily characterized by gastrointestinal symptoms (e.g., chronic diarrhea, abdominal pain) and lacks the specific recurrent genital ulcerations seen in Behcet disease.  "
     }
   },
   {
     "id": "mcq-rheumatology-015",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 75-year-old male with mild renal impairment and hypertension on indapamide 1.5 mg daily presenting with recurrent pain and swelling of the right knee. He refused knee synovial aspiration and analysis. The most helpful test in making the diagnosis is:",
     "choices": [
       {
@@ -1248,6 +1556,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1259,7 +1568,7 @@
       }
     ],
     "wrongWhy": {
-      "A": "ESR and C-RP are nonspecific inflammatory markers that would be elevated in almost any form of inflammatory arthritis, including septic arthritis or rheumatoid arthritis, and do not help differentiate the specific cause of this patient's knee swelling.  ",
+      "A": "ESR and C-RP are nonspecific inflammatory markers that would be elevated in almost any form of inflammatory arthritis, including septic arthritis or rheumatoid arthritis, and do not help differentiate the specific cause of this patient's knee swelling.  ",
       "B": "ANA (antinuclear antibody) is a screening tool for systemic lupus erythematosus (SLE) and other connective tissue diseases, which typically present with symmetrical polyarthritis rather than the recurrent monoarthritis seen in this elderly male.",
       "C": "Rheumatoid factor is used to evaluate for rheumatoid arthritis, which usually manifests as a chronic, symmetrical small-joint polyarthritis with prolonged morning stiffness, a pattern that does not match this patient's intermittent monoarticular presentation.",
       "D": "MRI of the affected joint is a sensitive imaging modality that can identify joint effusion and bone marrow edema, but it is expensive and lacks the specificity of biochemical or crystal analysis for establishing a diagnosis of gout."
@@ -1269,7 +1578,7 @@
     "id": "mcq-rheumatology-016",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 25-year-old female with fever and joint pain who is rheumatoid factor positive. She has been treated as rheumatoid arthritis. What additional finding would make you suspect the diagnosis of systemic lupus?",
     "choices": [
       {
@@ -1295,6 +1604,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1401,8 +1711,8 @@
     "id": "mcq-rheumatology-017",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 30-year-old male presents with arthritis affecting the distal interphalangeal joints (DIPs). Which of the following conditions is least likely to cause this pattern of joint involvement?",
+    "status": "Published",
+    "stem": "A 30-year-old male presents with arthritis affecting the distal interphalangeal joints (DIPs). Which of the following conditions is least likely to cause this pattern of joint involvement?",
     "choices": [
       {
         "letter": "A",
@@ -1427,6 +1737,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1526,7 +1837,7 @@
     "id": "mcq-rheumatology-018",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 27-year-old male presents with chronic low back pain that is worse in the morning and after prolonged periods of rest. The pain improves with walking and physical activity. Which of the following conditions is most likely?",
     "choices": [
       {
@@ -1552,6 +1863,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1588,15 +1900,15 @@
       "A": "Congenital scoliosis is a structural deformity of the spine present from birth due to vertebral anomalies and typically manifests as an abnormal lateral curvature rather than an episodic inflammatory pain pattern that improves with use.",
       "B": "Osteoarthritis of the spine (spondylosis) is a degenerative condition that causes mechanical back pain, which characteristically worsens with activity and is relieved by rest, the exact opposite of this patient's symptoms.",
       "C": "Osteoporosis is a metabolic bone disease that leads to decreased bone density and is usually asymptomatic unless it results in a compression fracture, which would cause acute mechanical pain rather than chronic morning stiffness.",
-      "D": "Post car accident resulting in spine fracture would cause sudden, acute mechanical pain associated with a clear traumatic event and localized vertebral tenderness, which does not match the insidious and chronic course described.  "
+      "D": "Post car accident resulting in spine fracture would cause sudden, acute mechanical pain associated with a clear traumatic event and localized vertebral tenderness, which does not match the insidious and chronic course described.  "
     }
   },
   {
     "id": "mcq-rheumatology-019",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 30-year-old male with Familial Mediterranean Fever (FMF) presents with recurrent episodes of fever, abdominal pain, and chest pain. What is the most serious (feared) complication of untreated FMF?",
+    "status": "Published",
+    "stem": "A 30-year-old male with Familial Mediterranean Fever (FMF) presents with recurrent episodes of fever, abdominal pain, and chest pain. What is the most serious (feared) complication of untreated FMF?",
     "choices": [
       {
         "letter": "A",
@@ -1621,6 +1933,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1665,15 +1978,15 @@
       "A": "Pleurisy (pleuritis) is a common clinical manifestation of FMF flares, presenting as acute pleuritic chest pain, but it is a self-limiting symptom of the polyserositis and does not lead to chronic organ failure.",
       "B": "Pericarditis is another form of serositis that can occur during an FMF attack, causing fever and chest pain, but like pleurisy, it is typically episodic and not the primary cause of long-term mortality.",
       "C": "Aseptic peritonitis is the underlying pathology for the recurrent abdominal pain seen in 95% of FMF patients; while it is painful and can mimic acute appendicitis, the inflammation is self-resolving and is considered a symptom rather than a chronic complication.",
-      "E": "Arthritis occurs in approximately 75% of FMF patients, typically as a recurrent monoarthritis of a large joint (like the knee), but it does not cause the life-threatening systemic damage associated with amyloidosis.  "
+      "E": "Arthritis occurs in approximately 75% of FMF patients, typically as a recurrent monoarthritis of a large joint (like the knee), but it does not cause the life-threatening systemic damage associated with amyloidosis.  "
     }
   },
   {
     "id": "mcq-rheumatology-020",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 20-year-old male is referred to the clinic from ophthalmology with a history of uveitis. He also has recurrent oral and genital ulcers and a past history of deep vein thrombosis (DVT) and pulmonary embolism (PE) 1 year ago. The patient’s symptoms and medical history are being evaluated to determine the most likely diagnosis. What is the most likely diagnosis for this patient?",
+    "status": "Published",
+    "stem": "A 20-year-old male is referred to the clinic from ophthalmology with a history of uveitis. He also has recurrent oral and genital ulcers and a past history of deep vein thrombosis (DVT) and pulmonary embolism (PE) 1 year ago. The patient’s symptoms and medical history are being evaluated to determine the most likely diagnosis. What is the most likely diagnosis for this patient?",
     "choices": [
       {
         "letter": "A",
@@ -1698,6 +2011,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1711,7 +2025,7 @@
     "wrongWhy": {
       "A": "Ankylosing Spondylitis typically presents with chronic back pain and morning stiffness that improves with exercise, and while it is associated with uveitis, it does not cause recurrent oral or genital ulcers.",
       "B": "Pseudogout is a form of calcium pyrophosphate deposition disease that causes acute monoarthritis, usually in the knee of older adults, and is not linked to mucosal ulcerations or thrombosis.",
-      "C": "Systemic Lupus Erythematosus can cause oral ulcers and thrombotic events (if associated with antiphospholipid syndrome), but it characteristically presents with a malar rash, joint pain, and positive serology like ANA or anti-dsDNA, which are absent here.  ",
+      "C": "Systemic Lupus Erythematosus can cause oral ulcers and thrombotic events (if associated with antiphospholipid syndrome), but it characteristically presents with a malar rash, joint pain, and positive serology like ANA or anti-dsDNA, which are absent here.  ",
       "E": "Psoriatic Arthritis involves joint pain and stiffness in patients with a history of psoriasis, often showing nail pitting or dactylitis, but it does not present with the specific triad of recurrent mucosal ulcers."
     }
   },
@@ -1719,7 +2033,7 @@
     "id": "mcq-rheumatology-021",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which one of the following is the most specific antibody for Systemic Lupus Erythematosus (SLE)?",
     "choices": [
       {
@@ -1745,6 +2059,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1779,7 +2094,7 @@
     ],
     "wrongWhy": {
       "A": "ANA (Antinuclear Antibody) has a very high sensitivity for SLE (nearly 98%) but a low specificity, as it is found in many other autoimmune and connective tissue diseases.",
-      "B": "RF (Rheumatoid Factor) is an antibody against the Fc region of IgG and is most commonly associated with rheumatoid arthritis, though it can be seen in other chronic inflammatory states.  ",
+      "B": "RF (Rheumatoid Factor) is an antibody against the Fc region of IgG and is most commonly associated with rheumatoid arthritis, though it can be seen in other chronic inflammatory states.  ",
       "D": "ACCP (Anti-cyclic citrullinated peptide) antibodies are highly specific for rheumatoid arthritis and are used to differentiate it from other forms of inflammatory arthritis. E. C-ANCA (Cytoplasmic antineutrophil cytoplasmic antibodies) are characteristic of granulomatosis with polyangiitis (formerly Wegener's) and target proteinase 3 in neutrophil granules."
     }
   },
@@ -1787,8 +2102,8 @@
     "id": "mcq-rheumatology-022",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 25-year-old female presents with fever and joint pain. She is rheumatoid factor (RF) positive and has been treated as rheumatoid arthritis. What additional finding would make you suspect the diagnosis of Systemic Lupus Erythematosus (SLE)?",
+    "status": "Published",
+    "stem": "A 25-year-old female presents with fever and joint pain. She is rheumatoid factor (RF) positive and has been treated as rheumatoid arthritis. What additional finding would make you suspect the diagnosis of Systemic Lupus Erythematosus (SLE)?",
     "choices": [
       {
         "letter": "A",
@@ -1813,6 +2128,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1848,8 +2164,8 @@
     "id": "mcq-rheumatology-023",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 40-year-old female presents with proximal muscle weakness in both the upper and lower limbs. The creatine phosphokinase (CPK) levels are elevated to 8-10 times the upper limit of normal, and the levels are repeated to confirm. The strength in the proximal muscles (both upper and lower) is 3/5, while the distal muscles are 5/5. Based on these findings, the healthcare team is considering the most likely diagnosis. What is the most likely diagnosis?",
+    "status": "Published",
+    "stem": "A 40-year-old female presents with proximal muscle weakness in both the upper and lower limbs. The creatine phosphokinase (CPK) levels are elevated to 8-10 times the upper limit of normal, and the levels are repeated to confirm. The strength in the proximal muscles (both upper and lower) is 3/5, while the distal muscles are 5/5. Based on these findings, the healthcare team is considering the most likely diagnosis. What is the most likely diagnosis?",
     "choices": [
       {
         "letter": "A",
@@ -1874,6 +2190,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1895,8 +2212,8 @@
     "id": "mcq-rheumatology-024",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A patient with Familial Mediterranean Fever (FMF) is being treated with colchicine to prevent complications associated with this genetic disorder. The healthcare provider is explaining the role of colchicine in preventing specific complications of FMF. Which of the following complications is colchicine used to prevent in Familial Mediterranean Fever (FMF)?",
+    "status": "Published",
+    "stem": "A patient with Familial Mediterranean Fever (FMF) is being treated with colchicine to prevent complications associated with this genetic disorder. The healthcare provider is explaining the role of colchicine in preventing specific complications of FMF. Which of the following complications is colchicine used to prevent in Familial Mediterranean Fever (FMF)?",
     "choices": [
       {
         "letter": "A",
@@ -1921,6 +2238,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1965,15 +2283,15 @@
       "A": "Pulmonary fibrosis is a complication of chronic interstitial lung disease or certain medications (like amiodarone or bleomycin) and is not a recognized consequence of Familial Mediterranean Fever or AA amyloidosis.",
       "C": "Liver failure is not the primary concern in FMF; while AA amyloidosis can cause hepatosplenomegaly, it rarely progresses to clinically significant liver failure compared to the profound renal impact.",
       "D": "Heart failure can occur in certain types of amyloidosis (like AL or ATTR types) as a restrictive cardiomyopathy, but it is a much less common and less characteristic cause of mortality in FMF compared to renal failure.",
-      "E": "Gout flare-ups are commonly treated with colchicine, but this is an entirely separate disease process from Familial Mediterranean Fever, which involves pyrin dysfunction rather than monosodium urate crystals.  "
+      "E": "Gout flare-ups are commonly treated with colchicine, but this is an entirely separate disease process from Familial Mediterranean Fever, which involves pyrin dysfunction rather than monosodium urate crystals.  "
     }
   },
   {
     "id": "mcq-rheumatology-025",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 27-year-old male presents with back pain that is worse in the morning and after prolonged rest, improving with walking and activity. This has been ongoing for about 6 weeks. The healthcare provider is considering the most likely diagnosis based on the patient’s symptoms. What is the most likely diagnosis for this patient?",
+    "status": "Published",
+    "stem": "A 27-year-old male presents with back pain that is worse in the morning and after prolonged rest, improving with walking and activity. This has been ongoing for about 6 weeks. The healthcare provider is considering the most likely diagnosis based on the patient’s symptoms. What is the most likely diagnosis for this patient?",
     "choices": [
       {
         "letter": "A",
@@ -1998,6 +2316,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2044,8 +2363,8 @@
     "id": "mcq-rheumatology-026",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A patient presents with symmetrical bilateral arthritis in the hands, specifically involving the distal interphalangeal joints (DIP joints). The healthcare provider is considering the most likely diagnosis based on this presentation. Which of the following diagnoses is most likely?",
+    "status": "Published",
+    "stem": "A patient presents with symmetrical bilateral arthritis in the hands, specifically involving the distal interphalangeal joints (DIP joints). The healthcare provider is considering the most likely diagnosis based on this presentation. Which of the following diagnoses is most likely?",
     "choices": [
       {
         "letter": "A",
@@ -2070,6 +2389,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2080,15 +2400,15 @@
       "B": "Rheumatoid arthritis characteristically causes symmetrical polyarthritis of the PIP, MCP, and wrist joints, but it specifically spares the DIP joints.",
       "C": "Osteoarthritis frequently involves the DIP joints (forming Heberden nodes) and PIP joints (Bouchard nodes), but it is a degenerative, noninflammatory condition that is typically asymmetrical and worsens with activity.",
       "D": "Osteoporosis is a metabolic bone disease characterized by decreased bone mineral density and increased fracture risk; it does not cause joint inflammation or arthritis.",
-      "E": "Systemic lupus erythematosus (SLE) can cause a symmetrical polyarthritis that resembles RA, but like RA, it typically involves the MCP and PIP joints rather than the DIP joints, and it is usually nonerosive.  "
+      "E": "Systemic lupus erythematosus (SLE) can cause a symmetrical polyarthritis that resembles RA, but like RA, it typically involves the MCP and PIP joints rather than the DIP joints, and it is usually nonerosive.  "
     }
   },
   {
     "id": "mcq-rheumatology-027",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 45-year-old female complains of pain and swelling in the joints of both hands and knees for 6 months. There is no skin rash. ESR is elevated at 65mm/1st hour and CRP is positive. Which of the following is the most likely diagnosis?",
+    "status": "Published",
+    "stem": "A 45-year-old female complains of pain and swelling in the joints of both hands and knees for 6 months. There is no skin rash. ESR is elevated at 65mm/1st hour and CRP is positive. Which of the following is the most likely diagnosis?",
     "choices": [
       {
         "letter": "A",
@@ -2113,6 +2433,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2160,8 +2481,8 @@
     "id": "mcq-rheumatology-028",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 40-year-old man from Jordan presents with lower back pain and fever. An MRI reveals sacroiliitis. Before prescribing any medications, the healthcare provider is tasked with determining which test should be ordered to help confirm the diagnosis. What test should you order first?",
+    "status": "Published",
+    "stem": "A 40-year-old man from Jordan presents with lower back pain and fever. An MRI reveals sacroiliitis. Before prescribing any medications, the healthcare provider is tasked with determining which test should be ordered to help confirm the diagnosis. What test should you order first?",
     "choices": [
       {
         "letter": "A",
@@ -2186,6 +2507,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2237,7 +2559,7 @@
     "wrongWhy": {
       "A": "RF (Rheumatoid factor) is a marker for Rheumatoid Arthritis, which typically involves small joints of the hands and feet and characteristically spares the sacroiliac joints.",
       "B": "ANA (Anti-nuclear antibody) is a screening test for Systemic Lupus Erythematosus (SLE) and other connective tissue diseases, which do not typically present with isolated sacroiliitis and fever as the primary manifestation.",
-      "C": "Typhoid fever, caused by Salmonella typhi, presents with high fever, bradycardia, and abdominal symptoms, but it is not a common cause of localized sacroiliitis.  ",
+      "C": "Typhoid fever, caused by Salmonella typhi, presents with high fever, bradycardia, and abdominal symptoms, but it is not a common cause of localized sacroiliitis.  ",
       "E": "Uric acid levels are used to evaluate gout, which usually presents as an acute monoarthritis of the first metatarsophalangeal joint or knee and very rarely involves the axial skeleton."
     }
   },
@@ -2245,7 +2567,7 @@
     "id": "mcq-rheumatology-029",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 45-year-old woman with a known history of diffuse systemic sclerosis presents to the emergency department with a severe headache, blurry vision, and decreased urine output. Her blood pressure is 215/125 mm Hg, and initial laboratory evaluation reveals a serum creatinine of 3.4 mg/dL, which is a significant increase from her baseline of 0.8 mg/dL. A peripheral blood smear shows the presence of schistocytes. Which of the following is the most appropriate initial antihypertensive therapy for this patient?",
     "choices": [
       {
@@ -2271,6 +2593,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2310,7 +2633,7 @@
     "id": "mcq-rheumatology-030",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 45-year-old female presents with a 2-month history of progressive symmetrical proximal muscle weakness. She reports difficulty climbing stairs and rising from a seated position, but denies any skin rashes, double vision, or sensory changes. Physical examination confirms weakness of the hip and shoulder girdles. Laboratory evaluation reveals a significantly elevated creatine kinase (CK) level and elevated AST and ALT levels. Which of the following is the most likely diagnosis?",
     "choices": [
       {
@@ -2336,6 +2659,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2357,7 +2681,7 @@
     "id": "mcq-rheumatology-031",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 72-year-old male presents with recurrent episodes of acute joint pain, swelling, and erythema in his knees and ankles. Each episode typically lasts several days before resolving completely, only to recur months later. He has a history of hypertension for which he takes a thiazide diuretic and admits to moderate alcohol consumption. Physical examination during an acute flare reveals a warm, tender, and swollen right knee with a significantly limited range of motion. Which of the following is the most likely diagnosis?",
     "choices": [
       {
@@ -2383,6 +2707,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2408,7 +2733,7 @@
     "id": "mcq-rheumatology-032",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 65-year-old male with a 34-year history of rheumatoid arthritis (RA) managed with methotrexate presents to the clinic with progressive bilateral leg swelling and exertional dyspnea. On physical examination, he is noted to have a grade 3/6 pansystolic murmur best heard at the apex and pitting edema of the lower extremities. Laboratory evaluation reveals a serum creatinine of 1.8 mg/dL, and urinalysis shows 4+ proteinuria. What is the most likely diagnosis?",
     "choices": [
       {
@@ -2434,6 +2759,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2444,14 +2770,14 @@
       "B": "Infective endocarditis can cause a new pansystolic murmur and renal involvement via glomerulonephritis, but it typically presents with acute fever, chills, and other signs of systemic infection not described in this patient.",
       "C": "Methotrexate-induced liver cirrhosis primarily causes hepatic fibrosis and portal hypertension, which could lead to edema via hypoalbuminemia, but it does not cause primary renal disease or valvular murmurs.",
       "D": "Congestive heart failure due to coronary artery disease might present with edema and a secondary mitral regurgitation murmur, but it would not explain the nephrotic-range proteinuria and strong association with chronic RA.",
-      "E": "Minimal change disease is a cause of nephrotic syndrome that is primarily seen in children or associated with Hodgkin lymphoma, but it is not a classic complication of rheumatoid arthritis or associated with cardiac murmurs.  "
+      "E": "Minimal change disease is a cause of nephrotic syndrome that is primarily seen in children or associated with Hodgkin lymphoma, but it is not a classic complication of rheumatoid arthritis or associated with cardiac murmurs.  "
     }
   },
   {
     "id": "mcq-rheumatology-033",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 55-year-old male with a history of hypertension treated with hydrochlorothiazide presents with a sudden onset of severe pain, swelling, and erythema of the first metatarsophalangeal (MTP) joint that reached peak intensity within 12 hours. On aspiration of the joint, synovial fluid analysis reveals needle-shaped crystals with strong negative birefringence under polarized light. Which of the following is the most appropriate initial management for this patient's acute presentation?",
     "choices": [
       {
@@ -2477,6 +2803,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2495,7 +2822,7 @@
     "id": "mcq-rheumatology-034",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Antinuclear antibody (ANA) testing is most helpful in the diagnosis of which of the following conditions?",
     "choices": [
       {
@@ -2521,6 +2848,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2542,7 +2870,7 @@
     "id": "mcq-rheumatology-035",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In gouty arthritis, all of the following medications can be used to abort an acute attack EXCEPT:",
     "choices": [
       {
@@ -2568,6 +2896,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2621,8 +2950,8 @@
     "id": "mcq-rheumatology-036",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 40-Year-old female with proximal muscle weakness in both upper and lower limbs. Creatinine phosphokinase (CPK) is elevated 8-10 times the upper limit of normal repeated to confirm. Strength in upper and lower proximal muscles 3/5 and distal muscles are 5/5. Skin rash was seen on face and dorsum of both hands, what is most likely diagnosis?",
+    "status": "Published",
+    "stem": "A 40-Year-old female with proximal muscle weakness in both upper and lower limbs. Creatinine phosphokinase (CPK) is elevated 8-10 times the upper limit of normal repeated to confirm. Strength in upper and lower proximal muscles 3/5 and distal muscles are 5/5. Skin rash was seen on face and dorsum of both hands, what is most likely diagnosis?",
     "choices": [
       {
         "letter": "A",
@@ -2647,6 +2976,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2657,15 +2987,15 @@
       "A": "Congenital muscle disease (e.g., muscular dystrophy, mitochondrial disease) causes progressive weakness but typically presents in childhood/adolescence, not age 40; diagnosis is established through genetic testing, not acute clinical presentation with CPK elevation.",
       "B": "Hyperthyroidism causes proximal muscle weakness and elevated CPK, but does not cause characteristic skin rash on face and hands; thyroid function tests would confirm hyperthyroidism.",
       "C": "Osteoporosis is a bone density disorder causing fracture risk, not muscle weakness; CPK is normal, and rash is absent.",
-      "E": "Osteomalacia (vitamin D deficiency) causes proximal muscle weakness and bone pain, but CPK is normal or mildly elevated; it does not cause the characteristic heliotrope rash or Gottron papules of dermatomyositis.  "
+      "E": "Osteomalacia (vitamin D deficiency) causes proximal muscle weakness and bone pain, but CPK is normal or mildly elevated; it does not cause the characteristic heliotrope rash or Gottron papules of dermatomyositis.  "
     }
   },
   {
     "id": "mcq-rheumatology-037",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "A 21-year-old male who had recurrent uveitis, knee arthritis, and recurrent oral and genital ulcers, Which of the following is most likely diagnosis:",
+    "status": "Published",
+    "stem": "A 21-year-old male who had recurrent uveitis, knee arthritis, and recurrent oral and genital ulcers, Which of the following is most likely diagnosis:",
     "choices": [
       {
         "letter": "A",
@@ -2690,6 +3020,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2700,14 +3031,14 @@
       "B": "Systemic lupus erythematosus can cause oral ulcers and arthritis, but uveitis is uncommon (only 1–6% of SLE patients); additionally, SLE lacks the characteristic recurrent oral and genital ulcer pattern of Behcet's and typically presents with additional features (rash, renal disease, hematologic abnormalities).",
       "C": "Rheumatoid arthritis causes chronic polyarticular arthritis but does not cause ocular uveitis, oral ulcers, or genital ulcers; RA is non- ulcerative.",
       "D": "Polymyositis is a muscle inflammatory disorder causing proximal muscle weakness and elevated CPK; it does not cause ocular, oral, or genital ulceration.",
-      "E": "Crohn's disease (inflammatory bowel disease) can cause oral ulcers and arthritis, but uveitis occurs in only ~5% of Crohn's patients and genital ulcers are not characteristic; the combination seen here is more specific to Behcet's.  "
+      "E": "Crohn's disease (inflammatory bowel disease) can cause oral ulcers and arthritis, but uveitis occurs in only ~5% of Crohn's patients and genital ulcers are not characteristic; the combination seen here is more specific to Behcet's.  "
     }
   },
   {
     "id": "mcq-rheumatology-038",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Inflammatory back pain is worse at the morning and after prolonged resting period and improve on walking and activity. This can be seen in:",
     "choices": [
       {
@@ -2733,6 +3064,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2743,15 +3075,15 @@
       "A": "Congenital scoliosis causes structural spine curvature with mechanical pain characteristics (worse with activity, better with rest); it does not have the inflammatory pattern.",
       "C": "Post-accident spine fracture causes acute traumatic pain that typically worsens with movement and improves with rest; it lacks the inflammatory morning pattern.",
       "D": "Osteoporosis is asymptomatic unless fractures develop; the fracture pain is mechanical (worse with movement) rather than inflammatory.",
-      "E": "Osteoarthritis of the spine causes mechanical pain worse with activity and improving with rest, opposite to inflammatory back pain; it lacks the morning stiffness and improvement-with-activity pattern.  "
+      "E": "Osteoarthritis of the spine causes mechanical pain worse with activity and improving with rest, opposite to inflammatory back pain; it lacks the morning stiffness and improvement-with-activity pattern.  "
     }
   },
   {
     "id": "mcq-rheumatology-039",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "In evaluating a 26-year-old female with generalized pain and daily fever. Which of the following is not helping in making the diagnosis of systemic lupus erythematosus?",
+    "status": "Published",
+    "stem": "In evaluating a 26-year-old female with generalized pain and daily fever. Which of the following is not helping in making the diagnosis of systemic lupus erythematosus?",
     "choices": [
       {
         "letter": "A",
@@ -2776,6 +3108,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2792,7 +3125,7 @@
     "id": "mcq-rheumatology-040",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 20-year-old female with 2 months joint pain and facial rash. The best screening test FOR systemic lupus erythematosus is:",
     "choices": [
       {
@@ -2818,6 +3151,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2827,7 +3161,7 @@
     "wrongWhy": {
       "A": "Anti-citrullinated peptide (anti-CCP) antibody is highly specific for rheumatoid arthritis, not SLE; it is used to confirm RA diagnosis in patients with polyarticular arthritis but is not useful for SLE screening.",
       "B": "Anti-dsDNA (anti-double-stranded DNA) antibody is highly specific for SLE (positive in ~70% of SLE patients) and indicates active lupus nephritis, but is not used for initial screening because it is less sensitive than ANA; it is ordered after ANA positivity to confirm SLE diagnosis.",
-      "C": "Anti-Smith (anti-Sm) antibody is highly specific for SLE (present in ~30% of SLE patients) and is part of SLE classification criteria, but is less sensitive than ANA and is used for confirmation, not screening.  ",
+      "C": "Anti-Smith (anti-Sm) antibody is highly specific for SLE (present in ~30% of SLE patients) and is part of SLE classification criteria, but is less sensitive than ANA and is used for confirmation, not screening.  ",
       "D": "Rheumatoid factor is associated with rheumatoid arthritis and other autoimmune conditions, not SLE-specific; it can be positive in SLE but is not a screening test for lupus."
     }
   },
@@ -2835,7 +3169,7 @@
     "id": "mcq-rheumatology-041",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 57-year-old female presents with malar rash and low platelet. She has experienced episodes of myalgia, pleural effusion, pericarditis, and arthritis without joint deformity. She has a history of hematuria, no history of drug intake prior to the onset of symptoms. What is the most likely diagnosis?",
     "choices": [
       {
@@ -2861,6 +3195,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2871,14 +3206,14 @@
       "A": "Scleroderma - While scleroderma causes skin changes and multisystem involvement, it typically presents with progressive skin fibrosis, Raynaud's phenomenon, and esophageal dysmotility, not the characteristic malar rash or acute serositis seen in this case.",
       "B": "Ankylosing Spondylitis - This condition primarily affects the spine with inflammatory back pain and axial skeleton, causes erosive joint changes, and does not present with malar rash, serositis, or hematuria as primary features.",
       "D": "Rheumatoid arthritis - While arthritis is present, rheumatoid arthritis typically causes symmetric erosive joint disease with joint deformity, which the patient specifically lacks. Additionally, malar rash, serositis, and hematuria are not typical features of RA.",
-      "E": "Behçet's disease - Although this condition can cause thrombocytopenia and systemic manifestations, it classically presents with recurrent oral and genital ulcers and ocular involvement (uveitis), and does not typically include malar rash or renal involvement as   primary features."
+      "E": "Behçet's disease - Although this condition can cause thrombocytopenia and systemic manifestations, it classically presents with recurrent oral and genital ulcers and ocular involvement (uveitis), and does not typically include malar rash or renal involvement as   primary features."
     }
   },
   {
     "id": "mcq-rheumatology-042",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 20-year-old male referred from ophthalmology clinic with uveitis, has recurrent oral and genital ulcers, had DVT and PE 1 year ago. What is the most likely diagnosis?",
     "choices": [
       {
@@ -2904,6 +3239,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2921,7 +3257,7 @@
     "id": "mcq-rheumatology-043",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which one of the following is TRUE about rheumatoid arthritis?",
     "choices": [
       {
@@ -2947,6 +3283,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2959,17 +3296,17 @@
     ],
     "wrongWhy": {
       "A": "Rheumatoid arthritis is significantly more common in women than in men, typically occurring at a ratio of approximately 3:1, likely due to hormonal influences on the immune system.",
-      "B": "While the exact etiology is complex, it is classified as a systemic autoimmune disease rather than a direct infection, involving autoantibodies like rheumatoid factor and anti-CCP.",
+      "B": "While the exact etiology is complex, it is classified as a systemic autoimmune disease rather than a direct infection, involving autoantibodies like rheumatoid factor and anti-CCP.",
       "C": "Medical management using DMARDs (Disease-Modifying Antirheumatic Drugs) and biologics is the primary and best treatment to prevent progression, while surgery is generally reserved for advanced joint destruction.",
-      "D": "Patients typically experience morning stiffness that lasts for more than one hour, which characteristically improves with activity, unlike the stiffness at pm or after rest seen in osteoarthritis."
+      "D": "Patients typically experience morning stiffness that lasts for more than one hour, which characteristically improves with activity, unlike the stiffness at pm or after rest seen in osteoarthritis."
     }
   },
   {
     "id": "mcq-rheumatology-044",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "Which of the following is NOT a manifestation of gout?",
+    "status": "Published",
+    "stem": "Which of the following is NOT a manifestation of gout?",
     "choices": [
       {
         "letter": "A",
@@ -2994,6 +3331,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3010,7 +3348,7 @@
     "id": "mcq-rheumatology-045",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 50-year-old female diagnosed with rheumatoid arthritis was started on methotrexate. She must be started on which one of the:",
     "choices": [
       {
@@ -3036,6 +3374,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3053,8 +3392,8 @@
     "id": "mcq-rheumatology-046",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
-    "stem": "Which of the following is NOT one of the Spondyloarthropathies?",
+    "status": "Published",
+    "stem": "Which of the following is NOT one of the Spondyloarthropathies?",
     "choices": [
       {
         "letter": "A",
@@ -3079,6 +3418,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3091,7 +3431,7 @@
     "id": "mcq-rheumatology-047",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 72-year-old woman comes to the emergency department with headache, transient visual disturbance, and jaw claudication. Her ESR is elevated. What is the most appropriate next step?",
     "choices": [
       {
@@ -3117,6 +3457,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3124,17 +3465,17 @@
       }
     ],
     "wrongWhy": {
-      "B": "Refer the patient to physical therapy is an inappropriate intervention because giant cell arteritis is a systemic inflammatory vasculitis that requires urgent medical suppression, and delaying medical therapy with physical rehabilitation poses an immediate threat to the patient's vision.",
-      "C": "Administer high-dose NSAIDs will not provide the profound systemic immunosuppression required to halt the autoimmune destruction of the arterial wall or prevent ischemic complications like retinal artery occlusion.",
-      "D": "Initiate methotrexate monotherapy is incorrect because while this medication can be used as a steroid-sparing agent in chronic management, it has a delayed onset of action and is entirely ineffective for the acute prevention of blindness in a medical emergency.  ",
-      "E": "Obtain a temporal artery biopsy prior to treatment is dangerous because delaying the initiation of empiric corticosteroid therapy while waiting to organize or perform an invasive histopathological confirmation significantly increases the risk of irreversible ischemic optic neuropathy."
+      "B": "Refer the patient to physical therapy is an inappropriate intervention because giant cell arteritis is a systemic inflammatory vasculitis that requires urgent medical suppression, and delaying medical therapy with physical rehabilitation poses an immediate threat to the patient's vision.",
+      "C": "Administer high-dose NSAIDs will not provide the profound systemic immunosuppression required to halt the autoimmune destruction of the arterial wall or prevent ischemic complications like retinal artery occlusion.",
+      "D": "Initiate methotrexate monotherapy is incorrect because while this medication can be used as a steroid-sparing agent in chronic management, it has a delayed onset of action and is entirely ineffective for the acute prevention of blindness in a medical emergency.  ",
+      "E": "Obtain a temporal artery biopsy prior to treatment is dangerous because delaying the initiation of empiric corticosteroid therapy while waiting to organize or perform an invasive histopathological confirmation significantly increases the risk of irreversible ischemic optic neuropathy."
     }
   },
   {
     "id": "mcq-rheumatology-048",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following distinguishes RA from OA?",
     "choices": [
       {
@@ -3160,6 +3501,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3181,7 +3523,7 @@
     "id": "mcq-rheumatology-049",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following Abs is the most specific for RA?",
     "choices": [
       {
@@ -3207,6 +3549,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3228,7 +3571,7 @@
     "id": "mcq-rheumatology-050",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following antibodies is the most specific for SLE?",
     "choices": [
       {
@@ -3254,6 +3597,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3263,7 +3607,7 @@
     "wrongWhy": {
       "A": "Rheumatoid Factor is incorrect because this autoantibody is primarily associated with rheumatoid arthritis and can also be found in several other chronic inflammatory states, infections, and even healthy elderly individuals, making it entirely non-specific for lupus.",
       "B": "anti dsDna is incorrect because while anti-double-stranded DNA antibodies are highly characteristic of lupus and correlate strongly with disease activity and lupus nephritis, their overall specificity (around 95% to 97%) is slightly lower than that of Anti Smith antibodies, as they can occasionally appear in other conditions like drug-induced lupus or autoimmune hepatitis.",
-      "D": "ANA is incorrect because anti-nuclear antibodies serve as the initial screening tool for lupus due to an extremely high sensitivity of roughly 99%, but they have very low specificity because they are frequently positive in numerous other autoimmune disorders, chronic infections, and up to 15% of the healthy general population.  ",
+      "D": "ANA is incorrect because anti-nuclear antibodies serve as the initial screening tool for lupus due to an extremely high sensitivity of roughly 99%, but they have very low specificity because they are frequently positive in numerous other autoimmune disorders, chronic infections, and up to 15% of the healthy general population.  ",
       "E": "Anti-histone is incorrect because these antibodies are classically associated with drug-induced lupus triggered by medications such as hydralazine, procainamide, or isoniazid, rather than being the most specific marker for classic systemic lupus erythematosus."
     }
   },
@@ -3271,7 +3615,7 @@
     "id": "mcq-rheumatology-051",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A patient presents with bilateral symmetrical joint pain and swelling, mainly involving the metacarpophalangeal joints (MCPs). The symptoms are associated with morning stiffness lasting more than 1 hour. What is the most likely diagnosis?",
     "choices": [
       {
@@ -3297,6 +3641,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3306,7 +3651,7 @@
     "wrongWhy": {
       "A": "Gout is incorrect because acute gouty arthritis is characteristically an asymmetric, episodic monoarthritis that most commonly targets the first metatarsophalangeal joint (podagra) in the foot, presenting with sudden-onset, excruciating pain rather than chronic, symmetrical polyarthritis of the hands.",
       "B": "Psoriatic Arthritis is incorrect because it typically manifests as an asymmetric oligoarthritis or polyarthritis that characteristically involves the distal interphalangeal (DIP) joints, often accompanied by visible skin psoriasis, nail pitting, and diffuse finger swelling known as dactylitis (sausage digits).",
-      "C": "Osteoarthritis is incorrect because it is a degenerative, mechanical joint disease rather than an inflammatory one, presenting with joint pain that worsens with use, a lack of systemic symptoms, and morning stiffness lasting less than 30 minutes that typically targets the DIP joints (Heberden nodes) and PIP joints (Bouchard nodes), while sparing the MCPs.  ",
+      "C": "Osteoarthritis is incorrect because it is a degenerative, mechanical joint disease rather than an inflammatory one, presenting with joint pain that worsens with use, a lack of systemic symptoms, and morning stiffness lasting less than 30 minutes that typically targets the DIP joints (Heberden nodes) and PIP joints (Bouchard nodes), while sparing the MCPs.  ",
       "E": "Septic Arthritis is incorrect because it represents an acute, life-threatening bacterial infection of the joint space that manifests as an acute, severe monoarthritis—most frequently affecting a single large weight-bearing joint like the knee—accompanied by high fever, chills, and an inability to bear weight."
     }
   },
@@ -3314,7 +3659,7 @@
     "id": "mcq-rheumatology-052",
     "subject": "Internal Medicine",
     "topic": "Rheumatology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A patient presents to the emergency department with acute knee swelling & fever. On examination, the knee is hot, red, swollen, and tender. What is the most appropriate initial management?",
     "choices": [
       {
@@ -3340,6 +3685,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3355,6 +3701,90 @@
       "B": "NSAIDs and rest is incorrect because non-steroidal anti-inflammatory drugs only provide symptomatic pain relief and fail to address the underlying bacterial pathogen, which will cause progressive joint destruction and systemic infectious complications if left untreated.",
       "C": "MRI of the knee is incorrect because while magnetic resonance imaging can detailedly visualize joint inflammation and soft tissue structures, it is a costly and time-consuming imaging modality that unnecessarily delays the mandatory, definitive diagnostic procedure of synovial fluid analysis.",
       "D": "Oral antibiotics is incorrect because oral medications do not consistently achieve the rapid, high bactericidal concentrations within the highly vascularized synovial fluid that are absolutely necessary to successfully eradicate an acute, localized intra-articular bacterial infection."
+    }
+  },
+  {
+    "id": "mcq-sle-02",
+    "subject": "Internal Medicine",
+    "topic": "Rheumatology",
+    "status": "Published",
+    "stem": "A patient who has been treated for rheumatoid arthritis is prescribed medications. Two weeks later, she develops fever, hematuria, proteinuria, and hypertension.\n\nWhat diagnosis should be considered in this case?",
+    "choices": [
+      {
+        "letter": "A",
+        "text": "Reactive arthritis"
+      },
+      {
+        "letter": "B",
+        "text": "Nephritis of rheumatoid arthritis"
+      },
+      {
+        "letter": "C",
+        "text": "SLE (Systemic Lupus Erythematosus)"
+      },
+      {
+        "letter": "D",
+        "text": "Pseudogout"
+      },
+      {
+        "letter": "E",
+        "text": "Gout"
+      }
+    ],
+    "correct": "C",
+    "image": "",
+    "images": [],
+    "explanationBlocks": [
+      {
+        "type": "text",
+        "value": "The patient’s development of fever, hematuria, proteinuria, and hypertension after being treated for what was thought to be rheumatoid arthritis strongly suggests a diagnosis of Systemic Lupus Erythematosus (SLE) with associated lupus nephritis. SLE frequently presents with a symmetrical polyarthritis of the small joints that can be indistinguishable from RA in its early stages."
+      },
+      {
+        "type": "text",
+        "value": "However, the emergence of nephritic syndrome (hematuria and hypertension) and constitutional symptoms like fever indicates multisystem involvement, which is a hallmark of SLE. While certain RA medications (TNF-alpha inhibitors or sulfasalazine) can trigger drug-induced lupus erythematosus (DILE), renal involvement and fever are much more characteristic of idiopathic SLE, as DILE typically spares the kidneys and CNS."
+      },
+      {
+        "type": "table",
+        "title": "Differentiating the causes of arthritis with/without renal involvement",
+        "headers": [
+          "Condition",
+          "Typical symptoms",
+          "Renal involvement"
+        ],
+        "rows": [
+          [
+            "SLE (Systemic Lupus Erythematosus)",
+            "Fever, proteinuria, hematuria, hypertension, butterfly rash",
+            "Lupus nephritis is common; can present with acute kidney dysfunction, proteinuria, and hypertension"
+          ],
+          [
+            "Reactive arthritis",
+            "Joint pain, conjunctivitis, urethritis",
+            "No significant renal involvement"
+          ],
+          [
+            "Rheumatoid arthritis",
+            "Joint pain, swelling, morning stiffness",
+            "Rare renal complications; may relate to long-standing disease or medications"
+          ],
+          [
+            "Pseudogout",
+            "Acute joint pain and inflammation, usually in knees or wrists",
+            "No renal involvement"
+          ],
+          [
+            "Gout",
+            "Severe joint pain (commonly in the big toe)",
+            "No significant renal involvement unless chronic urate nephropathy"
+          ]
+        ]
+      }
+    ],
+    "wrongWhy": {
+      "A": "Reactive arthritis typically presents as an asymmetric oligoarthritis following a GI or genitourinary infection, often with uveitis and urethritis, but it does not cause nephritic syndrome or acute hypertension.",
+      "B": "Nephritis of rheumatoid arthritis is not a recognized primary manifestation of RA; while RA patients can develop renal amyloidosis or medication-related injury (e.g., NSAIDs), the classic fever + hematuria + hypertension picture is diagnostic of lupus nephritis.",
+      "D": "Pseudogout is a calcium pyrophosphate crystal arthropathy that typically presents as acute monoarthritis of a large joint (e.g., knee) and does not cause systemic inflammation or renal disease.",
+      "E": "Gout results from monosodium urate crystal deposition and typically presents as an exquisitely painful monoarthritis (often podagra); while it can associate with CKD, it does not present as an acute nephritic syndrome with fever."
     }
   }
 ]
