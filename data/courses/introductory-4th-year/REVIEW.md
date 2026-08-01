@@ -4,11 +4,11 @@ Generated from the converted files. Search a question by its **id** in Admin Con
 
 | Flag | Questions | Blocking? |
 |---|---|---|
-| No correct answer | 3 | yes — cannot be answered |
+| No correct answer | 2 | yes — cannot be answered |
 | Figure already broken | 27 | yes — renders as a dead image |
 | Figure hotlinked, still live | 56 | no — will rot, rehost |
 
-## A. No correct answer (3)
+## A. No correct answer (2)
 
 The capture carried no `options[].is_correct`, and the explanation either names nothing or names something that cannot be trusted. The answer has to be supplied by hand.
 
@@ -16,7 +16,6 @@ The capture carried no `options[].is_correct`, and the explanation either names 
 |---|---|---|---|---|
 | `mcq-21357` | general-history-and-examination | (explanation names no answer) | only one option, the placeholder "Choose it" — broken at source | Give 2 rules to insure proper blood pressure measurement. |
 | `mcq-20992` | pediatrics | (explanation names no answer) | explanation names no answer at all | Which of the following is NOT a symptom of respiratory distress syndro |
-| `mcq-21841` | surgery | C) Deep vein thrombosis (they said that the answer is confirmed by the doctor) | answer text trails into commentary, below the 0.3 match threshold | The feature shown in the image is suggestive for: |
 
 ## B. Figure already broken (27 questions)
 

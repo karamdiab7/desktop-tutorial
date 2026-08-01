@@ -34,5 +34,9 @@
   "21531": {
     "letter": "A",
     "why": "explanation prints 'A) Mongolian spot' and refers to image A; the options are bare image labels, so there is no wording for the fallback to corroborate against"
+  },
+  "21841": {
+    "letter": "C",
+    "why": "explanation prints 'C) Deep vein thrombosis' and option C is exactly that -- letter and wording agree. Only the trailing aside '(they said that the answer is confirmed by the doctor)' diluted match_score below the 0.3 guard"
   }
 }

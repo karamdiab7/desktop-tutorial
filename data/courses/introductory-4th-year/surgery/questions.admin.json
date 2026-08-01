@@ -7289,7 +7289,7 @@
         "text": "Grave’s disease"
       }
     ],
-    "correct": "",
+    "correct": "C",
     "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/3470b7071520280d.png",
     "images": [
       {
@@ -7364,10 +7364,10 @@
     "wrongWhy": {},
     "_src_id": 21841,
     "_year": "2022",
+    "_answer_from": "reviewed override — explanation prints 'C) Deep vein thrombosis' and option C is exactly that -- letter and wording agree. Only the trailing aside '(they said that the answer is confirmed by the doctor)' diluted match_score below the 0.3 guard",
     "_validation": {
-      "confidence": "fail",
+      "confidence": "review",
       "notes": [
-        "no correct answer in source (is_correct unset, and the explanation did not state one)",
         "2 figure(s) not embedded — will render broken"
       ],
       "figures_missing": 2
