@@ -285,7 +285,7 @@
                       <button onClick="{{ q.toggleSel }}" title="Select" style="{{ q.checkStyle }}"><sc-if value="{{ q.selected }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"></path></svg></sc-if></button>
                       <span style="flex:1;min-width:0">
                         <span style="display:block;font-size:14px;letter-spacing:-.2px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ q.stem }}</span>
-                        <span style="display:flex;align-items:center;gap:8px;margin-top:3px"><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42);font-variant-numeric:tabular-nums">#{{ q.id }}</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42)">·</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42)">{{ q.choiceCount }} choices</span><sc-if value="{{ q.hasImg }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:#0071e3;background:#eaf3ff;padding:1px 6px;border-radius:5px">image</span></sc-if><sc-if value="{{ q.noExp }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:#b25000;background:#fff4e5;padding:1px 6px;border-radius:5px">no explanation</span></sc-if></span>
+                        <span style="display:flex;align-items:center;gap:8px;margin-top:3px"><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42);font-variant-numeric:tabular-nums">#{{ q.id }}</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42)">·</span><span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.42)">{{ q.choiceCount }} choices</span><sc-if value="{{ q.hasImg }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:#0071e3;background:#eaf3ff;padding:1px 6px;border-radius:5px">image</span></sc-if><sc-if value="{{ q.noExp }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:#b25000;background:#fff4e5;padding:1px 6px;border-radius:5px">no explanation</span></sc-if><sc-if value="{{ q.hasIssues }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;letter-spacing:-.1px;color:#d70015;background:#fdecec;padding:1px 6px;border-radius:5px">{{ q.issueLabel }}</span></sc-if></span>
                       </span>
                       <span style="{{ q.statusStyle }}">{{ q.status }}</span>
                       <span style="display:flex;gap:6px">
@@ -1071,6 +1071,32 @@ class Component extends DCLogic {
     return row ? row.id : null;
   }
   newId() { return 'q-' + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10))); }
+
+  // Everything that makes a question unfit to publish, worked out from the row
+  // itself rather than from import metadata — the converter's _validation block
+  // is dropped at import, and anything stored at import time would go stale the
+  // moment someone edits the question here.
+  //
+  // A figure hosted anywhere but our own bucket counts as a problem: those are
+  // hotlinks the capture never embedded, they render at someone else's mercy,
+  // and a question reading "the image shown" with a dead figure is worse than
+  // no question. upload_images.py re-hosts the ones still reachable.
+  QIMG_HOST = 'ylvioepdnlzkmhnsvnxs.supabase.co';
+  qIssues(qq) {
+    const out = [];
+    const choices = qq.choices || [];
+    const blocks = qq.explanationBlocks || [];
+    if (!(qq.stem || '').trim()) out.push('no stem');
+    if (choices.length < 2) out.push('under 2 choices');
+    if (!qq.correct) out.push('no answer');
+    else if (!choices.some(c => c.letter === qq.correct)) out.push('answer not a choice');
+    if (!blocks.some(b => b.type === 'text' && b.value && b.value.trim())) out.push('no explanation');
+    const offsite = blocks.filter(b => b.type === 'image' && b.src &&
+                                       b.src.indexOf(this.QIMG_HOST) === -1).length;
+    if (offsite) out.push(offsite + (offsite === 1 ? ' offsite figure' : ' offsite figures'));
+    if (blocks.some(b => b.type === 'image' && !b.src)) out.push('empty image block');
+    return out;
+  }
 
   // A block "counts" (survives save) if it has real content — text, an attached
   // image, or at least one table row. This is the single source of truth used
@@ -2245,9 +2271,13 @@ class Component extends DCLogic {
     if (s.fMissingExp) filtered = filtered.filter(x => !(x.qq.explanationBlocks || []).some(b => b.type === 'text' && b.value && b.value.trim()));
     // Per-status counts reflect every other active filter; the status chips
     // themselves then narrow the list (Draft → In review → Published workflow).
-    const statusCounts = { All: filtered.length, Published: 0, 'In review': 0, Draft: 0 };
+    const statusCounts = { All: filtered.length, Published: 0, 'In review': 0, Draft: 0, 'Needs attention': 0 };
     filtered.forEach(x => { if (statusCounts[x.qq.status] != null) statusCounts[x.qq.status]++; });
-    if (s.fStatus !== 'All') filtered = filtered.filter(x => x.qq.status === s.fStatus);
+    // "Needs attention" cuts across publish status rather than being one of them:
+    // a Published question with a dead figure is exactly what this must surface.
+    filtered.forEach(x => { if (this.qIssues(x.qq).length) statusCounts['Needs attention']++; });
+    if (s.fStatus === 'Needs attention') filtered = filtered.filter(x => this.qIssues(x.qq).length);
+    else if (s.fStatus !== 'All') filtered = filtered.filter(x => x.qq.status === s.fStatus);
     if (s.sort === 'topic') filtered.sort((a, b) => (a.qq.topic || '').localeCompare(b.qq.topic || ''));
     else if (s.sort === 'id') filtered.sort((a, b) => (parseInt(b.qq.id, 10) || 0) - (parseInt(a.qq.id, 10) || 0));
     else filtered.sort((a, b) => (b.qq.updated || 0) - (a.qq.updated || 0));
@@ -2268,7 +2298,11 @@ class Component extends DCLogic {
         const imgN = (qq.image ? 1 : 0) + ((qq.explanationBlocks || []).filter(b => b.type === 'image' && b.src).length);
         const noExp = !(qq.explanationBlocks || []).some(b => b.type === 'text' && b.value && b.value.trim());
         const sel = !!s.selectedIds[qq.id]; const st = QSTAT[qq.status] || QSTAT.Published;
+        const issues = this.qIssues(qq);
+        // "no explanation" already has its own badge; don't say it twice.
+        const issueLabel = issues.filter(t => t !== 'no explanation').join(' · ');
         return { id: qq.id, stem: qq.stem, choiceCount: (qq.choices || []).length, hasImg: imgN > 0, noExp, status: qq.status, selected: sel,
+          hasIssues: !!issueLabel, issueLabel,
           rowStyle: { display: 'flex', alignItems: 'center', gap: '12px', padding: '13px 16px', borderBottom: '1px solid rgba(0,0,0,.05)', background: sel ? '#eaf3ff' : 'transparent' },
           checkStyle: { flex: 'none', width: '22px', height: '22px', borderRadius: '6px', border: sel ? 'none' : '2px solid rgba(0,0,0,.2)', background: sel ? '#0071e3' : '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 },
           statusStyle: { flex: 'none', fontSize: '11px', fontWeight: '600', letterSpacing: '-.05px', color: st[0], background: st[1], padding: '3px 9px', borderRadius: '980px' },
@@ -2277,11 +2311,15 @@ class Component extends DCLogic {
     }));
 
     const chipStyle = (on) => ({ height: '32px', padding: '0 13px', borderRadius: '980px', border: on ? 'none' : '1px solid rgba(0,0,0,.14)', background: on ? '#0071e3' : '#fff', color: on ? '#fff' : 'rgba(0,0,0,.6)', fontSize: '12.5px', fontWeight: on ? '600' : '400', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' });
-    const statusChips = ['All', 'Published', 'In review', 'Draft'].map(k => ({
-      label: k + ' · ' + statusCounts[k],
-      onClick: () => this.setQFilter({ fStatus: k }),
-      style: chipStyle(s.fStatus === k)
-    }));
+    const statusChips = ['All', 'Published', 'In review', 'Draft', 'Needs attention'].map(k => {
+      const on = s.fStatus === k, alert = k === 'Needs attention';
+      const st = chipStyle(on);
+      // The attention tab reads as a warning, not another status: amber when
+      // idle so a non-zero count is noticeable without hunting for it.
+      if (alert && !on && statusCounts[k]) { st.color = '#b25000'; st.background = '#fff4e5'; st.border = '1px solid rgba(178,80,0,.22)'; st.fontWeight = '600'; }
+      if (alert && on) st.background = '#b25000';
+      return { label: (alert ? '⚠ ' : '') + k + ' · ' + statusCounts[k], onClick: () => this.setQFilter({ fStatus: k }), style: st };
+    });
     const filterChips = [
       { key: 'img', label: 'Has image', on: s.fHasImage, onClick: () => this.setQFilter({ fHasImage: !s.fHasImage }) },
       { key: 'exp', label: 'Missing explanation', on: s.fMissingExp, onClick: () => this.setQFilter({ fMissingExp: !s.fMissingExp }) }

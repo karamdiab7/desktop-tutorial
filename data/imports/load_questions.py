@@ -125,11 +125,41 @@ def ensure_topic(subject_name, subject_id, topic_name):
     return created[0]["id"]
 
 
-def main():
-    files = sorted(f for f in glob.glob(os.path.join(IMPORTS_DIR, "*.admin.json"))
+def source_files():
+    """Where to read questions from. Defaults to this folder, as before.
+
+    `--dir PATH` reads a course tree instead -- PATH/*.admin.json and
+    PATH/<topic>/*.admin.json -- so data/courses/<course> can be imported
+    without first copying every file into data/imports/ under a new name.
+    """
+    argv = sys.argv[1:]
+    if "--dir" in argv:
+        i = argv.index("--dir")
+        if i + 1 >= len(argv):
+            sys.exit("--dir needs a path")
+        base = argv[i + 1]
+        if not os.path.isdir(base):
+            sys.exit("--dir is not a directory: " + base)
+        pats = [os.path.join(base, "*.admin.json"),
+                os.path.join(base, "*", "*.admin.json")]
+    else:
+        base = IMPORTS_DIR
+        pats = [os.path.join(IMPORTS_DIR, "*.admin.json")]
+    found = set()
+    for p in pats:
+        found.update(glob.glob(p))
+    files = sorted(f for f in found
                    if "sample" not in os.path.basename(f).lower())
     if not files:
-        sys.exit("No *.admin.json files found in " + IMPORTS_DIR)
+        sys.exit("No *.admin.json files found in " + base)
+    return files
+
+
+def main():
+    files = source_files()
+    print("reading %d file(s):" % len(files))
+    for f in files:
+        print("   ", os.path.relpath(f))
 
     questions = []
     for f in files:
