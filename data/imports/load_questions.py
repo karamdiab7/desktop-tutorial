@@ -13,6 +13,13 @@ It is fully driven by the files — for a NEW batch you just drop the new
   2. upserts every question (idempotent — safe to run as many times as you like),
   3. prints the per-topic counts at the end.
 
+WHAT IT WILL NOT DO: overwrite an edit made in the Admin Console. The console
+is authoritative. Before writing, it compares each question against what the
+database already holds and holds back any that differ, naming them, so a fix
+made in the console is never silently replaced by an older file. Run
+pull_course_edits.py to bring that work into the files, or --force to make the
+files win anyway.
+
 Only Python's standard library is used — nothing to pip install.
 
 ------------------------------------------------------------------------------
@@ -38,11 +45,18 @@ USAGE
 """
 import json, os, sys, glob, urllib.request, urllib.error, urllib.parse
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# The same database-row -> file-shape normalisation the pull uses. Sharing it
+# matters: if the two ever disagreed about what "unchanged" means, this script
+# would either wave through an overwrite or cry conflict on all 640 questions.
+from pull_course_edits import to_admin as db_row_to_admin   # noqa: E402
+
 PROJECT_REF = "ylvioepdnlzkmhnsvnxs"
 BASE = f"https://{PROJECT_REF}.supabase.co/rest/v1"
 IMPORTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)))
 CHUNK = 50            # questions per request
 DRY = "--dry-run" in sys.argv
+FORCE = "--force" in sys.argv
 
 # The main subject already has a fixed id + topic ids in the live DB; reusing
 # them keeps existing rows linked. Any subject/topic NOT listed here is created
@@ -125,6 +139,59 @@ def ensure_topic(subject_name, subject_id, topic_name):
     return created[0]["id"]
 
 
+# Everything an import would write over. `id` is the key and `subject_id` /
+# `topic_id` are derived, so neither is a meaningful edit.
+GUARDED = ("subject", "topic", "status", "stem", "choices", "correct",
+           "image", "images", "explanationBlocks", "wrongWhy", "difficulty")
+SELECT = ("id,subject,topic,status,stem,choices,correct,image,images,"
+          "difficulty,explanation_blocks,wrong_why")
+
+
+def same(a, b):
+    """Is this the same content? Empty, missing, null and "" all mean absent,
+    and PostgREST's key order is not an edit — only the values are."""
+    if a in (None, "", [], {}):
+        a = ""
+    if b in (None, "", [], {}):
+        b = ""
+    return (json.dumps(a, sort_keys=True, ensure_ascii=False)
+            == json.dumps(b, sort_keys=True, ensure_ascii=False))
+
+
+def console_edits(questions):
+    """Questions the Admin Console has changed since the files were written.
+
+    The console is where the course owner actually works — fixing an answer,
+    repairing a figure, rewording a stem. This script upserts the files by id,
+    which is a blind overwrite: any console fix it lands on disappears with no
+    error and nothing in a diff to notice. That has already happened twice, and
+    the only thing that ever prevented it was remembering to run
+    pull_course_edits.py first.
+
+    So ask the database what it already holds, and treat anything that differs
+    from the file as console work worth more than the import. Returns
+    {id: [fields that differ]}.
+    """
+    ids = sorted({q["id"] for q in questions})
+    stored = {}
+    for i in range(0, len(ids), 100):
+        lst = ",".join('"%s"' % q for q in ids[i:i + 100])
+        for row in api("GET", "/questions?id=in.(%s)&select=%s"
+                       % (urllib.parse.quote(lst), SELECT)) or []:
+            stored[row["id"]] = row
+
+    out = {}
+    for q in questions:
+        row = stored.get(q["id"])
+        if row is None:
+            continue                      # new question — nothing to protect
+        db = db_row_to_admin(row, {})
+        diff = [k for k in GUARDED if not same(db.get(k), q.get(k))]
+        if diff:
+            out[q["id"]] = diff
+    return out
+
+
 def source_files():
     """Where to read questions from. Defaults to this folder, as before.
 
@@ -191,12 +258,34 @@ def main():
         "subject_id": subj_ids[q["subject"]], "topic_id": topic_ids[(q["subject"], q["topic"])],
     } for q in questions]
 
+    # --- the console wins ---------------------------------------------------
+    held = {}
+    if not DRY:
+        held = console_edits(questions)
+        if held and FORCE:
+            print("\n!! --force: overwriting %d console-edited question(s)." % len(held))
+        elif held:
+            rows = [r for r in rows if r["id"] not in held]
+            print("\nHolding back %d question(s) edited in the Admin Console." % len(held))
+            print("The console version is newer than the file, so importing would")
+            print("destroy it. Everything else still imports.\n")
+            for qid in sorted(held)[:20]:
+                print("   ~ %-12s %s" % (qid, ", ".join(held[qid])))
+            if len(held) > 20:
+                print("   … and %d more" % (len(held) - 20))
+            print("\nTo keep that work:  python data/imports/pull_course_edits.py"
+                  " <course> --apply")
+            print("then commit the result and run this again. To throw it away and")
+            print("make the files win instead, re-run with --force.\n")
+
     sent = 0
     for i in range(0, len(rows), CHUNK):
         batch = rows[i:i + CHUNK]
         api("POST", "/questions", batch, "resolution=merge-duplicates")
         sent += len(batch)
         print(f"  upserted {sent}/{len(rows)}")
+    if held and not FORCE:
+        print("  skipped %d (console edits kept)" % len(held))
 
     # verify
     counts = {}
