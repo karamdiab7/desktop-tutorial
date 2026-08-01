@@ -1,0 +1,13 @@
+# Vendored third-party bundles are byte-exact on purpose.
+#
+# support.js pins react, react-dom and babel with SRI integrity hashes. The
+# browser refuses to run a script whose bytes do not hash to the pinned value,
+# so ANY line-ending conversion on checkout breaks them — and with core.autocrlf
+# = true, which is the default on Windows, that is exactly what git does to a
+# file it thinks is text.
+#
+# The failure is silent in the worst way: git reports nothing, the files look
+# fine in a diff, and the site simply stops rendering on a fresh clone. Marking
+# them -text keeps the bytes git committed identical to the bytes the browser
+# hashes.
+assets/vendor/** -text
