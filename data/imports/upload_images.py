@@ -27,7 +27,7 @@ Get the key: Supabase dashboard -> Project Settings -> API -> service_role
 secret. Keep it private; it is never stored by this script.
 ------------------------------------------------------------------------------
 """
-import os, sys, glob, json, hashlib, mimetypes, urllib.request, urllib.error
+import os, sys, glob, json, hashlib, mimetypes, re, time, urllib.request, urllib.error
 
 PROJECT_REF = "ylvioepdnlzkmhnsvnxs"
 URL = "https://%s.supabase.co" % PROJECT_REF
@@ -76,18 +76,39 @@ EXT_CT = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
           ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml"}
 
 
-def req(method, path, data=None, headers=None, host=URL):
-    r = urllib.request.Request(host + path, data=data, method=method)
-    r.add_header("apikey", KEY)
-    r.add_header("Authorization", "Bearer " + KEY)
-    for k, v in (headers or {}).items():
-        r.add_header(k, v)
-    try:
-        with urllib.request.urlopen(r) as resp:
-            raw = resp.read()
-            return resp.status, raw
-    except urllib.error.HTTPError as e:
-        return e.code, e.read()
+def req(method, path, data=None, headers=None, host=URL, tries=4):
+    """One Supabase call, retried on a dropped connection.
+
+    A full run makes several hundred requests. Without this a single transient
+    reset — WinError 10053, a TLS hiccup, a 502 from the edge — aborts the whole
+    script partway through, which is worse than it sounds: the run rewrites
+    image srcs in the database, so dying in the middle leaves half the bank
+    pointing at Storage and half still hot-linked, with no record of where it
+    stopped. HTTP errors are returned as before; only transport failures and 5xx
+    are retried, and never a 4xx, which would just fail again.
+    """
+    last = None
+    for attempt in range(tries):
+        r = urllib.request.Request(host + path, data=data, method=method)
+        r.add_header("apikey", KEY)
+        r.add_header("Authorization", "Bearer " + KEY)
+        for k, v in (headers or {}).items():
+            r.add_header(k, v)
+        try:
+            with urllib.request.urlopen(r, timeout=60) as resp:
+                return resp.status, resp.read()
+        except urllib.error.HTTPError as e:
+            body = e.read()
+            if e.code < 500 or attempt == tries - 1:
+                return e.code, body
+            last = "HTTP %d" % e.code
+        except Exception as e:                      # reset, timeout, DNS, TLS
+            if attempt == tries - 1:
+                raise
+            last = type(e).__name__
+        wait = 2 ** attempt
+        print("      retry %d/%d after %s (%ss)" % (attempt + 1, tries - 1, last, wait))
+        time.sleep(wait)
 
 
 def ensure_bucket():
@@ -117,15 +138,59 @@ BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 
 
+WIKI_THUMB_RE = re.compile(
+    r'^(https?://upload\.wikimedia\.org/wikipedia/[^/]+)/thumb/(.+?)/[^/]+$')
+
+
 def unwrap(src):
-    """Osmosis serves figures through a Next.js image proxy
-    (/_next/image?url=<encoded CDN url>&w=..&q=..) that 403s bots. The wrapped
-    CloudFront URL itself is fetchable, so unwrap to it."""
+    """Rewrite a figure URL to the form its host will actually serve.
+
+    Osmosis serves figures through a Next.js image proxy
+    (/_next/image?url=<encoded CDN url>&w=..&q=..) that 403s bots; the wrapped
+    CloudFront URL itself is fetchable.
+
+    Wikimedia now rejects arbitrary thumbnail widths — "400: Use thumbnail
+    sizes listed on ..." — and the stored URL asks for a width it no longer
+    generates. Dropping /thumb/<path>/<NNNpx-name> back to /<path> gives the
+    original file, which is always available. That alone recovers figures that
+    otherwise look permanently dead.
+    """
     if "/_next/image" in src and "url=" in src:
         inner = urllib.parse.parse_qs(urllib.parse.urlparse(src).query).get("url", [None])[0]
         if inner:
             return inner
+    m = WIKI_THUMB_RE.match(src)
+    if m:
+        return "%s/%s" % (m.group(1), m.group(2))
     return src
+
+
+def is_image(raw):
+    """Are these bytes actually an image?
+
+    A host that refuses a hot-link usually answers 200 with an HTML page, not an
+    error code. Without this check that page was saved as .jpg, uploaded to our
+    bucket and reported as a successful rehost — which is worse than leaving the
+    link broken: the log says fixed, the question still shows nothing, and the
+    junk now lives under our own domain where it looks legitimate. Three
+    questions ended up pointing at 125 KB of <!DOCTYPE html> named .jpg.
+    """
+    if not raw or len(raw) < 16:
+        return False
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        return True
+    if raw[:3] == b"\xff\xd8\xff":
+        return True
+    if raw[:6] in (b"GIF87a", b"GIF89a"):
+        return True
+    if raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        return True
+    if raw[:2] == b"BM":
+        return True
+    head = raw[:400].lstrip()[:200].lower()
+    if head.startswith(b"<?xml") or head.startswith(b"<svg"):
+        return b"<svg" in head
+    return False
 
 
 def sniff_ext(raw, url):
@@ -142,14 +207,43 @@ def sniff_ext(raw, url):
     return ext if ext in EXT_CT else ".png"
 
 
-def fetch(url):
-    r = urllib.request.Request(url, headers={
-        "User-Agent": BROWSER_UA,
-        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
-        "Referer": "https://www.osmosis.org/",
-    })
-    with urllib.request.urlopen(r, timeout=30) as resp:
-        return resp.read()
+def fetch(url, tries=3):
+    """Pull a hot-linked figure from its third-party host.
+
+    Retried too, but fewer times: many of these URLs are genuinely dead or
+    hotlink-protected, and the caller already treats a failure as "leave this
+    one alone". Retrying a 403 forever would just make a slow run slower.
+    """
+    # The osmosis Referer is what gets their CDN to serve us the figure, but it
+    # is a lie to every other host — and Wikimedia answers a foreign Referer
+    # with an HTML notice instead of the file. So try it, and if what comes back
+    # is not an image, try again as a plain request with no Referer.
+    last = "no attempt made"
+    for referer in ("https://www.osmosis.org/", None):
+        for attempt in range(tries):
+            headers = {
+                "User-Agent": BROWSER_UA,
+                "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+            }
+            if referer:
+                headers["Referer"] = referer
+            try:
+                with urllib.request.urlopen(
+                        urllib.request.Request(url, headers=headers), timeout=30) as resp:
+                    raw = resp.read()
+                if is_image(raw):
+                    return raw
+                last = "served %d bytes of non-image content (HTML notice?)" % len(raw)
+                break                                # retry without the Referer
+            except urllib.error.HTTPError as e:
+                last = "HTTP Error %d: %s" % (e.code, e.reason)
+                break                                # dead or blocked for this variant
+            except Exception as e:
+                last = str(e)
+                if attempt == tries - 1:
+                    break
+                time.sleep(2 ** attempt)
+    raise ValueError(last)
 
 
 def main():
@@ -186,11 +280,23 @@ def main():
           % (up, pinned))
 
     # --- read the whole question bank (service key can read locked columns) ---
+    # PostgREST caps a response at 1000 rows and says nothing about it, so an
+    # unpaged read silently skipped every question past the first 1000 — their
+    # figures were never rehosted, and the run still printed "Done". Page.
     print("3) reading questions…")
-    status, body = req("GET", "/rest/v1/questions?select=id,image,explanation_blocks")
-    if status != 200:
-        sys.exit("Could not read questions: %s %s" % (status, body[:200]))
-    questions = json.loads(body)
+    questions, offset, PAGE = [], 0, 500
+    while True:
+        status, body = req(
+            "GET",
+            "/rest/v1/questions?select=id,image,images,explanation_blocks"
+            "&order=id&offset=%d&limit=%d" % (offset, PAGE))
+        if status != 200:
+            sys.exit("Could not read questions: %s %s" % (status, body[:200]))
+        page = json.loads(body)
+        questions.extend(page)
+        if len(page) < PAGE:
+            break
+        offset += PAGE
     print("   %d questions" % len(questions))
 
     # --- rewrite srcs -> permanent Storage URLs ---
@@ -232,16 +338,32 @@ def main():
 
     changed = 0
     for q in questions:
-        touched = False
+        blocks_touched = imgs_touched = False
         blocks = q.get("explanation_blocks") or []
         for b in blocks:
             if b.get("type") == "image":
                 nu = new_url_for(b.get("src"), q["id"])
                 if nu:
-                    b["src"] = nu; touched = True
+                    b["src"] = nu; blocks_touched = True
+        # The question's own figures, shown with the stem before answering
+        # (migration 0034). These arrive hosted when the converter embeds them,
+        # but a question authored in the console can point anywhere, and one of
+        # these rendering broken is worse than a broken explanation figure —
+        # the student cannot answer at all.
+        qimgs = q.get("images") or []
+        for im in qimgs:
+            nu = new_url_for(im.get("src"), q["id"])
+            if nu:
+                im["src"] = nu; imgs_touched = True
+
+        # Each column is sent only if its own srcs actually changed — a
+        # question whose stem figure was rehosted has no business rewriting
+        # its explanation, and vice versa.
         patch = {}
-        if touched:
+        if blocks_touched:
             patch["explanation_blocks"] = blocks
+        if imgs_touched:
+            patch["images"] = qimgs
         nu_img = new_url_for(q.get("image"), q["id"])
         if nu_img:
             patch["image"] = nu_img
