@@ -3,7 +3,7 @@
     "id": "mcq-20880",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In an infant, the spleen typically enlarges in which direction?",
     "choices": [
       {
@@ -111,7 +111,7 @@
     "id": "mcq-20982",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the age range that defines a neonate?",
     "choices": [
       {
@@ -236,7 +236,7 @@
     "id": "mcq-20992",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is NOT a symptom of respiratory distress syndrome (RDS)?",
     "choices": [
       {
@@ -374,7 +374,7 @@
     "id": "mcq-21010",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 3-year-old child with jaundice, pallor, and severe fatigue, who has a maternal uncle who suffered from the same episodes.\n\nWhat is the most likely diagnosis?",
     "choices": [
       {
@@ -502,7 +502,7 @@
     "id": "mcq-21011",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not considered an additional part of pediatric history?",
     "choices": [
       {
@@ -609,7 +609,7 @@
     "id": "mcq-21012",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not a challenge in pediatric history and physical examination?",
     "choices": [
       {
@@ -711,7 +711,7 @@
     "id": "mcq-21013",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 3-year-old child with dehydration and gastroenteritis. Which of the following is the least associated symptom?",
     "choices": [
       {
@@ -770,7 +770,7 @@
     "id": "mcq-21014",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not true about growth assessment?",
     "choices": [
       {
@@ -845,7 +845,7 @@
     "id": "mcq-21062",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are components of the Apgar score except:",
     "choices": [
       {
@@ -908,7 +908,7 @@
     "id": "mcq-21063",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following statements are true about Caput succedaneum except:",
     "choices": [
       {
@@ -1030,7 +1030,7 @@
     "id": "mcq-21073",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding the maternal blood group, which of the following cases is NOT considered at risk of Rh isoimmunization?",
     "choices": [
       {
@@ -1094,7 +1094,7 @@
     "id": "mcq-21074",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is considered a serious nasal symptom in children?",
     "choices": [
       {
@@ -1156,7 +1156,7 @@
     "id": "mcq-21077",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following is incorrect about the Moro reflex:",
     "choices": [
       {
@@ -1215,7 +1215,7 @@
     "id": "mcq-21087",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The liver in infants and young children is normally:",
     "choices": [
       {
@@ -1323,7 +1323,7 @@
     "id": "mcq-21091",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not a sign of child abuse:",
     "choices": [
       {
@@ -1397,7 +1397,7 @@
     "id": "mcq-21092",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Congenital anomaly of the abdominal wall that closes spontaneously by the age of 4 years:",
     "choices": [
       {
@@ -1439,7 +1439,7 @@
       },
       {
         "type": "image",
-        "src": "https://img.lb.wbmdstatic.com/vim/live/webmd/consumer_assets/site_images/article_thumbnails/BigBead/umbilical-hernia-bigbead/1800x1200-umbilical-hernia-bigbead.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7617665e1b8977db.webp",
         "caption": "Umbilical Hernias in Babies: Causes, Symptoms, Treatment, Surgery"
       }
     ],
@@ -1458,7 +1458,7 @@
     "id": "mcq-21093",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following can cause umbilical discharge except:",
     "choices": [
       {
@@ -1500,7 +1500,7 @@
       },
       {
         "type": "image",
-        "src": "https://www.researchgate.net/publication/225302234/figure/tbl1/AS:669274834227212@1536578963589/Differential-diagnosis-of-umbilical-discharge.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/e393a4e70a8825da.png",
         "caption": "Differential diagnosis of umbilical discharge. | Download Table"
       }
     ],
@@ -1519,7 +1519,7 @@
     "id": "mcq-21098",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In the first year of life, head circumference increases by:",
     "choices": [
       {
@@ -1641,7 +1641,7 @@
     "id": "mcq-21101",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Abdominal pain is not considered an emergency if it's associated with one of these:",
     "choices": [
       {
@@ -1704,7 +1704,7 @@
     "id": "mcq-21102",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of these conditions in a neonate is not associated with acute vomiting:",
     "choices": [
       {
@@ -1767,7 +1767,7 @@
     "id": "mcq-21103",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is an abnormal finding in a newborn?",
     "choices": [
       {
@@ -1882,7 +1882,7 @@
     "id": "mcq-21104",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of these is an abnormal finding in the examination of newborn skin:",
     "choices": [
       {
@@ -1997,7 +1997,7 @@
     "id": "mcq-21105",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following skin lesions indicates a serious pathology in neonates?",
     "choices": [
       {
@@ -2038,11 +2038,6 @@
         "value": "A **vesicle** in a neonate may indicate **serious pathology** such as **neonatal herpes simplex virus infection**, **bacterial skin infection**, or **congenital varicella**, all of which can be potentially life-threatening if not promptly recognized and treated. Unlike benign lesions, vesicles require urgent evaluation for infectious or autoimmune causes."
       },
       {
-        "type": "image",
-        "src": "https://scontent.famm10-1.fna.fbcdn.net/v/t1.6435-9/91996351_2585053858407656_5478715297013694464_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEaSiaZozB-njwet1OPZMyRfa3XwM5I39h9rdfAzkjf2LN06idO4Q4pjkyTgignKI9bJEr-UA7oWbwORCuRJGhd&_nc_ohc=543UP4NpgBYQ7kNvwELWYWc&_nc_oc=AdmqoaOjOqw8n0hIjOsqvegWa96XJCHYN6u5aipt8R-mFjRbwjN0bFOEJD-KOR8QLNM&_nc_zt=23&_nc_ht=scontent.famm10-1.fna&_nc_gid=ojeP_y-PJ9AylqvVZaXH2A&oh=00_AfVKPEHMm1xbsnZwHUde0YdeDFGwW0-8fYKdRKh7mvJRfw&oe=68C29C42",
-        "caption": "No photo description available."
-      },
-      {
         "type": "text",
         "value": "**Why Other Options Are Incorrect:**"
       },
@@ -2066,7 +2061,7 @@
     "id": "mcq-21107",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One is false about stridor:",
     "choices": [
       {
@@ -2125,7 +2120,7 @@
     "id": "mcq-21112",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A mother with her child came to the pediatrics clinic complaining of fever, and she said that the child has tonsillitis. One of these you should not do when you take the history:",
     "choices": [
       {
@@ -2179,7 +2174,7 @@
     "id": "mcq-21113",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Not a component of nutritional history:",
     "choices": [
       {
@@ -2282,7 +2277,7 @@
     "id": "mcq-21114",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "You are taking a history from a mother whose baby was admitted to the NICU. What will you ask about the birth history of the baby?",
     "choices": [
       {
@@ -2385,7 +2380,7 @@
     "id": "mcq-21116",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All the following are normal in newborns except:",
     "choices": [
       {
@@ -2507,7 +2502,7 @@
     "id": "mcq-21219",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Describe the abnormality in this chart in one sentence.",
     "choices": [
       {
@@ -2574,7 +2569,7 @@
     "id": "mcq-21220",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Name the abnormality seen in this image?",
     "choices": [
       {
@@ -2641,7 +2636,7 @@
     "id": "mcq-21221",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The finding in the image shown is called ………?",
     "choices": [
       {
@@ -2776,7 +2771,7 @@
     "id": "mcq-21238",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The position of this baby shown in the image is called?",
     "choices": [
       {
@@ -2848,7 +2843,7 @@
     "id": "mcq-21240",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "See this chart being used in the clinic, what is its purpose?",
     "choices": [
       {
@@ -2915,7 +2910,7 @@
     "id": "mcq-21254",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In this part of examining the child, what are you checking?",
     "choices": [
       {
@@ -2987,7 +2982,7 @@
     "id": "mcq-21312",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "If this chart is for a baby (22 months old and 16 kg weight), which of the following statements is true regarding the weight of this baby?",
     "choices": [
       {
@@ -3059,7 +3054,7 @@
     "id": "mcq-21356",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following statements correctly describes this chart?",
     "choices": [
       {
@@ -3131,7 +3126,7 @@
     "id": "mcq-21406",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "On assessment of one-minute APGAR score you note the following about your newborn patient: heart rate 101, cyanotic body and extremities, no response to stimulation, no flexion of extremities, and strong cry.\n\nWhat is your patient's APGAR score?",
     "choices": [
       {
@@ -3214,7 +3209,7 @@
     "id": "mcq-21407",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestones are matched with the appropriate developmental category except:",
     "choices": [
       {
@@ -3366,7 +3361,7 @@
     "id": "mcq-21408",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All the following examination measures vary with age except:",
     "choices": [
       {
@@ -3445,7 +3440,7 @@
     "id": "mcq-21409",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The newborn reflex seen in this image is:",
     "choices": [
       {
@@ -3501,7 +3496,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -3676,7 +3671,7 @@
     "id": "mcq-21410",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In the following family pedigree, what is the indication (meaning) of the marked symbol:",
     "choices": [
       {
@@ -3942,7 +3937,7 @@
     "id": "mcq-21411",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All the following are included in an infant’s chest examination except:",
     "choices": [
       {
@@ -4021,7 +4016,7 @@
     "id": "mcq-21412",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The components of the nutritional history in a 9-month-old include the following except:",
     "choices": [
       {
@@ -4120,7 +4115,7 @@
     "id": "mcq-21413",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestone is usually achieved at what age?",
     "choices": [
       {
@@ -4301,7 +4296,7 @@
     "id": "mcq-21414",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The dysmorphic feature in the following picture is:",
     "choices": [
       {
@@ -4431,7 +4426,7 @@
     "id": "mcq-21421",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding definition of pediatric age group; an 11-month-old is called a:",
     "choices": [
       {
@@ -4556,7 +4551,7 @@
     "id": "mcq-21423",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All the following are specific for pediatric history except:",
     "choices": [
       {
@@ -4667,7 +4662,7 @@
     "id": "mcq-21424",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This condition in a 1-day-old baby is called:",
     "choices": [
       {
@@ -4822,7 +4817,7 @@
     "id": "mcq-21426",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This is a baby's chest during inspiration. The finding shown is:",
     "choices": [
       {
@@ -4919,7 +4914,7 @@
     "id": "mcq-21427",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the abnormality in this image?",
     "choices": [
       {
@@ -5006,7 +5001,7 @@
     "id": "mcq-21428",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following charts represents macrocephaly?\n\nA. \n\nB. \n\nC. \n\nD. \n\nE.",
     "choices": [
       {
@@ -5147,7 +5142,7 @@
     "id": "mcq-21431",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The dysmorphic feature in the following picture is:",
     "choices": [
       {
@@ -5283,7 +5278,7 @@
     "id": "mcq-21437",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What abnormality do you see in the eyes of this newborn baby?",
     "choices": [
       {
@@ -5404,7 +5399,7 @@
     "id": "mcq-21439",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The prenatal/maternal history includes one of the following:",
     "choices": [
       {
@@ -5515,7 +5510,7 @@
     "id": "mcq-21441",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestone is usually acquired at the age of:",
     "choices": [
       {
@@ -5704,7 +5699,7 @@
     "id": "mcq-21443",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The newborn reflex seen in the image is:",
     "choices": [
       {
@@ -5792,7 +5787,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -5947,7 +5942,7 @@
     "id": "mcq-21444",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following is specific for pediatric history:",
     "choices": [
       {
@@ -6058,7 +6053,7 @@
     "id": "mcq-21446",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following statements is true:",
     "choices": [
       {
@@ -6169,7 +6164,7 @@
     "id": "mcq-21447",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding definition of pediatric age group: An 11-day-old product of caesarian section at 38 weeks of gestation is called a:",
     "choices": [
       {
@@ -6251,7 +6246,7 @@
     "id": "mcq-21448",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestones are matched with the appropriate developmental category EXCEPT:",
     "choices": [
       {
@@ -6431,7 +6426,7 @@
     "id": "mcq-21451",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following examination measures varies with age:",
     "choices": [
       {
@@ -6538,7 +6533,7 @@
     "id": "mcq-21452",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This is a baby's chest during inspiration. The finding shown is:",
     "choices": [
       {
@@ -6635,7 +6630,7 @@
     "id": "mcq-21454",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "On assessment of one-minute APGAR score you note the following about your newborn patient: pink body and hands, heart rate 109, grimace to stimulation, flaccid, and irregular cry. What is your patient's APGAR score?",
     "choices": [
       {
@@ -6706,7 +6701,7 @@
     "id": "mcq-21456",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This condition in a 5-day-old baby is called:",
     "choices": [
       {
@@ -6757,7 +6752,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L13934.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/472f0e229c61bd96.jpg",
         "caption": "Neonatal Jaundice - Gastroenterology | UWorld Medical Library"
       },
       {
@@ -6882,7 +6877,7 @@
     "id": "mcq-21458",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In the following family pedigree, what is the indication (meaning) of the marked symbol?",
     "choices": [
       {
@@ -7176,7 +7171,7 @@
     "id": "mcq-21459",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "An APGAR score includes all the following parts of evaluation except:",
     "choices": [
       {
@@ -7267,7 +7262,7 @@
     "id": "mcq-21460",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The family history includes one of the following:",
     "choices": [
       {
@@ -7378,7 +7373,7 @@
     "id": "mcq-21462",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "If the child marked ? was not affected by the condition, what would you tell the father of that child?",
     "choices": [
       {
@@ -7521,7 +7516,7 @@
     "id": "mcq-21463",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following during neurological examination is checked only in infants:",
     "choices": [
       {
@@ -7611,7 +7606,7 @@
     "id": "mcq-21465",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following examination measures vary with age:",
     "choices": [
       {
@@ -7730,7 +7725,7 @@
     "id": "mcq-21466",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following statements is true:",
     "choices": [
       {
@@ -7845,7 +7840,7 @@
     "id": "mcq-21467",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the abnormality in this image?",
     "choices": [
       {
@@ -7924,7 +7919,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L102574.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/806079ff0c4586b1.png",
         "caption": "Hyphema - Ophthalmology | UWorld Medical Library"
       },
       {
@@ -7933,7 +7928,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L17506.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b79ebf467e4a5b48.jpg",
         "caption": "Retinoblastoma - Ophthalmology | UWorld Medical Library"
       },
       {
@@ -7969,7 +7964,7 @@
     "id": "mcq-21468",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestones are matched with the appropriate developmental category except:",
     "choices": [
       {
@@ -8153,7 +8148,7 @@
     "id": "mcq-21469",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The dysmorphic feature in the following picture is:",
     "choices": [
       {
@@ -8273,7 +8268,7 @@
       },
       {
         "type": "image",
-        "src": "https://ssl.adam.com/graphics/images/en/17226.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/admin/394586817c4eadc0.jpg",
         "caption": "Simian crease Information | Mount Sinai - New York"
       },
       {
@@ -8334,7 +8329,7 @@
     "id": "mcq-21470",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The newborn reflex seen in the image is:",
     "choices": [
       {
@@ -8422,7 +8417,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -8577,7 +8572,7 @@
     "id": "mcq-21471",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestone is usually acquired at the age:",
     "choices": [
       {
@@ -8786,7 +8781,7 @@
     "id": "mcq-21472",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding definition of pediatric age group: a 1 day old product of cesarean section at 38 weeks of gestation is called a:",
     "choices": [
       {
@@ -8915,7 +8910,7 @@
     "id": "mcq-21473",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following image shows a baby who is:",
     "choices": [
       {
@@ -9069,7 +9064,7 @@
     "id": "mcq-21474",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This condition in a 5 month old baby is called:",
     "choices": [
       {
@@ -9180,7 +9175,7 @@
     "id": "mcq-21475",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The image shows a newborn:",
     "choices": [
       {
@@ -9284,7 +9279,7 @@
     "id": "mcq-21476",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding the definition of pediatric age group: A 3-year-old, product of Cesarean section at 37 weeks of gestation, is called a:",
     "choices": [
       {
@@ -9409,7 +9404,7 @@
     "id": "mcq-21477",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The marked symbol in the shown pedigree refers to:",
     "choices": [
       {
@@ -9731,7 +9726,7 @@
     "id": "mcq-21478",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The postnatal history includes one of the following:",
     "choices": [
       {
@@ -9834,7 +9829,7 @@
     "id": "mcq-21479",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following image shows:",
     "choices": [
       {
@@ -9922,7 +9917,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -10077,7 +10072,7 @@
     "id": "mcq-21480",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestones are matched with the appropriate developmental category except:",
     "choices": [
       {
@@ -10273,7 +10268,7 @@
     "id": "mcq-21481",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following developmental milestone is usually acquired at the age of:",
     "choices": [
       {
@@ -10470,7 +10465,7 @@
     "id": "mcq-21482",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "If the heart rate of this newborn was 92 bpm, his APGAR score would be:",
     "choices": [
       {
@@ -10598,7 +10593,7 @@
     "id": "mcq-21483",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The newborn reflex seen in the image is:",
     "choices": [
       {
@@ -10682,7 +10677,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -10837,7 +10832,7 @@
     "id": "mcq-21484",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The discoloration on this 2 month old baby's back represents:",
     "choices": [
       {
@@ -10896,7 +10891,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L31113.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/fadee3dec8c42024.jpg",
         "caption": "Congenital Dermal Melanocytosis - Dermatology | UWorld Medical Library"
       },
       {
@@ -10909,7 +10904,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L13934.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/472f0e229c61bd96.jpg",
         "caption": "Neonatal Jaundice - Gastroenterology | UWorld Medical Library"
       },
       {
@@ -10922,7 +10917,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L31185.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/1a2667e5885b1e54.jpg",
         "caption": "Sturge-Weber Syndrome - Dermatology | UWorld Medical Library"
       },
       {
@@ -10949,7 +10944,7 @@
     "id": "mcq-21485",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following examination measures does not vary with age:",
     "choices": [
       {
@@ -11064,7 +11059,7 @@
     "id": "mcq-21486",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The eye of this baby shows:",
     "choices": [
       {
@@ -11190,7 +11185,7 @@
     "id": "mcq-21487",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following history parts is peculiar to the pediatric age group:",
     "choices": [
       {
@@ -11301,7 +11296,7 @@
     "id": "mcq-21488",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The most prominent dysmorphic feature in the following picture is:",
     "choices": [
       {
@@ -11397,7 +11392,7 @@
     "id": "mcq-21489",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding vital signs in children compared to adults, ONE of the following statements is TRUE:",
     "choices": [
       {
@@ -11512,7 +11507,7 @@
     "id": "mcq-21490",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The marked patient (in circled 4) in the shown pedigree refers to:",
     "choices": [
       {
@@ -11814,7 +11809,7 @@
     "id": "mcq-21491",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Nutritional history includes all of the following, EXCEPT:",
     "choices": [
       {
@@ -11917,7 +11912,7 @@
     "id": "mcq-21492",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The birth history includes all the following, Except:",
     "choices": [
       {
@@ -12024,7 +12019,7 @@
     "id": "mcq-21493",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following image shows a baby:",
     "choices": [
       {
@@ -12136,7 +12131,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -12291,7 +12286,7 @@
     "id": "mcq-21494",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The primitive reflex seen in this picture is:",
     "choices": [
       {
@@ -12379,7 +12374,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -12534,7 +12529,7 @@
     "id": "mcq-21495",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Normally, the umbilical cord has:",
     "choices": [
       {
@@ -12638,7 +12633,7 @@
     "id": "mcq-21496",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestone is usually acquired at the age of:",
     "choices": [
       {
@@ -12847,7 +12842,7 @@
     "id": "mcq-21497",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The head of this baby shows:",
     "choices": [
       {
@@ -13010,7 +13005,7 @@
     "id": "mcq-21498",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In infants’ respiratory exam, signs of respiratory distress include all the following, EXCEPT:",
     "choices": [
       {
@@ -13128,7 +13123,7 @@
     "id": "mcq-21499",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding the definition of pediatric age group: A 1-year-old girl, born at 32 weeks gestation, product of normal delivery, is called:",
     "choices": [
       {
@@ -13257,7 +13252,7 @@
     "id": "mcq-21500",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The most prominent dysmorphic feature in the following picture is:",
     "choices": [
       {
@@ -13308,7 +13303,7 @@
       },
       {
         "type": "image",
-        "src": "https://craniofacialteamtexas.com/wp-content/uploads/2015/09/Pierre-Robin-Airway.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/838b103d75c06eaa.png",
         "caption": "Pierre Robin Sequence (PRS) - Dell Children's Craniofacial Team of Texas"
       },
       {
@@ -13361,7 +13356,7 @@
     "id": "mcq-21501",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "At birth, full-term babies weigh normally:",
     "choices": [
       {
@@ -13460,7 +13455,7 @@
     "id": "mcq-21502",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The head of this baby shows:",
     "choices": [
       {
@@ -13635,7 +13630,7 @@
     "id": "mcq-21503",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which picture shows meconium-stained umbilical stump:",
     "choices": [
       {
@@ -13722,7 +13717,7 @@
     "id": "mcq-21504",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In infants' abdominal exam, all the following are abnormal findings, EXCEPT:",
     "choices": [
       {
@@ -13825,7 +13820,7 @@
     "id": "mcq-21505",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "At birth, full-term babies' head circumference will be normally:",
     "choices": [
       {
@@ -13995,7 +13990,7 @@
     "id": "mcq-21506",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "While examining the child, your physical exam should be:",
     "choices": [
       {
@@ -14073,7 +14068,7 @@
     "id": "mcq-21507",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Specific sections of pediatric history include all the following, EXCEPT:",
     "choices": [
       {
@@ -14184,7 +14179,7 @@
     "id": "mcq-21508",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following image shows a baby:",
     "choices": [
       {
@@ -14280,7 +14275,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -14435,7 +14430,7 @@
     "id": "mcq-21509",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The newborn reflex seen in the image is:",
     "choices": [
       {
@@ -14523,7 +14518,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -14678,7 +14673,7 @@
     "id": "mcq-21510",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The prominent dysmorphic feature in the following picture is:",
     "choices": [
       {
@@ -14729,7 +14724,7 @@
       },
       {
         "type": "image",
-        "src": "https://www.researchgate.net/profile/Pascal-Garrec/publication/312139111/figure/fig7/AS:888478183206915@1588841114728/Clinical-examination-of-the-ears-a-normal-position-of-the-ear-b-patient-presenting-a.ppm",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/3a7ca724cba11309.png",
         "caption": "Clinical examination of the ears: a: normal position of the ear; b: patient presenting a lower position and a posterior rotation of the ear."
       },
       {
@@ -14772,7 +14767,7 @@
     "id": "mcq-21511",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding vital signs in children compared to adults, ONE of the following statements is TRUE:",
     "choices": [
       {
@@ -14854,7 +14849,7 @@
     "id": "mcq-21512",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The maternal history includes all the following, Except:",
     "choices": [
       {
@@ -14961,7 +14956,7 @@
     "id": "mcq-21513",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The marked patient (in circled 5) in the shown pedigree refers to:",
     "choices": [
       {
@@ -15299,7 +15294,7 @@
     "id": "mcq-21514",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestone is usually acquired at the age of:",
     "choices": [
       {
@@ -15496,7 +15491,7 @@
     "id": "mcq-21515",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All represent challenges/peculiarities during pediatric history taking and physical exam, EXCEPT:",
     "choices": [
       {
@@ -15626,7 +15621,7 @@
     "id": "mcq-21516",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The head of this baby shows:",
     "choices": [
       {
@@ -15738,7 +15733,7 @@
     "id": "mcq-21517",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which one of the following infants could be dehydrated:",
     "choices": [
       {
@@ -15896,7 +15891,7 @@
     "id": "mcq-21518",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "At birth, full-term babies' length will normally be:",
     "choices": [
       {
@@ -16030,7 +16025,7 @@
     "id": "mcq-21519",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In infants' cardiovascular exam, all the following are abnormal findings, EXCEPT:",
     "choices": [
       {
@@ -16128,7 +16123,7 @@
     "id": "mcq-21520",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Peculiar sections of pediatric history include all the following, EXCEPT:",
     "choices": [
       {
@@ -16251,7 +16246,7 @@
     "id": "mcq-21521",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The infantile reflex seen in the image:",
     "choices": [
       {
@@ -16327,7 +16322,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -16482,7 +16477,7 @@
     "id": "mcq-21522",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The marked patient (in circled) in pedigree refers to:",
     "choices": [
       {
@@ -16788,7 +16783,7 @@
     "id": "mcq-21523",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The most prominent dysmorphic feature in the following picture is:",
     "choices": [
       {
@@ -16843,7 +16838,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L32252.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/5b954f87c9488e7c.jpg",
         "caption": "Zika Virus Infection - Infectious Diseases | UWorld Medical Library"
       },
       {
@@ -16897,7 +16892,7 @@
     "id": "mcq-21524",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding vital signs in children compared to adults, all are true EXCEPT:",
     "choices": [
       {
@@ -17016,7 +17011,7 @@
     "id": "mcq-21525",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The neonatal history includes all the following, EXCEPT:",
     "choices": [
       {
@@ -17127,7 +17122,7 @@
     "id": "mcq-21526",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following image shows a baby:",
     "choices": [
       {
@@ -17229,7 +17224,7 @@
     "id": "mcq-21527",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestone is usually acquired at the age of:",
     "choices": [
       {
@@ -17438,7 +17433,7 @@
     "id": "mcq-21528",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "During the pediatric history and physical examination, all of the following are true, EXCEPT:",
     "choices": [
       {
@@ -17561,7 +17556,7 @@
     "id": "mcq-21529",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "While examining the child, your physical exam should be:",
     "choices": [
       {
@@ -17635,7 +17630,7 @@
     "id": "mcq-21530",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following might cause the condition, except:",
     "choices": [
       {
@@ -17678,12 +17673,12 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L108376.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/233bad671bea04c3.jpg",
         "caption": "Tetralogy Of Fallot - Cardiology | UWorld Medical Library"
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L95794.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7a45a14cf8ceb234.jpg",
         "caption": "Overview Of Congenital Heart Diseases - Cardiology | UWorld Medical Library"
       },
       {
@@ -17693,7 +17688,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L121421.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/dc3ea4e4726c4077.jpg",
         "caption": "Overview Of Congenital Heart Diseases - Cardiology | UWorld Medical Library"
       },
       {
@@ -17804,7 +17799,7 @@
     "id": "mcq-21531",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following is a normally seen rash in children:",
     "choices": [
       {
@@ -17889,7 +17884,7 @@
     "id": "mcq-21532",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The expected average weight gain in a full-term newborn is:",
     "choices": [
       {
@@ -18023,7 +18018,7 @@
     "id": "mcq-21533",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are suggestive of serious pathology in a child, except:",
     "choices": [
       {
@@ -18110,7 +18105,7 @@
     "id": "mcq-21534",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following history parts is peculiar to the pediatric age group:",
     "choices": [
       {
@@ -18221,7 +18216,7 @@
     "id": "mcq-21535",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Vaccination history includes all the following, except:",
     "choices": [
       {
@@ -18332,7 +18327,7 @@
     "id": "mcq-21536",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The neonatal reflex seen in the image is:",
     "choices": [
       {
@@ -18412,7 +18407,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -18567,7 +18562,7 @@
     "id": "mcq-21537",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which number represents a part of a monozygotic twin in the diagram?",
     "choices": [
       {
@@ -18861,7 +18856,7 @@
     "id": "mcq-21538",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The most prominent feature in the following picture is:",
     "choices": [
       {
@@ -18916,7 +18911,7 @@
       },
       {
         "type": "image",
-        "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVtZ3tAErah3AUtzG7_AOzlz_QSbABlR9EvDEdWz28pnI0_IV8iyV7uRDM&s=10",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8ac3218a68417b9f.jpg",
         "caption": "Zika Virus Infection - Infectious Diseases | UWorld Medical Library"
       },
       {
@@ -18970,7 +18965,7 @@
     "id": "mcq-21539",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding vital signs in children compared to adults, one of the following statements is true:",
     "choices": [
       {
@@ -19052,7 +19047,7 @@
     "id": "mcq-21540",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following milestone is usually acquired at the age of:",
     "choices": [
       {
@@ -19237,7 +19232,7 @@
     "id": "mcq-21541",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The family history in pediatrics includes all of the following, except:",
     "choices": [
       {
@@ -19348,7 +19343,7 @@
     "id": "mcq-21542",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following image shows a baby. The baby is:",
     "choices": [
       {
@@ -19440,7 +19435,7 @@
     "id": "mcq-21543",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding the definition of the pediatric age group, a 4-year-old boy is classified as:",
     "choices": [
       {
@@ -19565,7 +19560,7 @@
     "id": "mcq-21548",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following gestational ages is considered preterm:",
     "choices": [
       {
@@ -19668,7 +19663,7 @@
     "id": "mcq-21680",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "During cardiovascular examination for infants we do all of the following except:",
     "choices": [
       {
@@ -19768,7 +19763,7 @@
     "id": "mcq-21730",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Not an acute cause of vomiting:",
     "choices": [
       {
@@ -19855,7 +19850,7 @@
     "id": "mcq-21731",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Child with abdominal pain, what is the least serious?",
     "choices": [
       {
@@ -19942,7 +19937,7 @@
     "id": "mcq-21748",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of these is an abnormal finding in the exam of newborn skin:",
     "choices": [
       {
@@ -20006,7 +20001,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L75917.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/aa44275e65c08bdd.png",
         "caption": "Benign Neonatal Rashes - Dermatology | UWorld Medical Library"
       },
       {
@@ -20024,7 +20019,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L125231.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/d3aa2e6d98378ea7.png",
         "caption": "Congenital Dermal Melanocytosis - Dermatology | UWorld Medical Library"
       },
       {
@@ -20051,7 +20046,7 @@
     "id": "mcq-21749",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Primitive reflex disappear below these age at:",
     "choices": [
       {
@@ -20129,7 +20124,7 @@
     "id": "mcq-21750",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Apgar score for: blue extremities & red body, flaccid, grimace on face, weak crying & irregular breathing, HR = 60 bpm:",
     "choices": [
       {
@@ -20236,7 +20231,7 @@
     "id": "mcq-21756",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following charts represents failure to thrive?\n\nA. \n\nB. \n\nC.",
     "choices": [
       {
@@ -20323,7 +20318,7 @@
     "id": "mcq-21757",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following charts represents an obese child?\n\nA. \n\nB. \n\nC. \n\nD. \n\nE.",
     "choices": [
       {
@@ -20426,7 +20421,7 @@
     "id": "mcq-21758",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following charts represents microcephaly?\n\nA. \n\nB. \n\nC.",
     "choices": [
       {
@@ -20518,7 +20513,7 @@
     "id": "mcq-21759",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following charts represents Obese child?\n\nA. \n\nB. \n\nC.",
     "choices": [
       {
@@ -20605,7 +20600,7 @@
     "id": "mcq-21760",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following charts represents normal child?\n\nA. \n\nB. \n\nC.",
     "choices": [
       {
@@ -20684,7 +20679,7 @@
     "id": "mcq-21761",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following charts represents a child with hydrocephalus:\n\nA. \n\nB. \n\nC.",
     "choices": [
       {
@@ -20804,7 +20799,7 @@
     "id": "mcq-21762",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following represent child with failure to thrive:\n\nA. \n\nB. \n\nC.",
     "choices": [
       {
@@ -20907,7 +20902,7 @@
     "id": "mcq-21775",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following distinguishes pediatric history from adult history:",
     "choices": [
       {
@@ -21038,7 +21033,7 @@
     "id": "mcq-21884",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The axillary temperature is:",
     "choices": [
       {
@@ -21145,7 +21140,7 @@
     "id": "mcq-21885",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The normal temperature for an infant is:",
     "choices": [
       {
@@ -21252,7 +21247,7 @@
     "id": "mcq-21886",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following picture represents:",
     "choices": [
       {
@@ -21414,7 +21409,7 @@
     "id": "mcq-21887",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following image shows which neonatal reflex?",
     "choices": [
       {
@@ -21462,7 +21457,7 @@
       },
       {
         "type": "image",
-        "src": "https://sensorysid.com/wp-content/uploads/2023/06/IMG_2260-scaled.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b54309384bc80fbd.jpg",
         "caption": "Palmar Grasp Reflex and SPD-Sensory Sid - Blog"
       },
       {
@@ -21665,7 +21660,7 @@
     "id": "mcq-21888",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following clinical sign is identified as:",
     "choices": [
       {
@@ -21735,7 +21730,7 @@
       },
       {
         "type": "image",
-        "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm9XwF4wcLIwJ4dZyhppAdu2PwCwGT6TqOduONSe8H4v8Sen05gyV82YY&s=10",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/cbffc08bcbc92b2a.jpg",
         "caption": "Hyphema - Ophthalmology | UWorld Medical Library"
       },
       {
@@ -21784,7 +21779,7 @@
     "id": "mcq-21890",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "According to the APGAR score, when the heart rate score is 2, that means:",
     "choices": [
       {
@@ -21879,7 +21874,7 @@
     "id": "mcq-21891",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "According to the APGAR score, when the colour score is 0, that means:",
     "choices": [
       {
@@ -21974,7 +21969,7 @@
     "id": "mcq-21892",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the abnormality seen in this neonate according to the growth chart?",
     "choices": [
       {
@@ -22067,7 +22062,7 @@
     "id": "mcq-21893",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following manoeuver demonstrated in the neonate is called:",
     "choices": [
       {
@@ -22170,7 +22165,7 @@
     "id": "mcq-21894",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In a pedigree chart, the following (A) symbol represents:",
     "choices": [
       {
@@ -22476,7 +22471,7 @@
     "id": "mcq-21895",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In a pedigree chart, the following symbol (B) represents:",
     "choices": [
       {
@@ -22782,7 +22777,7 @@
     "id": "mcq-21896",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The normal respiratory rate in a newborn is:",
     "choices": [
       {
@@ -22889,7 +22884,7 @@
     "id": "mcq-21897",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The normal capillary refill time in a baby is:",
     "choices": [
       {
@@ -22996,7 +22991,7 @@
     "id": "mcq-21898",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What term describes a baby aged less than 12 months?",
     "choices": [
       {
@@ -23117,7 +23112,7 @@
     "id": "mcq-21899",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What term describes a baby aged 0–28 days?",
     "choices": [
       {
@@ -23234,7 +23229,7 @@
     "id": "mcq-21900",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following growth charts is abnormal and why?\n\nA. \n\nB.",
     "choices": [
       {
@@ -23306,7 +23301,7 @@
     "id": "mcq-21901",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the APGAR score for a baby with active movements, grimace, HR = 130 bpm, crying, and pink body with blue extremities?",
     "choices": [
       {
@@ -23413,7 +23408,7 @@
     "id": "mcq-21902",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In a pedigree chart, the following symbol (A) represents:",
     "choices": [
       {
@@ -23707,7 +23702,7 @@
     "id": "mcq-21903",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In a pedigree chart, the following symbol (B) represents:",
     "choices": [
       {
@@ -23981,7 +23976,7 @@
     "id": "mcq-21904",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A liver span of 10 cm and palpable in a newborn or child is considered:",
     "choices": [
       {
@@ -24080,7 +24075,7 @@
     "id": "mcq-21905",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A spleen palpable 4 cm under the ribs on the left side of the body is considered:",
     "choices": [
       {
@@ -24156,7 +24151,7 @@
     "id": "mcq-21906",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following clinical sign is identified as:",
     "choices": [
       {
@@ -24287,7 +24282,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L14687.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/af3114a9a5250372.png",
         "caption": "Benign Neonatal Rashes - Dermatology | UWorld Medical Library"
       },
       {
@@ -24319,7 +24314,7 @@
     "id": "mcq-21908",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What term describes a child aged 1 to 2 years?",
     "choices": [
       {
@@ -24440,7 +24435,7 @@
     "id": "mcq-21909",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What term describes a child aged 13 to 19 years?",
     "choices": [
       {
@@ -24561,7 +24556,7 @@
     "id": "mcq-21910",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A friendly smile and warm greeting when introducing yourself to the patient and parents will:",
     "choices": [
       {
@@ -24639,7 +24634,7 @@
     "id": "mcq-21911",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Each of the following describes which part of the pediatric history? History of drugs intake, regular antenatal care, stillbirths or miscarriages",
     "choices": [
       {
@@ -24742,7 +24737,7 @@
     "id": "mcq-21912",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Each of the following describes which part of the pediatric history? Mode of delivery, gestational age, and birth weight",
     "choices": [
       {
@@ -24845,7 +24840,7 @@
     "id": "mcq-21913",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In a pedigree chart, what do the following symbols represent (A)?",
     "choices": [
       {
@@ -25139,7 +25134,7 @@
     "id": "mcq-21914",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In a pedigree chart, what do the following symbols represent (B)?",
     "choices": [
       {
@@ -25433,7 +25428,7 @@
     "id": "mcq-21915",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Each component of the APGAR score can get a maximum score of ___ and the total APGAR score is out of ___?",
     "choices": [
       {
@@ -25520,7 +25515,7 @@
     "id": "mcq-21916",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the age of the baby?",
     "choices": [
       {
@@ -25701,7 +25696,7 @@
     "id": "mcq-21917",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A child’s growth charts are reviewed. The findings are as follows: a) ______ Stature b) ______ Weight\n\nWhich of the following best describes the child’s growth pattern?\n\nA. \n\nB.",
     "choices": [
       {
@@ -25797,7 +25792,7 @@
     "id": "mcq-21918",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A full-term neonate is defined as a baby born at which gestational age, and what is considered the normal body temperature range for an infant?",
     "choices": [
       {
@@ -25913,7 +25908,7 @@
     "id": "mcq-21919",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is this condition called?",
     "choices": [
       {
@@ -25996,7 +25991,7 @@
     "id": "mcq-21920",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "At what ages do babies typically achieve the following developmental milestones? a) Reaches for and shakes a rattle\n\n b) Drinks from a cup without spilling",
     "choices": [
       {
@@ -26185,7 +26180,7 @@
     "id": "mcq-21921",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is this condition called?",
     "choices": [
       {
@@ -26236,7 +26231,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L24780.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f41d9545d97a7677.jpg",
         "caption": "Cleft Lip And Palate - Ear, Nose & Throat | UWorld Medical Library"
       },
       {
@@ -26267,7 +26262,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L51067.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/e9923f1616e63928.jpg",
         "caption": "Choanal Atresia - Ear, Nose & Throat | UWorld Medical Library"
       },
       {
@@ -26294,7 +26289,7 @@
     "id": "mcq-21922",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Answer the following pediatric clinical questions: a) In a 6-year-old child, if the liver edge is palpable 3 cm below the costal margin and the liver span is 15 cm, is this finding normal or abnormal? b) In a 4-year-old child with splenomegaly, the spleen may enlarge to reach which part of the abdomen?",
     "choices": [
       {
@@ -26397,7 +26392,7 @@
     "id": "mcq-21923",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A mother is admitted to the hospital with her 2-week-old baby who has had fever for 2 days.\n\nRegarding his age, how should this infant be classified?",
     "choices": [
       {
@@ -26522,7 +26517,7 @@
     "id": "mcq-21924",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In the following pedigree diagram: 1 represents ______ 2 represents ______",
     "choices": [
       {
@@ -26826,7 +26821,7 @@
     "id": "mcq-21925",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Answer the following regarding neonatal assessment: a) There are two common ways to assess a newborn’s temperature. Mention them. b) While examining a baby with the mother present in your clinic, you want to perform an otoscopic exam and another invasive or uncomfortable procedure. When should you perform these procedures?",
     "choices": [
       {
@@ -26908,7 +26903,7 @@
     "id": "mcq-21926",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A neonate’s head circumference growth chart is reviewed. What is the abnormality seen in this neonate?",
     "choices": [
       {
@@ -26997,7 +26992,7 @@
     "id": "mcq-21927",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Answer the following cardiac assessment questions: a) In a 3-year-old child, where is the apex of the heart normally located? b) What is the normal heart rate in a full-term newborn?",
     "choices": [
       {
@@ -27113,7 +27108,7 @@
     "id": "mcq-21928",
     "subject": "Introductory Course 4th year",
     "topic": "Pediatrics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is this condition called?",
     "choices": [
       {
@@ -27160,7 +27155,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L24780.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f41d9545d97a7677.jpg",
         "caption": "Cleft Lip And Palate - Ear, Nose & Throat | UWorld Medical Library"
       },
       {
@@ -27196,7 +27191,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L51067.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/e9923f1616e63928.jpg",
         "caption": "Choanal Atresia - Ear, Nose & Throat | UWorld Medical Library"
       },
       {

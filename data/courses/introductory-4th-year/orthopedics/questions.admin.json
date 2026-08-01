@@ -3,7 +3,7 @@
     "id": "mcq-21124",
     "subject": "Introductory Course 4th year",
     "topic": "Orthopedics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Hallux valgus refers to:",
     "choices": [
       {
@@ -82,7 +82,7 @@
     "id": "mcq-21131",
     "subject": "Introductory Course 4th year",
     "topic": "Orthopedics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Adam’s bending test is used to test for:",
     "choices": [
       {
@@ -161,7 +161,7 @@
     "id": "mcq-21227",
     "subject": "Introductory Course 4th year",
     "topic": "Orthopedics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Describe the sign observed in the image shown.",
     "choices": [
       {
@@ -228,7 +228,7 @@
     "id": "mcq-21636",
     "subject": "Introductory Course 4th year",
     "topic": "Orthopedics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "False about gait:",
     "choices": [
       {
@@ -343,7 +343,7 @@
     "id": "mcq-21674",
     "subject": "Introductory Course 4th year",
     "topic": "Orthopedics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A patient came with knee pain. Why should we ask about past medical history?",
     "choices": [
       {
@@ -421,7 +421,7 @@
     "id": "mcq-21684",
     "subject": "Introductory Course 4th year",
     "topic": "Orthopedics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "First area affected in osteoarthritis?",
     "choices": [
       {
@@ -463,7 +463,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L38309.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/3441ec3cae4f496e.jpg",
         "caption": "Osteoarthritis - Rheumatology & Orthopedics | UWorld Medical Library"
       },
       {
@@ -506,7 +506,7 @@
     "id": "mcq-21685",
     "subject": "Introductory Course 4th year",
     "topic": "Orthopedics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the test used for ACL?",
     "choices": [
       {
@@ -658,7 +658,7 @@
     "id": "mcq-21686",
     "subject": "Introductory Course 4th year",
     "topic": "Orthopedics",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Patient diagnosed with ACL damage, which of the following is part of social history?",
     "choices": [
       {

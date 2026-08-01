@@ -3,7 +3,7 @@
     "id": "mcq-20903",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is NOT a feature of a lower motor neuron (LMN) lesion?",
     "choices": [
       {
@@ -100,7 +100,7 @@
     "id": "mcq-20905",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following terms describes the sensory awareness of limb position in space?",
     "choices": [
       {
@@ -292,7 +292,7 @@
     "id": "mcq-20964",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following nerves is responsible for the ptosis?",
     "choices": [
       {
@@ -540,7 +540,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Unilateral_hypoglossal_nerve_injury.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b5edffb635cadff8.jpg",
         "caption": "ملف:Unilateral hypoglossal nerve injury.jpeg - ويكيبيديا"
       }
     ],
@@ -560,7 +560,7 @@
     "id": "mcq-21038",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is part of the facial nerve examination?",
     "choices": [
       {
@@ -652,7 +652,7 @@
       },
       {
         "type": "image",
-        "src": "https://www.researchgate.net/publication/266152842/figure/fig1/AS:1088656945229825@1636567450154/a-Physical-examination-of-the-tongue-on-postoperative-day-1-The-tongue-was-deviated-to.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/6899c3a785bb73af.webp",
         "caption": "a) Physical examination of the tongue on postoperative day 1. The... |  Download Scientific Diagram"
       },
       {
@@ -783,7 +783,7 @@
     "id": "mcq-21117",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Triceps is innervated by:",
     "choices": [
       {
@@ -937,7 +937,7 @@
     "id": "mcq-21126",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "If the tongue deviates to the right, which nerve would be defective?",
     "choices": [
       {
@@ -1071,7 +1071,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Unilateral_hypoglossal_nerve_injury.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b5edffb635cadff8.jpg",
         "caption": "ملف:Unilateral hypoglossal nerve injury.jpeg - ويكيبيديا"
       },
       {
@@ -1111,7 +1111,7 @@
     "id": "mcq-21127",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In a patient with left sixth nerve (abducens) palsy, you expect:",
     "choices": [
       {
@@ -1250,7 +1250,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Unilateral_hypoglossal_nerve_injury.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b5edffb635cadff8.jpg",
         "caption": "ملف:Unilateral hypoglossal nerve injury.jpeg - ويكيبيديا"
       },
       {
@@ -1290,7 +1290,7 @@
     "id": "mcq-21130",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Sensation not related to the thalamus is:",
     "choices": [
       {
@@ -1349,7 +1349,7 @@
     "id": "mcq-21134",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Abducens nerve (cranial nerve VI) damage leads to:",
     "choices": [
       {
@@ -1488,7 +1488,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Unilateral_hypoglossal_nerve_injury.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b5edffb635cadff8.jpg",
         "caption": "ملف:Unilateral hypoglossal nerve injury.jpeg - ويكيبيديا"
       },
       {
@@ -1528,7 +1528,7 @@
     "id": "mcq-21135",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are signs of cerebellar lesion except:",
     "choices": [
       {
@@ -1592,7 +1592,7 @@
     "id": "mcq-21138",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is being assessed?",
     "choices": [
       {
@@ -1768,7 +1768,7 @@
     "id": "mcq-21148",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This maneuver is done to evaluate which function?",
     "choices": [
       {
@@ -1915,7 +1915,7 @@
     "id": "mcq-21156",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is being tested?",
     "choices": [
       {
@@ -1967,7 +1967,7 @@
       },
       {
         "type": "image",
-        "src": "https://www.nursingcenter.com/getattachment/2598D6B5-5E2A-41D2-BA7E-7D082462BD52/Clonus.aspx",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png",
         "caption": ""
       },
       {
@@ -2051,7 +2051,7 @@
     "id": "mcq-21206",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "See this technique being performed on the patient, what neurological function is being assessed?",
     "choices": [
       {
@@ -2186,7 +2186,7 @@
     "id": "mcq-21215",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Look at the image, what neurological sign is being examined?",
     "choices": [
       {
@@ -2238,7 +2238,7 @@
       },
       {
         "type": "image",
-        "src": "https://www.nursingcenter.com/getattachment/2598D6B5-5E2A-41D2-BA7E-7D082462BD52/Clonus.aspx",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png",
         "caption": ""
       },
       {
@@ -2322,7 +2322,7 @@
     "id": "mcq-21236",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What reflex is being examined in this image?",
     "choices": [
       {
@@ -2464,7 +2464,7 @@
     "id": "mcq-21237",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The tests shown in the image are examining which part of the nervous system?",
     "choices": [
       {
@@ -2599,7 +2599,7 @@
     "id": "mcq-21239",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A defect in which cranial nerve causes this defect shown in the image?",
     "choices": [
       {
@@ -2738,7 +2738,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Unilateral_hypoglossal_nerve_injury.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b5edffb635cadff8.jpg",
         "caption": "ملف:Unilateral hypoglossal nerve injury.jpeg - ويكيبيديا"
       },
       {
@@ -2766,7 +2766,7 @@
     "id": "mcq-21249",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What reflex is being elicited in this patient’s arm?",
     "choices": [
       {
@@ -2908,7 +2908,7 @@
     "id": "mcq-21251",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What sign is being elicited in this patient?",
     "choices": [
       {
@@ -2960,7 +2960,7 @@
       },
       {
         "type": "image",
-        "src": "https://www.nursingcenter.com/getattachment/2598D6B5-5E2A-41D2-BA7E-7D082462BD52/Clonus.aspx",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png",
         "caption": ""
       },
       {
@@ -3036,7 +3036,7 @@
     "id": "mcq-21253",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "See this finding in the patient’s eye movement, which cranial nerve is affected?",
     "choices": [
       {
@@ -3175,7 +3175,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Unilateral_hypoglossal_nerve_injury.jpeg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b5edffb635cadff8.jpg",
         "caption": "ملف:Unilateral hypoglossal nerve injury.jpeg - ويكيبيديا"
       },
       {
@@ -3203,7 +3203,7 @@
     "id": "mcq-21627",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 33-year-old female is diagnosed with tremors and has a family history, but no tremors at rest. She experiences shaky hands when attempting to drink a glass of water.\n\nWhat is the type of tremor?",
     "choices": [
       {
@@ -3334,7 +3334,7 @@
     "id": "mcq-21630",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "True about pupillary light reflex:",
     "choices": [
       {
@@ -3483,7 +3483,7 @@
       },
       {
         "type": "image",
-        "src": "https://media-us.amboss.com/media/thumbs/big_661e99df0344a2.88916484.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b9e7a1d14ee2ae0d.jpg",
         "caption": "Physiology and abnormalities of the pupil - Knowledge @ AMBOSS"
       },
       {
@@ -3543,7 +3543,7 @@
     "id": "mcq-21635",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One statement is false regarding muscle strength grading:",
     "choices": [
       {
@@ -3626,7 +3626,7 @@
     "id": "mcq-21640",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Patient presented to you, he can move his upper limb against gravity but not against added resistance and his lower limb shows flicker (no movement), what is the muscle strength?",
     "choices": [
       {
@@ -3709,7 +3709,7 @@
     "id": "mcq-21643",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The nerve that is responsible for taste in the tongue is:",
     "choices": [
       {
@@ -3830,7 +3830,7 @@
     "id": "mcq-21658",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A patient with left side facial drop, but can wrinkle his forehead, the examiner should expect lesion in:",
     "choices": [
       {
@@ -3913,7 +3913,7 @@
     "id": "mcq-21670",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The term that best describes this finding is:",
     "choices": [
       {
@@ -3986,7 +3986,7 @@
       },
       {
         "type": "image",
-        "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLqOWYp4V8WQ5wFXbo8FrTzAS2MM-yXG-IWoYhekK2Og&s=10",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b18754686e010bfc.jpg",
         "caption": "Hyperthyroidism - Endocrinology | UWorld Medical Library"
       },
       {
@@ -4017,7 +4017,7 @@
     "id": "mcq-21683",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Optic nerve damage leads to all of the following except:",
     "choices": [
       {
@@ -4095,7 +4095,7 @@
     "id": "mcq-21687",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Brachioradialis muscle is innervated by which of the following segments?",
     "choices": [
       {
@@ -4257,7 +4257,7 @@
     "id": "mcq-21697",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which cranial nerve is responsible for conveying taste sensation from the anterior two-thirds of the tongue?",
     "choices": [
       {
@@ -4382,7 +4382,7 @@
     "id": "mcq-21698",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not innervated by the oculomotor nerve:",
     "choices": [
       {
@@ -4493,7 +4493,7 @@
     "id": "mcq-21699",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Where is the location of Broca's area?",
     "choices": [
       {
@@ -4585,7 +4585,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L12233.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/dba1983ac7c8b15a.jpg",
         "caption": "Neuroanatomy: Cortical Lobe Function, Basic Tracts, Arterial Anatomy, And  Neurolocalization - Neurology | UWorld Medical Library"
       },
       {
@@ -4629,7 +4629,7 @@
     "id": "mcq-21700",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Awareness of your limb position when you are blind is:",
     "choices": [
       {
@@ -4786,7 +4786,7 @@
     "id": "mcq-21738",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All are considered symptoms & signs of hydrocephalus, except:",
     "choices": [
       {
@@ -4894,7 +4894,7 @@
     "id": "mcq-21764",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In muscle strength grading, a Grade 3 muscle contraction is characterized by which of the following?",
     "choices": [
       {
@@ -4985,7 +4985,7 @@
     "id": "mcq-21839",
     "subject": "Introductory Course 4th year",
     "topic": "Neurology",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Group of muscles that are supplied by cranial nerve XI:",
     "choices": [
       {

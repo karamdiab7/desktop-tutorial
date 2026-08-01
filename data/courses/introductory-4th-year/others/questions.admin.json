@@ -3,7 +3,7 @@
     "id": "mcq-21001",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What should you wear when dealing with a patient with multi-drug resistant pathogens?",
     "choices": [
       {
@@ -122,7 +122,7 @@
     "id": "mcq-21002",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What should you do when dealing with an extinguisher?",
     "choices": [
       {
@@ -226,7 +226,7 @@
     "id": "mcq-21003",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Where is smoking allowed in a hospital?",
     "choices": [
       {
@@ -320,7 +320,7 @@
     "id": "mcq-21004",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "For blood transfusion, the profile of infectious diseases that is done in Jordan according to WHO is:",
     "choices": [
       {
@@ -439,7 +439,7 @@
     "id": "mcq-21005",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following is associated with droplet transmission. Which one?",
     "choices": [
       {
@@ -554,7 +554,7 @@
     "id": "mcq-21006",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are high-alert medications, except:",
     "choices": [
       {
@@ -745,7 +745,7 @@
     "id": "mcq-21007",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 45-year-old patient with severe anemia presents with a hemoglobin of 7 g/dl. The attending physician orders one unit of packed red blood cells (RBCs) to be transfused, and hemoglobin levels are planned to be checked post-transfusion.\n\nThe hemoglobin will increase by adding one unit of RBC by how much?",
     "choices": [
       {
@@ -873,7 +873,7 @@
     "id": "mcq-21008",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The prescribing physician must sign the verbal and telephone order when the emergency is over, not more than:",
     "choices": [
       {
@@ -1009,7 +1009,7 @@
     "id": "mcq-21009",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 29-year-old nurse is assigned to care for a patient with suspected pulmonary tuberculosis. Before entering the patient’s room, she wears a mask, gloves, and gown as part of standard infection control measures.\n\nWhy do we use PPE?",
     "choices": [
       {
@@ -1117,7 +1117,7 @@
     "id": "mcq-21027",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Direct Coombs test is used for detection of:",
     "choices": [
       {
@@ -1195,7 +1195,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Coombs_test_schematic.png/800px-Coombs_test_schematic.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/fcd8df176f45ae84.png",
         "caption": "undefined"
       },
       {
@@ -1228,7 +1228,7 @@
     "id": "mcq-21028",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "When should you recap a needle?",
     "choices": [
       {
@@ -1290,7 +1290,7 @@
     "id": "mcq-21029",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following has the highest risk of healthcare-associated infections?",
     "choices": [
       {
@@ -1357,7 +1357,7 @@
     "id": "mcq-21030",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are considered PPE except:",
     "choices": [
       {
@@ -1445,7 +1445,7 @@
     "id": "mcq-21031",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Rarest blood group?",
     "choices": [
       {
@@ -1507,7 +1507,7 @@
     "id": "mcq-21032",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "First thing you should know about infection control?",
     "choices": [
       {
@@ -1579,7 +1579,7 @@
     "id": "mcq-21033",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Transmission of health care-associated pathogens from one patient to another:",
     "choices": [
       {
@@ -1653,7 +1653,7 @@
     "id": "mcq-21043",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A set of infection control practices used to prevent transmission of diseases is a definition of:",
     "choices": [
       {
@@ -1707,7 +1707,7 @@
     "id": "mcq-21045",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "When dealing with a patient with a multidrug-resistant pathogen, you should wear:",
     "choices": [
       {
@@ -1805,7 +1805,7 @@
     "id": "mcq-21046",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is transmitted by droplets?",
     "choices": [
       {
@@ -1911,7 +1911,7 @@
     "id": "mcq-21048",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which blood borne pathogen has the greatest risk of exposure to healthcare workers?",
     "choices": [
       {
@@ -1970,7 +1970,7 @@
     "id": "mcq-21069",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding the handling of sensitive patient information, all of the following are correct except:",
     "choices": [
       {
@@ -2024,7 +2024,7 @@
     "id": "mcq-21096",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "“Let us review what you have told me,” this is called?",
     "choices": [
       {
@@ -2098,7 +2098,7 @@
     "id": "mcq-21122",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "About paternalism all are true except:",
     "choices": [
       {
@@ -2157,7 +2157,7 @@
     "id": "mcq-21123",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Not true about cryoprecipitate is:",
     "choices": [
       {
@@ -2255,7 +2255,7 @@
     "id": "mcq-21128",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Blood preservative suitable for 35 days storage:",
     "choices": [
       {
@@ -2329,7 +2329,7 @@
     "id": "mcq-21671",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "About sensitive information, what is false?",
     "choices": [
       {
@@ -2415,7 +2415,7 @@
     "id": "mcq-21672",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not part of patient rights?",
     "choices": [
       {
@@ -2469,7 +2469,7 @@
     "id": "mcq-21679",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "FFP is an indication to all of the following except:",
     "choices": [
       {
@@ -2601,7 +2601,7 @@
     "id": "mcq-21701",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Apheresis platelet count?",
     "choices": [
       {
@@ -2667,7 +2667,7 @@
     "id": "mcq-21702",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Centrifugation of blood according to gravity from top to bottom?",
     "choices": [
       {
@@ -2725,7 +2725,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/1/11/Blood-centrifugation-scheme.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/b29bdf495507be50.png",
         "caption": "A diagram of a test tube showing three layers, with plasma on top, red blood cells on bottom, and a thin layer, called the buffy coat, in between"
       },
       {
@@ -2752,7 +2752,7 @@
     "id": "mcq-21703",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Platelet storage method and duration?",
     "choices": [
       {
@@ -2876,7 +2876,7 @@
     "id": "mcq-21704",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Why should health care professionals wear PPE?",
     "choices": [
       {
@@ -2958,7 +2958,7 @@
     "id": "mcq-21705",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Question about sensitive information. One is false",
     "choices": [
       {
@@ -3040,7 +3040,7 @@
     "id": "mcq-21737",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "At which temperature is Cryoprecipitate stored?",
     "choices": [
       {
@@ -3144,7 +3144,7 @@
     "id": "mcq-21864",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding history taking, which of the following is false:",
     "choices": [
       {
@@ -3226,7 +3226,7 @@
     "id": "mcq-21873",
     "subject": "Introductory Course 4th year",
     "topic": "Others",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is the least important consideration in a clinical encounter?",
     "choices": [
       {

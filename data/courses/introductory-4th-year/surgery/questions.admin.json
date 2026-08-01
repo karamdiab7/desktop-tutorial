@@ -3,7 +3,7 @@
     "id": "mcq-20887",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following statements about intestinal movement is FALSE?",
     "choices": [
       {
@@ -122,7 +122,7 @@
     "id": "mcq-20889",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following statements about Rovsing’s sign is TRUE?",
     "choices": [
       {
@@ -224,7 +224,7 @@
     "id": "mcq-20896",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following conditions is least likely to be associated with pain in the right iliac fossa?",
     "choices": [
       {
@@ -344,7 +344,7 @@
     "id": "mcq-20898",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "How can you differentiate between an enlarged kidney and spleen on physical examination?",
     "choices": [
       {
@@ -435,7 +435,7 @@
     "id": "mcq-20983",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is NOT caused by arterial claudication?",
     "choices": [
       {
@@ -543,7 +543,7 @@
     "id": "mcq-20991",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is NOT suggestive of vascular disease (PVD)?",
     "choices": [
       {
@@ -649,7 +649,7 @@
     "id": "mcq-21019",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 54-year-old male presents with difficulty urinating and occasional rectal discomfort. The physician decides to perform a digital rectal examination (DRE) to assess the prostate and check for any rectal or anal pathology.\n\nWhich of the following is false about DRE (Digital Rectal Exam)?",
     "choices": [
       {
@@ -718,8 +718,8 @@
       },
       {
         "type": "image",
-        "src": "https://luna.gale.com/imgsrv/FastFetch/UBER1/dRONnkx3JSYomPM4mL8bcZkTlEee5VDYe0y6eyE%2FkN6a8VwCkehGi85P7mYm13y6E4xqTofbV05hXegbLuj%2BVTTgW%2FG7kTAnq3%2BReeHXWFQ3lLEHkeUqtHINmrvASCGjslQ1A%2BiGDiQaESm50ZNc4lD9wcxWfbOFEdv7ddP8Im1dcrhjUIqJFOvkjGuBHj0is7VVE6BYHlvp3b%2BGFXn4I%2BxG4koW9MoTNZEXEmWuVoGvcEwHXiE65YHpq%2FzXS7upTqEqcwRvlrzQZDnFYHvhHjjnOaIHhGGpdXjVBc%2FoG9i9aUGzTpllupJTjGN%2B3jJe7WFk5xKT2PhDtbxmhOWO8w%3D%3D",
-        "caption": "Digital rectal examination. - Document - Gale OneFile: Health and Medicine"
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/admin/31beaaf39cd317c1.jpg",
+        "caption": "Digital rectal examination."
       }
     ],
     "wrongWhy": {},
@@ -738,7 +738,7 @@
     "id": "mcq-21020",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What is the definition of hematuria:",
     "choices": [
       {
@@ -806,7 +806,7 @@
     "id": "mcq-21037",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of these does not radiate to the back:",
     "choices": [
       {
@@ -879,7 +879,7 @@
     "id": "mcq-21040",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are characteristics of pancreatitis except:",
     "choices": [
       {
@@ -942,7 +942,7 @@
     "id": "mcq-21041",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Pain in the left shoulder that is felt due to a splenic abscess is: (Pain in left shoulder that is felt due to splenitis is:)",
     "choices": [
       {
@@ -984,7 +984,7 @@
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/a/a4/1506_Referred_Pain_Chart.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/d8d93580f8c3d3c1.jpg",
         "caption": "Referred pain - Wikipedia"
       }
     ],
@@ -1003,7 +1003,7 @@
     "id": "mcq-21042",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not seen in the posterior triangle?",
     "choices": [
       {
@@ -1154,7 +1154,7 @@
     "id": "mcq-21044",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following raise the suspicion of malignancy in a patient with dysphonia except:",
     "choices": [
       {
@@ -1208,7 +1208,7 @@
     "id": "mcq-21047",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are characteristics of biliary colic except:",
     "choices": [
       {
@@ -1271,7 +1271,7 @@
     "id": "mcq-21049",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "40-year-old women comes with right upper quadrant pain. Which of the following sign will be positive?",
     "choices": [
       {
@@ -1347,7 +1347,7 @@
     "id": "mcq-21066",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following structures are located on the transpyloric plane except:",
     "choices": [
       {
@@ -1406,7 +1406,7 @@
     "id": "mcq-21067",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following statements about abdominal planes is true?",
     "choices": [
       {
@@ -1478,7 +1478,7 @@
     "id": "mcq-21068",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following hormones or neurotransmitters increases intestinal motility?",
     "choices": [
       {
@@ -1520,8 +1520,8 @@
       },
       {
         "type": "image",
-        "src": "https://images-provider.frontiersin.org/api/ipx/w=1200&f=png/https://www.frontiersin.org/files/Articles/961703/fmed-09-961703-HTML/image_m/fmed-09-961703-g001.jpg",
-        "caption": "Frontiers | Role of gut microbiota-derived signals in the regulation of gastrointestinal  motility"
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/admin/05a2ecbc0f8031a7.png",
+        "caption": "Role of gut microbiota-derived signals in the regulation of gastrointestinal  motility"
       },
       {
         "type": "text",
@@ -1547,7 +1547,7 @@
     "id": "mcq-21072",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "On physical examination, which of the following statements differentiates the kidney from the spleen?",
     "choices": [
       {
@@ -1610,7 +1610,7 @@
     "id": "mcq-21076",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are predisposing factors for kidney stone formation except:",
     "choices": [
       {
@@ -1652,7 +1652,7 @@
       },
       {
         "type": "image",
-        "src": "https://www.researchgate.net/publication/280910483/figure/tbl2/AS:601657809330189@1520457808421/Risk-factors-of-kidney-stone.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/a2a5446467b52030.png",
         "caption": "Risk factors of kidney stone | Download Table"
       }
     ],
@@ -1671,7 +1671,7 @@
     "id": "mcq-21082",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following is not seen in acute limb ischemia:",
     "choices": [
       {
@@ -1734,7 +1734,7 @@
     "id": "mcq-21083",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not true regarding arterial ulcers:",
     "choices": [
       {
@@ -1802,7 +1802,7 @@
     "id": "mcq-21084",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are suggestive of intestinal obstruction except:",
     "choices": [
       {
@@ -1870,7 +1870,7 @@
     "id": "mcq-21088",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not a vision symptom:",
     "choices": [
       {
@@ -1924,7 +1924,7 @@
     "id": "mcq-21089",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not a voiding symptom:",
     "choices": [
       {
@@ -1966,7 +1966,7 @@
       },
       {
         "type": "image",
-        "src": "https://www.researchgate.net/publication/51648294/figure/tbl1/AS:669214729850886@1536564633383/Classifications-of-LUTS.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/ff02a53c76b78994.png",
         "caption": "Classifications of LUTS | Download Table"
       }
     ],
@@ -1985,7 +1985,7 @@
     "id": "mcq-21094",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is caused by obstructive jaundice?",
     "choices": [
       {
@@ -2066,7 +2066,7 @@
     "id": "mcq-21097",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following can cause obstructive jaundice except:",
     "choices": [
       {
@@ -2134,7 +2134,7 @@
     "id": "mcq-21111",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of these cannot cause epigastric pain:",
     "choices": [
       {
@@ -2197,7 +2197,7 @@
     "id": "mcq-21120",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Not a cardinal symptom of intestinal obstruction is:",
     "choices": [
       {
@@ -2256,7 +2256,7 @@
     "id": "mcq-21129",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding obstructive jaundice, which is wrong?",
     "choices": [
       {
@@ -2329,7 +2329,7 @@
     "id": "mcq-21137",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This clinical technique is called:",
     "choices": [
       {
@@ -2506,7 +2506,7 @@
     "id": "mcq-21150",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which part of the abdominal examination is shown in this image?",
     "choices": [
       {
@@ -2667,7 +2667,7 @@
     "id": "mcq-21154",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What lymph node is showing inflammation in the image?",
     "choices": [
       {
@@ -2714,13 +2714,8 @@
       },
       {
         "type": "image",
-        "src": "https://meded.ucsd.edu/clinicalmed/assets/img/head_lymphnodes2.jpg",
-        "caption": "Lymph nodes of the head and neck"
-      },
-      {
-        "type": "image",
         "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/0ea2b39ace5d8a32.png",
-        "caption": ""
+        "caption": "Lymph nodes of the head and neck"
       },
       {
         "type": "text",
@@ -2746,7 +2741,7 @@
     "id": "mcq-21207",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "See this technique being performed on the patient’s abdomen, what clinical sign is being assessed?",
     "choices": [
       {
@@ -2911,7 +2906,7 @@
     "id": "mcq-21209",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "See this technique being performed on the patient’s abdomen, what organ is being assessed?",
     "choices": [
       {
@@ -3076,7 +3071,7 @@
     "id": "mcq-21213",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Look at the image, what artery’s pulse is being examined?",
     "choices": [
       {
@@ -3148,7 +3143,7 @@
     "id": "mcq-21217",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Look at the image, what artery is being examined?",
     "choices": [
       {
@@ -3220,7 +3215,7 @@
     "id": "mcq-21218",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Name the abnormality in this image.",
     "choices": [
       {
@@ -3316,12 +3311,12 @@
       },
       {
         "type": "image",
-        "src": "https://simpleosce.com/img/mainpics/lungfront.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg",
         "caption": "Respiratory exam - OSCE"
       },
       {
         "type": "image",
-        "src": "https://simpleosce.com/img/mainpics/lungback.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg",
         "caption": "Respiratory exam - OSCE"
       },
       {
@@ -3385,7 +3380,7 @@
     "id": "mcq-21224",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The shown sign in the image is related to which system?",
     "choices": [
       {
@@ -3457,7 +3452,7 @@
     "id": "mcq-21226",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which type of hernia is shown in this image?",
     "choices": [
       {
@@ -3529,7 +3524,7 @@
     "id": "mcq-21228",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which organ is being examined in this image?",
     "choices": [
       {
@@ -3694,7 +3689,7 @@
     "id": "mcq-21233",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In this picture, what are we assessing?",
     "choices": [
       {
@@ -3766,7 +3761,7 @@
     "id": "mcq-21248",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The shown sign in this patient, which body system is it related to?",
     "choices": [
       {
@@ -3838,7 +3833,7 @@
     "id": "mcq-21354",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "What do you see in this image?",
     "choices": [
       {
@@ -3890,8 +3885,8 @@
       },
       {
         "type": "image",
-        "src": "https://meded.ucsd.edu/clinicalmed/assets/img/head_lymphnodes2.jpg",
-        "caption": "Lymph nodes of the head and neck"
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/admin/72f64eb8f2907f60.png",
+        "caption": ""
       },
       {
         "type": "text",
@@ -3917,7 +3912,7 @@
     "id": "mcq-21355",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This sign is seen in which condition?",
     "choices": [
       {
@@ -3964,18 +3959,13 @@
       },
       {
         "type": "image",
-        "src": "https://www.nursingcenter.com/getattachment/2543FC53-AD7F-4945-9E6A-682A4A341766/Asterixis.aspx",
-        "caption": "What is Asterixis? | Lippincott NursingCenter"
-      },
-      {
-        "type": "image",
         "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/45853872a559a21d.webp",
         "caption": "person with jaundice experiencing yellow skin and eyes"
       },
       {
         "type": "image",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Hepaticfailure.jpg/800px-Hepaticfailure.jpg",
-        "caption": "undefined"
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/64d7342cb0a5b811.jpg",
+        "caption": "ASCITES"
       },
       {
         "type": "table",
@@ -4015,6 +4005,16 @@
         ]
       },
       {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/admin/29fbb16c7191b497.jpg",
+        "caption": "Asterixis is associated with metabolic encephalopathies like liver or kidney failure"
+      },
+      {
+        "type": "image",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/admin/f382e38703c385ce.jpg",
+        "caption": "Asterixis "
+      },
+      {
         "type": "text",
         "value": "**Why Other Options Are Incorrect:**"
       },
@@ -4039,7 +4039,7 @@
     "id": "mcq-21629",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A patient comes with liver cirrhosis, the sign that will help you know the cause is:",
     "choices": [
       {
@@ -4117,7 +4117,7 @@
     "id": "mcq-21632",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following conditions doesn’t affect the eye:",
     "choices": [
       {
@@ -4163,7 +4163,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L33811.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/bde7875770ff4979.png",
         "caption": "Hyperthyroidism - Endocrinology | UWorld Medical Library"
       },
       {
@@ -4172,7 +4172,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L93955.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/3331915ac6943bdc.jpg",
         "caption": "Diabetic Eye Complications - Endocrinology | UWorld Medical Library"
       },
       {
@@ -4181,7 +4181,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L11954.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f50d32cabcb26bbc.jpg",
         "caption": "Hypertensive Retinopathy - Cardiology | UWorld Medical Library"
       },
       {
@@ -4212,7 +4212,7 @@
     "id": "mcq-21647",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is mismatched?",
     "choices": [
       {
@@ -4295,7 +4295,7 @@
     "id": "mcq-21648",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 60-year-old male patient complains of painless swelling with a rubbery, hard consistency mass which grows slowly for 2 months on the side of his face, with normal facial nerve functions.\n\nWhat’s the affected organ?",
     "choices": [
       {
@@ -4466,7 +4466,7 @@
     "id": "mcq-21649",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Name the finding in the image:",
     "choices": [
       {
@@ -4553,7 +4553,7 @@
     "id": "mcq-21650",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The sign in this picture is:",
     "choices": [
       {
@@ -4646,7 +4646,7 @@
     "id": "mcq-21656",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is true about the spleen?",
     "choices": [
       {
@@ -4729,7 +4729,7 @@
     "id": "mcq-21657",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A patient with enlarged submental lymph node, the first area to be physically examined:",
     "choices": [
       {
@@ -4807,7 +4807,7 @@
     "id": "mcq-21659",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The sign is positive in:",
     "choices": [
       {
@@ -4948,7 +4948,7 @@
     "id": "mcq-21664",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "You are in the emergency room assessing a patient with abdominal pain and fever. You are performing an abdominal examination to assess for peritoneal signs.\n\nWhich one of the following is NOT a peritoneal sign?",
     "choices": [
       {
@@ -5074,7 +5074,7 @@
     "id": "mcq-21665",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "False about biliary pain:",
     "choices": [
       {
@@ -5173,7 +5173,7 @@
     "id": "mcq-21666",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Name the sign shown in the image:",
     "choices": [
       {
@@ -5298,7 +5298,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L45446.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/5c7a2dc6ff0208f1.png",
         "caption": "Rheumatoid Arthritis - Allergy & Immunology | UWorld Medical Library"
       },
       {
@@ -5326,7 +5326,7 @@
     "id": "mcq-21667",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Urine was dark and stools were pale. Which of the following is least likely the cause?",
     "choices": [
       {
@@ -5430,7 +5430,7 @@
     "id": "mcq-21668",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This lesion is most likely caused by disease of which organ?",
     "choices": [
       {
@@ -5526,7 +5526,7 @@
     "id": "mcq-21669",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following best describes examination of this pulse?",
     "choices": [
       {
@@ -5713,7 +5713,7 @@
     "id": "mcq-21675",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is false regarding gastrointestinal (GI) examination?",
     "choices": [
       {
@@ -5791,7 +5791,7 @@
     "id": "mcq-21676",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is not a gastrointestinal (GI) symptom?",
     "choices": [
       {
@@ -5879,7 +5879,7 @@
     "id": "mcq-21719",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is least likely to be associated with pain in the right iliac fossa?",
     "choices": [
       {
@@ -5999,7 +5999,7 @@
     "id": "mcq-21732",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Right upper quadrant pain suggestive of cholecystitis is caused by:",
     "choices": [
       {
@@ -6081,7 +6081,7 @@
     "id": "mcq-21733",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which is not related to obstructive jaundice?",
     "choices": [
       {
@@ -6168,7 +6168,7 @@
     "id": "mcq-21734",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is least likely to cause pale stool and dark urine?",
     "choices": [
       {
@@ -6255,7 +6255,7 @@
     "id": "mcq-21735",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is true?",
     "choices": [
       {
@@ -6342,7 +6342,7 @@
     "id": "mcq-21736",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following can be found in the right iliac fossa except?",
     "choices": [
       {
@@ -6462,7 +6462,7 @@
     "id": "mcq-21743",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are causes of painless hematuria except?",
     "choices": [
       {
@@ -6544,7 +6544,7 @@
     "id": "mcq-21746",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All are associated with obstructed jaundice except:",
     "choices": [
       {
@@ -6632,7 +6632,7 @@
     "id": "mcq-21755",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Feeling of incomplete emptying:",
     "choices": [
       {
@@ -6763,7 +6763,7 @@
     "id": "mcq-21820",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This finding is associated with which of the following:",
     "choices": [
       {
@@ -6830,7 +6830,7 @@
     "id": "mcq-21824",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which artery is being tested here:",
     "choices": [
       {
@@ -6986,7 +6986,7 @@
     "id": "mcq-21825",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Noticed enlargement in the left abdomen caused by splenomegaly, one of the following is true regarding physical exam of this mass:",
     "choices": [
       {
@@ -7069,7 +7069,7 @@
     "id": "mcq-21826",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Name the finding shown in the image:",
     "choices": [
       {
@@ -7178,7 +7178,7 @@
     "id": "mcq-21840",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "In the medical condition shown in the image, we do palpation to feel:",
     "choices": [
       {
@@ -7265,7 +7265,7 @@
     "id": "mcq-21841",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The feature shown in the image is suggestive for:",
     "choices": [
       {
@@ -7336,7 +7336,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L19846.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/19e0e0fc4e28b35a.png",
         "caption": "Venous Insufficiency - Cardiology | UWorld Medical Library"
       },
       {
@@ -7349,7 +7349,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L10658.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/533a99522aa9c3ea.png",
         "caption": "Hyperthyroidism - Endocrinology | UWorld Medical Library"
       },
       {
@@ -7377,7 +7377,7 @@
     "id": "mcq-21842",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A 27-year-old female patient presents with flank pain, dysuria, nausea and fever, urine pregnancy test is negative, positive urine dipstick leukocyte esterase test. Which of the following is expected to be positive:",
     "choices": [
       {
@@ -7467,7 +7467,7 @@
     "id": "mcq-21843",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following is least likely to cause abdominal pain:",
     "choices": [
       {
@@ -7554,7 +7554,7 @@
     "id": "mcq-21844",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All are physical signs of gastrointestinal disease except:",
     "choices": [
       {
@@ -7601,7 +7601,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L10080.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/0f89fe61549251ba.jpg",
         "caption": "Venous Thromboembolism (VTE): Deep Venous Thrombosis (DVT) And Pulmonary  Embolism (PE) - Pulmonary & Critical Care | UWorld Medical Library"
       },
       {
@@ -7644,7 +7644,7 @@
     "id": "mcq-21845",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following statements is true about physical examination of the abdomen?",
     "choices": [
       {
@@ -7726,7 +7726,7 @@
     "id": "mcq-21846",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "\"Throbbing\" pain is most characteristic of which type of pain:",
     "choices": [
       {
@@ -7856,7 +7856,7 @@
     "id": "mcq-21851",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "A finding noticed by superficial palpation is:",
     "choices": [
       {
@@ -7976,7 +7976,7 @@
     "id": "mcq-21854",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding the differences between the spleen and kidney, which of the following statements is false:",
     "choices": [
       {
@@ -8059,7 +8059,7 @@
     "id": "mcq-21855",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following statements is true about Murphy's sign:",
     "choices": [
       {
@@ -8147,7 +8147,7 @@
     "id": "mcq-21856",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following finding represents:",
     "choices": [
       {
@@ -8194,7 +8194,7 @@
       },
       {
         "type": "image",
-        "src": "https://media-us.amboss.com/media/thumbs/big_58eb8d523d701.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/adbd7d2d5856bb9e.jpg",
         "caption": "Lymphadenopathy - Knowledge @ AMBOSS"
       },
       {
@@ -8252,7 +8252,7 @@
     "id": "mcq-21857",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This caused by:",
     "choices": [
       {
@@ -8350,7 +8350,7 @@
     "id": "mcq-21859",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Pain in the upper right quadrant is mostly referred to:",
     "choices": [
       {
@@ -8437,7 +8437,7 @@
     "id": "mcq-21860",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which one is least associated with pain in the left hypochondrium",
     "choices": [
       {
@@ -8557,7 +8557,7 @@
     "id": "mcq-21861",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are gastrointestinal (GI) symptoms except:",
     "choices": [
       {
@@ -8644,7 +8644,7 @@
     "id": "mcq-21865",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following can be found in the right iliac fossa except:",
     "choices": [
       {
@@ -8764,7 +8764,7 @@
     "id": "mcq-21867",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following conditions is typically felt dull on percussion?",
     "choices": [
       {
@@ -8871,7 +8871,7 @@
     "id": "mcq-21868",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following finding is associated with:",
     "choices": [
       {
@@ -8968,7 +8968,7 @@
     "id": "mcq-21869",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following can be felt as a suprapubic mass on palpation except:",
     "choices": [
       {
@@ -9043,7 +9043,7 @@
     "id": "mcq-21870",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are true about arterial ulcers except:",
     "choices": [
       {
@@ -9090,7 +9090,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L112888.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8937262ca7490272.jpg",
         "caption": "Lower Extremity Ulcers - Cardiology | UWorld Medical Library"
       },
       {
@@ -9133,7 +9133,7 @@
     "id": "mcq-21871",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Choose the false statement regarding abdominal organ anatomy:",
     "choices": [
       {
@@ -9236,7 +9236,7 @@
     "id": "mcq-21872",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following is associated with obstructive (direct) jaundice:",
     "choices": [
       {
@@ -9329,7 +9329,7 @@
     "id": "mcq-21874",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following can cause abdominal pain except:",
     "choices": [
       {
@@ -9371,7 +9371,7 @@
       },
       {
         "type": "image",
-        "src": "https://media-us.mbscf.com/media/thumbs/big_66fd2977d71922.66011349.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/ea3fbc33dea9aa03.jpg",
         "caption": "Acute abdomen - Knowledge @ AMBOSS"
       },
       {
@@ -9414,7 +9414,7 @@
     "id": "mcq-21875",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "All of the following are associated with intestinal obstruction except:",
     "choices": [
       {
@@ -9497,7 +9497,7 @@
     "id": "mcq-21877",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "This image shows:",
     "choices": [
       {
@@ -9553,7 +9553,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L115676.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/aaf043c77cf09e4b.png",
         "caption": "Pyoderma Gangrenosum - Dermatology | UWorld Medical Library"
       },
       {
@@ -9567,7 +9567,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L112888.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8937262ca7490272.jpg",
         "caption": "Lower Extremity Ulcers - Cardiology | UWorld Medical Library"
       },
       {
@@ -9576,7 +9576,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L11806.png",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f032b26987f0c95b.png",
         "caption": "Lower Extremity Ulcers - Cardiology | UWorld Medical Library"
       },
       {
@@ -9585,7 +9585,7 @@
       },
       {
         "type": "image",
-        "src": "https://apps.uworld.com/media/L38658.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/1e4798c77d69000f.jpg",
         "caption": "Pressure Ulcers - Dermatology | UWorld Medical Library"
       },
       {
@@ -9616,7 +9616,7 @@
     "id": "mcq-21879",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Regarding rigidity and guarding, which one is true?",
     "choices": [
       {
@@ -9723,7 +9723,7 @@
     "id": "mcq-21880",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "Which of the following causes false positive transmitted thrills:",
     "choices": [
       {
@@ -9805,7 +9805,7 @@
     "id": "mcq-21881",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following organs causes pain in the hypogastrium:",
     "choices": [
       {
@@ -9921,7 +9921,7 @@
     "id": "mcq-21883",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "One of the following conditions doesn’t cause acute abdomen:",
     "choices": [
       {
@@ -9968,7 +9968,7 @@
       },
       {
         "type": "image",
-        "src": "https://media-us.mbscf.com/media/thumbs/big_66fd2977d71922.66011349.jpg",
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/ea3fbc33dea9aa03.jpg",
         "caption": "Acute abdomen - Knowledge @ AMBOSS"
       },
       {
@@ -10011,7 +10011,7 @@
     "id": "mcq-21889",
     "subject": "Introductory Course 4th year",
     "topic": "Surgery",
-    "status": "Draft",
+    "status": "Published",
     "stem": "The following clinical sign is identified as:",
     "choices": [
       {
