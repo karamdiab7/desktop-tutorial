@@ -29,6 +29,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -125,6 +126,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -316,6 +318,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -583,6 +586,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -805,6 +809,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -958,6 +963,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1131,6 +1137,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1309,6 +1316,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1367,6 +1375,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1545,6 +1554,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1607,7 +1617,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/21b3b5ef9129532f.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/21b3b5ef9129532f.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1777,7 +1793,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/dbb943504b96be22.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/dbb943504b96be22.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1918,7 +1940,13 @@
       }
     ],
     "correct": "B",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4b9719e42a0d53b3.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4b9719e42a0d53b3.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2048,7 +2076,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3196db9d9794ac3.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3196db9d9794ac3.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2177,7 +2211,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4ed1e73c679e51e5.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4ed1e73c679e51e5.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2307,7 +2347,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/59d642d5aa1b7dbb.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/59d642d5aa1b7dbb.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2443,7 +2489,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/6aa51ad2beb06425.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/6aa51ad2beb06425.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2572,7 +2624,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b0eaa19a73721529.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b0eaa19a73721529.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2733,7 +2791,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4899beee7f47d1de.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4899beee7f47d1de.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2869,7 +2933,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d8d970492252644d.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d8d970492252644d.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2991,7 +3061,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d2aed3f0bcf824db.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d2aed3f0bcf824db.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3153,6 +3229,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3283,6 +3360,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3491,6 +3569,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3573,6 +3652,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3655,6 +3735,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3775,6 +3856,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3856,7 +3938,13 @@
       }
     ],
     "correct": "D",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/e2d1aaf987189f11.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/e2d1aaf987189f11.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3955,6 +4043,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4032,6 +4121,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4193,6 +4283,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4317,6 +4408,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4427,6 +4519,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4558,6 +4651,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4718,6 +4812,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4825,6 +4920,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4915,6 +5011,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",

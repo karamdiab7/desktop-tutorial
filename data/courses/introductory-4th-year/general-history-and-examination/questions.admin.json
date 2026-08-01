@@ -29,6 +29,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -162,6 +163,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -290,6 +292,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -378,6 +381,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -472,6 +476,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -650,6 +655,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -717,6 +723,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -779,6 +786,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -850,6 +858,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -992,6 +1001,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1080,6 +1090,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1226,6 +1237,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1299,6 +1311,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1361,6 +1374,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1413,7 +1427,17 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/9fae63623e18a65b.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/9fae63623e18a65b.png",
+        "caption": ""
+      },
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/54cf497dcdb520c4.jpg",
+        "caption": "Cyanosis - Skin Deep"
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1505,7 +1529,13 @@
       }
     ],
     "correct": "C",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/05f6262b0962bda8.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/05f6262b0962bda8.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1571,7 +1601,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/b57486cc0a7ec451.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/b57486cc0a7ec451.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1700,7 +1736,17 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/3e8f88d9a27b4b33.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/3e8f88d9a27b4b33.png",
+        "caption": ""
+      },
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/e96db62fb86c6875.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1791,7 +1837,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/fcc6b700a734e493.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/fcc6b700a734e493.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1867,7 +1919,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/25432b3693e9f5ec.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/25432b3693e9f5ec.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1928,7 +1986,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/eada0fdeab20c1ef.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/eada0fdeab20c1ef.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2006,7 +2070,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/c5cb46f598991282.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/c5cb46f598991282.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2061,7 +2131,13 @@
       }
     ],
     "correct": "",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/1a5d1d0b62637f17.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/1a5d1d0b62637f17.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2130,6 +2206,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2211,6 +2288,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2292,6 +2370,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2370,6 +2449,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2452,6 +2532,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2539,6 +2620,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2621,6 +2703,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2698,6 +2781,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2775,6 +2859,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2862,6 +2947,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2938,7 +3024,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/450382b45c1afee6.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/450382b45c1afee6.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3083,7 +3175,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/b4a3ad11bfd99c5a.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/b4a3ad11bfd99c5a.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3145,6 +3243,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3232,6 +3331,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3313,6 +3413,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3418,6 +3519,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3503,6 +3605,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3592,6 +3695,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3676,7 +3780,13 @@
       }
     ],
     "correct": "D",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/f3dbbffc0a53fef4.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/f3dbbffc0a53fef4.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3808,7 +3918,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/0819493d335aa3c9.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/0819493d335aa3c9.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3894,7 +4010,13 @@
       }
     ],
     "correct": "B",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/eef298971904c2a4.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/eef298971904c2a4.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3993,6 +4115,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4075,6 +4198,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4155,7 +4279,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/6fba5c40443a5638.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/6fba5c40443a5638.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4302,6 +4432,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4439,6 +4570,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4516,6 +4648,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4598,6 +4731,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4696,6 +4830,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4782,7 +4917,13 @@
       }
     ],
     "correct": "B",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/6722981f9b851cae.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/6722981f9b851cae.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",

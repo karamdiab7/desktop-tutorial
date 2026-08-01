@@ -871,10 +871,18 @@
         <div style="margin-bottom:14px"><div class="lbl">Question stem</div><textarea value="{{ dStem }}" onChange="{{ onDStem }}" rows="3" style="width:100%;border-radius:10px;border:1px solid rgba(0,0,0,.14);padding:10px 12px;font-size:14px;letter-spacing:-.15px;resize:vertical;line-height:1.5"></textarea></div>
 
         <div style="margin-bottom:16px">
-          <div class="lbl">Question image (optional)</div>
-          <input type="file" ref="{{ qFileRef }}" accept="image/*" onChange="{{ onQFile }}" style="display:none">
+          <div class="lbl">Question image(s) (optional) · shown with the stem, before the student answers</div>
+          <input type="file" ref="{{ qFileRef }}" accept="image/*" multiple onChange="{{ onQFile }}" style="display:none">
           <sc-if value="{{ dHasImage }}" hint-placeholder-val="{{ false }}">
-            <div style="position:relative;display:inline-block"><img src="{{ dImage }}" alt="" style="max-height:170px;border-radius:10px;border:1px solid rgba(0,0,0,.08);display:block"><button onClick="{{ removeQImage }}" title="Remove" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-family:inherit">✕</button></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+              <sc-for list="{{ dImages }}" as="qi" hint-placeholder-count="1">
+                <div style="width:190px">
+                  <div style="position:relative"><img src="{{ qi.src }}" alt="" style="width:190px;max-height:150px;object-fit:contain;background:#fafafc;border-radius:10px;border:1px solid rgba(0,0,0,.08);display:block"><button onClick="{{ qi.onRemove }}" title="Remove" style="position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-family:inherit">✕</button></div>
+                  <input value="{{ qi.caption }}" onChange="{{ qi.onCaption }}" class="fld" style="height:30px;margin-top:5px;width:190px" placeholder="Caption (optional)">
+                </div>
+              </sc-for>
+            </div>
+            <button onClick="{{ openQFile }}" style="height:34px;padding:0 13px;border-radius:980px;border:1px dashed rgba(0,113,227,.4);background:#eaf3ff;color:#0071e3;font-size:12.5px;font-weight:600;letter-spacing:-.1px;font-family:inherit;cursor:pointer">+ Add another image</button>
           </sc-if>
           <sc-if value="{{ dNoImage }}" hint-placeholder-val="{{ true }}">
             <div onClick="{{ openQFile }}" onDrop="{{ onDropQ }}" onDragOver="{{ onDragOver }}" style="border:2px dashed rgba(0,0,0,.16);border-radius:11px;padding:22px;text-align:center;cursor:pointer;background:#fafafc">
@@ -1348,11 +1356,20 @@ class Component extends DCLogic {
       choices: Array.isArray(q.choices) && q.choices.length ? q.choices : [{ letter: 'A', text: '' }, { letter: 'B', text: '' }],
       correct: q.correct || 'A',
       image: q.image || '',
+      // Figures shown with the stem. Older rows have only the single `image`
+      // column, so fold it in when the list is empty rather than losing it.
+      images: this.qImagesFrom(q),
       difficulty: q.difficulty || '',
       explanationBlocks: this.blocksFrom(q),
       wrongWhy: q.wrongWhy || {},
       updated: q.updated || Date.now()
     };
+  }
+  qImagesFrom(q) {
+    const list = Array.isArray(q.images) ? q.images : [];
+    const out = list.filter(im => im && im.src).map(im => ({ src: im.src, caption: im.caption || '' }));
+    if (!out.length && q.image) out.push({ src: q.image, caption: '' });
+    return out;
   }
   blocksFrom(q) {
     if (Array.isArray(q.explanationBlocks) && q.explanationBlocks.length) return q.explanationBlocks;
@@ -1394,7 +1411,7 @@ class Component extends DCLogic {
   snapshot(d) { return JSON.stringify(d); }
   openNewQ() {
     const subj = this.state.subjectFilter !== 'All' ? this.state.subjectFilter : (this.subjectNames()[0] || 'Cardiovascular System');
-    const draftQ = { id: '', subject: subj, topic: this.firstTopic(subj), _addingTopic: false, status: 'Published', stem: '', choices: [{ letter: 'A', text: '' }, { letter: 'B', text: '' }, { letter: 'C', text: '' }, { letter: 'D', text: '' }], correct: 'A', image: '', difficulty: '', explanationBlocks: [{ type: 'text', value: '' }], wrongWhy: {} };
+    const draftQ = { id: '', subject: subj, topic: this.firstTopic(subj), _addingTopic: false, status: 'Published', stem: '', choices: [{ letter: 'A', text: '' }, { letter: 'B', text: '' }, { letter: 'C', text: '' }, { letter: 'D', text: '' }], correct: 'A', image: '', images: [], difficulty: '', explanationBlocks: [{ type: 'text', value: '' }], wrongWhy: {} };
     this.setState({ qEditorOpen: true, qEditIndex: null, qErrorMsg: '', previewOn: false, draftQ, draftSnapshot: this.snapshot(draftQ) });
   }
   editQ(i) { const draftQ = JSON.parse(JSON.stringify(this.normalizeQ(this.state.questions[i]))); this.setState({ qEditorOpen: true, qEditIndex: i, qErrorMsg: '', previewOn: false, draftQ, draftSnapshot: this.snapshot(draftQ) }); }
@@ -1403,13 +1420,14 @@ class Component extends DCLogic {
     const id = this.newId();
     const row = {
       id, subject: src.subject, topic: src.topic, status: 'Draft', stem: src.stem + ' (copy)',
-      choices: src.choices, correct: src.correct, image: src.image || '', difficulty: src.difficulty || null,
+      choices: src.choices, correct: src.correct,
+      image: src.image || '', images: src.images || [], difficulty: src.difficulty || null,
       explanation_blocks: src.explanationBlocks, wrong_why: src.wrongWhy,
       subject_id: this.subjectIdByName(src.subject), topic_id: this.topicIdByName(src.subject, src.topic)
     };
     RecallAuth.authedFetch('/rest/v1/questions', { method: 'POST', body: JSON.stringify(row) }).then((r) => {
       if (!r.ok) { this.showToast('Could not duplicate the question.', 'error'); return; }
-      const clean = { id, subject: row.subject, topic: row.topic, status: row.status, stem: row.stem, choices: row.choices, correct: row.correct, image: row.image, difficulty: src.difficulty || '', explanationBlocks: row.explanation_blocks, wrongWhy: row.wrong_why, updated: Date.now() };
+      const clean = { id, subject: row.subject, topic: row.topic, status: row.status, stem: row.stem, choices: row.choices, correct: row.correct, image: row.image, images: row.images || [], difficulty: src.difficulty || '', explanationBlocks: row.explanation_blocks, wrongWhy: row.wrong_why, updated: Date.now() };
       this.setState(s => ({ questions: [clean, ...s.questions] }));
       this.showToast('Question duplicated as a draft.');
     }).catch(() => this.showToast('Could not duplicate the question.', 'error'));
@@ -1443,9 +1461,29 @@ class Component extends DCLogic {
   openQFile() { if (this.qFileRef.current) this.qFileRef.current.click(); }
   // Upload to Storage on pick/drop and store the URL — never base64 in the DB.
   hostImage(f) { return RecallAuth.uploadImage(f, 'admin').catch(err => { this.showToast((err && err.message) || 'Image upload failed.', 'error'); return null; }); }
-  onQFile(e) { const f = e.target.files && e.target.files[0]; if (f) this.hostImage(f).then(src => { if (src) this.patchQ({ image: src }); }); e.target.value = ''; }
-  removeQImage() { this.patchQ({ image: '' }); }
-  onDropQ(e) { e.preventDefault(); const f = [...(e.dataTransfer.files || [])].find(x => x.type.indexOf('image/') === 0); if (f) this.hostImage(f).then(src => { if (src) this.patchQ({ image: src }); }); }
+  // A question can show several figures — "which of these three growth charts
+  // shows failure to thrive" needs all of them before the student answers — so
+  // picking or dropping an image appends rather than replaces. `image` tracks
+  // the first, keeping the older single-figure column in step.
+  addQImages(srcs) {
+    const list = (this.state.draftQ.images || []).concat(
+      srcs.filter(Boolean).map(src => ({ src, caption: '' })));
+    this.patchQ({ images: list, image: list.length ? list[0].src : '' });
+  }
+  onQFile(e) {
+    const fs = [...(e.target.files || [])];
+    if (fs.length) Promise.all(fs.map(f => this.hostImage(f))).then(srcs => this.addQImages(srcs));
+    e.target.value = '';
+  }
+  removeQImage(i) {
+    const list = (this.state.draftQ.images || []).filter((_, n) => n !== i);
+    this.patchQ({ images: list, image: list.length ? list[0].src : '' });
+  }
+  setQImageCaption(i, v) {
+    const list = (this.state.draftQ.images || []).map((im, n) => n === i ? { ...im, caption: v } : im);
+    this.patchQ({ images: list });
+  }
+  onDropQ(e) { e.preventDefault(); const fs = [...(e.dataTransfer.files || [])].filter(x => x.type.indexOf('image/') === 0); if (fs.length) Promise.all(fs.map(f => this.hostImage(f))).then(srcs => this.addQImages(srcs)); }
   onDragOver(e) { e.preventDefault(); }
 
   pushBlock(b) { this.setState(s => ({ draftQ: { ...s.draftQ, explanationBlocks: [...(s.draftQ.explanationBlocks || []), b] } })); }
@@ -1644,6 +1682,8 @@ class Component extends DCLogic {
     const topicName = (d.topic || '').trim();
     if (!topicName) { this.setState({ qErrorMsg: 'Choose or add a topic.' }); return; }
     const blocks = (d.explanationBlocks || []).filter(b => this.blockKeep(b));
+    const qImages = (d.images || []).filter(im => im && im.src)
+      .map(im => ({ src: im.src, caption: (im.caption || '').trim() }));
     const keepLetters = filled.map(c => c.letter);
     const wrongWhy = {};
     Object.keys(d.wrongWhy || {}).forEach(k => { if (keepLetters.indexOf(k) !== -1 && k !== d.correct && d.wrongWhy[k] && d.wrongWhy[k].trim()) wrongWhy[k] = d.wrongWhy[k]; });
@@ -1654,7 +1694,9 @@ class Component extends DCLogic {
     this.ensureTopicId(subjectId, topicName).then((topicId) => {
       const row = {
         id, subject: d.subject, topic: topicName, status: d.status, stem: d.stem,
-        choices: filled, correct: d.correct, image: d.image || '', difficulty: (d.difficulty || null),
+        choices: filled, correct: d.correct,
+        images: qImages, image: qImages.length ? qImages[0].src : '',
+        difficulty: (d.difficulty || null),
         explanation_blocks: blocks, wrong_why: wrongWhy,
         subject_id: subjectId, topic_id: topicId
       };
@@ -1666,7 +1708,8 @@ class Component extends DCLogic {
     }).then((row) => {
       const clean = {
         id: row.id, subject: row.subject, topic: row.topic, status: row.status, stem: row.stem,
-        choices: row.choices, correct: row.correct, image: row.image, difficulty: row.difficulty || '',
+        choices: row.choices, correct: row.correct, image: row.image, images: row.images || [],
+        difficulty: row.difficulty || '',
         explanationBlocks: row.explanation_blocks, wrongWhy: row.wrong_why, updated: Date.now()
       };
       const qs = s.questions.slice();
@@ -2702,8 +2745,13 @@ class Component extends DCLogic {
       qEditorSub: editQ ? 'Update any field — saved to the question bank instantly.' : 'Add a question to the bank. Students see the stem, choices, then your explanation.',
       qSaveLabel: s.qSaving ? 'Saving…' : (editQ ? 'Save changes' : 'Add to bank'),
       qFileRef: this.qFileRef, expFileRef: this.expFileRef,
-      dImage: d.image, dHasImage: !!(d.image && d.image.length), dNoImage: !(d.image && d.image.length),
-      openQFile: () => this.openQFile(), onQFile: (e) => this.onQFile(e), removeQImage: () => this.removeQImage(),
+      dImage: d.image, dHasImage: !!(d.images && d.images.length), dNoImage: !(d.images && d.images.length),
+      dImages: (d.images || []).map((im, i) => ({
+        src: im.src, caption: im.caption || '',
+        onRemove: () => this.removeQImage(i),
+        onCaption: (e) => this.setQImageCaption(i, e.target.value)
+      })),
+      openQFile: () => this.openQFile(), onQFile: (e) => this.onQFile(e),
       onDropQ: (e) => this.onDropQ(e), onDragOver: (e) => this.onDragOver(e),
       blocks: (d.explanationBlocks || []).map((b, i) => {
         const hasHeader = b.type === 'table' && (b.headers || []).length > 0;

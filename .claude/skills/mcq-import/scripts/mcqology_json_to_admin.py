@@ -451,6 +451,35 @@ def save_embedded_images(exp, images, missing, host):
         b["src"] = host(raw, ext)
 
 
+IMG_TAG_RE = re.compile(r'<img[^>]*>', re.I)
+IMG_SRC_RE = re.compile(r'src\s*=\s*["\']([^"\']+)["\']', re.I)
+IMG_ALT_RE = re.compile(r'alt\s*=\s*["\']([^"\']*)["\']', re.I)
+
+
+def stem_image_blocks(html):
+    """The question's OWN figures — the ones a student must see before answering.
+
+    MCQology puts them inside the stem HTML as ordinary <img> tags, and the stem
+    is built with html_to_text(), which strips every tag. So these were being
+    thrown away wholesale: 172 questions imported reading "What do you see in
+    this image?" with no image, the picture surfacing only in the explanation,
+    after the answer. Explanation figures survived because they go through
+    ExplParser instead.
+
+    Returned in the same shape as explanation image blocks so that
+    save_embedded_images() can host them by exactly the same path.
+    """
+    out = []
+    for tag in IMG_TAG_RE.findall(html or ""):
+        m = IMG_SRC_RE.search(tag)
+        if not m:
+            continue
+        alt = IMG_ALT_RE.search(tag)
+        out.append({"type": "image", "src": norm_src(m.group(1)),
+                    "caption": (alt.group(1).strip() if alt else "")})
+    return out
+
+
 CORRECT_HDR_RE = re.compile(r'correct\s+answer', re.I)
 # Some sessions print "A) text", others "B. text", so both separators are
 # accepted -- but the letter MUST start a token and be followed by whitespace.
@@ -544,14 +573,22 @@ def convert(q, subject, topic, images, missing, host):
     except Exception:
         pass
     exp = blocks.result() or [{"type": "text", "value": ""}]
+    # The stem's own figures, hosted by the same path as the explanation's.
+    stem_html = q.get("content", "") or q.get("question", "")
+    qimgs = stem_image_blocks(stem_html)
     before = len(missing)
     save_embedded_images(exp, images, missing, host)
+    save_embedded_images(qimgs, images, missing, host)
     n_missing_figures = len(missing) - before
     row = {
         "id": "mcq-" + str(q.get("id")),
         "subject": subject, "topic": topic, "status": "Draft",
         "stem": html_to_text(q.get("content", "")) or html_to_text(q.get("question", "")),
-        "choices": ordered, "correct": correct, "image": "",
+        "choices": ordered, "correct": correct,
+        # `image` keeps the first figure so anything still reading a single
+        # image keeps working; `images` carries all of them, in order.
+        "image": qimgs[0]["src"] if qimgs else "",
+        "images": [{"src": b["src"], "caption": b["caption"]} for b in qimgs],
         "explanationBlocks": exp, "wrongWhy": {},
         "_src_id": q.get("id"), "_year": q.get("year"),
     }
@@ -624,8 +661,11 @@ def main():
     no_correct = [r["_src_id"] for r in uniq if not r["correct"]]
     print(f"questions: {len(uniq)}" + (f" / {total} in session" if total else ""))
     print(f"figures hosted on: {where}")
+    n_qimg = sum(len(r.get("images") or []) for r in uniq)
+    n_qwith = sum(1 for r in uniq if r.get("images"))
     print(f"table blocks: {n_tab} | image blocks: {n_img} "
           f"(figures embedded & hosted: {n_img - len(missing)}, not embedded: {len(missing)})")
+    print(f"question figures (shown with the stem): {n_qimg} across {n_qwith} question(s)")
     conf = {}
     for r in uniq:
         c = r["_validation"]["confidence"]

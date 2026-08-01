@@ -29,6 +29,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -107,6 +108,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -184,7 +186,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/00ba57cb81e91dcf.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/orthopedics/00ba57cb81e91dcf.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -246,6 +254,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -360,6 +369,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -437,6 +447,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -521,6 +532,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -672,6 +684,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",

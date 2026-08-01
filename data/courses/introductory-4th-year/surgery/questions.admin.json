@@ -29,6 +29,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -147,6 +148,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -248,6 +250,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -367,6 +370,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -461,6 +465,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -568,6 +573,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -669,6 +675,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -757,6 +764,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -824,6 +832,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -896,6 +905,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -958,6 +968,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1022,6 +1033,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1168,6 +1180,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1221,6 +1234,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1283,6 +1297,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1358,6 +1373,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1416,6 +1432,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1487,6 +1504,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1555,6 +1573,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1617,6 +1636,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1677,6 +1697,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1739,6 +1760,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1806,6 +1828,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1873,6 +1896,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1926,6 +1950,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1986,6 +2011,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2066,6 +2092,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2133,6 +2160,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2195,6 +2223,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2253,6 +2282,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2324,7 +2354,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2495,7 +2531,17 @@
       }
     ],
     "correct": "C",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/505064052b2ca741.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/505064052b2ca741.png",
+        "caption": ""
+      },
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/8da6269a30a8ac6e.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2646,7 +2692,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d60e9fbcec6b9286.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d60e9fbcec6b9286.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2719,7 +2771,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/64efcb315590df91.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/64efcb315590df91.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2878,7 +2936,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/b592ea555f8b8ccb.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/b592ea555f8b8ccb.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3037,7 +3101,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a476165c9508b44c.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a476165c9508b44c.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3103,7 +3173,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d58ee8e461f8cee8.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d58ee8e461f8cee8.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3169,7 +3245,17 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/f7d47e4992cd2afb.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/f7d47e4992cd2afb.png",
+        "caption": ""
+      },
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/3f224be0c9f783c5.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3324,7 +3410,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/88295fabc30ac3b7.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/88295fabc30ac3b7.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3390,7 +3482,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/64ac0f374ebf69f0.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/64ac0f374ebf69f0.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3456,7 +3554,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/aa7d954158b0d2a3.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/aa7d954158b0d2a3.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3615,7 +3719,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/36f46f6a3bee6d6d.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/36f46f6a3bee6d6d.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3681,7 +3791,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a3e25f42334e5df0.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a3e25f42334e5df0.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3747,7 +3863,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2d1148152fdbc19.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2d1148152fdbc19.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3820,7 +3942,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/8261a5d37bcfba19.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/8261a5d37bcfba19.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3937,6 +4065,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4014,6 +4143,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4108,6 +4238,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4189,7 +4320,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/338a4c678ff99127.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/338a4c678ff99127.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4354,7 +4491,17 @@
       }
     ],
     "correct": "B",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/ba32fd02ce56794b.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/ba32fd02ce56794b.png",
+        "caption": ""
+      },
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/0a95ff9f43e1b215.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4431,7 +4578,13 @@
       }
     ],
     "correct": "B",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/e906b878076a3f83.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/e906b878076a3f83.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4519,6 +4672,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4601,6 +4755,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4677,7 +4832,13 @@
       }
     ],
     "correct": "B",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/5a043838680aaa0e.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/5a043838680aaa0e.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4813,6 +4974,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4938,6 +5100,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5035,7 +5198,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/4e1ade508c728176.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/4e1ade508c728176.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5183,6 +5352,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5285,7 +5455,13 @@
       }
     ],
     "correct": "D",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/ce27bd0655d56ca4.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/ce27bd0655d56ca4.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5375,7 +5551,17 @@
       }
     ],
     "correct": "D",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c002493bdc70b96d.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c002493bdc70b96d.png",
+        "caption": ""
+      },
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/ea149da164ceaa91.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5553,6 +5739,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5630,6 +5817,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5717,6 +5905,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5836,6 +6025,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5917,6 +6107,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6003,6 +6194,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6089,6 +6281,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6175,6 +6368,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6294,6 +6488,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6375,6 +6570,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6462,6 +6658,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6591,7 +6788,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/ce89c17889e6b9a9.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/ce89c17889e6b9a9.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6652,7 +6855,17 @@
       }
     ],
     "correct": "C",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/5c03ccf9903cc3d7.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/5c03ccf9903cc3d7.png",
+        "caption": ""
+      },
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1af0092302c100e.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6799,6 +7012,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6880,7 +7094,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/e6365f6dfbe8dec3.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/e6365f6dfbe8dec3.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -6983,7 +7203,13 @@
       }
     ],
     "correct": "D",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/f075bc54920dd0f7.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/f075bc54920dd0f7.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7064,7 +7290,13 @@
       }
     ],
     "correct": "",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/3470b7071520280d.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/3470b7071520280d.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7167,6 +7399,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7260,6 +7493,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7346,6 +7580,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7435,6 +7670,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7516,6 +7752,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7645,6 +7882,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7764,6 +8002,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7846,6 +8085,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -7932,7 +8172,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/28cdab80402dd3df.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/28cdab80402dd3df.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8031,7 +8277,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/7dbbbe8e3907ea56.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/7dbbbe8e3907ea56.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8124,6 +8376,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8210,6 +8463,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8329,6 +8583,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8415,6 +8670,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8534,6 +8790,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8639,7 +8896,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/210d286da46bcfc7.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/210d286da46bcfc7.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8727,6 +8990,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8805,6 +9069,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8894,6 +9159,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -8996,6 +9262,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -9088,6 +9355,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -9172,6 +9440,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -9253,7 +9522,13 @@
       }
     ],
     "correct": "B",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/17aaeab913e7d68a.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/17aaeab913e7d68a.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -9367,6 +9642,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -9473,6 +9749,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -9554,6 +9831,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -9669,6 +9947,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -9757,7 +10036,13 @@
       }
     ],
     "correct": "C",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/2475f6a8c2393d8a.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/2475f6a8c2393d8a.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",

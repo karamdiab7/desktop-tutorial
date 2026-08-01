@@ -105,7 +105,16 @@
         </div>
         </sc-if>
         <sc-if value="{{ hasQImage }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top:18px"><img src="{{ qImage }}" alt="" style="display:block;width:100%;border-radius:12px;border:1px solid #ececf0"></div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+          <sc-for list="{{ qImages }}" as="qi" hint-placeholder-count="1">
+            <figure style="margin:0">
+              <img src="{{ qi.src }}" alt="" style="display:block;width:100%;border-radius:12px;border:1px solid #ececf0">
+              <sc-if value="{{ qi.hasCaption }}" hint-placeholder-val="{{ false }}">
+                <figcaption style="margin-top:6px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);text-align:center">{{ qi.caption }}</figcaption>
+              </sc-if>
+            </figure>
+          </sc-for>
+        </div>
         </sc-if>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
           <sc-for list="{{ choices }}" as="c" hint-placeholder-count="5">
@@ -317,7 +326,18 @@ class Component extends DCLogic {
   };
   TRIAL_LIMIT = 30;
   letterFor(i) { return 'ABCDE'[i]; }
-  placeholderQ(msg) { return { qid: '—', topic: '', stem: msg, question: '', choices: [], image: '' }; }
+  placeholderQ(msg) { return { qid: '—', topic: '', stem: msg, question: '', choices: [], image: '', images: [] }; }
+
+  // Figures shown WITH the stem, before answering. `images` is the real list;
+  // `image` is the older single-figure column, still populated with the first
+  // one. Fall back to it so a question written before the list existed — or by
+  // an older import — still shows its figure.
+  normQImages(r) {
+    const list = Array.isArray(r.images) ? r.images : [];
+    const out = list.filter(im => im && im.src).map(im => ({ src: im.src, caption: im.caption || '' }));
+    if (!out.length && r.image) out.push({ src: r.image, caption: '' });
+    return out;
+  }
   cur() {
     const s = this.state;
     const msg = s.loading ? 'Loading questions…'
@@ -341,7 +361,8 @@ class Component extends DCLogic {
   buildQuestions(rows) {
     const qs = (Array.isArray(rows) ? rows : []).map(r => ({
       qid: r.id, topic: r.topic || 'General', stem: r.stem || '', question: '',
-      choices: this.normChoices(r.choices), image: r.image || ''
+      choices: this.normChoices(r.choices), image: r.image || '',
+      images: this.normQImages(r)
     }));
     this.QUESTIONS = qs;
     this.setState({ loading: false, bootMsg: qs.length ? '' : ('No published questions for ' + (this.state.topic || this.state.subject || 'this subject') + ' yet.') },
@@ -351,7 +372,7 @@ class Component extends DCLogic {
   SUBJECT_FALLBACK_LIMIT = 20;
 
   fetchQuestions(filter) {
-    return RecallAuth.authedFetch('/rest/v1/questions?' + filter + '&select=id,topic,stem,choices,image&order=created_at').then(r => r.json());
+    return RecallAuth.authedFetch('/rest/v1/questions?' + filter + '&select=id,topic,stem,choices,image,images&order=created_at').then(r => r.json());
   }
   loadBySubject() {
     const sid = this.state.subjectId, name = this.state.subject;
@@ -820,7 +841,8 @@ class Component extends DCLogic {
         rows: (t.rows || []).map(r => ({ cells: r.map(c => ({ text: this.plain(c), runs: this.runs(c) })) }))
       })),
       authored: false, showStemSlot: false, showExplSlot: false,
-      hasQImage: !!q.image, qImage: q.image || '',
+      hasQImage: !!(q.images && q.images.length), qImage: q.image || '',
+      qImages: (q.images || []).map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
       whyNot: '',
       whyNotList: whyNotList,
       hasWhyNotList: whyNotList.length > 0,

@@ -29,6 +29,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -172,6 +173,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -265,6 +267,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -361,6 +364,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -419,6 +423,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -489,6 +494,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -551,6 +557,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -609,6 +616,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -675,6 +683,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -733,6 +742,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -799,6 +809,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -928,6 +939,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1156,6 +1168,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1214,6 +1227,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1276,6 +1290,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1334,6 +1349,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1465,6 +1481,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1604,6 +1621,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1662,6 +1680,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1770,7 +1789,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3c4630ee4f73cae4.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3c4630ee4f73cae4.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -1917,7 +1942,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/7963d2ee21a61138.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/7963d2ee21a61138.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2071,7 +2102,13 @@
       }
     ],
     "correct": "D",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/732d61088462b4fb.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/732d61088462b4fb.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2225,7 +2262,13 @@
       }
     ],
     "correct": "B",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c6fafb5232edf06d.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c6fafb5232edf06d.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2387,7 +2430,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b69a4ec887cc6259.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b69a4ec887cc6259.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2549,7 +2598,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3df7500048b3f7b2.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3df7500048b3f7b2.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2704,7 +2759,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/9bee00413178c429.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/9bee00413178c429.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2859,7 +2920,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/70553f04b59cd003.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/70553f04b59cd003.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -2920,7 +2987,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/28a0fe6ea282c429.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/28a0fe6ea282c429.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3059,7 +3132,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/ac6e5c1a2c6ac442.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/ac6e5c1a2c6ac442.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3130,7 +3209,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3285,7 +3370,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1e38253a1889424e.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1e38253a1889424e.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3351,7 +3442,13 @@
       }
     ],
     "correct": "A",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/acbfcb7a6acf1456.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/acbfcb7a6acf1456.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3514,6 +3611,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3591,6 +3689,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3706,6 +3805,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3817,6 +3917,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3894,6 +3995,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -3983,6 +4085,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4076,6 +4179,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4231,6 +4335,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4336,6 +4441,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4469,6 +4575,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4617,7 +4724,17 @@
       }
     ],
     "correct": "C",
-    "image": "",
+    "image": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/59b992f9de40b165.png",
+    "images": [
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/59b992f9de40b165.png",
+        "caption": ""
+      },
+      {
+        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c368f325fd365fd1.png",
+        "caption": ""
+      }
+    ],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4745,6 +4862,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4852,6 +4970,7 @@
     ],
     "correct": "B",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -4979,6 +5098,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5042,6 +5162,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5128,6 +5249,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5226,6 +5348,7 @@
     ],
     "correct": "D",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5326,6 +5449,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5447,6 +5571,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5540,6 +5665,7 @@
     ],
     "correct": "C",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5653,6 +5779,7 @@
     ],
     "correct": "E",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",
@@ -5742,6 +5869,7 @@
     ],
     "correct": "A",
     "image": "",
+    "images": [],
     "explanationBlocks": [
       {
         "type": "text",

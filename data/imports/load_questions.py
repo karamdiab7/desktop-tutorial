@@ -182,7 +182,10 @@ def main():
         "id": q["id"], "subject": q["subject"], "topic": q["topic"],
         "status": q.get("status", "Draft"), "stem": q["stem"],
         "choices": q["choices"], "correct": q.get("correct") or None,
-        "image": q.get("image", ""), "difficulty": q.get("difficulty") or None,
+        # `images` holds every figure shown with the stem; `image` mirrors the
+        # first so anything still reading a single image keeps working.
+        "image": q.get("image", ""), "images": q.get("images", []),
+        "difficulty": q.get("difficulty") or None,
         "explanation_blocks": q.get("explanationBlocks", []),
         "wrong_why": q.get("wrongWhy", {}),
         "subject_id": subj_ids[q["subject"]], "topic_id": topic_ids[(q["subject"], q["topic"])],
