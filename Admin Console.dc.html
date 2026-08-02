@@ -839,13 +839,13 @@
               <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#1a7f37;margin-bottom:10px">Explanation</div>
               <sc-for list="{{ pvBlocks }}" as="b" hint-placeholder-count="2">
                 <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><p style="margin:0 0 12px;font-size:14px;line-height:1.6;letter-spacing:-.15px;color:rgba(0,0,0,.8)"><sc-for list="{{ b.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p></sc-if>
-                <sc-if value="{{ b.isImage }}" hint-placeholder-val="{{ false }}"><figure style="margin:0 0 12px"><img src="{{ b.src }}" alt="" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block"><figcaption style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:5px">{{ b.caption }}</figcaption></figure></sc-if>
+                <sc-if value="{{ b.isImage }}" hint-placeholder-val="{{ false }}"><figure style="margin:0 0 12px"><img src="{{ b.src }}" alt="{{ b.caption }}" title="Click to enlarge" onClick="{{ b.openImage }}" style="max-width:100%;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block;cursor:zoom-in"><figcaption style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:5px">{{ b.caption }}</figcaption></figure></sc-if>
                 <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
                   <div style="margin:0 0 12px">
                     <sc-if value="{{ b.hasTableTitle }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:600;color:rgba(0,0,0,.6);margin-bottom:6px">{{ b.tableTitle }}</div></sc-if>
                     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
                       <sc-if value="{{ b.hasTableHeader }}" hint-placeholder-val="{{ false }}"><tr><sc-for list="{{ b.tableHeaders }}" as="h" hint-placeholder-count="3"><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(0,0,0,.15);background:#f5f5f7;font-weight:600">{{ h.text }}</th></sc-for></tr></sc-if>
-                      <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:top"><sc-for list="{{ c.runs }}" as="r2" hint-placeholder-count="1"><span style="{{ r2.style }}">{{ r2.text }}</span></sc-for></td></sc-for></tr></sc-for>
+                      <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr style="{{ r.zebra }}"><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:middle"><sc-for list="{{ c.parts }}" as="p" hint-placeholder-count="1"><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.src }}" alt="{{ p.alt }}" title="Click to enlarge" loading="lazy" onClick="{{ p.onOpen }}" style="display:block;max-width:100%;max-height:88px;width:auto;height:auto;margin:0 auto 2px;border-radius:6px;cursor:zoom-in"></sc-if><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ p.runs }}" as="r2" hint-placeholder-count="1"><span style="{{ r2.style }}">{{ r2.text }}</span></sc-for></sc-if></sc-for></td></sc-for></tr></sc-for>
                     </table></div>
                   </div>
                 </sc-if>
@@ -931,7 +931,7 @@
               </div>
               <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}"><textarea value="{{ b.value }}" onChange="{{ b.onText }}" rows="3" style="width:100%;border-radius:8px;border:1px solid rgba(0,0,0,.14);padding:9px 11px;font-size:14px;letter-spacing:-.15px;resize:vertical;line-height:1.55"></textarea></sc-if>
               <sc-if value="{{ b.isImage }}" hint-placeholder-val="{{ false }}">
-                <img src="{{ b.src }}" alt="" style="max-width:100%;max-height:170px;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block;margin-bottom:8px">
+                <img src="{{ b.src }}" alt="{{ b.caption }}" title="Click to enlarge" onClick="{{ b.openImage }}" style="max-width:100%;max-height:170px;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:block;margin-bottom:8px;cursor:zoom-in">
                 <input value="{{ b.caption }}" onChange="{{ b.onCaption }}" class="fld" style="height:34px" placeholder="Caption (optional) — shown under the image">
               </sc-if>
               <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
@@ -1027,6 +1027,16 @@
   </sc-if>
 
   <!-- TOAST -->
+  <sc-if value="{{ figureOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeFigure }}" style="position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:125;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;cursor:zoom-out">
+      <img src="{{ figureSrc }}" alt="{{ figureCaption }}" style="max-width:92vw;max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#fff">
+      <sc-if value="{{ figureHasCaption }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:min(92vw,680px);text-align:center;font-size:13.5px;letter-spacing:-.1px;color:rgba(255,255,255,.86)">{{ figureCaption }}</div>
+      </sc-if>
+      <button onClick="{{ closeFigure }}" title="Close" style="position:fixed;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:18px;line-height:1;cursor:pointer">×</button>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex;justify-content:center;padding:0 20px 26px;pointer-events:none">
       <div onClick="{{ dismissToast }}" style="{{ toastStyle }}">
@@ -1045,6 +1055,7 @@ class Component extends DCLogic {
   logoFileRef = React.createRef();   // shared file picker for university logo uploads
   state = {
     role: 'guest', signedIn: false, checkingRole: true, tab: 'overview',
+    figureSrc: '', figureCaption: '',   // full-size figure viewer; '' means closed
     // Courses is a two-subtab section: the courses themselves, and their topics
     courseTab: 'details',
     questions: [], subjects: [], topics: [], loadingQ: false, loadError: '',
@@ -1164,6 +1175,49 @@ class Component extends DCLogic {
   }
   // flat text, for anywhere that can't take runs (a table caption, a header)
   plain(t) { return String(t == null ? '' : t).split('**').join('').split('==').join(''); }
+  // Full-size figure viewer. A table thumbnail is capped at 88px tall, enough to
+  // recognise a pedigree symbol and not enough to check an ECG is the right one.
+  openFigure(src, caption) {
+    if (src) this.setState({ figureSrc: src, figureCaption: caption || '' });
+  }
+  closeFigure() { this.setState({ figureSrc: '', figureCaption: '' }); }
+  // A figure belonging to one row, stored in the cell as ![caption](src). Same
+  // reasoning as the student view: cells are plain strings everywhere in the
+  // pipeline, so a figure travels as a marker rather than by making the cell an
+  // object and breaking every consumer. The editor still shows the raw marker —
+  // that is how an admin sees and moves it — while the preview renders it.
+  // One figure, wherever it appears. Clicking opens it full size — an admin
+  // checking a repaired table needs to see what the student will see.
+  figurePart(src, caption) {
+    const cap = caption || '';
+    return {
+      // both flags are explicit: sc-if takes a value, not an expression, so a
+      // text part cannot be rendered as "the not-image case"
+      isImg: true, isText: false,
+      src: src || '', alt: this.plain(cap), caption: this.plain(cap),
+      hasCaption: !!cap.trim(), onOpen: () => this.openFigure(src, cap)
+    };
+  }
+  // The cell is returned as parts in source order. An "Image/s" cell carries a
+  // label and a figure per step — "**Chest expansion**![](…) **Apex Beat**![](…)"
+  // — so taking only the first match and the leftover text would drop the second
+  // figure and leave both labels naming nothing.
+  cellView(c) {
+    const s = String(c == null ? '' : c);
+    const RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
+    const parts = [];
+    const pushText = (t) => {
+      if (t && t.trim()) parts.push({ isImg: false, isText: true, runs: this.runs(t.trim()) });
+    };
+    let last = 0, m;
+    while ((m = RE.exec(s)) !== null) {
+      pushText(s.slice(last, m.index));
+      parts.push(this.figurePart(m[2], m[1]));
+      last = m.index + m[0].length;
+    }
+    pushText(s.slice(last));
+    return { parts };
+  }
 
   blockView(b) {
     const headers = Array.isArray(b.headers) ? b.headers : [];
@@ -1171,12 +1225,13 @@ class Component extends DCLogic {
     return {
       isText: b.type === 'text', isImage: b.type === 'image', isTable: b.type === 'table',
       value: b.value || '', runs: this.runs(b.value || ''), src: b.src || '', caption: b.caption || '',
+      openImage: () => this.openFigure(b.src || '', b.caption || ''),
       tableTitle: this.plain(b.title || ''), hasTableTitle: !!(b.title && String(b.title).trim()),
       hasTableHeader: headers.some(h => h && String(h).trim()),
       // preview-only shapes — the editor reads tableEditHeaders/tableEditRows,
       // which keep the raw markers so an admin can see and type them
       tableHeaders: headers.map(h => ({ text: this.plain(h) })),
-      tableBodyRows: rows.map(r => ({ cells: (r || []).map(c => ({ text: this.plain(c), runs: this.runs(c) })) }))
+      tableBodyRows: rows.map((r, ri) => ({ zebra: ri % 2 ? 'background:#fafafc' : '', cells: (r || []).map(c => this.cellView(c)) }))
     };
   }
 
@@ -2646,6 +2701,9 @@ class Component extends DCLogic {
 
     return {
       isAdmin, gated: !isAdmin,
+      figureOpen: !!s.figureSrc, figureSrc: s.figureSrc, figureCaption: s.figureCaption,
+      figureHasCaption: !!(s.figureCaption && s.figureCaption.trim()),
+      closeFigure: () => this.closeFigure(),
       gateTitle: s.checkingRole ? 'Checking access…' : 'Admin access only.',
       gateMsg: s.checkingRole
         ? 'Verifying your account role.'

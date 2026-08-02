@@ -118,7 +118,7 @@
         <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
           <sc-for list="{{ qImages }}" as="qi" hint-placeholder-count="1">
             <figure style="margin:0">
-              <img src="{{ qi.src }}" alt="" style="display:block;width:100%;border-radius:12px;border:1px solid #ececf0">
+              <img src="{{ qi.src }}" alt="{{ qi.alt }}" title="Click to enlarge" onClick="{{ qi.onOpen }}" style="display:block;width:100%;border-radius:12px;border:1px solid #ececf0;cursor:zoom-in">
               <sc-if value="{{ qi.hasCaption }}" hint-placeholder-val="{{ false }}">
                 <figcaption style="margin-top:6px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);text-align:center">{{ qi.caption }}</figcaption>
               </sc-if>
@@ -209,8 +209,8 @@
                         </thead>
                         <tbody>
                           <sc-for list="{{ tbl.rows }}" as="row" hint-placeholder-count="3">
-                            <tr>
-                              <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3"><td style="text-align:left;vertical-align:top;padding:9px 12px;color:rgba(0,0,0,.8);border-bottom:1px solid #f0f0f2"><sc-for list="{{ cell.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></td></sc-for>
+                            <tr style="{{ row.zebra }}">
+                              <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3"><td style="text-align:left;vertical-align:middle;padding:9px 12px;color:rgba(0,0,0,.8);border-bottom:1px solid #f0f0f2"><sc-for list="{{ cell.parts }}" as="p" hint-placeholder-count="1"><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.src }}" alt="{{ p.alt }}" title="Click to enlarge" loading="lazy" onClick="{{ p.onOpen }}" style="display:block;max-width:100%;max-height:88px;width:auto;height:auto;margin:0 auto 2px;border-radius:6px;cursor:zoom-in"></sc-if><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ p.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></sc-if></sc-for></td></sc-for>
                             </tr>
                           </sc-for>
                         </tbody>
@@ -219,7 +219,7 @@
                   </figure>
                 </sc-for>
                 <sc-for list="{{ explImages }}" as="im" hint-placeholder-count="0">
-                  <figure style="margin:4px 0 14px"><img src="{{ im.src }}" alt="" style="display:block;max-width:100%;border-radius:10px;border:1px solid #ececf0"><sc-if value="{{ im.hasCaption }}" hint-placeholder-val="{{ false }}"><figcaption style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:6px">{{ im.caption }}</figcaption></sc-if></figure>
+                  <figure style="margin:4px 0 14px"><img src="{{ im.src }}" alt="{{ im.alt }}" title="Click to enlarge" onClick="{{ im.onOpen }}" style="display:block;max-width:100%;border-radius:10px;border:1px solid #ececf0;cursor:zoom-in"><sc-if value="{{ im.hasCaption }}" hint-placeholder-val="{{ false }}"><figcaption style="font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:6px">{{ im.caption }}</figcaption></sc-if></figure>
                 </sc-for>
                 <sc-if value="{{ hasWhyNotList }}" hint-placeholder-val="{{ true }}">
                 <div style="margin:2px 0 18px">
@@ -278,6 +278,16 @@
     </button>
   </footer>
 
+  <sc-if value="{{ figureOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeFigure }}" style="position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;cursor:zoom-out">
+      <img src="{{ figureSrc }}" alt="{{ figureCaption }}" style="max-width:92vw;max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#fff">
+      <sc-if value="{{ figureHasCaption }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:min(92vw,680px);text-align:center;font-size:13.5px;letter-spacing:-.1px;color:rgba(255,255,255,.86)">{{ figureCaption }}</div>
+      </sc-if>
+      <button onClick="{{ closeFigure }}" title="Close" style="position:fixed;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><i data-lucide="x"></i></button>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ notesOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ toggleNotes }}" style="position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:20"></div>
     <div style="position:fixed;top:0;right:0;height:100vh;width:340px;max-width:88vw;background:#fff;box-shadow:rgba(0,0,0,.22) -3px 5px 30px 0px;z-index:21;display:flex;flex-direction:column">
@@ -319,6 +329,8 @@ class Component extends DCLogic {
     mode: 'tutor',
     highlighterOn: false,
     notesOpen: false,
+    figureSrc: '',      // the figure shown full size; '' means the viewer is closed
+    figureCaption: '',
     funnelOpen: false,
     subject: null,
     subjectId: null,
@@ -520,6 +532,45 @@ class Component extends DCLogic {
       ? RecallText.runs(t)
       : [{ text: this.plain(t), bold: false, hl: false, style: '' }];
   }
+  // One figure, wherever it appears — a table cell, the explanation, the stem.
+  // They all open full size, so a student never has to guess which pictures
+  // are zoomable, and the in-cell ones are legible despite being thumbnails.
+  figurePart(src, caption) {
+    const cap = caption || '';
+    return {
+      // both flags are explicit: sc-if takes a value, not an expression, so a
+      // text part cannot be rendered as "the not-image case"
+      isImg: true, isText: false,
+      src: src || '', alt: this.plain(cap), caption: this.plain(cap),
+      hasCaption: !!cap.trim(), onOpen: () => this.openFigure(src, cap)
+    };
+  }
+  // A figure that belongs to one row, stored in the cell as ![caption](src).
+  // Table cells are plain strings throughout the pipeline, so a figure travels
+  // as a marker the way ** and == do. Before this, a figure inside a cell was
+  // hoisted out to sit beside the table, which in a legend table — symbol on the
+  // left, meaning on the right — separated every symbol from what it meant.
+  //
+  // The cell is returned as parts in source order, because an "Image/s" cell
+  // carries a label and a figure per step: "**Chest expansion**![](…) **Apex
+  // Beat**![](…)". Taking only the first match and the leftover text would drop
+  // the second figure outright and leave both labels naming nothing.
+  cellView(c) {
+    const s = String(c == null ? '' : c);
+    const RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
+    const parts = [];
+    const pushText = (t) => {
+      if (t && t.trim()) parts.push({ isImg: false, isText: true, runs: this.runs(t.trim()) });
+    };
+    let last = 0, m;
+    while ((m = RE.exec(s)) !== null) {
+      pushText(s.slice(last, m.index));
+      parts.push(this.figurePart(m[2], m[1]));
+      last = m.index + m[0].length;
+    }
+    pushText(s.slice(last));
+    return { parts };
+  }
   // flat text, for anywhere that can't take runs (alt text, a table caption)
   plain(t) {
     return window.RecallText
@@ -713,6 +764,12 @@ class Component extends DCLogic {
   toggleMode() { this.setState(s => ({ mode: s.mode === 'tutor' ? 'exam' : 'tutor' })); }
   toggleHighlighter() { this.setState(s => ({ highlighterOn: !s.highlighterOn })); }
   toggleNotes() { this.setState(s => ({ notesOpen: !s.notesOpen })); }
+  // Full-size figure viewer. A table thumbnail is capped at 88px tall, which is
+  // enough to recognise a pedigree symbol and not enough to read an ECG.
+  openFigure(src, caption) {
+    if (src) this.setState({ figureSrc: src, figureCaption: caption || '' });
+  }
+  closeFigure() { this.setState({ figureSrc: '', figureCaption: '' }); }
 
   // The ProgramFunnel modal is retired (Student-IA Phase B). Switching subjects
   // now goes through Browse (the store) — the only place a course is chosen.
@@ -885,15 +942,18 @@ class Component extends DCLogic {
       correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
       yourTime: this.fmt(yourTimeSec),
       explParas: explanation.map(t => ({ text: t, runs: this.runs(t) })),
-      explImages: explImages.map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
+      explImages: explImages.map(im => this.figurePart(im.src, im.caption || '')),
       explTables: explTables.map(t => ({
         title: this.plain(t.title || ''), hasTitle: !!(t.title && t.title.trim()),
         headers: (t.headers || []).map(h => ({ text: this.plain(h), runs: this.runs(h) })),
-        rows: (t.rows || []).map(r => ({ cells: r.map(c => ({ text: this.plain(c), runs: this.runs(c) })) }))
+        rows: (t.rows || []).map((r, ri) => ({ zebra: ri % 2 ? 'background:#fafafc' : '', cells: r.map(c => this.cellView(c)) }))
       })),
       authored: false, showStemSlot: false, showExplSlot: false,
       hasQImage: !!(q.images && q.images.length), qImage: q.image || '',
-      qImages: (q.images || []).map(im => ({ src: im.src, caption: im.caption || '', hasCaption: !!(im.caption && im.caption.trim()) })),
+      qImages: (q.images || []).map(im => this.figurePart(im.src, im.caption || '')),
+      figureOpen: !!s.figureSrc, figureSrc: s.figureSrc, figureCaption: s.figureCaption,
+      figureHasCaption: !!(s.figureCaption && s.figureCaption.trim()),
+      closeFigure: () => this.closeFigure(),
       whyNot: '',
       whyNotList: whyNotList,
       hasWhyNotList: whyNotList.length > 0,
