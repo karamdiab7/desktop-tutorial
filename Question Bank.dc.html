@@ -632,6 +632,10 @@ class Component extends DCLogic {
           this.setState({ grading: false });
           return;
         }
+        // The answer is now recorded server-side, so every cached progress
+        // number is out of date — here and in any other open tab. Drop them so
+        // the next page a student opens asks rather than showing the old count.
+        if (window.RecallProgress) RecallProgress.changed();
         const info = { correctLetter: String(d.correctLetter || '').toUpperCase(), correct: !!d.correct, explanationBlocks: d.explanationBlocks || [], wrongWhy: d.wrongWhy || {} };
         this.setState(st => ({
           grading: false, submitted: true,

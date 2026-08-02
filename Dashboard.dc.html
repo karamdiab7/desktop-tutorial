@@ -232,7 +232,13 @@ class Component extends DCLogic {
   state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
     profile: {}, subjects: [], subjStats: [], topicProg: [], days: [], recentAttempts: [], flaggedCount: 0, resume: null };
 
-  componentDidMount() { this.load(); }
+  componentDidMount() {
+    this.load();
+    // Progress can change while this page is open — the student answers in
+    // another tab, or resets. RecallProgress fires here and in every other tab,
+    // and the caches have already been dropped, so this re-read is fresh.
+    if (window.RecallProgress) RecallProgress.onChange(() => this.load());
+  }
 
   retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 

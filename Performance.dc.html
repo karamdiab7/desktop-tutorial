@@ -166,6 +166,10 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.load();
+    // Progress can change while this page is open — the student answers in
+    // another tab, or resets. RecallProgress fires here and in every other tab,
+    // and the caches have already been dropped, so this re-read is fresh.
+    if (window.RecallProgress) RecallProgress.onChange(() => this.load());
     // the shared rail's data (unlocked subjects + counts + resume); render it
     // from cache instantly, then fill in — never blocks the page
     const cached = RecallNav.cached();

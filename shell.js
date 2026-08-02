@@ -128,6 +128,13 @@
     put: function (key, data) {
       try { localStorage.setItem(cacheKey(key), JSON.stringify({ t: Date.now(), d: data })); } catch (e) {}
     },
+    // Drop one entry. Stale-while-revalidate is right for a page load and wrong
+    // straight after the student changed something: rendering the last-known
+    // numbers first makes a reset look like it did nothing. Anything that
+    // changes progress calls this, so the next render has to go and ask.
+    drop: function (key) {
+      try { localStorage.removeItem(cacheKey(key)); } catch (e) {}
+    },
     clear: function () {
       try {
         for (var i = localStorage.length - 1; i >= 0; i--) {
@@ -136,6 +143,47 @@
         }
       } catch (e) {}
     }
+  };
+
+  // ---- progress changed: refresh here, and in every other open tab ----------
+  // The cached slices that describe progress. A change to any of them
+  // invalidates all of them, because they are different views of one thing.
+  var PROGRESS_KEYS = ['nav', 'dashboard', 'practice', 'performance', 'createtest', 'saved'];
+  var PING = 'recall-progress-ping';
+  var listeners = [];
+
+  function onProgressChanged(fn) { if (typeof fn === 'function') listeners.push(fn); }
+
+  function fireLocal() {
+    for (var i = 0; i < listeners.length; i++) {
+      try { listeners[i](); } catch (e) {}
+    }
+  }
+
+  // Call after answering, resetting, or building a block.
+  function progressChanged() {
+    for (var i = 0; i < PROGRESS_KEYS.length; i++) window.RecallCache.drop(PROGRESS_KEYS[i]);
+    // localStorage 'storage' events fire in OTHER tabs only, never the writer —
+    // so the writing tab is refreshed directly and the others by the ping.
+    try { localStorage.setItem(PING, String(Date.now())); } catch (e) {}
+    fireLocal();
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (!e || e.key !== PING) return;
+    for (var i = 0; i < PROGRESS_KEYS.length; i++) window.RecallCache.drop(PROGRESS_KEYS[i]);
+    fireLocal();
+  });
+
+  // Coming back to a tab that was left open: its numbers may be minutes stale.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') fireLocal();
+  });
+
+  window.RecallProgress = {
+    changed: progressChanged,
+    onChange: onProgressChanged,
+    keys: PROGRESS_KEYS
   };
 
   // ---- emphasis in question content ----------------------------------------

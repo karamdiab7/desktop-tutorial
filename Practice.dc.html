@@ -344,6 +344,10 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.load();
+    // Progress can change while this page is open — the student answers in
+    // another tab, or resets. RecallProgress fires here and in every other tab,
+    // and the caches have already been dropped, so this re-read is fresh.
+    if (window.RecallProgress) RecallProgress.onChange(() => this.load());
     const cached = RecallNav.cached();
     if (cached) this.setState({ navCtx: cached });
     RecallNav.load().then(ctx => this.setState({ navCtx: ctx }));
@@ -493,6 +497,14 @@ class Component extends DCLogic {
     if (!st.resetProg && !st.resetSaved && !st.resetTests) return;
     const jobs = [];
     if (st.resetProg) {
+      // The answers themselves. Progress is now read from question_responses
+      // (the live record submit_answer writes), so a reset that clears only the
+      // in-flight sessions leaves every number exactly where it was — the reset
+      // would appear to do nothing at all.
+      jobs.push(RecallAuth.authedFetch('/rest/v1/question_responses?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
+      // Finished sets, or Performance keeps reporting the old accuracy and
+      // time. attempt_items goes with them via the cascade.
+      jobs.push(RecallAuth.authedFetch('/rest/v1/attempts?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
       jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=eq.' + encodeURIComponent('qbank:' + name), { method: 'DELETE' }));
       // topic-block sessions live under qbank:<subject>:topic:<topic>
       jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=like.' + encodeURIComponent('qbank:' + name + ':topic:*'), { method: 'DELETE' }));
@@ -510,7 +522,11 @@ class Component extends DCLogic {
     // their questions back into the Unused pool — a question is "used" because
     // it was allocated to a block, so the block has to go for it to return.
     if (st.resetTests) jobs.push(RecallAuth.authedFetch('/rest/v1/custom_tests?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
-    Promise.all(jobs).then(() => this.setState({ resetDone: true }, () => this.load())).catch(() => this.setState({ resetDone: true }));
+    Promise.all(jobs).then(() => {
+      // every cached progress number is now wrong, in this tab and any other
+      if (window.RecallProgress) RecallProgress.changed();
+      this.setState({ resetDone: true }, () => this.load());
+    }).catch(() => this.setState({ resetDone: true }));
   }
 
   renderVals() {
