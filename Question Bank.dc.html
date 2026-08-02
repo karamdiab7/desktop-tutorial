@@ -35,7 +35,7 @@
 
   <header style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 20px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #d2d2d7;z-index:5">
     <div style="display:flex;align-items:center;gap:16px;min-width:0">
-      <a href="Dashboard.dc.html" title="Back to dashboard" style="display:flex;align-items:center;gap:6px;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,sans-serif);font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;flex:none"><span style="font-size:17px;line-height:1;color:rgba(0,0,0,.4)">‹</span>777Uni</a>
+      <a href="Dashboard.dc.html" onClick="{{ goBack }}" title="{{ backTitle }}" style="display:flex;align-items:center;gap:6px;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,sans-serif);font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;flex:none"><span style="font-size:17px;line-height:1;color:rgba(0,0,0,.4)">‹</span>777Uni</a>
       <div style="height:24px;width:1px;background:#d2d2d7"></div>
       <button onClick="{{ toggleFlag }}" title="Flag this item for review" style="{{ flagBtnStyle }}">
         <i data-lucide="flag"></i><span style="font-size:13px;font-weight:400">{{ flagLabel }}</span>
@@ -91,6 +91,16 @@
           <span style="{{ subjectChipStyle }}">{{ subjectChip }}</span>
           <sc-if value="{{ hasPaper }}" hint-placeholder-val="{{ true }}"><span style="{{ paperChipStyle }}"><i data-lucide="book-marked" style="width:14px;height:14px"></i>{{ paperLabel }}</span></sc-if>
         </div>
+        <!-- the block couldn't be built, so this is a slice of the topic, not the
+             topic. Say so — a silent cap reads as "that's all there is". -->
+        <sc-if value="{{ isCapped }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:flex-start;gap:9px;background:#fff8e6;border:1px solid #f2e2b8;border-radius:10px;padding:11px 13px;margin-bottom:18px">
+          <i data-lucide="alert-triangle" style="width:15px;height:15px;color:#b25000;flex:none;margin-top:1px"></i>
+          <div style="font-size:13px;line-height:1.5;letter-spacing:-.1px;color:rgba(0,0,0,.72)">{{ cappedMsg }}
+            <button onClick="{{ retryLoad }}" style="border:none;background:none;padding:0;margin-left:4px;color:#0071e3;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline">Try again</button>
+          </div>
+        </div>
+        </sc-if>
         <div ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
           <p style="margin:0 0 14px">{{ stemText }}</p>
           <p style="margin:0;font-weight:600;color:#1d1d1f">{{ questionText }}</p>
@@ -159,15 +169,17 @@
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <div style="{{ statsGridStyle }}">
               <div style="background:#fff;border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:3px">
                 <span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.48);font-weight:400">Correct answer</span>
                 <span style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ correctStat }}</span>
               </div>
+              <sc-if value="{{ hasPeer }}" hint-placeholder-val="{{ false }}">
               <div style="background:#fff;border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:3px">
-                <span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.48);font-weight:400">Got it right</span>
+                <span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.48);font-weight:400">Peers who got it right</span>
                 <span style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ peerPct }}</span>
               </div>
+              </sc-if>
               <div style="background:#fff;border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:3px">
                 <span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.48);font-weight:400">Your time</span>
                 <span style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ yourTime }}</span>
@@ -319,6 +331,7 @@ class Component extends DCLogic {
     loading: true,
     bootMsg: '',
     loadErr: false,     // a failed load, distinct from "no questions exist"
+    cappedTotal: 0,     // set when a topic fell back to a capped slice
     trialUsed: 0,
     needSignIn: false,
     notes: '',
@@ -347,7 +360,7 @@ class Component extends DCLogic {
       : (s.bootMsg || 'No questions available.');
     return this.QUESTIONS[s.idx] || this.placeholderQ(msg);
   }
-  retryLoad() { this.setState({ loading: true, loadErr: false, bootMsg: '' }, () => this.loadQuestionSet()); }
+  retryLoad() { this.setState({ loading: true, loadErr: false, cappedTotal: 0, bootMsg: '' }, () => this.loadQuestionSet()); }
 
   // ---------- live question loading (from the questions table) ----------
   normChoices(raw) {
@@ -371,6 +384,18 @@ class Component extends DCLogic {
   // Ceiling for the unscoped subject fallback — a block is always finite.
   SUBJECT_FALLBACK_LIMIT = 20;
 
+  // How many questions the topic actually has, so a capped fallback can say so.
+  // PostgREST returns the total in Content-Range when asked for a head count.
+  countTopic(filter) {
+    RecallAuth.authedFetch('/rest/v1/questions?' + filter.replace(/&limit=\d+/, '') + '&select=id',
+      { headers: { 'Prefer': 'count=exact', 'Range': '0-0' } })
+      .then(r => {
+        const cr = r.headers.get('content-range') || '';
+        const total = parseInt((cr.split('/')[1] || ''), 10);
+        if (total > this.SUBJECT_FALLBACK_LIMIT) this.setState({ cappedTotal: total });
+      }).catch(() => {});
+  }
+
   fetchQuestions(filter) {
     return RecallAuth.authedFetch('/rest/v1/questions?' + filter + '&select=id,topic,stem,choices,image,images&order=created_at').then(r => r.json());
   }
@@ -380,6 +405,11 @@ class Component extends DCLogic {
                      : ('subject=eq.' + encodeURIComponent(name || '') + '&status=eq.Published');
     // a Practice topic block hands off just that topic — the set is topic-scoped
     if (this.state.topic) filter += '&topic=eq.' + encodeURIComponent(this.state.topic);
+    // Reaching here WITH a topic means the block wasn't built — the runner is
+    // about to serve a capped slice instead of the topic. Count the topic first
+    // so the student is told, rather than silently getting 20 of 92. A silent
+    // cap is exactly what hid the split-session bug for weeks.
+    if (this.state.topic) this.countTopic(filter);
     // Every block is finite. A topic normally arrives as a built custom_tests
     // pool; this path is the fallback when that write failed, and a whole course
     // never has a bounded set — cap both rather than serving 92 or 400 at once.
@@ -722,7 +752,10 @@ class Component extends DCLogic {
     const q = this.cur();
     const info = s.submittedInfo[s.idx] || {};
     const correct = String(info.correctLetter || '');      // known only after submit_answer
-    const peer = false;                                    // students have no per-choice cohort stats
+    // Real cohort statistics arrive with roadmap B2 (an aggregate over
+    // question_responses, gated on a minimum sample). Until then there is no
+    // honest number, so the tile does not render at all.
+    const peer = false, peerPct = '';
     const paperLabel = '';                                 // not exposed to students
     const isCorrect = !!info.correct;
     const correctChoice = q.choices.find(c => c.letter === correct) || { text: '' };
@@ -829,7 +862,21 @@ class Component extends DCLogic {
       itemNo: s.idx + 1, itemTotal: this.QUESTIONS.length, qidLabel: q.qid,
       subjectChip: shortSubj,
       stemText: q.stem, questionText: q.question,
+      // the href stays as a real link so middle-click and "open in new tab" keep
+      // working; the handler is what makes a plain click go somewhere useful
+      goBack: (e) => {
+        if (!window.RecallNav || !RecallNav.back) return;
+        if (e && e.preventDefault) e.preventDefault();
+        RecallNav.back('Dashboard.dc.html');
+      },
+      backTitle: 'Back to ' + (window.RecallNav && RecallNav.backLabel
+        ? RecallNav.backLabel('Dashboard.dc.html') : 'dashboard'),
       showLoadError: !!s.loadErr, retryLoad: () => this.retryLoad(), retryLoadLabel: 'Try again',
+      isCapped: !!s.cappedTotal,
+      cappedMsg: s.cappedTotal
+        ? ('Showing ' + this.QUESTIONS.length + ' of ' + s.cappedTotal + ' questions in ' +
+           (s.topic || 'this topic') + ' — the full block could not be built.')
+        : '',
       stemFigId: 'stem-fig-' + q.qid, explFigId: 'expl-fig-' + q.qid,
       correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
       yourTime: this.fmt(yourTimeSec),
@@ -861,7 +908,15 @@ class Component extends DCLogic {
       gridCols: s.submitted ? 'minmax(0,1.04fr) minmax(0,0.96fr)' : 'minmax(0,1fr) minmax(0,0.74fr)',
       locked: !s.submitted, submitted: s.submitted,
       bannerStyle, bannerIcon, bannerTitle, bannerSub, bannerIconWrap,
-      peerPct: peer ? '71%' : 'Hidden',
+      // The peer tile is hidden until there is a real cohort figure to put in
+      // it (roadmap B2 aggregates question_responses across users). It used to
+      // render "Hidden", which spent a third of the stats row telling a paying
+      // student nothing; and the other branch of that expression was a
+      // hard-coded "71%" waiting to be switched on. Neither is worth shipping —
+      // show the number when it is true, and reclaim the space until then.
+      hasPeer: peer, peerPct: peerPct,
+      statsGridStyle: 'display:grid;grid-template-columns:' +
+        (peer ? '1fr 1fr 1fr' : '1fr 1fr') + ';gap:10px',
       onPrev: () => this.prev(), palette,
       primaryAction, primaryBtnStyle, primaryLabel, primaryIcon, primaryDisabled,
       notesOpen: s.notesOpen, notes: s.notes, onNotesChange: (e) => this.onNotesChange(e),

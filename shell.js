@@ -405,9 +405,45 @@
     });
   }
 
+  // ---- back ----------------------------------------------------------------
+  // "Back" should mean the page you came from. Every back affordance used to be
+  // a hardcoded link to Dashboard, so a student who reached the runner from
+  // Performance was sent somewhere they had never been.
+  //
+  // history.back() alone is not enough: arriving by a fresh tab, a bookmark, or
+  // a redirect leaves nothing to go back to, and the button does nothing at all.
+  // So: trust the referrer when it is a page of ours, fall back to history, and
+  // only then to Dashboard.
+  function back(fallback) {
+    var here = location.pathname.split('/').pop();
+    var ref = '';
+    try { ref = document.referrer || ''; } catch (e) {}
+    if (ref && ref.indexOf(location.origin) === 0) {
+      var page = ref.split('?')[0].split('#')[0].split('/').pop();
+      if (page && page !== here && /\.dc\.html$/i.test(page)) { go(page); return; }
+    }
+    if (history.length > 1) { history.back(); return; }
+    go(fallback || 'Dashboard.dc.html');
+  }
+
+  // What the back button should be labelled, when we know where it goes.
+  function backLabel(fallback) {
+    var ref = '';
+    try { ref = document.referrer || ''; } catch (e) {}
+    if (ref && ref.indexOf(location.origin) === 0) {
+      var page = decodeURIComponent(ref.split('?')[0].split('#')[0].split('/').pop() || '');
+      var here = location.pathname.split('/').pop();
+      if (page && page !== here && /\.dc\.html$/i.test(page)) {
+        return page.replace(/\.dc\.html$/i, '');
+      }
+    }
+    return (fallback || 'Dashboard.dc.html').replace(/\.dc\.html$/i, '');
+  }
+
   window.RecallNav = {
     build: build, load: load,
     go: go, goPractise: goPractise, goSubject: goSubject, goResume: goResume, launchQuestionBank: launchQuestionBank,
+    back: back, backLabel: backLabel,
     cached: function () { return (window.RecallCache && RecallCache.get('nav')) || null; }
   };
 })();

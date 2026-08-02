@@ -432,19 +432,34 @@ class Component extends DCLogic {
   enterSubject(name) { this.setState({ subject: name, view: 'subject' }); }
   backToLibrary() { this.setState({ view: 'library' }); }
 
-  handoff(sub, topic) {
+  // SUBJECT-level hand-off only — for routing to the test builder, or opening a
+  // saved custom test that carries its own pool and id.
+  //
+  // It deliberately takes no topic. It used to, and that was the bug: a topic
+  // handed over this way arrived without a custom_tests block, so the runner
+  // had no pool and saved progress under a different key than the same topic
+  // opened from the Dashboard. Launching a topic goes through
+  // RecallNav.goPractise, which builds or resumes the block. Keeping the
+  // parameter out means that cannot silently come back.
+  handoff(sub) {
     try {
       localStorage.setItem('recall-subject', sub.name);
       if (sub.id) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
-      // a topic block launches just that topic; anything else clears the hand-off
-      if (topic) localStorage.setItem('recall-topic', topic); else localStorage.removeItem('recall-topic');
+      localStorage.removeItem('recall-topic');
       sessionStorage.setItem('recall-direct', '1');
     } catch (e) {}
   }
+  // Every route into a topic MUST go through RecallNav, or it becomes a
+  // different session. This page used to write the hand-off itself, which left
+  // out the custom_tests block id — so the runner had no pool (falling back to
+  // a 20-question slice of the topic) and saved progress under
+  // "qbank:<subject>:topic:<topic>" instead of "qbank:test:<id>". Opening
+  // Cardiology here and from the Dashboard produced two separate sessions with
+  // separate answers. One launcher, one session.
   launch(name, topic) {
     const sub = this.subjByName(name); if (!sub) return;
-    this.handoff(sub, topic || null);
-    window.location.href = 'Question Bank.dc.html';
+    if (topic) { RecallNav.goPractise(sub, topic); return; }
+    RecallNav.goSubject(sub);
   }
   startAll(name) { this.launch(name); }
 
