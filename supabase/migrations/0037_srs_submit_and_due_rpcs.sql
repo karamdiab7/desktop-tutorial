@@ -1,0 +1,27 @@
+-- =============================================================
+-- 777Uni — submit_answer schedules the next review, plus the two read RPCs
+-- the "Due today" card needs.  [APPLIED 2026-08-02]
+--
+-- submit_answer's deployed definition was taken from pg_get_functiondef and
+-- extended, so nothing live (the trial gate, the enrollment check, the daily
+-- counter) was dropped in the process. Only the question_responses upsert
+-- changed: it now advances the ladder on a correct answer, resets to step 1 on
+-- a wrong one, and writes due_at. See 0036 for why the gaps are 1/3/7/16/35/90
+-- and why a lapse returns to one day rather than to zero.
+--
+-- due_review_counts() / due_review_ids() are SECURITY DEFINER and key off
+-- auth.uid(), so a student can only ever see or build from their own schedule.
+-- Both also require a live enrollment for the subject: a lapsed enrollment must
+-- not keep handing out questions through the review path. Verified by
+-- impersonation — the owning user gets 19 ids for their course, a different
+-- uuid asking for the same subject gets 0.
+--
+-- due_review_ids orders by due_at ascending: most overdue first, because the
+-- questions closest to being forgotten are the ones worth the next ten minutes.
+--
+-- The full text of all three is in the database; this file records the change.
+-- Re-generate with:
+--   select pg_get_functiondef(oid) from pg_proc
+--    where proname in ('submit_answer','due_review_counts','due_review_ids')
+--      and pronamespace = 'public'::regnamespace;
+-- =============================================================

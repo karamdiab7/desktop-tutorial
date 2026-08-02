@@ -453,6 +453,59 @@
     });
   }
 
+  // ---- due review ----------------------------------------------------------
+  // Build a block from the questions the schedule says are due (see migrations
+  // 0036/0037). Same shape as a topic block, so the runner, the resume strip
+  // and progress saving all work unchanged — it is just a different way of
+  // choosing which questions go in.
+  function goDue(sub, limit) {
+    if (!sub || !sub.id) return;
+    var A = window.RecallAuth;
+    var handoff = function (testId) {
+      try {
+        localStorage.setItem('recall-subject', sub.name || '');
+        localStorage.setItem('recall-subject-id', sub.id);
+        // a review block spans topics by design — never inherit a topic filter
+        localStorage.removeItem('recall-topic');
+        if (testId) localStorage.setItem('recall-test-id', testId); else localStorage.removeItem('recall-test-id');
+        sessionStorage.setItem('recall-direct', '1');
+      } catch (e) {}
+      go('Question Bank.dc.html');
+    };
+    if (!A || !A.isSignedIn()) { handoff(null); return; }
+    var uid = A.userId();
+    A.authedFetch('/rest/v1/rpc/due_review_ids', {
+      method: 'POST',
+      body: JSON.stringify({ p_subject_id: sub.id, p_limit: limit || 40 })
+    }).then(function (r) { return r.json(); }).then(function (rows) {
+      // the RPC returns a set of ids; PostgREST gives scalars as bare values
+      var ids = (Array.isArray(rows) ? rows : []).map(function (x) {
+        return (x && typeof x === 'object') ? (x.due_review_ids || x.question_id) : x;
+      }).filter(Boolean);
+      if (!ids.length) { handoff(null); return; }
+      return A.authedFetch('/rest/v1/custom_tests', {
+        method: 'POST', headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify({
+          user_id: uid, subject_id: sub.id, subject: sub.name,
+          topics: [], question_count: ids.length, mode: 'review', pool: ids, done: 0
+        })
+      }).then(function (r) { return r.json(); }).then(function (out) {
+        var row = Array.isArray(out) && out[0];
+        if (window.RecallProgress) RecallProgress.changed();
+        handoff(row && row.id ? row.id : null);
+      });
+    }).catch(function () { handoff(null); });
+  }
+
+  function dueCounts() {
+    var A = window.RecallAuth;
+    if (!A || !A.isSignedIn()) return Promise.resolve([]);
+    return A.authedFetch('/rest/v1/rpc/due_review_counts', { method: 'POST', body: '{}' })
+      .then(function (r) { return r.json(); })
+      .then(function (rows) { return Array.isArray(rows) ? rows : []; })
+      .catch(function () { return []; });
+  }
+
   // ---- back ----------------------------------------------------------------
   // "Back" should mean the page you came from. Every back affordance used to be
   // a hardcoded link to Dashboard, so a student who reached the runner from
@@ -491,6 +544,7 @@
   window.RecallNav = {
     build: build, load: load,
     go: go, goPractise: goPractise, goSubject: goSubject, goResume: goResume, launchQuestionBank: launchQuestionBank,
+    goDue: goDue, dueCounts: dueCounts,
     back: back, backLabel: backLabel,
     cached: function () { return (window.RecallCache && RecallCache.get('nav')) || null; }
   };

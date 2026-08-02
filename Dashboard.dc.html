@@ -77,6 +77,28 @@
       </div>
     </sc-if>
 
+    <!-- Due for review: the questions the schedule says are about to be
+         forgotten. Sits above the primary action because it is the highest-value
+         ten minutes available, and it only appears when something is actually
+         due — an empty review card every day trains people to ignore it. -->
+    <sc-if value="{{ hasDue }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-bottom:14px">
+      <div style="background:#fff;border-radius:12px;padding:22px 24px;box-shadow:rgba(0,0,0,.06) 0 1px 3px;border-left:4px solid #ff9f0a">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#b25000;margin-bottom:7px">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg>
+              Due for review
+            </div>
+            <div style="font-size:22px;font-weight:600;letter-spacing:-.4px;color:#1d1d1f">{{ dueTitle }}</div>
+            <div style="font-size:14.5px;letter-spacing:-.2px;color:rgba(0,0,0,.55);margin-top:5px">{{ dueMeta }}</div>
+          </div>
+          <button onClick="{{ goDue }}" style="flex:none;height:46px;padding:0 24px;border-radius:980px;border:none;background:#1d1d1f;color:#fff;font-size:15.5px;font-weight:500;letter-spacing:-.3px;font-family:inherit;cursor:pointer">{{ dueLabel }}</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
     <!-- One primary action, always: resume an open session, jump back in, or get started -->
     <sc-if value="{{ hasAction }}" hint-placeholder-val="{{ true }}">
     <div style="margin-bottom:14px">
@@ -230,17 +252,26 @@ class Component extends DCLogic {
   // hasData = we have something real on screen (fresh or cached), so a later
   // failure degrades to a toast-free "stale" page instead of an error wall
   state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
-    profile: {}, subjects: [], subjStats: [], topicProg: [], days: [], recentAttempts: [], flaggedCount: 0, resume: null };
+    profile: {}, subjects: [], subjStats: [], topicProg: [], days: [], recentAttempts: [], flaggedCount: 0, resume: null,
+    due: [] };   // [{subject_id, subject, due}] from the spaced-repetition schedule
 
   componentDidMount() {
     this.load();
+    this.loadDue();
     // Progress can change while this page is open — the student answers in
     // another tab, or resets. RecallProgress fires here and in every other tab,
     // and the caches have already been dropped, so this re-read is fresh.
     if (window.RecallProgress) RecallProgress.onChange(() => this.load());
   }
 
-  retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
+  // Separate from load(): the due count must not be able to fail the whole
+  // dashboard, and it comes from an RPC rather than the same query batch.
+  loadDue() {
+    if (!window.RecallNav || !RecallNav.dueCounts) return;
+    RecallNav.dueCounts().then(rows => this.setState({ due: rows || [] }));
+  }
+
+  retry() { this.setState({ retrying: true, err: false }, () => { this.load(); this.loadDue(); }); }
 
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
@@ -522,6 +553,28 @@ class Component extends DCLogic {
         ? 'Your progress is safe — this was a problem loading it, not saving it. Try again in a moment.'
         : 'You appear to be offline. Reconnect and try again — nothing has been lost.',
       retry: () => this.retry(), retrying: s.retrying, retryLabel: s.retrying ? 'Retrying…' : 'Try again',
+      // Due for review — only rendered when something actually is due.
+      // Totals across courses, but the button opens the course with the most
+      // waiting, because one block of 40 is a study session and five blocks of
+      // eight is a chore.
+      ...(() => {
+        const due = (s.due || []).filter(d => (d.due || 0) > 0);
+        const total = due.reduce((n, d) => n + (d.due || 0), 0);
+        const top = due[0] || null;
+        return {
+          hasDue: total > 0,
+          dueTitle: total === 1 ? '1 question is due' : total + ' questions are due',
+          dueMeta: !top ? ''
+            : due.length === 1
+              ? ('From ' + top.subject + ' — questions you answered before, back at the point you\'re most likely to forget them.')
+              : (top.due + ' in ' + top.subject + ', the rest across your other courses.'),
+          dueLabel: 'Review ' + Math.min(total, 40),
+          goDue: () => {
+            if (!top || !window.RecallNav || !RecallNav.goDue) return;
+            RecallNav.goDue({ id: top.subject_id, name: top.subject }, 40);
+          }
+        };
+      })(),
       hasAction: !!action,
       actionKicker: action ? action.kicker : '',
       actionTitle: action ? action.title : '',
