@@ -31,6 +31,55 @@ BOLD, HL = '**', '=='
 MARKS = (BOLD, HL)
 MARKED_RE = re.compile(r'(\*\*|==)(.+?)\1', re.S)
 
+# A figure that lives INSIDE a table cell, carried in the cell's own string.
+#
+# Cells are plain strings everywhere in this pipeline — the canonical ordering,
+# restore_bold, repair_tables and both renderers all assume it — so a figure
+# travels the same way emphasis does, as a marker, rather than by turning the
+# cell into an object and breaking all of them.
+#
+# It matters because these figures ARE the row. In a pedigree legend the symbol
+# is the whole left column; hoisting it out leaves 22 blank cells and 22 loose
+# images that no longer say which is which.
+IMG_RE = re.compile(r'!\[([^\]]*)\]\(([^)]+)\)')
+
+
+def img_marker(src, caption=""):
+    """`![caption](src)` — markdown's image syntax, chosen because it is already
+    unambiguous and nothing in medical prose looks like it. Brackets and
+    parentheses are stripped from the caption so the marker cannot be broken by
+    its own contents."""
+    cap = re.sub(r'[\[\]()\r\n]+', ' ', caption or '').strip()
+    return "![%s](%s)" % (cap, (src or '').strip())
+
+
+def map_figure_srcs(exp, fn):
+    """Apply `fn` to the src of every figure in an explanation, storing whatever
+    it returns (None = leave this one alone).
+
+    Two shapes of figure, one walk. A figure is usually its own block, but a
+    figure inside a table cell rides in the cell's string as ![caption](src).
+    Every pass that hosts, re-hosts or audits a figure has to see both — a pass
+    that only knows about blocks leaves in-cell figures pointing at whatever URL
+    MCQology served them from, and reports success while doing it.
+    """
+    def in_cell(m):
+        new = fn(m.group(2))
+        return img_marker(new, m.group(1)) if new else m.group(0)
+
+    for b in exp:
+        if not isinstance(b, dict):
+            continue
+        if b.get("type") == "image":
+            new = fn(b.get("src", ""))
+            if new:
+                b["src"] = new
+        elif b.get("type") == "table":
+            for r in b.get("rows") or []:
+                for i, c in enumerate(r):
+                    if isinstance(c, str) and IMG_RE.search(c):
+                        r[i] = IMG_RE.sub(in_cell, c)
+
 
 def unmark(s):
     """Drop emphasis markers. Used wherever the text is matched or compared —
@@ -203,9 +252,17 @@ class ExplParser(HTMLParser):
             if tag not in BLOCK_TAGS:
                 return
         if tag == 'img':
+            src, cap = norm_src(a.get('src', '')), a.get('alt', '') or ''
+            if self.in_table and self.cell is not None:
+                # Keep it in the row it illustrates. This check has to come
+                # before the hoist below: without it every figure inside a <td>
+                # was flushed out as a top-level block, which emptied the cell
+                # and left the images in a heap beside the table with nothing
+                # tying them back to their rows.
+                self.cell.append(img_marker(src, cap))
+                return
             self._flush()
-            self.blocks.append({"type": "image", "src": norm_src(a.get('src', '')),
-                                "caption": a.get('alt', '') or ''})
+            self.blocks.append({"type": "image", "src": src, "caption": cap})
             return
         if tag == 'table':
             self._flush()
@@ -322,7 +379,10 @@ def finalize_table(rows):
     # are longer rows beneath it
     if len(data) >= 2:
         first = flat(data[0])
-        if len(first) >= 2 and all(0 < len(unmark(x).split()) <= 4 for x in first):
+        # A cell holding only a figure is not a short header cell — measuring the
+        # marker as a word would call a row of symbols a header and eat it.
+        if (len(first) >= 2 and not any(IMG_RE.search(x or '') for x in first)
+                and all(0 < len(unmark(x).split()) <= 4 for x in first)):
             # the header row already renders bold — markers there would only
             # double up, so it is stored plain
             headers, body = [unmark(x) for x in first], [flat(r) for r in data[1:]]
@@ -428,27 +488,29 @@ def img_key(src):
 
 
 def save_embedded_images(exp, images, missing, host):
-    """Resolve each image block: if the browser embedded its bytes (base64),
-    hand them to `host` (Storage upload or local write) and store the returned
-    src; else flag it as not embedded."""
+    """Resolve every figure — its own block, or one inside a table cell: if the
+    browser embedded its bytes (base64), hand them to `host` (Storage upload or
+    local write) and store the returned src; else flag it as not embedded."""
     if not images:
-        for b in exp:
-            if b["type"] == "image":
-                missing.append(b["src"])
+        def unembedded(src):
+            missing.append(src)
+            return None
+        map_figure_srcs(exp, unembedded)
         return
     loose = {}
     for k, v in images.items():
         loose.setdefault(img_key(k), v)
-    for b in exp:
-        if b["type"] != "image":
-            continue
-        uri = images.get(b["src"]) or loose.get(img_key(b["src"]))
+
+    def hosted(src):
+        uri = images.get(src) or loose.get(img_key(src))
         m = DATAURI_RE.match(uri or "")
         if not m:
-            missing.append(b["src"]); continue
+            missing.append(src)
+            return None
         raw = base64.b64decode(m.group(2))
-        ext = EXT.get(m.group(1).lower(), ".png")
-        b["src"] = host(raw, ext)
+        return host(raw, EXT.get(m.group(1).lower(), ".png"))
+
+    map_figure_srcs(exp, hosted)
 
 
 IMG_TAG_RE = re.compile(r'<img[^>]*>', re.I)
@@ -692,13 +754,20 @@ def main():
         json.dump(uniq, f, ensure_ascii=False, indent=2)
     n_tab = sum(1 for r in uniq for b in r["explanationBlocks"] if b["type"] == "table")
     n_img = sum(1 for r in uniq for b in r["explanationBlocks"] if b["type"] == "image")
+    # figures living in a table cell are hosted like any other, so the run has to
+    # count them or the "embedded & hosted" line silently understates the import
+    n_cell = sum(len(IMG_RE.findall(c)) for r in uniq for b in r["explanationBlocks"]
+                 if b["type"] == "table" for row in (b.get("rows") or []) for c in row
+                 if isinstance(c, str))
     no_correct = [r["_src_id"] for r in uniq if not r["correct"]]
     print(f"questions: {len(uniq)}" + (f" / {total} in session" if total else ""))
     print(f"figures hosted on: {where}")
     n_qimg = sum(len(r.get("images") or []) for r in uniq)
     n_qwith = sum(1 for r in uniq if r.get("images"))
-    print(f"table blocks: {n_tab} | image blocks: {n_img} "
-          f"(figures embedded & hosted: {n_img - len(missing)}, not embedded: {len(missing)})")
+    print(f"table blocks: {n_tab} | image blocks: {n_img}"
+          + (f" | figures in table cells: {n_cell}" if n_cell else "")
+          + f" (figures embedded & hosted: {n_img + n_cell - len(missing)}, "
+            f"not embedded: {len(missing)})")
     print(f"question figures (shown with the stem): {n_qimg} across {n_qwith} question(s)")
     conf = {}
     for r in uniq:

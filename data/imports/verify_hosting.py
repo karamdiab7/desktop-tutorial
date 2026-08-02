@@ -48,6 +48,10 @@ PAGE = 500
 # is third-party content too.
 URL_RE = re.compile(r'https?://[^\s"\'<>)\]]+')
 
+# A figure stored inside a table cell, as ![caption](src). Only the src is
+# captured — the caption is prose, and this file audits where bytes come from.
+CELL_IMG_RE = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
+
 # Relative paths the converter writes before hosting. Not third-party, but not
 # servable either — the site cannot load them, which is the bug that started all
 # of this.
@@ -109,6 +113,18 @@ def urls_in(q):
     for i, b in enumerate(q.get("explanationBlocks") or q.get("explanation_blocks") or []):
         if isinstance(b, dict) and b.get("src"):
             found.append(("block[%d]" % i, b["src"]))
+        # A figure inside a table cell rides in the cell's string as
+        # ![caption](src). The sweep below would catch an http one as "text",
+        # but an assets/imported/ path is not a URL and would be caught by
+        # nothing at all — the gate would pass a question whose legend points at
+        # a local file that was never uploaded.
+        if isinstance(b, dict) and b.get("type") == "table":
+            for ri, row in enumerate(b.get("rows") or []):
+                for ci, cell in enumerate(row):
+                    if not isinstance(cell, str):
+                        continue
+                    for m in CELL_IMG_RE.finditer(cell):
+                        found.append(("block[%d].rows[%d][%d]" % (i, ri, ci), m.group(1)))
     seen = {u for _, u in found}
     for u in URL_RE.findall(json.dumps(q, ensure_ascii=False)):
         if u not in seen:

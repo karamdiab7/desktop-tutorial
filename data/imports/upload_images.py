@@ -57,6 +57,8 @@ def load_keymap():
         return {}
 LOCAL_PREFIX = "assets/imported/"           # how the DB references local images
 PUBLIC_BASE = "%s/storage/v1/object/public/%s/" % (URL, BUCKET)
+# a figure stored inside a table cell, as ![caption](src)
+CELL_IMG_RE = re.compile(r'!\[([^\]]*)\]\(([^)]+)\)')
 
 KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
 if not KEY:
@@ -336,6 +338,13 @@ def main():
             u = PUBLIC_BASE + key; remote_cache[src] = u; return u
         return None
 
+    def rehost_cell(cell, qid):
+        """Rewrite every figure src inside one table cell, keeping its caption."""
+        def swap(m):
+            nu = new_url_for(m.group(2), qid)
+            return "![%s](%s)" % (m.group(1), nu) if nu else m.group(0)
+        return CELL_IMG_RE.sub(swap, cell)
+
     changed = 0
     for q in questions:
         blocks_touched = imgs_touched = False
@@ -345,6 +354,19 @@ def main():
                 nu = new_url_for(b.get("src"), q["id"])
                 if nu:
                     b["src"] = nu; blocks_touched = True
+            elif b.get("type") == "table":
+                # A figure inside a table cell is carried in the cell's own
+                # string as ![caption](src) — in a legend table the symbol IS
+                # the row. It has to be re-hosted like any other figure; walking
+                # image blocks alone leaves it pointing at MCQology forever,
+                # where verify_hosting can flag it but nothing can fix it.
+                for row in b.get("rows") or []:
+                    for ci, cell in enumerate(row):
+                        if not (isinstance(cell, str) and CELL_IMG_RE.search(cell)):
+                            continue
+                        new_cell = rehost_cell(cell, q["id"])
+                        if new_cell != cell:
+                            row[ci] = new_cell; blocks_touched = True
         # The question's own figures, shown with the stem before answering
         # (migration 0034). These arrive hosted when the converter embeds them,
         # but a question authored in the console can point anywhere, and one of
