@@ -843,9 +843,11 @@
                 <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
                   <div style="margin:0 0 12px">
                     <sc-if value="{{ b.hasTableTitle }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;font-weight:600;color:rgba(0,0,0,.6);margin-bottom:6px">{{ b.tableTitle }}</div></sc-if>
-                    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
-                      <sc-if value="{{ b.hasTableHeader }}" hint-placeholder-val="{{ false }}"><tr><sc-for list="{{ b.tableHeaders }}" as="h" hint-placeholder-count="3"><th style="text-align:left;padding:6px 8px;border-bottom:2px solid rgba(0,0,0,.15);background:#f5f5f7;font-weight:600">{{ h.text }}</th></sc-for></tr></sc-if>
-                      <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr style="{{ r.zebra }}"><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.08);vertical-align:middle"><sc-for list="{{ c.parts }}" as="p" hint-placeholder-count="1"><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ false }}"><img src="{{ p.src }}" alt="{{ p.alt }}" title="Click to enlarge" loading="lazy" onClick="{{ p.onOpen }}" style="display:block;max-width:100%;max-height:88px;width:auto;height:auto;margin:0 auto 2px;border-radius:6px;cursor:zoom-in"></sc-if><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ p.runs }}" as="r2" hint-placeholder-count="1"><span style="{{ r2.style }}">{{ r2.text }}</span></sc-for></sc-if></sc-for></td></sc-for></tr></sc-for>
+                    <!-- Same "Clean lines" treatment as the student's page. The
+                         preview is only worth having if it matches it. -->
+                    <div style="overflow-x:auto;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:#fff"><table style="width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55">
+                      <sc-if value="{{ b.hasTableHeader }}" hint-placeholder-val="{{ false }}"><tr><sc-for list="{{ b.tableHeaders }}" as="h" hint-placeholder-count="3"><th style="text-align:left;vertical-align:bottom;padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.09);background:#f7f7f9;color:rgba(0,0,0,.5);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em">{{ h.text }}</th></sc-for></tr></sc-if>
+                      <sc-for list="{{ b.tableBodyRows }}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.055);vertical-align:top;color:rgba(0,0,0,.82)"><sc-for list="{{ c.parts }}" as="p" hint-placeholder-count="1"><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ false }}"><span style="display:block;text-align:center;margin:0 0 9px"><img src="{{ p.src }}" alt="{{ p.alt }}" title="Click to enlarge" loading="lazy" onClick="{{ p.onOpen }}" style="display:inline-block;max-width:100%;max-height:130px;width:auto;height:auto;border-radius:8px;cursor:zoom-in;background:#fff;border:1px solid rgba(0,0,0,.08);padding:4px"><sc-if value="{{ p.hasCaption }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:5px;font-size:11px;line-height:1.4;color:rgba(0,0,0,.5)">{{ p.caption }}</span></sc-if></span></sc-if><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ p.runs }}" as="r2" hint-placeholder-count="1"><span style="{{ r2.style }}">{{ r2.text }}</span></sc-for></sc-if></sc-for></td></sc-for></tr></sc-for>
                     </table></div>
                   </div>
                 </sc-if>
@@ -864,6 +866,21 @@
 
         <!-- EDIT MODE -->
         <sc-if value="{{ editOn }}" hint-placeholder-val="{{ true }}">
+        <div data-fmt-scope="1">
+        <!-- Formatting toolbar. It does not own any field — it remembers the
+             last one that had a cursor and rewrites that field's value, which
+             is why it can serve the stem, the choices, the explanation and
+             every table cell from one bar. -->
+        <div style="position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;margin-bottom:12px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border:1px solid rgba(0,0,0,.09);border-radius:11px">
+          <button onClick="{{ fmtBold }}" title="Bold" style="{{ fmtBtnBold }}">B</button>
+          <button onClick="{{ fmtItalic }}" title="Italic" style="{{ fmtBtnItalic }}">I</button>
+          <button onClick="{{ fmtHighlight }}" title="Highlight" style="{{ fmtBtnHl }}">H</button>
+          <span style="width:1px;height:20px;background:rgba(0,0,0,.12);margin:0 3px"></span>
+          <sc-for list="{{ fmtColours }}" as="sw" hint-placeholder-count="7"><button onClick="{{ sw.onPick }}" title="{{ sw.title }}" style="{{ sw.style }}"></button></sc-for>
+          <button onClick="{{ fmtColourNone }}" title="Remove colour from the selected words" style="{{ fmtBtnNone }}">✕</button>
+          <span style="flex:1 1 0;min-width:8px"></span>
+          <span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">select words, then click</span>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
           <div><div class="lbl">Subject</div><select value="{{ dSubject }}" onChange="{{ onDSubject }}" class="fld"><sc-for list="{{ subjectOptions }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for></select></div>
           <div><div class="lbl">Topic (category)</div>
@@ -918,6 +935,7 @@
 
         <div class="lbl">Explanation · arrange text and images in the order students see them · **double asterisks** bold a term, ==double equals== highlight it — in table cells too</div>
         <input type="file" ref="{{ expFileRef }}" accept="image/*" multiple onChange="{{ onExpFiles }}" style="display:none">
+        <input type="file" ref="{{ cellFileRef }}" accept="image/*" multiple onChange="{{ onCellFile }}" style="display:none">
         <div onDrop="{{ onDropExp }}" onDragOver="{{ onDragOver }}" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px">
           <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="2">
             <div style="border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:12px;background:#fafafc">
@@ -943,7 +961,7 @@
                     </sc-if>
                     <sc-for list="{{ b.tableEditRows }}" as="r" hint-placeholder-count="3">
                       <tr>
-                        <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:3px;vertical-align:top"><sc-if value="{{ c.simple }}" hint-placeholder-val="{{ true }}"><input value="{{ c.value }}" onChange="{{ c.onChange }}" class="fld" style="height:30px"></sc-if><sc-if value="{{ c.rich }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:4px;min-width:190px"><sc-for list="{{ c.parts }}" as="p" hint-placeholder-count="2"><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ false }}"><input value="{{ p.value }}" onChange="{{ p.onChange }}" class="fld" style="height:28px" placeholder="text"></sc-if><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:4px;background:#f5f5f7;border:1px solid rgba(0,0,0,.07);border-radius:7px;padding:3px"><img src="{{ p.src }}" alt="" title="Click to enlarge" onClick="{{ p.onOpen }}" style="width:34px;height:34px;object-fit:cover;border-radius:5px;cursor:zoom-in;flex:none;background:#fff"><input value="{{ p.alt }}" onChange="{{ p.onAlt }}" class="fld" placeholder="caption" style="flex:1;min-width:0;height:26px;font-size:11.5px"><button onClick="{{ p.onUp }}" title="Move earlier" style="width:22px;height:24px;border:none;border-radius:5px;background:#ececf0;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;font-size:11px;flex:none">↑</button><button onClick="{{ p.onDown }}" title="Move later" style="width:22px;height:24px;border:none;border-radius:5px;background:#ececf0;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;font-size:11px;flex:none">↓</button><button onClick="{{ p.onRemove }}" title="Remove this figure" style="width:22px;height:24px;border:none;border-radius:5px;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;font-size:11px;flex:none">✕</button></div></sc-if></sc-for></div></sc-if></td></sc-for>
+                        <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:3px;vertical-align:top"><sc-if value="{{ c.simple }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:4px"><input value="{{ c.value }}" onChange="{{ c.onChange }}" class="fld" style="height:30px;flex:1;min-width:0"><button onClick="{{ c.onAddImage }}" title="Add a figure to this cell" style="width:24px;height:26px;border:none;border-radius:6px;background:#ececf0;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;font-size:13px;flex:none">+</button></div></sc-if><sc-if value="{{ c.rich }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:4px;min-width:190px"><sc-for list="{{ c.parts }}" as="p" hint-placeholder-count="2"><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ false }}"><input value="{{ p.value }}" onChange="{{ p.onChange }}" class="fld" style="height:28px" placeholder="text"></sc-if><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:4px;background:#f5f5f7;border:1px solid rgba(0,0,0,.07);border-radius:7px;padding:3px"><img src="{{ p.src }}" alt="" title="Click to enlarge" onClick="{{ p.onOpen }}" style="width:34px;height:34px;object-fit:cover;border-radius:5px;cursor:zoom-in;flex:none;background:#fff"><input value="{{ p.alt }}" onChange="{{ p.onAlt }}" class="fld" placeholder="caption" style="flex:1;min-width:0;height:26px;font-size:11.5px"><button onClick="{{ p.onUp }}" title="Move earlier" style="width:22px;height:24px;border:none;border-radius:5px;background:#ececf0;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;font-size:11px;flex:none">↑</button><button onClick="{{ p.onDown }}" title="Move later" style="width:22px;height:24px;border:none;border-radius:5px;background:#ececf0;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;font-size:11px;flex:none">↓</button><button onClick="{{ p.onRemove }}" title="Remove this figure" style="width:22px;height:24px;border:none;border-radius:5px;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;font-size:11px;flex:none">✕</button></div></sc-if></sc-for><button onClick="{{ c.onAddImage }}" title="Add another figure to this cell" style="height:24px;border:none;border-radius:6px;background:#ececf0;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;font-size:11.5px;align-self:flex-start;padding:0 9px">+ figure</button></div></sc-if></td></sc-for>
                         <td style="width:30px;text-align:center;padding:3px"><button onClick="{{ r.onRemoveRow }}" title="Remove row" style="width:24px;height:24px;border-radius:6px;border:none;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;font-size:11px">✕</button></td>
                       </tr>
                     </sc-for>
@@ -982,6 +1000,7 @@
         <div style="display:flex;gap:10px;justify-content:flex-end">
           <button onClick="{{ closeQ }}" style="height:42px;padding:0 20px;border-radius:980px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Cancel</button>
           <button onClick="{{ saveQ }}" style="height:42px;padding:0 22px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">{{ qSaveLabel }}</button>
+        </div>
         </div>
         </sc-if>
       </div>
@@ -1053,6 +1072,16 @@ class Component extends DCLogic {
   qFileRef = React.createRef();
   expFileRef = React.createRef();
   logoFileRef = React.createRef();   // shared file picker for university logo uploads
+  cellFileRef = React.createRef();   // file picker for a figure going into a table cell
+  // The toolbar's colours. Must stay identical to RecallText.colours in
+  // shell.js — the console does not load the student shell (conflicting
+  // .sidenav), so this is the second of two copies, and a value that drifts
+  // means the admin previews a colour the student never sees. Only the NAME is
+  // stored in the question, so nothing here can be reached from the database.
+  COLOURS = {
+    red: '#c8102e', orange: '#9a4b00', green: '#1a7f37', blue: '#0055b8',
+    purple: '#6b21a8', teal: '#0f6f74', grey: '#6e6e73'
+  };
   state = {
     role: 'guest', signedIn: false, checkingRole: true, tab: 'overview',
     figureSrc: '', figureCaption: '',   // full-size figure viewer; '' means closed
@@ -1148,33 +1177,66 @@ class Component extends DCLogic {
   // shell (conflicting .sidenav).
   runs(t) {
     const BOLD = '**', HL = '==';
+    const IT_O = '{i}', IT_C = '{/i}', COL_C = '{/c}';
+    const COL_O = /^\{c:([a-z]+)\}/, COL_ANY = /\{c:[a-z]+\}/g;
     const B = 'font-weight:600;color:#1d1d1f';
     const H = 'background:#fff3bf;border-radius:3px;padding:0 2px';
+    const I = 'font-style:italic';
+    const C = this.COLOURS;
     let str = String(t == null ? '' : t);
     // an unpaired marker is stripped up front, so it can neither show on screen
     // nor emphasise the whole rest of the paragraph
     if (str.split(BOLD).length % 2 === 0) str = str.split(BOLD).join('');
     if (str.split(HL).length % 2 === 0) str = str.split(HL).join('');
+    // the braced markers are not symmetric, so they balance by counting opens
+    // against closes rather than by parity
+    if (str.split(IT_O).length !== str.split(IT_C).length) {
+      str = str.split(IT_O).join('').split(IT_C).join('');
+    }
+    if ((str.match(COL_ANY) || []).length !== str.split(COL_C).length - 1) {
+      str = str.replace(COL_ANY, '').split(COL_C).join('');
+    }
     if (/^[A-Z][^.!?]{0,58}:$/.test(str.trim()) && !str.includes(BOLD) && !str.includes(HL)) {
       return [{ text: str, style: B }];
     }
     const out = [];
-    let buf = '', bold = false, hl = false, i = 0;
+    let buf = '', bold = false, hl = false, it = false, colour = '', i = 0;
     const push = () => {
-      if (buf) out.push({ text: buf, style: (bold ? B : '') + (bold && hl ? ';' : '') + (hl ? H : '') });
+      if (buf) {
+        const css = [];
+        if (bold) css.push(B);
+        if (it) css.push(I);
+        if (hl) css.push(H);
+        if (colour && C[colour]) css.push('color:' + C[colour]);
+        out.push({ text: buf, style: css.join(';') });
+      }
       buf = '';
     };
     while (i < str.length) {
       const two = str.substr(i, 2);
       if (two === BOLD) { push(); bold = !bold; i += 2; continue; }
       if (two === HL) { push(); hl = !hl; i += 2; continue; }
+      if (str.substr(i, 3) === IT_O) { push(); it = true; i += 3; continue; }
+      if (str.substr(i, 4) === IT_C) { push(); it = false; i += 4; continue; }
+      if (str.substr(i, 4) === COL_C) { push(); colour = ''; i += 4; continue; }
+      if (str.charAt(i) === '{') {
+        const m = COL_O.exec(str.slice(i));
+        // an unknown name still consumes its marker, so a typo shows the words
+        // without their colour instead of showing "{c:mauve}" to a student
+        if (m) { push(); colour = C[m[1]] ? m[1] : ''; i += m[0].length; continue; }
+      }
       buf += str.charAt(i); i++;
     }
     push();
     return out.length ? out : [{ text: '', style: '' }];
   }
   // flat text, for anywhere that can't take runs (a table caption, a header)
-  plain(t) { return String(t == null ? '' : t).split('**').join('').split('==').join(''); }
+  plain(t) {
+    return String(t == null ? '' : t)
+      .split('**').join('').split('==').join('')
+      .split('{i}').join('').split('{/i}').join('')
+      .replace(/\{c:[a-z]+\}/g, '').split('{/c}').join('');
+  }
   // Full-size figure viewer. A table thumbnail is capped at 88px tall, enough to
   // recognise a pedigree symbol and not enough to check an ECG is the right one.
   openFigure(src, caption) {
@@ -1233,7 +1295,9 @@ class Component extends DCLogic {
       // preview-only shapes — the editor reads tableEditHeaders/tableEditRows,
       // which keep the raw markers so an admin can see and type them
       tableHeaders: headers.map(h => ({ text: this.plain(h) })),
-      tableBodyRows: rows.map((r, ri) => ({ zebra: ri % 2 ? 'background:#fafafc' : '', cells: (r || []).map(c => this.cellView(c)) }))
+      // no zebra — the hairline divider separates the rows on its own, and
+      // striping under a row of figures read as a grid of boxes
+      tableBodyRows: rows.map(r => ({ cells: (r || []).map(c => this.cellView(c)) }))
     };
   }
 
@@ -1306,6 +1370,16 @@ class Component extends DCLogic {
       bundle: bundle != null ? bundle : '20'
     });
     this.resolveRole();
+    // One listener for the whole editor instead of a handler per field. Capture
+    // phase, so it still sees the focus even if a field stops the event.
+    this.fmtTrack = (e) => this.fmtRemember(e);
+    this.FMT_EVENTS.forEach(ev => document.addEventListener(ev, this.fmtTrack, true));
+  }
+  FMT_EVENTS = ['focusin', 'keyup', 'mouseup', 'select'];
+  componentWillUnmount() {
+    if (this.fmtTrack) {
+      this.FMT_EVENTS.forEach(ev => document.removeEventListener(ev, this.fmtTrack, true));
+    }
   }
 
   // Authoritative admin check: read the signed-in user's role straight from
@@ -1634,6 +1708,128 @@ class Component extends DCLogic {
   }
   removeCellPart(i, row, col, idx) {
     this.editCellParts(i, row, col, p => { p.splice(idx, 1); return p; });
+  }
+  // Putting a figure INTO a cell. Deleting was the only thing the cell editor
+  // could do to a figure, so a row with the wrong image could only be fixed by
+  // re-importing the whole question. Upload goes through hostImage like every
+  // other image in the console, which means a cell figure is self-hosted from
+  // the moment it is added — verify_hosting.py counts a third-party URL in a
+  // cell as a failure, and it is right to.
+  openCellImage(i, row, col) {
+    this.cellTarget = { i, row, col };
+    if (this.cellFileRef.current) this.cellFileRef.current.click();
+  }
+  onCellFile(e) {
+    const files = [...(e.target.files || [])];
+    const tgt = this.cellTarget;
+    e.target.value = '';          // so choosing the same file twice still fires
+    if (!tgt || !files.length) return;
+    // one at a time, so two files land in the order they were chosen rather
+    // than in whichever order the uploads happen to finish
+    files.reduce((chain, f) => chain.then(() => this.hostImage(f).then(src => {
+      if (src) this.editCellParts(tgt.i, tgt.row, tgt.col,
+        p => p.concat([{ t: 'img', alt: '', src }]));
+    })), Promise.resolve());
+  }
+
+  // ---- the formatting toolbar ---------------------------------------------
+  // Emphasis for every text field in the question editor: the stem, each
+  // choice, each "why this one is wrong", every explanation paragraph, and
+  // every table cell and header.
+  //
+  // It works through the DOM rather than through a binding on each field, and
+  // that is the point. The editor has around forty text inputs; threading a
+  // focus handler and a setter through all of them is forty chances to miss
+  // one, and a field added next month would silently not be covered. Instead
+  // the console remembers the last field that held a cursor and rewrites that
+  // field's value, which the field's own onChange then picks up. The fields
+  // themselves need to know nothing about the toolbar.
+  fmtBtn(extra) {
+    return 'height:28px;min-width:30px;padding:0 9px;border:1px solid rgba(0,0,0,.1);'
+         + 'border-radius:7px;background:#fff;color:#1d1d1f;font-family:inherit;'
+         + 'font-size:13.5px;line-height:1;cursor:pointer;' + (extra || '');
+  }
+  MARK_OPEN = { bold: '**', italic: '{i}', hl: '==' };
+  MARK_CLOSE = { bold: '**', italic: '{/i}', hl: '==' };
+  fmtRemember(e) {
+    const el = e.target;
+    if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
+    if (el.type && ['file', 'checkbox', 'radio', 'range', 'color', 'number'].indexOf(el.type) >= 0) return;
+    // scoped to the editor, so the toolbar can never write markers into the
+    // question search box or a price field
+    if (!el.closest || !el.closest('[data-fmt-scope]')) return;
+    if (el.selectionStart == null) return;
+    this.fmtField = el;
+    this.fmtSel = { start: el.selectionStart, end: el.selectionEnd };
+  }
+  applyFmt(kind, name) {
+    const el = this.fmtField;
+    if (!el || !document.contains(el)) {
+      this.showToast('Click into a text field first, then select the words to format.', 'error');
+      return;
+    }
+    const v = String(el.value == null ? '' : el.value);
+    let start = this.fmtSel ? this.fmtSel.start : 0;
+    let end = this.fmtSel ? this.fmtSel.end : 0;
+    start = Math.max(0, Math.min(start, v.length));
+    end = Math.max(start, Math.min(end, v.length));
+    const open = kind === 'colour' ? '{c:' + name + '}' : this.MARK_OPEN[kind];
+    const close = kind === 'colour' ? '{/c}' : this.MARK_CLOSE[kind];
+    let next, a, b;
+    if (kind === 'nocolour') {
+      // Strip colour inside the selection AND the pair that wraps it. Selecting
+      // the coloured words is the obvious way to ask for the colour to go, and
+      // those markers sit just outside that selection, not in it.
+      let lead = 0, trail = 0;
+      const before = v.slice(0, start).match(/\{c:[a-z]+\}$/);
+      if (before && v.slice(end, end + 4) === '{/c}') { lead = before[0].length; trail = 4; }
+      const mid = v.slice(start, end).replace(/\{c:[a-z]+\}/g, '').split('{/c}').join('');
+      next = v.slice(0, start - lead) + mid + v.slice(end + trail);
+      a = start - lead; b = a + mid.length;
+    } else if (start >= open.length &&
+               v.slice(start - open.length, start) === open &&
+               v.slice(end, end + close.length) === close) {
+      // already wrapped, so clicking the same button takes it off again
+      next = v.slice(0, start - open.length) + v.slice(start, end) + v.slice(end + close.length);
+      a = start - open.length; b = a + (end - start);
+    } else if (kind === 'colour') {
+      // Recolouring replaces the colour instead of nesting a second pair inside
+      // the first. Both render the same — the scan takes the innermost — but
+      // nesting accumulates: colour a term four times and it carries four pairs
+      // of markers. Colour markers inside the selection go for the same reason,
+      // which also handles selecting the whole "{c:red}word{/c}" span.
+      let lead = 0, trail = 0;
+      const before = v.slice(0, start).match(/\{c:[a-z]+\}$/);
+      if (before && v.slice(end, end + 4) === '{/c}') { lead = before[0].length; trail = 4; }
+      const mid = v.slice(start, end).replace(/\{c:[a-z]+\}/g, '').split('{/c}').join('');
+      next = v.slice(0, start - lead) + open + mid + close + v.slice(end + trail);
+      a = start - lead + open.length; b = a + mid.length;
+    } else {
+      // with nothing selected this leaves the caret between the markers, so
+      // the next thing typed is emphasised — which is what Gmail does
+      next = v.slice(0, start) + open + v.slice(start, end) + close + v.slice(end);
+      a = start + open.length; b = a + (end - start);
+    }
+    this.writeField(el, next, a, b);
+  }
+  // React caches an input's value, so a plain `el.value = x` is discarded on
+  // the next render. Going through the prototype setter clears that cache;
+  // the dispatched events then drive whatever onChange the field already had.
+  writeField(el, next, a, b) {
+    const proto = el.tagName === 'TEXTAREA'
+      ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    const desc = Object.getOwnPropertyDescriptor(proto, 'value');
+    if (desc && desc.set) desc.set.call(el, next); else el.value = next;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    this.fmtSel = { start: a, end: b };
+    // the field re-renders from state, so put the cursor back afterwards —
+    // otherwise formatting two words in a row means re-selecting every time
+    setTimeout(() => {
+      if (!document.contains(el)) return;
+      el.focus();
+      try { el.setSelectionRange(a, b); } catch (_) {}
+    }, 0);
   }
   toggleTableHeader(i) {
     this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const cols = this.tableColCount(b[i]); const hasHeader = (b[i].headers || []).length > 0; b[i] = { ...b[i], headers: hasHeader ? [] : Array(cols).fill('') }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
@@ -2879,6 +3075,23 @@ class Component extends DCLogic {
       qEditorSub: editQ ? 'Update any field — saved to the question bank instantly.' : 'Add a question to the bank. Students see the stem, choices, then your explanation.',
       qSaveLabel: s.qSaving ? 'Saving…' : (editQ ? 'Save changes' : 'Add to bank'),
       qFileRef: this.qFileRef, expFileRef: this.expFileRef,
+      cellFileRef: this.cellFileRef, onCellFile: (e) => this.onCellFile(e),
+      // the formatting toolbar. Colours come from the one palette, so a swatch
+      // can never offer a colour the student's page does not know how to render
+      fmtBold: () => this.applyFmt('bold'),
+      fmtItalic: () => this.applyFmt('italic'),
+      fmtHighlight: () => this.applyFmt('hl'),
+      fmtColourNone: () => this.applyFmt('nocolour'),
+      fmtBtnBold: this.fmtBtn('font-weight:700'),
+      fmtBtnItalic: this.fmtBtn('font-style:italic;font-family:Georgia,Times,serif'),
+      fmtBtnHl: this.fmtBtn('background:#fff3bf'),
+      fmtBtnNone: this.fmtBtn('font-size:11px;color:rgba(0,0,0,.45);min-width:26px;padding:0 6px'),
+      fmtColours: Object.keys(this.COLOURS).map(n => ({
+        title: n.charAt(0).toUpperCase() + n.slice(1),
+        onPick: () => this.applyFmt('colour', n),
+        style: 'width:22px;height:22px;padding:0;border-radius:50%;cursor:pointer;'
+             + 'border:1px solid rgba(0,0,0,.16);background:' + this.COLOURS[n]
+      })),
       dImage: d.image, dHasImage: !!(d.images && d.images.length), dNoImage: !(d.images && d.images.length),
       dImages: (d.images || []).map((im, i) => ({
         src: im.src, caption: im.caption || '',
@@ -2913,6 +3126,7 @@ class Component extends DCLogic {
                 // a cell with no figure keeps the plain one-line input it always had
                 simple: !rich, rich, value: c,
                 onChange: (e) => this.setTableCell(i, ri, ci, e.target.value),
+                onAddImage: () => this.openCellImage(i, ri, ci),
                 parts: parts.map((p, pi) => p.t === 'img' ? {
                   isImg: true, isText: false, src: p.src, alt: p.alt,
                   onOpen: () => this.openFigure(p.src, p.alt),

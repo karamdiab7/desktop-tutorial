@@ -203,13 +203,39 @@
   var BOLD = '**', HL = '==';
   var BOLD_CSS = 'font-weight:600;color:#1d1d1f';
   var HL_CSS = 'background:#fff3bf;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone';
+  var IT_CSS = 'font-style:italic';
+  // Italic and colour are written by the console's formatting toolbar rather
+  // than by MCQology, so they get their own marker family: {i}…{/i} and
+  // {c:name}…{/c}. Two-character sigils were the obvious alternative and are
+  // wrong here — "__" already appears in real questions as a fill-in-the-blank
+  // rule ("a) ______ Stature", "a maximum score of ___"), and "//" appears
+  // 1888 times inside URLs. A braced marker collides with nothing in the bank,
+  // and an admin reading the raw string can tell what it means.
+  var IT_O = '{i}', IT_C = '{/i}', COL_C = '{/c}';
+  var COL_O = /^\{c:([a-z]+)\}/;
+  var COL_ANY = /\{c:[a-z]+\}/g;
+  // The palette is fixed and only a NAME is ever stored. The renderer maps the
+  // name to a colour here, so nothing out of the database can reach a style
+  // attribute — an unrecognised name renders as unstyled text, not as CSS.
+  // Every value clears 4.5:1 on white: a red the student cannot read is not
+  // emphasis.
+  var COLOURS = {
+    red: '#c8102e', orange: '#9a4b00', green: '#1a7f37', blue: '#0055b8',
+    purple: '#6b21a8', teal: '#0f6f74', grey: '#6e6e73'
+  };
   // A short line that is a heading in the source ("Correct Answer:",
   // "Key point:"). These print bold in MCQology and read as run-on prose
   // without it, so a whole-line label is emphasised even with no markers.
   var LABEL_RE = /^[A-Z][^.!?]{0,58}:$/;
 
-  function styleFor(bold, hl) {
-    return (bold ? BOLD_CSS : '') + (bold && hl ? ';' : '') + (hl ? HL_CSS : '');
+  // Colour is applied last so it wins over the grey that bold carries.
+  function styleFor(bold, hl, it, colour) {
+    var css = [];
+    if (bold) css.push(BOLD_CSS);
+    if (it) css.push(IT_CSS);
+    if (hl) css.push(HL_CSS);
+    if (colour && COLOURS[colour]) css.push('color:' + COLOURS[colour]);
+    return css.join(';');
   }
 
   // Markers toggle, so a scan handles nesting ("==**both**==") without the
@@ -220,31 +246,55 @@
     var str = String(s == null ? '' : s);
     if (str.split(BOLD).length % 2 === 0) str = str.split(BOLD).join('');
     if (str.split(HL).length % 2 === 0) str = str.split(HL).join('');
-    if (LABEL_RE.test(str.trim()) && str.indexOf(BOLD) < 0 && str.indexOf(HL) < 0) {
-      return [{ text: str, bold: true, hl: false, style: BOLD_CSS }];
+    // The braced markers are not symmetric, so they are balanced by counting
+    // opens against closes rather than by parity.
+    if (str.split(IT_O).length !== str.split(IT_C).length) {
+      str = str.split(IT_O).join('').split(IT_C).join('');
     }
-    var out = [], buf = '', bold = false, hl = false, i = 0;
+    if ((str.match(COL_ANY) || []).length !== str.split(COL_C).length - 1) {
+      str = str.replace(COL_ANY, '').split(COL_C).join('');
+    }
+    if (LABEL_RE.test(str.trim()) && str.indexOf(BOLD) < 0 && str.indexOf(HL) < 0) {
+      return [{ text: str, bold: true, hl: false, italic: false, colour: '', style: BOLD_CSS }];
+    }
+    var out = [], buf = '', bold = false, hl = false, it = false, colour = '', i = 0;
     function push() {
-      if (buf) out.push({ text: buf, bold: bold, hl: hl, style: styleFor(bold, hl) });
+      if (buf) out.push({
+        text: buf, bold: bold, hl: hl, italic: it, colour: colour,
+        style: styleFor(bold, hl, it, colour)
+      });
       buf = '';
     }
     while (i < str.length) {
       var two = str.substr(i, 2);
       if (two === BOLD) { push(); bold = !bold; i += 2; continue; }
       if (two === HL) { push(); hl = !hl; i += 2; continue; }
+      if (str.substr(i, 3) === IT_O) { push(); it = true; i += 3; continue; }
+      if (str.substr(i, 4) === IT_C) { push(); it = false; i += 4; continue; }
+      if (str.substr(i, 4) === COL_C) { push(); colour = ''; i += 4; continue; }
+      if (str.charAt(i) === '{') {
+        var m = COL_O.exec(str.slice(i));
+        // An unknown name still consumes its marker, so a typo shows the words
+        // without their colour instead of showing "{c:mauve}" to a student.
+        if (m) { push(); colour = COLOURS[m[1]] ? m[1] : ''; i += m[0].length; continue; }
+      }
       buf += str.charAt(i); i++;
     }
     push();
-    return out.length ? out : [{ text: '', bold: false, hl: false, style: '' }];
+    return out.length ? out
+      : [{ text: '', bold: false, hl: false, italic: false, colour: '', style: '' }];
   }
 
   // For places that can only take a flat string (chips, titles, search
   // snippets) — drop the markers rather than showing them raw.
   function plain(s) {
-    return String(s == null ? '' : s).split(BOLD).join('').split(HL).join('');
+    return String(s == null ? '' : s)
+      .split(BOLD).join('').split(HL).join('')
+      .split(IT_O).join('').split(IT_C).join('')
+      .replace(COL_ANY, '').split(COL_C).join('');
   }
 
-  window.RecallText = { runs: runs, plain: plain };
+  window.RecallText = { runs: runs, plain: plain, colours: COLOURS };
 
   // ---- shared study-page sidebar: structure, launch behaviour and the data it
   //      needs, in ONE place so all five pages render an identical rail. Pages

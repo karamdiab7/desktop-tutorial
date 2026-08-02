@@ -283,7 +283,9 @@ class Component extends DCLogic {
   plain(t) {
     return window.RecallText
       ? RecallText.plain(t)
-      : String(t == null ? '' : t).split('**').join('').split('==').join('');
+      : String(t == null ? '' : t).split('**').join('').split('==').join('')
+          .split('{i}').join('').split('{/i}').join('')
+          .replace(/\{c:[a-z]+\}/g, '').split('{/c}').join('');
   }
 
   // Shape the RPC payload for the reader template. Explanation blocks are the

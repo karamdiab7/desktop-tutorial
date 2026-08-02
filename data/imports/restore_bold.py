@@ -73,8 +73,14 @@ SCRIPTS = os.path.join(ROOT, ".claude", "skills", "mcq-import", "scripts")
 PROJECT_REF = "ylvioepdnlzkmhnsvnxs"
 URL = "https://%s.supabase.co" % PROJECT_REF
 
-MARKS = ('**', '==')
+MARKS = ('**', '==', '{i}', '{/i}', '{/c}')
 MARKED_RE = re.compile(r'(\*\*|==)(.+?)\1', re.S)
+# Italic and colour are written by the console's formatting toolbar, not by
+# MCQology. They are stripped here for the same reason ** and == are: this
+# script compares source text against what is already stored, and an admin who
+# colours one term has not changed the words. Without this the comparison says
+# "the source no longer matches" and the emphasis restore skips the row.
+COLOUR_OPEN_RE = re.compile(r'\{c:[a-z]+\}')
 
 
 def load_script(name):
@@ -89,6 +95,7 @@ def load_script(name):
 
 def unmark(s):
     s = MARKED_RE.sub(r'\2', s or '')
+    s = COLOUR_OPEN_RE.sub('', s)
     for m in MARKS:
         s = s.replace(m, '')
     return s

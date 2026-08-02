@@ -28,8 +28,15 @@ STORAGE = "https://www.mcqology.com"
 #   **bold**        the key term
 #   ==highlight==   a shaded run or a shaded table cell
 BOLD, HL = '**', '=='
-MARKS = (BOLD, HL)
+# Italic {i}…{/i} and colour {c:name}…{/c} come from the console's formatting
+# toolbar rather than from MCQology, so nothing here ever writes them — but
+# unmark() has to know them, because it is what decides whether a re-converted
+# question still matches the one already stored. An admin who italicises a term
+# has not changed the words, and a comparison that disagrees would report a
+# false change and overwrite console work.
+MARKS = (BOLD, HL, '{i}', '{/i}', '{/c}')
 MARKED_RE = re.compile(r'(\*\*|==)(.+?)\1', re.S)
+COLOUR_OPEN_RE = re.compile(r'\{c:[a-z]+\}')
 
 # A figure that lives INSIDE a table cell, carried in the cell's own string.
 #
@@ -85,6 +92,7 @@ def unmark(s):
     """Drop emphasis markers. Used wherever the text is matched or compared —
     markers are presentation, never content."""
     s = MARKED_RE.sub(r'\2', s or '')
+    s = COLOUR_OPEN_RE.sub('', s)
     for m in MARKS:
         s = s.replace(m, '')
     return s
