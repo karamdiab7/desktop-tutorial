@@ -1105,26 +1105,6 @@
         "value": "**Hirsutism (Choice D)** is not a sign of **anemia**; it refers to **excessive terminal hair growth in women** in a male pattern distribution, usually due to **androgen excess**. **Pallor (Choice A)** is a classic clinical feature caused by **reduced hemoglobin concentration**, **koilonychia (Choice B)** or “spoon nails” is associated with **iron deficiency anemia**, **vitiligo (Choice C)** can be seen in **pernicious anemia** due to autoimmune associations, and **angular stomatitis (Choice E)** occurs in iron deficiency or vitamin B complex deficiencies."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/ce2f921806c4ae82.jpg",
-        "caption": "Pallor"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/358e0cab17f112c2.jpg",
-        "caption": "Koilonychia (spoon nails)"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/123d21f747dc50bb.jpg",
-        "caption": "Angular cheilitis"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/0dbf6f2a8822bd75.jpg",
-        "caption": "Atrophic Glossitis • The Blood Project"
-      },
-      {
         "type": "table",
         "title": "Iron Deficiency Anemia Signs",
         "headers": [
@@ -1146,7 +1126,7 @@
           [
             "Pallor (conjunctiva, mucosa)",
             "Reduced hemoglobin or blood flow",
-            ""
+            "![Pallor](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/ce2f921806c4ae82.jpg)"
           ],
           [
             "Tachycardia",
@@ -1166,7 +1146,7 @@
           [
             "Brittle nails, koilonychia",
             "Long-standing iron deficiency affecting keratinization",
-            ""
+            "![Koilonychia  spoon nails](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/358e0cab17f112c2.jpg)"
           ],
           [
             "Hair loss",
@@ -1186,12 +1166,12 @@
           [
             "Angular cheilitis",
             "Inflammation at corners of mouth, iron or B-vitamin deficiency",
-            ""
+            "![Angular cheilitis](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/123d21f747dc50bb.jpg)"
           ],
           [
             "Atrophic glossitis",
             "Smooth, painful tongue from iron or B-vitamin deficiency",
-            ""
+            "![Atrophic Glossitis • The Blood Project](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/0dbf6f2a8822bd75.jpg)"
           ]
         ]
       }
@@ -1622,31 +1602,6 @@
         "value": "The **capillary refill test** is performed by applying pressure on the **nail bed** until it blanches, then releasing to observe the time taken for **color to return**. A refill time of less than **2 seconds** is normal, while a delayed refill indicates **poor peripheral perfusion**, often due to **shock** or **peripheral vascular disease**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/705ba1f3bb35dbf2.jpg",
-        "caption": "Sunken fontanelle"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/f61d624d3a9e8103.jpg",
-        "caption": "Tongue furrows"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/e936dc9a894b2f19.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/6445c48a3c9b8bde.jpg",
-        "caption": "Permanently mottled skin | BabyCenter"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/657611bd32e9800d.png",
-        "caption": "Paediatric IV Fluid Prescribing | Geeky Medics"
-      },
-      {
         "type": "table",
         "title": "Signs of Dehydration in Pediatrics",
         "headers": [
@@ -1658,27 +1613,27 @@
           [
             "Sunken fontanelle",
             "Depressed anterior fontanelle, sign of dehydration in infants",
-            ""
+            "![Sunken fontanelle](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/705ba1f3bb35dbf2.jpg)"
           ],
           [
             "Dry mucous membranes",
             "Lips and oral cavity appear dry",
-            ""
+            "![Tongue furrows](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/f61d624d3a9e8103.jpg)"
           ],
           [
             "Eyes sunken and tearless",
             "Eyes look hollow with absence of tears",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/e936dc9a894b2f19.png)"
           ],
           [
             "Pale or mottled skin",
             "Skin appears unusually pale or blotchy",
-            ""
+            "![Permanently mottled skin | BabyCenter](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/6445c48a3c9b8bde.jpg)"
           ],
           [
             "Reduced tissue turgor",
             "Skin pinch test shows slow return",
-            ""
+            "![Paediatric IV Fluid Prescribing | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/657611bd32e9800d.png)"
           ]
         ]
       },
@@ -3036,26 +2991,6 @@
         "value": "**A) Pallor**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/123d21f747dc50bb.jpg",
-        "caption": "Angular cheilitis"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/0dbf6f2a8822bd75.jpg",
-        "caption": "Atrophic Glossitis • The Blood Project"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/358e0cab17f112c2.jpg",
-        "caption": "Koilonychia (spoon nails)"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/ce2f921806c4ae82.jpg",
-        "caption": "Pallor"
-      },
-      {
         "type": "table",
         "title": "Common examination findings in chronic iron deficiency",
         "headers": [],
@@ -3063,22 +2998,22 @@
           [
             "**Angular cheilosis (angular stomatitis)**",
             "Inflammation and cracking at the corners of the mouth",
-            ""
+            "![Angular cheilitis](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/123d21f747dc50bb.jpg)"
           ],
           [
             "**Atrophic glossitis**",
             "Smooth, glossy, reddish-pink tongue due to loss of papillae",
-            ""
+            "![Atrophic Glossitis • The Blood Project](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/0dbf6f2a8822bd75.jpg)"
           ],
           [
             "**Koilonychia**",
             "Spoon-shaped, thin, brittle nails",
-            ""
+            "![Koilonychia  spoon nails](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/358e0cab17f112c2.jpg)"
           ],
           [
             "**Mucosal pallor**",
             "Whitish-pink appearance of mucous membranes due to reduced hemoglobin",
-            ""
+            "![Pallor](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/ce2f921806c4ae82.jpg)"
           ],
           [
             "**Plummer–Vinson syndrome**",
@@ -4291,26 +4226,6 @@
         "value": "**A) Koilonychia**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/123d21f747dc50bb.jpg",
-        "caption": "Angular cheilitis"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/0dbf6f2a8822bd75.jpg",
-        "caption": "Atrophic Glossitis • The Blood Project"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/358e0cab17f112c2.jpg",
-        "caption": "Koilonychia (spoon nails)"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/ce2f921806c4ae82.jpg",
-        "caption": "Pallor"
-      },
-      {
         "type": "table",
         "title": "Common examination findings in chronic iron deficiency",
         "headers": [],
@@ -4318,22 +4233,22 @@
           [
             "**Angular cheilosis (angular stomatitis)**",
             "Inflammation and cracking at the corners of the mouth",
-            ""
+            "![Angular cheilitis](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/123d21f747dc50bb.jpg)"
           ],
           [
             "**Atrophic glossitis**",
             "Smooth, glossy, reddish-pink tongue due to loss of papillae",
-            ""
+            "![Atrophic Glossitis • The Blood Project](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/0dbf6f2a8822bd75.jpg)"
           ],
           [
             "**Koilonychia**",
             "Spoon-shaped, thin, brittle nails",
-            ""
+            "![Koilonychia  spoon nails](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/358e0cab17f112c2.jpg)"
           ],
           [
             "**Mucosal pallor**",
             "Whitish-pink appearance of mucous membranes due to reduced hemoglobin",
-            ""
+            "![Pallor](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/general-history-and-examination/ce2f921806c4ae82.jpg)"
           ],
           [
             "**Plummer–Vinson syndrome**",

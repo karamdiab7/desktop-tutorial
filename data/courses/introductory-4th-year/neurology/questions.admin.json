@@ -137,36 +137,6 @@
         "value": "**D) Proprioception**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/49685486d69d58ac.jpg",
-        "caption": "Full Size Picture superficial-sensation.jpg"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/25051b57a1bf64d9.png",
-        "caption": "TUNING FORK TEST | Wounds Africa"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/edf83aeaf640e81c.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/e3a7eae055320443.jpg",
-        "caption": "Two point discrimination - Graphesthesia - Stereognosis"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bbe4f85e1ba41db7.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/16faa64c2c35ac9c.jpg",
-        "caption": "discriminative sensation (stereognosis)"
-      },
-      {
         "type": "table",
         "title": "Sensory Examination",
         "headers": [
@@ -178,32 +148,32 @@
           [
             "**Superficial sensation** (pain, temperature, light touch)",
             "• Pain: pinprick • Temperature: warm/cold tubes • Light touch: cotton wool",
-            ""
+            "![Full Size Picture superficial-sensation.jpg](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/49685486d69d58ac.jpg)"
           ],
           [
             "**Deep sensation – Vibration**",
             "• 128 Hz tuning fork on bony prominences",
-            ""
+            "![TUNING FORK TEST | Wounds Africa](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/25051b57a1bf64d9.png)"
           ],
           [
             "**Deep sensation – Proprioception**",
             "• Move distal joint up/down",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/edf83aeaf640e81c.png)"
           ],
           [
             "**Cortical sensation – Two-point discrimination**",
             "• Calipers/paperclip",
-            ""
+            "![Two point discrimination - Graphesthesia - Stereognosis](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/e3a7eae055320443.jpg)"
           ],
           [
             "**Cortical sensation – Stereognosis**",
             "• Identify object in hand",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bbe4f85e1ba41db7.png)"
           ],
           [
             "**Cortical sensation – Graphesthesia**",
             "• Trace numbers/letters on palm",
-            ""
+            "![discriminative sensation  stereognosis](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/16faa64c2c35ac9c.jpg)"
           ]
         ]
       },
@@ -824,31 +794,6 @@
         "value": "The **triceps brachii** muscle, located in the posterior compartment of the arm, is innervated by the **radial nerve**, which arises from the posterior cord of the brachial plexus (roots C5–T1), this nerve provides motor supply to all three heads of the triceps (long, lateral, and medial) allowing for powerful **elbow extension**, and also contributes to the **triceps reflex**, making it clinically significant for neurological examination."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/77630ce54ba0b4e4.jpg",
-        "caption": "Reflex: Biceps, Brachioradialis, Triceps | Hand Surgery Resource"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ca18d3ed5c5ad664.jpg",
-        "caption": "Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b37f8c8505acba32.jpg",
-        "caption": "Dermatomes and Myotomes - Shoulder"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3b40bd240c310a7.png",
-        "caption": "Patellar (Knee) Deep Tendon Reflex Assessment"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/87b2041750abd428.jpg",
-        "caption": "Ankle Jerk Reflex | Emergency Medicine Education | Resus"
-      },
-      {
         "type": "table",
         "title": "Deep tendon reflexes (DTRs)",
         "headers": [
@@ -864,35 +809,35 @@
             "C5, C6",
             "Musculocutaneous nerve",
             "Biceps brachii – elbow flexion",
-            ""
+            "![Reflex: Biceps, Brachioradialis, Triceps | Hand Surgery Resource](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/77630ce54ba0b4e4.jpg)"
           ],
           [
             "**Brachioradialis reflex**",
             "C5, C6",
             "Radial nerve",
             "Brachioradialis – forearm flexion & supination (mid-position)",
-            ""
+            "![Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ca18d3ed5c5ad664.jpg)"
           ],
           [
             "**Triceps reflex**",
             "C6, C7",
             "Radial nerve",
             "Triceps brachii – elbow extension",
-            ""
+            "![Dermatomes and Myotomes - Shoulder](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b37f8c8505acba32.jpg)"
           ],
           [
             "**Knee (patellar) reflex**",
             "L2, L3, L4",
             "Femoral nerve",
             "Quadriceps – knee extension",
-            ""
+            "![Patellar  Knee  Deep Tendon Reflex Assessment](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3b40bd240c310a7.png)"
           ],
           [
             "**Ankle (Achilles) reflex**",
             "S1, S2",
             "Tibial nerve",
             "Gastrocnemius / Soleus – plantarflexion of foot",
-            ""
+            "![Ankle Jerk Reflex | Emergency Medicine Education | Resus](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/87b2041750abd428.jpg)"
           ]
         ]
       },
@@ -2368,31 +2313,6 @@
         "value": "The **brachioradialis reflex** is tested by **tapping the brachioradialis tendon near the wrist** while the forearm is partially flexed and supported. A normal response is **forearm flexion and supination**, indicating **C5–C6 spinal nerve function** and overall **upper limb reflex integrity**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/77630ce54ba0b4e4.jpg",
-        "caption": "Reflex: Biceps, Brachioradialis, Triceps | Hand Surgery Resource"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ca18d3ed5c5ad664.jpg",
-        "caption": "Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b37f8c8505acba32.jpg",
-        "caption": "Dermatomes and Myotomes - Shoulder"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3b40bd240c310a7.png",
-        "caption": "Patellar (Knee) Deep Tendon Reflex Assessment"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/87b2041750abd428.jpg",
-        "caption": "Ankle Jerk Reflex | Emergency Medicine Education | Resus"
-      },
-      {
         "type": "table",
         "title": "Deep tendon reflexes (DTRs)",
         "headers": [
@@ -2408,35 +2328,35 @@
             "C5, C6",
             "Musculocutaneous nerve",
             "Biceps brachii – elbow flexion",
-            ""
+            "![Reflex: Biceps, Brachioradialis, Triceps | Hand Surgery Resource](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/77630ce54ba0b4e4.jpg)"
           ],
           [
             "**Brachioradialis reflex**",
             "C5, C6",
             "Radial nerve",
             "Brachioradialis – forearm flexion & supination (mid-position)",
-            ""
+            "![Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ca18d3ed5c5ad664.jpg)"
           ],
           [
             "**Triceps reflex**",
             "C6, C7",
             "Radial nerve",
             "Triceps brachii – elbow extension",
-            ""
+            "![Dermatomes and Myotomes - Shoulder](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b37f8c8505acba32.jpg)"
           ],
           [
             "**Knee (patellar) reflex**",
             "L2, L3, L4",
             "Femoral nerve",
             "Quadriceps – knee extension",
-            ""
+            "![Patellar  Knee  Deep Tendon Reflex Assessment](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3b40bd240c310a7.png)"
           ],
           [
             "**Ankle (Achilles) reflex**",
             "S1, S2",
             "Tibial nerve",
             "Gastrocnemius / Soleus – plantarflexion of foot",
-            ""
+            "![Ankle Jerk Reflex | Emergency Medicine Education | Resus](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/87b2041750abd428.jpg)"
           ]
         ]
       },
@@ -2812,31 +2732,6 @@
         "value": "The **triceps reflex** is tested by **tapping the triceps tendon at the elbow**, causing **contraction of the triceps muscle and extension of the forearm**. It assesses the integrity of the **C7–C8 spinal nerves** and is an important part of **upper limb neurological examination**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/77630ce54ba0b4e4.jpg",
-        "caption": "Reflex: Biceps, Brachioradialis, Triceps | Hand Surgery Resource"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ca18d3ed5c5ad664.jpg",
-        "caption": "Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b37f8c8505acba32.jpg",
-        "caption": "Dermatomes and Myotomes - Shoulder"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3b40bd240c310a7.png",
-        "caption": "Patellar (Knee) Deep Tendon Reflex Assessment"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/87b2041750abd428.jpg",
-        "caption": "Ankle Jerk Reflex | Emergency Medicine Education | Resus"
-      },
-      {
         "type": "table",
         "title": "Deep tendon reflexes (DTRs)",
         "headers": [
@@ -2852,35 +2747,35 @@
             "C5, C6",
             "Musculocutaneous nerve",
             "Biceps brachii – elbow flexion",
-            ""
+            "![Reflex: Biceps, Brachioradialis, Triceps | Hand Surgery Resource](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/77630ce54ba0b4e4.jpg)"
           ],
           [
             "**Brachioradialis reflex**",
             "C5, C6",
             "Radial nerve",
             "Brachioradialis – forearm flexion & supination (mid-position)",
-            ""
+            "![Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ca18d3ed5c5ad664.jpg)"
           ],
           [
             "**Triceps reflex**",
             "C6, C7",
             "Radial nerve",
             "Triceps brachii – elbow extension",
-            ""
+            "![Dermatomes and Myotomes - Shoulder](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b37f8c8505acba32.jpg)"
           ],
           [
             "**Knee (patellar) reflex**",
             "L2, L3, L4",
             "Femoral nerve",
             "Quadriceps – knee extension",
-            ""
+            "![Patellar  Knee  Deep Tendon Reflex Assessment](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3b40bd240c310a7.png)"
           ],
           [
             "**Ankle (Achilles) reflex**",
             "S1, S2",
             "Tibial nerve",
             "Gastrocnemius / Soleus – plantarflexion of foot",
-            ""
+            "![Ankle Jerk Reflex | Emergency Medicine Education | Resus](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/87b2041750abd428.jpg)"
           ]
         ]
       },
@@ -4132,31 +4027,6 @@
         "value": "**A) C5-C6**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/77630ce54ba0b4e4.jpg",
-        "caption": "Reflex: Biceps, Brachioradialis, Triceps | Hand Surgery Resource"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ca18d3ed5c5ad664.jpg",
-        "caption": "Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b37f8c8505acba32.jpg",
-        "caption": "Dermatomes and Myotomes - Shoulder"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3b40bd240c310a7.png",
-        "caption": "Patellar (Knee) Deep Tendon Reflex Assessment"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/87b2041750abd428.jpg",
-        "caption": "Ankle Jerk Reflex | Emergency Medicine Education | Resus"
-      },
-      {
         "type": "table",
         "title": "Deep tendon reflexes (DTRs)",
         "headers": [
@@ -4172,35 +4042,35 @@
             "C5, C6",
             "Musculocutaneous nerve",
             "Biceps brachii – elbow flexion",
-            ""
+            "![Reflex: Biceps, Brachioradialis, Triceps | Hand Surgery Resource](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/77630ce54ba0b4e4.jpg)"
           ],
           [
             "**Brachioradialis reflex**",
             "C5, C6",
             "Radial nerve",
             "Brachioradialis – forearm flexion & supination (mid-position)",
-            ""
+            "![Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ca18d3ed5c5ad664.jpg)"
           ],
           [
             "**Triceps reflex**",
             "C7, C8",
             "Radial nerve",
             "Triceps brachii – elbow extension",
-            ""
+            "![Dermatomes and Myotomes - Shoulder](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/b37f8c8505acba32.jpg)"
           ],
           [
             "**Knee (patellar) reflex**",
             "L3-L4",
             "Femoral nerve",
             "Quadriceps – knee extension",
-            ""
+            "![Patellar  Knee  Deep Tendon Reflex Assessment](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/c3b40bd240c310a7.png)"
           ],
           [
             "**Ankle (Achilles) reflex**",
             "S1",
             "Tibial nerve",
             "Gastrocnemius / Soleus – plantarflexion of foot",
-            ""
+            "![Ankle Jerk Reflex | Emergency Medicine Education | Resus](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/87b2041750abd428.jpg)"
           ]
         ]
       },
@@ -4662,36 +4532,6 @@
         "value": "**D) Proprioception**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/49685486d69d58ac.jpg",
-        "caption": "Full Size Picture superficial-sensation.jpg"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/25051b57a1bf64d9.png",
-        "caption": "TUNING FORK TEST | Wounds Africa"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/edf83aeaf640e81c.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/e3a7eae055320443.jpg",
-        "caption": "Two point discrimination - Graphesthesia - Stereognosis"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bbe4f85e1ba41db7.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/16faa64c2c35ac9c.jpg",
-        "caption": "discriminative sensation (stereognosis)"
-      },
-      {
         "type": "table",
         "title": "Sensory Examination",
         "headers": [
@@ -4703,32 +4543,32 @@
           [
             "**Superficial sensation** (pain, temperature, light touch)",
             "• Pain: pinprick • Temperature: warm/cold tubes • Light touch: cotton wool",
-            ""
+            "![Full Size Picture superficial-sensation.jpg](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/49685486d69d58ac.jpg)"
           ],
           [
             "**Deep sensation – Vibration**",
             "• 128 Hz tuning fork on bony prominences",
-            ""
+            "![TUNING FORK TEST | Wounds Africa](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/25051b57a1bf64d9.png)"
           ],
           [
             "**Deep sensation – Proprioception**",
             "• Move distal joint up/down",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/edf83aeaf640e81c.png)"
           ],
           [
             "**Cortical sensation – Two-point discrimination**",
             "• Calipers/paperclip",
-            ""
+            "![Two point discrimination - Graphesthesia - Stereognosis](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/e3a7eae055320443.jpg)"
           ],
           [
             "**Cortical sensation – Stereognosis**",
             "• Identify object in hand",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bbe4f85e1ba41db7.png)"
           ],
           [
             "**Cortical sensation – Graphesthesia**",
             "• Trace numbers/letters on palm",
-            ""
+            "![discriminative sensation  stereognosis](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/16faa64c2c35ac9c.jpg)"
           ]
         ]
       },
