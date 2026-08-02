@@ -28,10 +28,46 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+# A '/' starts a regex only where a value may begin. After an identifier,
+# number, ')' or ']' it is division. Getting this wrong either way is loud:
+# /!\[([^\]]*)\]\(([^)]+)\)/ counts as six unbalanced brackets if it is read
+# as code, which is what made this checker fail on every page that parses a
+# figure marker.
+REGEX_AFTER_CHAR = set('(,=:[!&|?{};+-*%~^<>')
+REGEX_AFTER_WORD = {'return', 'typeof', 'case', 'in', 'of', 'new', 'delete',
+                    'void', 'do', 'else', 'yield', 'await'}
+_IDENT = re.compile(r'[A-Za-z0-9_$]')
+
+
+def _skip_regex(src, i, n):
+    """i points at the opening '/'. -> index just past the literal and flags."""
+    i += 1
+    in_class = False
+    while i < n:
+        c = src[i]
+        if c == '\\':
+            i += 2
+            continue
+        if c == '\n':          # unterminated: not a regex after all
+            return None
+        if c == '[':
+            in_class = True
+        elif c == ']':
+            in_class = False
+        elif c == '/' and not in_class:
+            i += 1
+            break
+        i += 1
+    while i < n and src[i].isalpha():   # flags
+        i += 1
+    return i
+
+
 def lex_brackets(src):
-    """Bracket balance with correct string/comment handling. -> list of problems."""
+    """Bracket balance with correct string/comment/regex handling. -> problems."""
     i, n, line = 0, len(src), 1
     stack, problems, state = [], [], None
+    prev, word = '', ''     # last significant char, and the identifier before it
     while i < n:
         ch = src[i]
         nxt = src[i + 1] if i + 1 < n else ''
@@ -69,8 +105,24 @@ def lex_brackets(src):
             continue
         if ch in ('"', "'", '`'):
             state = ch
+            prev, word = ch, ''
             i += 1
             continue
+        if ch == '/' and (prev in REGEX_AFTER_CHAR or prev == '' or word in REGEX_AFTER_WORD):
+            j = _skip_regex(src, i, n)
+            if j is not None:
+                line += src.count('\n', i, j)
+                i = j
+                prev, word = 'r', ''     # a regex is a value, like an identifier
+                continue
+        if ch.isspace():
+            i += 1
+            continue
+        if _IDENT.match(ch):
+            word += ch
+        else:
+            word = ''
+        prev = ch
         if ch in '({[':
             stack.append((ch, line))
         elif ch in ')}]':
