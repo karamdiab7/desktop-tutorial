@@ -2375,56 +2375,6 @@
         "value": "**Palpation of the liver** is a **physical examination technique** used to assess the **size, consistency, tenderness, and edge of the liver** by placing the hands **below the right costal margin** and asking the patient to **inhale deeply** this maneuver allows the examiner to **feel the liver edge as it descends with inspiration** helping detect **hepatomegaly, liver nodules, or tenderness** which may indicate **hepatitis, cirrhosis, or liver tumors** and it is an essential part of the **abdominal examination**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg",
-        "caption": "Testing for shifting dullness - Critical Care Practitioner"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg",
-        "caption": "Abdominal Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg",
-        "caption": "Aortic bruit"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg",
-        "caption": "Renal artery bruit"
-      },
-      {
         "type": "table",
         "title": "Abdominal Examination",
         "headers": [
@@ -2441,32 +2391,32 @@
           [
             "**2. Palpation**",
             "- Ask about painful areas - Superficial palpation first (palm, not fingertips) - Deep palpation - Organomegaly: - Liver - Spleen - Kidneys - Palpate hernial orifices (ask to cough)",
-            "**Light palpation Deep palpation**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png) **Light palpation** ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png) **Deep palpation**"
           ],
           [
             "**3. Liver Palpation**",
             "- Hand in RIF, push gently up & in - Ask patient to inhale deeply - Move hand 1 cm at a time - Assess liver edge: - Size - Surface (smooth/irregular) - Edge (smooth/irregular) - Consistency (soft/hard) - Tenderness - Pulsatile",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png)"
           ],
           [
             "**4. Spleen Palpation**",
             "- Hand on RIF, move diagonally to L hypochondrium with inspiration - If not palpable, ask patient to roll right side, repeat",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png)"
           ],
           [
             "**5. Kidney Palpation**",
             "- Bi-manual technique: - Left hand posterior below 12th rib - Right hand anterior over upper quadrant - Push hands together during inspiration (ballottement) - Repeat for right kidney",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png)"
           ],
           [
             "**6. Percussion**",
             "- General percussion of 9 abdominal regions - Shifting dullness for ascites: Percuss midline → flanks - Turn patient, re-percuss - Transmitted thrill for gross ascites: Flick right side, feel left hand for ripple",
-            " **==Transmitted thrills== Shifted dullness**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png)![Testing for shifting dullness - Critical Care Practitioner](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg)  **==Transmitted thrills== Shifted dullness**"
           ],
           [
             "**7. Auscultation**",
             "- Bowel sounds: 1 min, normal 3–15/min - Aorta: listen for bruits above umbilicus - Renal arteries: 2–3 cm above & lateral to umbilicus - Iliac & femoral arteries: listen for bruits - Liver: venous hum, friction rubs - Spleen: friction rubs",
-            ""
+            "![Abdominal Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg)![Aortic bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg) ![Renal artery bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg)"
           ]
         ]
       },
@@ -2556,56 +2506,6 @@
         "value": "This action involves **palpating the abdomen to feel vibrations over large vessels like the abdominal aorta or renal arteries caused by turbulent blood flow**, which can indicate **vascular abnormalities such as aneurysms, arteriovenous fistulas, or severe arterial stenosis**. **Transmitted thrills in the abdomen are often associated with bruits**, which are **audible vascular murmurs**, and they provide **important diagnostic information about underlying vascular disease**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg",
-        "caption": "Testing for shifting dullness - Critical Care Practitioner"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg",
-        "caption": "Abdominal Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg",
-        "caption": "Aortic bruit"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg",
-        "caption": "Renal artery bruit"
-      },
-      {
         "type": "table",
         "title": "Abdominal Examination",
         "headers": [
@@ -2622,32 +2522,32 @@
           [
             "**2. Palpation**",
             "- Ask about painful areas - Superficial palpation first (palm, not fingertips) - Deep palpation - Organomegaly: - Liver - Spleen - Kidneys - Palpate hernial orifices (ask to cough)",
-            "**Light palpation Deep palpation**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png) **Light palpation** ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png) **Deep palpation**"
           ],
           [
             "**3. Liver Palpation**",
             "- Hand in RIF, push gently up & in - Ask patient to inhale deeply - Move hand 1 cm at a time - Assess liver edge: - Size - Surface (smooth/irregular) - Edge (smooth/irregular) - Consistency (soft/hard) - Tenderness - Pulsatile",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png)"
           ],
           [
             "**4. Spleen Palpation**",
             "- Hand on RIF, move diagonally to L hypochondrium with inspiration - If not palpable, ask patient to roll right side, repeat",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png)"
           ],
           [
             "**5. Kidney Palpation**",
             "- Bi-manual technique: - Left hand posterior below 12th rib - Right hand anterior over upper quadrant - Push hands together during inspiration (ballottement) - Repeat for right kidney",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png)"
           ],
           [
             "**6. Percussion**",
             "- General percussion of 9 abdominal regions - Shifting dullness for ascites: Percuss midline → flanks - Turn patient, re-percuss - Transmitted thrill for gross ascites: Flick right side, feel left hand for ripple",
-            " **==Transmitted thrills== Shifted dullness**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png)![Testing for shifting dullness - Critical Care Practitioner](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg)  **==Transmitted thrills== Shifted dullness**"
           ],
           [
             "**7. Auscultation**",
             "- Bowel sounds: 1 min, normal 3–15/min - Aorta: listen for bruits above umbilicus - Renal arteries: 2–3 cm above & lateral to umbilicus - Iliac & femoral arteries: listen for bruits - Liver: venous hum, friction rubs - Spleen: friction rubs",
-            ""
+            "![Abdominal Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg)![Aortic bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg) ![Renal artery bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg)"
           ]
         ]
       }
@@ -2787,56 +2687,6 @@
         "value": "**Shifting dullness** is assessed by **percussing the abdomen** from the **center outward while the patient changes position**. It is used to detect **ascites**, as **fluid shifts to the dependent part of the abdomen**, producing a change from **dullness to resonance**. This is a key sign in evaluating **fluid accumulation in the peritoneal cavity**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg",
-        "caption": "Testing for shifting dullness - Critical Care Practitioner"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg",
-        "caption": "Abdominal Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg",
-        "caption": "Aortic bruit"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg",
-        "caption": "Renal artery bruit"
-      },
-      {
         "type": "table",
         "title": "Abdominal Examination",
         "headers": [
@@ -2853,32 +2703,32 @@
           [
             "**2. Palpation**",
             "- Ask about painful areas - Superficial palpation first (palm, not fingertips) - Deep palpation - Organomegaly: - Liver - Spleen - Kidneys - Palpate hernial orifices (ask to cough)",
-            "**Light palpation Deep palpation**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png) **Light palpation** ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png) **Deep palpation**"
           ],
           [
             "**3. Liver Palpation**",
             "- Hand in RIF, push gently up & in - Ask patient to inhale deeply - Move hand 1 cm at a time - Assess liver edge: - Size - Surface (smooth/irregular) - Edge (smooth/irregular) - Consistency (soft/hard) - Tenderness - Pulsatile",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png)"
           ],
           [
             "**4. Spleen Palpation**",
             "- Hand on RIF, move diagonally to L hypochondrium with inspiration - If not palpable, ask patient to roll right side, repeat",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png)"
           ],
           [
             "**5. Kidney Palpation**",
             "- Bi-manual technique: - Left hand posterior below 12th rib - Right hand anterior over upper quadrant - Push hands together during inspiration (ballottement) - Repeat for right kidney",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png)"
           ],
           [
             "**6. Percussion**",
             "- General percussion of 9 abdominal regions - Shifting dullness for ascites: Percuss midline → flanks - Turn patient, re-percuss - Transmitted thrill for gross ascites: Flick right side, feel left hand for ripple",
-            " **==Transmitted thrills== Shifted dullness**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png)![Testing for shifting dullness - Critical Care Practitioner](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg)  **==Transmitted thrills== Shifted dullness**"
           ],
           [
             "**7. Auscultation**",
             "- Bowel sounds: 1 min, normal 3–15/min - Aorta: listen for bruits above umbilicus - Renal arteries: 2–3 cm above & lateral to umbilicus - Iliac & femoral arteries: listen for bruits - Liver: venous hum, friction rubs - Spleen: friction rubs",
-            ""
+            "![Abdominal Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg)![Aortic bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg) ![Renal artery bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg)"
           ]
         ]
       },
@@ -2952,56 +2802,6 @@
         "value": "Examination of the **spleen** involves **palpation and percussion** in the **left upper quadrant**, often with the patient lying **supine and slightly turned to the right**. The spleen is assessed for **size, consistency, and tenderness**, and enlargement (splenomegaly) can indicate **hematologic disorders, infections, or liver disease**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg",
-        "caption": "Testing for shifting dullness - Critical Care Practitioner"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg",
-        "caption": "Abdominal Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg",
-        "caption": "Aortic bruit"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg",
-        "caption": "Renal artery bruit"
-      },
-      {
         "type": "table",
         "title": "Abdominal Examination",
         "headers": [
@@ -3018,32 +2818,32 @@
           [
             "**2. Palpation**",
             "- Ask about painful areas - Superficial palpation first (palm, not fingertips) - Deep palpation - Organomegaly: - Liver - Spleen - Kidneys - Palpate hernial orifices (ask to cough)",
-            "**Light palpation Deep palpation**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png) **Light palpation** ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png) **Deep palpation**"
           ],
           [
             "**3. Liver Palpation**",
             "- Hand in RIF, push gently up & in - Ask patient to inhale deeply - Move hand 1 cm at a time - Assess liver edge: - Size - Surface (smooth/irregular) - Edge (smooth/irregular) - Consistency (soft/hard) - Tenderness - Pulsatile",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png)"
           ],
           [
             "**4. Spleen Palpation**",
             "- Hand on RIF, move diagonally to L hypochondrium with inspiration - If not palpable, ask patient to roll right side, repeat",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png)"
           ],
           [
             "**5. Kidney Palpation**",
             "- Bi-manual technique: - Left hand posterior below 12th rib - Right hand anterior over upper quadrant - Push hands together during inspiration (ballottement) - Repeat for right kidney",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png)"
           ],
           [
             "**6. Percussion**",
             "- General percussion of 9 abdominal regions - Shifting dullness for ascites: Percuss midline → flanks - Turn patient, re-percuss - Transmitted thrill for gross ascites: Flick right side, feel left hand for ripple",
-            " **==Transmitted thrills== Shifted dullness**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png)![Testing for shifting dullness - Critical Care Practitioner](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg)  **==Transmitted thrills== Shifted dullness**"
           ],
           [
             "**7. Auscultation**",
             "- Bowel sounds: 1 min, normal 3–15/min - Aorta: listen for bruits above umbilicus - Renal arteries: 2–3 cm above & lateral to umbilicus - Iliac & femoral arteries: listen for bruits - Liver: venous hum, friction rubs - Spleen: friction rubs",
-            ""
+            "![Abdominal Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg)![Aortic bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg) ![Renal artery bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg)"
           ]
         ]
       },
@@ -3265,61 +3065,6 @@
         "value": "**Gynecomastia** is the **benign enlargement of male breast tissue** due to **hormonal imbalance, medications, or systemic conditions**, often presenting as a **palpable, firm, symmetrical subareolar mass**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/0b54fc00e43ba1dd.jpg",
-        "caption": "What's the Difference Between Pectus Carinatum and Pectus Excavatum? -  Rowan Berkowitz"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/0e92950b05ab465f.jpg",
-        "caption": "Differences between Pectus Excavatum and Pectus Carinatum"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/f7d47e4992cd2afb.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1c2232467b87ce08.jpg",
-        "caption": "Assess anterior chest expansion"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a0f45df7f8555fa5.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/8ca5d6b961b0693a.jpg",
-        "caption": "Palpate the apex beat"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/18485443cb31fa7f.jpg",
-        "caption": "Palpation of trachea - outline of steps"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c64d4eb7d212440c.jpg",
-        "caption": "JaypeeDigital | eBook Reader"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c9d475611f587910.jpg",
-        "caption": "Percuss the anterior chest wall"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
         "type": "table",
         "title": "Chest Examination",
         "headers": [
@@ -3331,22 +3076,22 @@
           [
             "**Inspection (Foot of the Bed)**",
             "• Assess **symmetry** of the chest. • Observe **respiration pattern**. • Check for **deformities** (also inspect from the right side). • Examine **hair distribution** (right side as well).",
-            ""
+            "![What's the Difference Between Pectus Carinatum and Pectus Excavatum? - Rowan Berkowitz](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/0b54fc00e43ba1dd.jpg) ![Differences between Pectus Excavatum and Pectus Carinatum](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/0e92950b05ab465f.jpg)"
           ],
           [
             "**Inspection (Right Side of the Bed)**",
             "• Identify **scars** and **lateral scars**. • Look for **lesions**. • Check for **dilated veins**. • Observe **visible pulsations**. • Note **usage of accessory muscles** and any **respiratory distress**. • Comment on **spine** if performing posterior chest exam. • Assess **respiratory rate** (always, even if only chest is requested). • Note **shape of chest**. • Listen for **audible wheezes or stridor**. • Examine for **gynecomastia**.",
-            "**Gynecomastia**"
+            " **![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/f7d47e4992cd2afb.png) Gynecomastia**"
           ],
           [
             "**Palpation (Right Side of the Bed)**",
             "**General Palpation:** • Perform **superficial palpation** for tenderness, masses, subcutaneous emphysema. • Identify **apex beat**. • Assess **chest expansion**. • Check **tactile fremitus** (symmetry). • Evaluate **tracheal deviation**.",
-            "**==Chest expansion== Apex Beat ==Tactile Fremitus== Tracheal Position**"
+            "![Assess anterior chest expansion](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1c2232467b87ce08.jpg)![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a0f45df7f8555fa5.png)![Palpate the apex beat](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/8ca5d6b961b0693a.jpg) **==Chest expansion== Apex Beat** ![Palpation of trachea - outline of steps](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/18485443cb31fa7f.jpg)**![JaypeeDigital | eBook Reader](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c64d4eb7d212440c.jpg) ==Tactile Fremitus== Tracheal Position**"
           ],
           [
             "**Percussion (Right Side of the Bed)**",
             "• Ensure **symmetry** .• Cover all areas: supraclavicular, intercostal, axillary. • Avoid scapula when percussing posterior chest (patient hugs a pillow and leans forward for aid).",
-            "**Sites of chest Percussion**"
+            "![Percuss the anterior chest wall](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c9d475611f587910.jpg) **![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg)** ![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg) **Sites of chest Percussion**"
           ],
           [
             "**Auscultation (Right Side of the Bed)**",
@@ -3570,56 +3315,6 @@
         "value": "The **spleen** is examined by **palpation of the left upper quadrant of the abdomen**, often during **deep inspiration**. Detecting **enlargement or tenderness** helps identify conditions like **splenomegaly, infections, or hematologic disorders**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg",
-        "caption": "Testing for shifting dullness - Critical Care Practitioner"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg",
-        "caption": "Abdominal Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg",
-        "caption": "Aortic bruit"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg",
-        "caption": "Renal artery bruit"
-      },
-      {
         "type": "table",
         "title": "Abdominal Examination",
         "headers": [
@@ -3636,32 +3331,32 @@
           [
             "**2. Palpation**",
             "- Ask about painful areas - Superficial palpation first (palm, not fingertips) - Deep palpation - Organomegaly: - Liver - Spleen - Kidneys - Palpate hernial orifices (ask to cough)",
-            "**Light palpation Deep palpation**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/fd2e2ba3c4ebb6da.png) **Light palpation** ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/bc8969111ae030a8.png) **Deep palpation**"
           ],
           [
             "**3. Liver Palpation**",
             "- Hand in RIF, push gently up & in - Ask patient to inhale deeply - Move hand 1 cm at a time - Assess liver edge: - Size - Surface (smooth/irregular) - Edge (smooth/irregular) - Consistency (soft/hard) - Tenderness - Pulsatile",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/a1bd103c9f46a01f.png)"
           ],
           [
             "**4. Spleen Palpation**",
             "- Hand on RIF, move diagonally to L hypochondrium with inspiration - If not palpable, ask patient to roll right side, repeat",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e9c1c2e84c8191e.png)"
           ],
           [
             "**5. Kidney Palpation**",
             "- Bi-manual technique: - Left hand posterior below 12th rib - Right hand anterior over upper quadrant - Push hands together during inspiration (ballottement) - Repeat for right kidney",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/1d63a997cc671943.png)"
           ],
           [
             "**6. Percussion**",
             "- General percussion of 9 abdominal regions - Shifting dullness for ascites: Percuss midline → flanks - Turn patient, re-percuss - Transmitted thrill for gross ascites: Flick right side, feel left hand for ripple",
-            " **==Transmitted thrills== Shifted dullness**"
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/afb233e010d9081d.png)![Testing for shifting dullness - Critical Care Practitioner](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/22bba805fef23b49.jpg)  **==Transmitted thrills== Shifted dullness**"
           ],
           [
             "**7. Auscultation**",
             "- Bowel sounds: 1 min, normal 3–15/min - Aorta: listen for bruits above umbilicus - Renal arteries: 2–3 cm above & lateral to umbilicus - Iliac & femoral arteries: listen for bruits - Liver: venous hum, friction rubs - Spleen: friction rubs",
-            ""
+            "![Abdominal Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/c6d1036826dab555.jpg)![Aortic bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/6e1803fa7bca9215.jpg) ![Renal artery bruit](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/d2cd642a362e314d.jpg)"
           ]
         ]
       },
@@ -4849,21 +4544,6 @@
         "value": "**B) Hepatic encephalopathy (increased ammonia)**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/02f4f3cc38a2fc74.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/defb898772cc0ea1.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/77935f16fb76381c.png",
-        "caption": ""
-      },
-      {
         "type": "table",
         "title": "Signs Suggesting Liver Failure",
         "headers": [],
@@ -4871,7 +4551,7 @@
           [
             "**Asterixis**",
             "• Coarse flapping tremor • Seen when the arms are outstretched and the hands are dorsiflexed • Associated with **hepatic encephalopathy**",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/02f4f3cc38a2fc74.png)"
           ],
           [
             "**Fetor hepaticus**",
@@ -4886,12 +4566,12 @@
           [
             "**Jaundice**",
             "• Yellow discoloration of the skin, sclera, and mucous membranes • Caused by **hyperbilirubinemia**",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/defb898772cc0ea1.png)"
           ],
           [
             "**Ascites**",
             "• Accumulation of fluid in the peritoneal cavity • Common in advanced liver disease",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/77935f16fb76381c.png)"
           ],
           [
             "**Late Neurological Features**",
@@ -5215,21 +4895,6 @@
         "value": "**A) Dupuytren's contracture**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/02f4f3cc38a2fc74.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/defb898772cc0ea1.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/77935f16fb76381c.png",
-        "caption": ""
-      },
-      {
         "type": "table",
         "title": "Signs Suggesting Liver Failure",
         "headers": [],
@@ -5237,7 +4902,7 @@
           [
             "**Asterixis**",
             "• Coarse flapping tremor • Seen when the arms are outstretched and the hands are dorsiflexed • Associated with **hepatic encephalopathy**",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/02f4f3cc38a2fc74.png)"
           ],
           [
             "**Fetor hepaticus**",
@@ -5252,12 +4917,12 @@
           [
             "**Jaundice**",
             "• Yellow discoloration of the skin, sclera, and mucous membranes • Caused by **hyperbilirubinemia**",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/defb898772cc0ea1.png)"
           ],
           [
             "**Ascites**",
             "• Accumulation of fluid in the peritoneal cavity • Common in advanced liver disease",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/77935f16fb76381c.png)"
           ],
           [
             "**Late Neurological Features**",
@@ -10053,21 +9718,6 @@
         "value": "C) **Jaundice**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/02f4f3cc38a2fc74.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/defb898772cc0ea1.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/77935f16fb76381c.png",
-        "caption": ""
-      },
-      {
         "type": "table",
         "title": "Signs Suggesting Liver Failure",
         "headers": [],
@@ -10075,7 +9725,7 @@
           [
             "**Asterixis**",
             "• Coarse flapping tremor • Seen when the arms are outstretched and the hands are dorsiflexed • Associated with **hepatic encephalopathy**",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/02f4f3cc38a2fc74.png)"
           ],
           [
             "**Fetor hepaticus**",
@@ -10090,12 +9740,12 @@
           [
             "**Jaundice**",
             "• Yellow discoloration of the skin, sclera, and mucous membranes • Caused by **hyperbilirubinemia**",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/defb898772cc0ea1.png)"
           ],
           [
             "**Ascites**",
             "• Accumulation of fluid in the peritoneal cavity • Common in advanced liver disease",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/surgery/77935f16fb76381c.png)"
           ],
           [
             "**Late Neurological Features**",

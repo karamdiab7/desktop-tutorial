@@ -1583,31 +1583,6 @@
         "value": "**Testing the trigeminal nerve** involves assessing **sensory function of the three branches (ophthalmic, maxillary, mandibular)** by checking **light touch, pain, and temperature sensation** on the **face** and evaluating **motor function** by asking the patient to **clench the jaw, move it side to side, and resist pressure** this helps identify **trigeminal neuropathy, nerve compression, or lesions affecting the brainstem**, making it a critical part of the **cranial nerve examination**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/cee7817c8790a836.jpg",
-        "caption": "Cranial nerve exam - Perform the swinging light test"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0fa7c1f7e29b346a.jpg",
-        "caption": "Cranial nerve exam - Assess corneal reflex"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bd147035ebcb7e01.jpg",
-        "caption": "Cranial nerve exam - Assess corneal reflex"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/decd6c84e617a7f9.jpg",
-        "caption": "Cranial nerve exam - Assess jaw jerk reflex"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/99e31c2ebd63df48.jpg",
-        "caption": "Cranial Nerves IX and CN X Testing Procedures - Palatal Reflex and Gag  Reflex"
-      },
-      {
         "type": "table",
         "title": "Overview of Cranial Nerve Reflexes",
         "headers": [
@@ -1625,7 +1600,7 @@
             "Oculomotor nerve (CN III)",
             "Note pupil size and shape at rest. Illuminate pupils with a flashlight consecutively, observing direct and indirect responses.",
             "Pupillary constriction",
-            ""
+            "![Cranial nerve exam - Perform the swinging light test](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/cee7817c8790a836.jpg)"
           ],
           [
             "**Corneal reflex**",
@@ -1633,7 +1608,7 @@
             "Facial nerve (CN VII)",
             "Touch the cornea with a clean soft material (e.g., tissue, cotton ball)",
             "Eye closure (contraction of orbicularis oculi)",
-            ""
+            "![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0fa7c1f7e29b346a.jpg) ![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bd147035ebcb7e01.jpg)"
           ],
           [
             "**Conjunctival reflex**",
@@ -1641,7 +1616,7 @@
             "Facial nerve (CN VII)",
             "Touch the conjunctiva with a clean soft material",
             "Eye closure / blinking",
-            ""
+            "![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0fa7c1f7e29b346a.jpg) ![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bd147035ebcb7e01.jpg)"
           ],
           [
             "**Lacrimation reflex**",
@@ -1649,7 +1624,7 @@
             "Facial nerve (CN VII)",
             "Touch the conjunctiva with a clean soft material",
             "Lacrimation",
-            ""
+            "![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0fa7c1f7e29b346a.jpg) ![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bd147035ebcb7e01.jpg)"
           ],
           [
             "**Jaw jerk reflex**",
@@ -1657,7 +1632,7 @@
             "V3 of trigeminal nerve (motor efferents)",
             "Ask patient to open mouth slightly. Place a finger on the chin and strike it with a reflex hammer",
             "Slight upward movement of jaw (masseter contraction)",
-            ""
+            "**![Cranial nerve exam - Assess jaw jerk reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/decd6c84e617a7f9.jpg)**"
           ],
           [
             "**Gag reflex**",
@@ -1665,7 +1640,7 @@
             "Vagus nerve (CN X)",
             "Touch posterior pharyngeal wall with a tongue depressor",
             "Elevation of the palate",
-            ""
+            "![Cranial Nerves IX and CN X Testing Procedures - Palatal Reflex and Gag Reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/99e31c2ebd63df48.jpg)"
           ],
           [
             "**Cough reflex**",
@@ -1759,31 +1734,6 @@
         "value": "The **cerebellum** plays a central role in **coordination, balance, and fine motor control**, and its function is assessed clinically through tests such as the **finger-to-nose test, heel-to-shin test, dysdiadochokinesia (rapid alternating movements), and gait examination** abnormalities such as **intention tremor, ataxia, nystagmus, or dysmetria** suggest a **cerebellar lesion** which may be caused by **stroke, multiple sclerosis, tumors, or degenerative diseases**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ea24b31bd55e09a0.jpg",
-        "caption": "Dietitian & Nutritionist Dr. Nafeesa's Blog - Best Clinical Dietitian /  Nutritionist in Bangalore & India"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0ce3cf8e8a1f413a.jpg",
-        "caption": "Gait, coordination and abnormal movements | Neupsy Key"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/6a9b37ee29beaa9e.jpg",
-        "caption": "JaypeeDigital | eBook Reader"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ecc3fcccbd7d2dd.jpg",
-        "caption": "Dysdiadochokinesis – PACES diaries"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d1c9d67dce62c81c.jpg",
-        "caption": "NeuroLogic Examination Videos and Descriptions: Gait > Normal"
-      },
-      {
         "type": "table",
         "title": "Tests for cerebellum",
         "headers": [
@@ -1797,25 +1747,25 @@
             "**Finger-to-nose**",
             "Touch own nose with finger",
             "Intention tremor, dysmetria",
-            ""
+            "![Dietitian & Nutritionist Dr. Nafeesa's Blog - Best Clinical Dietitian / Nutritionist in Bangalore & India](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ea24b31bd55e09a0.jpg)![Gait, coordination and abnormal movements | Neupsy Key](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0ce3cf8e8a1f413a.jpg)"
           ],
           [
             "**Heel-to-shin**",
             "Touch own shin with heel while supine",
             "Ataxic pattern",
-            ""
+            "![JaypeeDigital | eBook Reader](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/6a9b37ee29beaa9e.jpg)"
           ],
           [
             "**Diadochokinesia**",
             "Rapid, repeated pronation/supination",
             "Dysdiadochokinesia",
-            ""
+            "![Dysdiadochokinesis – PACES diaries](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ecc3fcccbd7d2dd.jpg)"
           ],
           [
             "**Gait**",
             "Walk along a straight line",
             "Ataxic gait, tremor, dysarthria",
-            ""
+            "![NeuroLogic Examination Videos and Descriptions: Gait > Normal](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d1c9d67dce62c81c.jpg)"
           ]
         ]
       },
@@ -1906,41 +1856,6 @@
         "value": "This test involves **rapidly dorsiflexing the ankle (or sometimes the wrist) to look for repetitive, rhythmic contractions of the muscles**, which indicates **hyperactive stretch reflexes due to upper motor neuron lesions**. **Clonus is commonly seen in conditions such as stroke, multiple sclerosis, or spinal cord injury** and is an important **sign of central nervous system pathology affecting motor control**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/7ccb89184e729ba4.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/aa339846f1fd10bf.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/5cfa8368d68e94f5.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ed6bb0edf90eece.png",
-        "caption": "Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4de7331a222d5bbf.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/8679f60bf4bbe445.png",
-        "caption": "Deep Tendon Reflex Tests Diagram | Quizlet"
-      },
-      {
         "type": "table",
         "title": "Nervous System Examination (Motor System)",
         "headers": [
@@ -1957,17 +1872,17 @@
           [
             "**Tone**",
             "Passive movement of joints: - Upper limb: support elbow & rotate forearm, flex/extend fingers, wrist, shoulder - Lower limb: roll leg, flex/extend knee & ankle - Ankle clonus: dorsiflex foot, look for repeated beats",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/7ccb89184e729ba4.png) ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png)"
           ],
           [
             "**Power (Muscle Strength)**",
             "Ask patient to resist movement (isotonic & isometric testing): - **Upper limb:** Shoulder (abduction/adduction, flexion/extension), Elbow (flexion/extension), Wrist (flexion/extension), Fingers (flexion/extension, abduction/adduction), Thumb opposition - **Lower limb:** Hip (flexion/extension, abduction/adduction), Knee (flexion/extension), Ankle (dorsiflexion/plantar flexion), Toes (flexion/extension) - Also check Gower’s sign & gait",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/aa339846f1fd10bf.png) ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/5cfa8368d68e94f5.png)"
           ],
           [
             "**Deep Tendon Reflexes**",
             "Strike tendon, observe contraction: - **Upper limb:** Biceps, Triceps, Supinator/Brachioradialis - **Lower limb:** Knee (patellar), Ankle (Achilles), Plantar response (Babinski sign)",
-            "Brachioradialis reflex"
+            "![Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ed6bb0edf90eece.png) Brachioradialis reflex ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4de7331a222d5bbf.png)![Deep Tendon Reflex Tests Diagram | Quizlet](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/8679f60bf4bbe445.png)"
           ]
         ]
       },
@@ -2042,31 +1957,6 @@
         "value": "**Cerebellar tests** assess **coordination, balance, and fine motor control**, typically using techniques such as **finger-to-nose, heel-to-shin, rapid alternating movements, and gait assessment**. Abnormalities can indicate **cerebellar lesions, ataxia, or dysfunction** affecting movement precision and equilibrium."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ea24b31bd55e09a0.jpg",
-        "caption": "Dietitian & Nutritionist Dr. Nafeesa's Blog - Best Clinical Dietitian /  Nutritionist in Bangalore & India"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0ce3cf8e8a1f413a.jpg",
-        "caption": "Gait, coordination and abnormal movements | Neupsy Key"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/6a9b37ee29beaa9e.jpg",
-        "caption": "JaypeeDigital | eBook Reader"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ecc3fcccbd7d2dd.jpg",
-        "caption": "Dysdiadochokinesis – PACES diaries"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d1c9d67dce62c81c.jpg",
-        "caption": "NeuroLogic Examination Videos and Descriptions: Gait > Normal"
-      },
-      {
         "type": "table",
         "title": "Tests for cerebellum",
         "headers": [
@@ -2080,25 +1970,25 @@
             "**Finger-to-nose**",
             "Touch own nose with finger",
             "Intention tremor, dysmetria",
-            ""
+            "![Dietitian & Nutritionist Dr. Nafeesa's Blog - Best Clinical Dietitian / Nutritionist in Bangalore & India](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ea24b31bd55e09a0.jpg)![Gait, coordination and abnormal movements | Neupsy Key](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0ce3cf8e8a1f413a.jpg)"
           ],
           [
             "**Heel-to-shin**",
             "Touch own shin with heel while supine",
             "Ataxic pattern",
-            ""
+            "![JaypeeDigital | eBook Reader](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/6a9b37ee29beaa9e.jpg)"
           ],
           [
             "**Diadochokinesia**",
             "Rapid, repeated pronation/supination",
             "Dysdiadochokinesia",
-            ""
+            "![Dysdiadochokinesis – PACES diaries](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ecc3fcccbd7d2dd.jpg)"
           ],
           [
             "**Gait**",
             "Walk along a straight line",
             "Ataxic gait, tremor, dysarthria",
-            ""
+            "![NeuroLogic Examination Videos and Descriptions: Gait > Normal](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d1c9d67dce62c81c.jpg)"
           ]
         ]
       },
@@ -2177,41 +2067,6 @@
         "value": "The **Babinski sign** is elicited by stroking the **lateral aspect of the sole** from heel to toe. A **positive Babinski response** is seen when the **big toe dorsiflexes** and the other toes fan out, which is normal in infants but indicates an **upper motor neuron lesion** in adults. This test is a key part of the neurological examination for **corticospinal tract integrity**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/7ccb89184e729ba4.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/aa339846f1fd10bf.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/5cfa8368d68e94f5.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ed6bb0edf90eece.png",
-        "caption": "Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4de7331a222d5bbf.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/8679f60bf4bbe445.png",
-        "caption": "Deep Tendon Reflex Tests Diagram | Quizlet"
-      },
-      {
         "type": "table",
         "title": "Nervous System Examination (Motor System)",
         "headers": [
@@ -2228,17 +2083,17 @@
           [
             "**Tone**",
             "Passive movement of joints: - Upper limb: support elbow & rotate forearm, flex/extend fingers, wrist, shoulder - Lower limb: roll leg, flex/extend knee & ankle - Ankle clonus: dorsiflex foot, look for repeated beats",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/7ccb89184e729ba4.png) ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png)"
           ],
           [
             "**Power (Muscle Strength)**",
             "Ask patient to resist movement (isotonic & isometric testing): - **Upper limb:** Shoulder (abduction/adduction, flexion/extension), Elbow (flexion/extension), Wrist (flexion/extension), Fingers (flexion/extension, abduction/adduction), Thumb opposition - **Lower limb:** Hip (flexion/extension, abduction/adduction), Knee (flexion/extension), Ankle (dorsiflexion/plantar flexion), Toes (flexion/extension) - Also check Gower’s sign & gait",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/aa339846f1fd10bf.png) ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/5cfa8368d68e94f5.png)"
           ],
           [
             "**Deep Tendon Reflexes**",
             "Strike tendon, observe contraction: - **Upper limb:** Biceps, Triceps, Supinator/Brachioradialis - **Lower limb:** Knee (patellar), Ankle (Achilles), Plantar response (Babinski sign)",
-            ""
+            "![Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ed6bb0edf90eece.png) ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4de7331a222d5bbf.png)![Deep Tendon Reflex Tests Diagram | Quizlet](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/8679f60bf4bbe445.png)"
           ]
         ]
       },
@@ -2430,31 +2285,6 @@
         "value": "These tests, such as **finger-to-nose, heel-to-shin, and rapid alternating movements**, assess **coordination, balance, and fine motor control**, which are functions of the **cerebellum**. Abnormalities help identify **cerebellar dysfunction** during neurological examination."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ea24b31bd55e09a0.jpg",
-        "caption": "Dietitian & Nutritionist Dr. Nafeesa's Blog - Best Clinical Dietitian /  Nutritionist in Bangalore & India"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0ce3cf8e8a1f413a.jpg",
-        "caption": "Gait, coordination and abnormal movements | Neupsy Key"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/6a9b37ee29beaa9e.jpg",
-        "caption": "JaypeeDigital | eBook Reader"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ecc3fcccbd7d2dd.jpg",
-        "caption": "Dysdiadochokinesis – PACES diaries"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d1c9d67dce62c81c.jpg",
-        "caption": "NeuroLogic Examination Videos and Descriptions: Gait > Normal"
-      },
-      {
         "type": "table",
         "title": "Tests for cerebellum",
         "headers": [
@@ -2468,25 +2298,25 @@
             "**Finger-to-nose**",
             "Touch own nose with finger",
             "Intention tremor, dysmetria",
-            ""
+            "![Dietitian & Nutritionist Dr. Nafeesa's Blog - Best Clinical Dietitian / Nutritionist in Bangalore & India](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/ea24b31bd55e09a0.jpg)![Gait, coordination and abnormal movements | Neupsy Key](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0ce3cf8e8a1f413a.jpg)"
           ],
           [
             "**Heel-to-shin**",
             "Touch own shin with heel while supine",
             "Ataxic pattern",
-            ""
+            "![JaypeeDigital | eBook Reader](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/6a9b37ee29beaa9e.jpg)"
           ],
           [
             "**Diadochokinesia**",
             "Rapid, repeated pronation/supination",
             "Dysdiadochokinesia",
-            ""
+            "![Dysdiadochokinesis – PACES diaries](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ecc3fcccbd7d2dd.jpg)"
           ],
           [
             "**Gait**",
             "Walk along a straight line",
             "Ataxic gait, tremor, dysarthria",
-            ""
+            "![NeuroLogic Examination Videos and Descriptions: Gait > Normal](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/d1c9d67dce62c81c.jpg)"
           ]
         ]
       },
@@ -2849,41 +2679,6 @@
         "value": "**Babinski sign** is observed when the **big toe extends upward** and the **other toes fan out** after **stroking the lateral aspect of the sole**. It indicates **upper motor neuron lesion** affecting the **corticospinal tract** and is an important **neurological assessment finding**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/7ccb89184e729ba4.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/aa339846f1fd10bf.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/5cfa8368d68e94f5.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4de7331a222d5bbf.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/8679f60bf4bbe445.png",
-        "caption": "Deep Tendon Reflex Tests Diagram | Quizlet"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ed6bb0edf90eece.png",
-        "caption": "Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students"
-      },
-      {
         "type": "table",
         "title": "Nervous System Examination (Motor System)",
         "headers": [
@@ -2900,17 +2695,17 @@
           [
             "**Tone**",
             "Passive movement of joints: - Upper limb: support elbow & rotate forearm, flex/extend fingers, wrist, shoulder - Lower limb: roll leg, flex/extend knee & ankle - Ankle clonus: dorsiflex foot, look for repeated beats",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/7ccb89184e729ba4.png) ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/f1afdb5f8c0fed6c.png)"
           ],
           [
             "**Power (Muscle Strength)**",
             "Ask patient to resist movement (isotonic & isometric testing): - **Upper limb:** Shoulder (abduction/adduction, flexion/extension), Elbow (flexion/extension), Wrist (flexion/extension), Fingers (flexion/extension, abduction/adduction), Thumb opposition - **Lower limb:** Hip (flexion/extension, abduction/adduction), Knee (flexion/extension), Ankle (dorsiflexion/plantar flexion), Toes (flexion/extension) - Also check Gower’s sign & gait",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/aa339846f1fd10bf.png) ![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/5cfa8368d68e94f5.png)"
           ],
           [
             "**Deep Tendon Reflexes**",
             "Strike tendon, observe contraction: - **Upper limb:** Biceps, Triceps, Supinator/Brachioradialis - **Lower limb:** Knee (patellar), Ankle (Achilles), Plantar response (Babinski sign)",
-            ""
+            "![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/4de7331a222d5bbf.png)![Deep Tendon Reflex Tests Diagram | Quizlet](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/8679f60bf4bbe445.png) ![Brachioradialis Deep Tendon Reflex Assessment for Nurses & Nursing Students](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/1ed6bb0edf90eece.png)"
           ]
         ]
       }
@@ -3266,31 +3061,6 @@
         "value": "**A) Afferent limb: optic nerve / Efferent limb: oculomotor nerve**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/cee7817c8790a836.jpg",
-        "caption": "Cranial nerve exam - Perform the swinging light test"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0fa7c1f7e29b346a.jpg",
-        "caption": "Cranial nerve exam - Assess corneal reflex"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bd147035ebcb7e01.jpg",
-        "caption": "Cranial nerve exam - Assess corneal reflex"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/decd6c84e617a7f9.jpg",
-        "caption": "Cranial nerve exam - Assess jaw jerk reflex"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/99e31c2ebd63df48.jpg",
-        "caption": "Cranial Nerves IX and CN X Testing Procedures - Palatal Reflex and Gag  Reflex"
-      },
-      {
         "type": "table",
         "title": "Overview of Cranial Nerve Reflexes",
         "headers": [
@@ -3308,7 +3078,7 @@
             "Oculomotor nerve (CN III)",
             "Note pupil size and shape at rest. Illuminate pupils with a flashlight consecutively, observing direct and indirect responses.",
             "Pupillary constriction",
-            ""
+            "![Cranial nerve exam - Perform the swinging light test](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/cee7817c8790a836.jpg)"
           ],
           [
             "**Corneal reflex**",
@@ -3316,7 +3086,7 @@
             "Facial nerve (CN VII)",
             "Touch the cornea with a clean soft material (e.g., tissue, cotton ball)",
             "Eye closure (contraction of orbicularis oculi)",
-            ""
+            "![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0fa7c1f7e29b346a.jpg) ![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bd147035ebcb7e01.jpg)"
           ],
           [
             "**Conjunctival reflex**",
@@ -3324,7 +3094,7 @@
             "Facial nerve (CN VII)",
             "Touch the conjunctiva with a clean soft material",
             "Eye closure / blinking",
-            ""
+            "![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0fa7c1f7e29b346a.jpg) ![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bd147035ebcb7e01.jpg)"
           ],
           [
             "**Lacrimation reflex**",
@@ -3332,7 +3102,7 @@
             "Facial nerve (CN VII)",
             "Touch the conjunctiva with a clean soft material",
             "Lacrimation",
-            ""
+            "![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/0fa7c1f7e29b346a.jpg) ![Cranial nerve exam - Assess corneal reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/bd147035ebcb7e01.jpg)"
           ],
           [
             "**Jaw jerk reflex**",
@@ -3340,7 +3110,7 @@
             "V3 of trigeminal nerve (motor efferents)",
             "Ask patient to open mouth slightly. Place a finger on the chin and strike it with a reflex hammer",
             "Slight upward movement of jaw (masseter contraction)",
-            ""
+            "**![Cranial nerve exam - Assess jaw jerk reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/decd6c84e617a7f9.jpg)**"
           ],
           [
             "**Gag reflex**",
@@ -3348,7 +3118,7 @@
             "Vagus nerve (CN X)",
             "Touch posterior pharyngeal wall with a tongue depressor",
             "Elevation of the palate",
-            ""
+            "![Cranial Nerves IX and CN X Testing Procedures - Palatal Reflex and Gag Reflex](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/neurology/99e31c2ebd63df48.jpg)"
           ],
           [
             "**Cough reflex**",

@@ -1810,61 +1810,6 @@
         "value": "**Chest expansion** is a **physical examination technique** used to assess the **movement of the thoracic cage during respiration** by placing the **hands symmetrically on the anterior or posterior chest wall** and asking the patient to **inhale deeply** this evaluates the **symmetry and amplitude of chest movement**, helping detect conditions such as **pleural effusion, pneumothorax, lung fibrosis, or unilateral lung pathology** and is an essential part of the **respiratory system examination**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0b54fc00e43ba1dd.jpg",
-        "caption": "What's the Difference Between Pectus Carinatum and Pectus Excavatum? -  Rowan Berkowitz"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0e92950b05ab465f.jpg",
-        "caption": "Differences between Pectus Excavatum and Pectus Carinatum"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f7d47e4992cd2afb.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1c2232467b87ce08.jpg",
-        "caption": "Assess anterior chest expansion"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/8ca5d6b961b0693a.jpg",
-        "caption": "Palpate the apex beat"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/18485443cb31fa7f.jpg",
-        "caption": "Palpation of trachea - outline of steps"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c64d4eb7d212440c.jpg",
-        "caption": "JaypeeDigital | eBook Reader"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c9d475611f587910.jpg",
-        "caption": "Percuss the anterior chest wall"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
         "type": "table",
         "title": "Chest Examination",
         "headers": [
@@ -1876,22 +1821,22 @@
           [
             "**Inspection (Foot of the Bed)**",
             "• Assess **symmetry** of the chest. • Observe **respiration pattern**. • Check for **deformities** (also inspect from the right side). • Examine **hair distribution** (right side as well).",
-            ""
+            "![What's the Difference Between Pectus Carinatum and Pectus Excavatum? - Rowan Berkowitz](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0b54fc00e43ba1dd.jpg) ![Differences between Pectus Excavatum and Pectus Carinatum](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0e92950b05ab465f.jpg)"
           ],
           [
             "**Inspection (Right Side of the Bed)**",
             "• Identify **scars** and **lateral scars**. • Look for **lesions**. • Check for **dilated veins**. • Observe **visible pulsations**. • Note **usage of accessory muscles** and any **respiratory distress**. • Comment on **spine** if performing posterior chest exam. • Assess **respiratory rate** (always, even if only chest is requested). • Note **shape of chest**. • Listen for **audible wheezes or stridor**. • Examine for **gynecomastia**.",
-            "**Gynecomastia**"
+            " **![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f7d47e4992cd2afb.png) Gynecomastia**"
           ],
           [
             "**Palpation (Right Side of the Bed)**",
             "**General Palpation:** • Perform **superficial palpation** for tenderness, masses, subcutaneous emphysema. • Identify **apex beat**. • Assess **chest expansion**. • Check **tactile fremitus** (symmetry). • Evaluate **tracheal deviation**.",
-            "**==Chest expansion== Apex Beat ==Tactile Fremitus== Tracheal Position**"
+            "![Assess anterior chest expansion](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1c2232467b87ce08.jpg)![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png)![Palpate the apex beat](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/8ca5d6b961b0693a.jpg) **==Chest expansion== Apex Beat** ![Palpation of trachea - outline of steps](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/18485443cb31fa7f.jpg)**![JaypeeDigital | eBook Reader](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c64d4eb7d212440c.jpg) ==Tactile Fremitus== Tracheal Position**"
           ],
           [
             "**Percussion (Right Side of the Bed)**",
             "• Ensure **symmetry** .• Cover all areas: supraclavicular, intercostal, axillary. • Avoid scapula when percussing posterior chest (patient hugs a pillow and leans forward for aid).",
-            "**Sites of chest Percussion**"
+            "![Percuss the anterior chest wall](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c9d475611f587910.jpg) **![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg)** ![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg) **Sites of chest Percussion**"
           ],
           [
             "**Auscultation (Right Side of the Bed)**",
@@ -1963,56 +1908,6 @@
         "value": "A **heave** is a **sustained lifting sensation of the chest wall** felt during palpation, usually indicating **ventricular hypertrophy**, most often of the **right or left ventricle**, depending on its location."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg",
-        "caption": "Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg",
-        "caption": "Assess for a parasternal heave"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg",
-        "caption": "Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg",
-        "caption": "Auscultate the mitral valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg",
-        "caption": "Auscultate the tricuspid valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg",
-        "caption": "Auscultate the pulmonary valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg",
-        "caption": "Auscultate the aortic valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg",
-        "caption": "Auscultate the carotid arteries for radiation of a murmur"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg",
-        "caption": "Cllinically Orieted Cardiac Anatomy"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg",
-        "caption": "Peripheral edema - Wikipedia"
-      },
-      {
         "type": "table",
         "title": "CVS Examination",
         "headers": [
@@ -2038,19 +1933,19 @@
             "**3. Palpation (3)**",
             "a. Apex beat (5th ICS, MCL) b. Parasternal heaves c. Thrills",
             "Apex beat: fine fingertip assessment; Heaves: heel of hand; Thrills: flat fingers",
-            " **Apex Beat Parasternal Heave Thrill**"
+            "![Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg)![Assess for a parasternal heave](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg)  **Apex Beat Parasternal Heave ![Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg) Thrill**"
           ],
           [
             "**4. Auscultation (6)**",
             "a. 4 areas with diaphragm b. 4 areas with bell c. Radiation to carotids (AS) d. Radiation to axilla (MR) e. Left lateral with bell (MS) f. Sitting, leaning forward, exhale with diaphragm (AR)",
             "Use both diaphragm & bell; note murmur characteristics",
-            "**Mitral Valve Tricuspid Valve Pulmonary valve  Aortic Valve Carotid Artery**"
+            "![Auscultate the mitral valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg)![Auscultate the tricuspid valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg) **Mitral Valve Tricuspid Valve ![Auscultate the pulmonary valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg)![Auscultate the aortic valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg) Pulmonary valve  Aortic Valve ![Auscultate the carotid arteries for radiation of a murmur](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg) Carotid Artery ![Cllinically Orieted Cardiac Anatomy](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg)**"
           ],
           [
             "**5. Peripheral check**",
             "Examine for edema",
             "Important for HF signs",
-            "**==Pitting edema==**"
+            "![Peripheral edema - Wikipedia](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg) **==Pitting edema==**"
           ],
           [
             "**6. Additional checks**",
@@ -2123,56 +2018,6 @@
         "value": "Auscultate for Tricuspid valve involves listening at the **lower left sternal border**, which evaluates the **tricuspid valve.**"
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg",
-        "caption": "Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg",
-        "caption": "Assess for a parasternal heave"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg",
-        "caption": "Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg",
-        "caption": "Auscultate the mitral valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg",
-        "caption": "Auscultate the tricuspid valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg",
-        "caption": "Auscultate the pulmonary valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg",
-        "caption": "Auscultate the aortic valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg",
-        "caption": "Auscultate the carotid arteries for radiation of a murmur"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg",
-        "caption": "Cllinically Orieted Cardiac Anatomy"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg",
-        "caption": "Peripheral edema - Wikipedia"
-      },
-      {
         "type": "table",
         "title": "CVS Examination",
         "headers": [
@@ -2198,19 +2043,19 @@
             "**3. Palpation (3)**",
             "a. Apex beat (5th ICS, MCL) b. Parasternal heaves c. Thrills",
             "Apex beat: fine fingertip assessment; Heaves: heel of hand; Thrills: flat fingers",
-            " **Apex Beat Parasternal Heave Thrill**"
+            "![Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg)![Assess for a parasternal heave](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg)  **Apex Beat Parasternal Heave ![Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg) Thrill**"
           ],
           [
             "**4. Auscultation (6)**",
             "a. 4 areas with diaphragm b. 4 areas with bell c. Radiation to carotids (AS) d. Radiation to axilla (MR) e. Left lateral with bell (MS) f. Sitting, leaning forward, exhale with diaphragm (AR)",
             "Use both diaphragm & bell; note murmur characteristics",
-            "**Mitral Valve Tricuspid Valve Pulmonary valve  Aortic Valve Carotid Artery**"
+            "![Auscultate the mitral valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg)![Auscultate the tricuspid valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg) **Mitral Valve Tricuspid Valve ![Auscultate the pulmonary valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg)![Auscultate the aortic valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg) Pulmonary valve  Aortic Valve ![Auscultate the carotid arteries for radiation of a murmur](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg) Carotid Artery ![Cllinically Orieted Cardiac Anatomy](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg)**"
           ],
           [
             "**5. Peripheral check**",
             "Examine for edema",
             "Important for HF signs",
-            "**==Pitting edema==**"
+            "![Peripheral edema - Wikipedia](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg) **==Pitting edema==**"
           ],
           [
             "**6. Additional checks**",
@@ -2283,56 +2128,6 @@
         "value": "This action involves **auscultating the carotid arteries with a stethoscope to detect turbulent blood flow**, which may indicate **atherosclerosis, stenosis, or risk of cerebrovascular events**. **Carotid bruits are often systolic and can provide important information about vascular health**. **Detecting bruits is a critical part of cardiovascular risk assessment** and helps guide further investigations such as **Doppler ultrasound**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg",
-        "caption": "Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg",
-        "caption": "Assess for a parasternal heave"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg",
-        "caption": "Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg",
-        "caption": "Auscultate the mitral valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg",
-        "caption": "Auscultate the tricuspid valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg",
-        "caption": "Auscultate the pulmonary valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg",
-        "caption": "Auscultate the aortic valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg",
-        "caption": "Auscultate the carotid arteries for radiation of a murmur"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg",
-        "caption": "Cllinically Orieted Cardiac Anatomy"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg",
-        "caption": "Peripheral edema - Wikipedia"
-      },
-      {
         "type": "table",
         "title": "CVS Examination",
         "headers": [
@@ -2358,19 +2153,19 @@
             "**3. Palpation (3)**",
             "a. Apex beat (5th ICS, MCL) b. Parasternal heaves c. Thrills",
             "Apex beat: fine fingertip assessment; Heaves: heel of hand; Thrills: flat fingers",
-            " **Apex Beat Parasternal Heave Thrill**"
+            "![Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg)![Assess for a parasternal heave](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg)  **Apex Beat Parasternal Heave ![Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg) Thrill**"
           ],
           [
             "**4. Auscultation (6)**",
             "a. 4 areas with diaphragm b. 4 areas with bell c. Radiation to carotids (AS) d. Radiation to axilla (MR) e. Left lateral with bell (MS) f. Sitting, leaning forward, exhale with diaphragm (AR)",
             "Use both diaphragm & bell; note murmur characteristics",
-            "**Mitral Valve Tricuspid Valve Pulmonary valve  Aortic Valve Carotid Artery**"
+            "![Auscultate the mitral valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg)![Auscultate the tricuspid valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg) **Mitral Valve Tricuspid Valve ![Auscultate the pulmonary valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg)![Auscultate the aortic valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg) Pulmonary valve  Aortic Valve ![Auscultate the carotid arteries for radiation of a murmur](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg) Carotid Artery ![Cllinically Orieted Cardiac Anatomy](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg)**"
           ],
           [
             "**5. Peripheral check**",
             "Examine for edema",
             "Important for HF signs",
-            "**==Pitting edema==**"
+            "![Peripheral edema - Wikipedia](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg) **==Pitting edema==**"
           ],
           [
             "**6. Additional checks**",
@@ -2451,56 +2246,6 @@
         "value": "The **apex of the heart** is located at the **5th intercostal space at the midclavicular line**. Palpation of the apex is done to assess the **point of maximal impulse (PMI)**, which provides information about **cardiac size, position, and function**. Displacement or a forceful impulse can indicate conditions like **ventricular hypertrophy or cardiomegaly**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg",
-        "caption": "Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg",
-        "caption": "Assess for a parasternal heave"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg",
-        "caption": "Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg",
-        "caption": "Auscultate the mitral valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg",
-        "caption": "Auscultate the tricuspid valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg",
-        "caption": "Auscultate the pulmonary valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg",
-        "caption": "Auscultate the aortic valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg",
-        "caption": "Auscultate the carotid arteries for radiation of a murmur"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg",
-        "caption": "Cllinically Orieted Cardiac Anatomy"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg",
-        "caption": "Peripheral edema - Wikipedia"
-      },
-      {
         "type": "table",
         "title": "CVS Examination",
         "headers": [
@@ -2526,19 +2271,19 @@
             "**3. Palpation (3)**",
             "a. Apex beat (5th ICS, MCL) b. Parasternal heaves c. Thrills",
             "Apex beat: fine fingertip assessment; Heaves: heel of hand; Thrills: flat fingers",
-            " **Apex Beat Parasternal Heave Thrill**"
+            "![Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg)![Assess for a parasternal heave](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg)  **Apex Beat Parasternal Heave ![Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg) Thrill**"
           ],
           [
             "**4. Auscultation (6)**",
             "a. 4 areas with diaphragm b. 4 areas with bell c. Radiation to carotids (AS) d. Radiation to axilla (MR) e. Left lateral with bell (MS) f. Sitting, leaning forward, exhale with diaphragm (AR)",
             "Use both diaphragm & bell; note murmur characteristics",
-            "**Mitral Valve Tricuspid Valve Pulmonary valve  Aortic Valve Carotid Artery**"
+            "![Auscultate the mitral valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg)![Auscultate the tricuspid valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg) **Mitral Valve Tricuspid Valve ![Auscultate the pulmonary valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg)![Auscultate the aortic valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg) Pulmonary valve  Aortic Valve ![Auscultate the carotid arteries for radiation of a murmur](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg) Carotid Artery ![Cllinically Orieted Cardiac Anatomy](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg)**"
           ],
           [
             "**5. Peripheral check**",
             "Examine for edema",
             "Important for HF signs",
-            "**==Pitting edema==**"
+            "![Peripheral edema - Wikipedia](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg) **==Pitting edema==**"
           ],
           [
             "**6. Additional checks**",
@@ -2619,61 +2364,6 @@
         "value": "Percussion of the **apex of the lung** is performed in the **supraclavicular region** to evaluate the **upper lung fields** for **resonance, dullness, or abnormal findings**. It helps detect conditions such as **apical consolidation, pneumothorax, or masses**, and is an important component of the **respiratory examination**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0b54fc00e43ba1dd.jpg",
-        "caption": "What's the Difference Between Pectus Carinatum and Pectus Excavatum? -  Rowan Berkowitz"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0e92950b05ab465f.jpg",
-        "caption": "Differences between Pectus Excavatum and Pectus Carinatum"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f7d47e4992cd2afb.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1c2232467b87ce08.jpg",
-        "caption": "Assess anterior chest expansion"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/8ca5d6b961b0693a.jpg",
-        "caption": "Palpate the apex beat"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/18485443cb31fa7f.jpg",
-        "caption": "Palpation of trachea - outline of steps"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c64d4eb7d212440c.jpg",
-        "caption": "JaypeeDigital | eBook Reader"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c9d475611f587910.jpg",
-        "caption": "Percuss the anterior chest wall"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
         "type": "table",
         "title": "Chest Examination",
         "headers": [
@@ -2685,22 +2375,22 @@
           [
             "**Inspection (Foot of the Bed)**",
             "• Assess **symmetry** of the chest. • Observe **respiration pattern**. • Check for **deformities** (also inspect from the right side). • Examine **hair distribution** (right side as well).",
-            ""
+            "![What's the Difference Between Pectus Carinatum and Pectus Excavatum? - Rowan Berkowitz](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0b54fc00e43ba1dd.jpg) ![Differences between Pectus Excavatum and Pectus Carinatum](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0e92950b05ab465f.jpg)"
           ],
           [
             "**Inspection (Right Side of the Bed)**",
             "• Identify **scars** and **lateral scars**. • Look for **lesions**. • Check for **dilated veins**. • Observe **visible pulsations**. • Note **usage of accessory muscles** and any **respiratory distress**. • Comment on **spine** if performing posterior chest exam. • Assess **respiratory rate** (always, even if only chest is requested). • Note **shape of chest**. • Listen for **audible wheezes or stridor**. • Examine for **gynecomastia**.",
-            "**Gynecomastia**"
+            " **![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f7d47e4992cd2afb.png) Gynecomastia**"
           ],
           [
             "**Palpation (Right Side of the Bed)**",
             "**General Palpation:** • Perform **superficial palpation** for tenderness, masses, subcutaneous emphysema. • Identify **apex beat**. • Assess **chest expansion**. • Check **tactile fremitus** (symmetry). • Evaluate **tracheal deviation**.",
-            "**==Chest expansion== Apex Beat ==Tactile Fremitus== Tracheal Position**"
+            "![Assess anterior chest expansion](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1c2232467b87ce08.jpg)![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png)![Palpate the apex beat](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/8ca5d6b961b0693a.jpg) **==Chest expansion== Apex Beat** ![Palpation of trachea - outline of steps](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/18485443cb31fa7f.jpg)**![JaypeeDigital | eBook Reader](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c64d4eb7d212440c.jpg) ==Tactile Fremitus== Tracheal Position**"
           ],
           [
             "**Percussion (Right Side of the Bed)**",
             "• Ensure **symmetry** .• Cover all areas: supraclavicular, intercostal, axillary. • Avoid scapula when percussing posterior chest (patient hugs a pillow and leans forward for aid).",
-            "**Sites of chest Percussion**"
+            "![Percuss the anterior chest wall](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c9d475611f587910.jpg) **![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg)** ![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg) **Sites of chest Percussion**"
           ],
           [
             "**Auscultation (Right Side of the Bed)**",
@@ -2780,61 +2470,6 @@
         "value": "**Tactile vocal fremitus** is assessed by placing the **palms or fingers on the patient’s chest wall** while they **repeat a phrase like “ninety-nine”**. Vibrations transmitted through the chest indicate the **density of underlying lung tissue**, and changes can suggest **consolidation, effusion, or pneumothorax**. This is a key part of the **respiratory examination**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0b54fc00e43ba1dd.jpg",
-        "caption": "What's the Difference Between Pectus Carinatum and Pectus Excavatum? -  Rowan Berkowitz"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0e92950b05ab465f.jpg",
-        "caption": "Differences between Pectus Excavatum and Pectus Carinatum"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f7d47e4992cd2afb.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1c2232467b87ce08.jpg",
-        "caption": "Assess anterior chest expansion"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/8ca5d6b961b0693a.jpg",
-        "caption": "Palpate the apex beat"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/18485443cb31fa7f.jpg",
-        "caption": "Palpation of trachea - outline of steps"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c64d4eb7d212440c.jpg",
-        "caption": "JaypeeDigital | eBook Reader"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c9d475611f587910.jpg",
-        "caption": "Percuss the anterior chest wall"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
         "type": "table",
         "title": "Chest Examination",
         "headers": [
@@ -2846,22 +2481,22 @@
           [
             "**Inspection (Foot of the Bed)**",
             "• Assess **symmetry** of the chest. • Observe **respiration pattern**. • Check for **deformities** (also inspect from the right side). • Examine **hair distribution** (right side as well).",
-            ""
+            "![What's the Difference Between Pectus Carinatum and Pectus Excavatum? - Rowan Berkowitz](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0b54fc00e43ba1dd.jpg) ![Differences between Pectus Excavatum and Pectus Carinatum](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0e92950b05ab465f.jpg)"
           ],
           [
             "**Inspection (Right Side of the Bed)**",
             "• Identify **scars** and **lateral scars**. • Look for **lesions**. • Check for **dilated veins**. • Observe **visible pulsations**. • Note **usage of accessory muscles** and any **respiratory distress**. • Comment on **spine** if performing posterior chest exam. • Assess **respiratory rate** (always, even if only chest is requested). • Note **shape of chest**. • Listen for **audible wheezes or stridor**. • Examine for **gynecomastia**.",
-            "**Gynecomastia**"
+            " **![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f7d47e4992cd2afb.png) Gynecomastia**"
           ],
           [
             "**Palpation (Right Side of the Bed)**",
             "**General Palpation:** • Perform **superficial palpation** for tenderness, masses, subcutaneous emphysema. • Identify **apex beat**. • Assess **chest expansion**. • Check **tactile fremitus** (symmetry). • Evaluate **tracheal deviation**.",
-            "**==Chest expansion== Apex Beat ==Tactile Fremitus== Tracheal Position**"
+            "![Assess anterior chest expansion](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1c2232467b87ce08.jpg)![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png)![Palpate the apex beat](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/8ca5d6b961b0693a.jpg) **==Chest expansion== Apex Beat** ![Palpation of trachea - outline of steps](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/18485443cb31fa7f.jpg)**![JaypeeDigital | eBook Reader](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c64d4eb7d212440c.jpg) ==Tactile Fremitus== Tracheal Position**"
           ],
           [
             "**Percussion (Right Side of the Bed)**",
             "• Ensure **symmetry** .• Cover all areas: supraclavicular, intercostal, axillary. • Avoid scapula when percussing posterior chest (patient hugs a pillow and leans forward for aid).",
-            "**Sites of chest Percussion**"
+            "![Percuss the anterior chest wall](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c9d475611f587910.jpg) **![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg)** ![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg) **Sites of chest Percussion**"
           ],
           [
             "**Auscultation (Right Side of the Bed)**",
@@ -3230,61 +2865,6 @@
         "value": "**Chest expansion** is assessed by **observing and palpating the movement of the chest wall during deep inspiration**. It provides information about **lung compliance, symmetry of breathing, and respiratory muscle function**, which is important in **respiratory system examination**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0b54fc00e43ba1dd.jpg",
-        "caption": "What's the Difference Between Pectus Carinatum and Pectus Excavatum? -  Rowan Berkowitz"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0e92950b05ab465f.jpg",
-        "caption": "Differences between Pectus Excavatum and Pectus Carinatum"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f7d47e4992cd2afb.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1c2232467b87ce08.jpg",
-        "caption": "Assess anterior chest expansion"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png",
-        "caption": ""
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/8ca5d6b961b0693a.jpg",
-        "caption": "Palpate the apex beat"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/18485443cb31fa7f.jpg",
-        "caption": "Palpation of trachea - outline of steps"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c64d4eb7d212440c.jpg",
-        "caption": "JaypeeDigital | eBook Reader"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c9d475611f587910.jpg",
-        "caption": "Percuss the anterior chest wall"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg",
-        "caption": "Respiratory exam - OSCE"
-      },
-      {
         "type": "table",
         "title": "Chest Examination",
         "headers": [
@@ -3296,22 +2876,22 @@
           [
             "**Inspection (Foot of the Bed)**",
             "• Assess **symmetry** of the chest. • Observe **respiration pattern**. • Check for **deformities** (also inspect from the right side). • Examine **hair distribution** (right side as well).",
-            ""
+            "![What's the Difference Between Pectus Carinatum and Pectus Excavatum? - Rowan Berkowitz](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0b54fc00e43ba1dd.jpg) ![Differences between Pectus Excavatum and Pectus Carinatum](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/0e92950b05ab465f.jpg)"
           ],
           [
             "**Inspection (Right Side of the Bed)**",
             "• Identify **scars** and **lateral scars**. • Look for **lesions**. • Check for **dilated veins**. • Observe **visible pulsations**. • Note **usage of accessory muscles** and any **respiratory distress**. • Comment on **spine** if performing posterior chest exam. • Assess **respiratory rate** (always, even if only chest is requested). • Note **shape of chest**. • Listen for **audible wheezes or stridor**. • Examine for **gynecomastia**.",
-            "**Gynecomastia**"
+            " **![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f7d47e4992cd2afb.png) Gynecomastia**"
           ],
           [
             "**Palpation (Right Side of the Bed)**",
             "**General Palpation:** • Perform **superficial palpation** for tenderness, masses, subcutaneous emphysema. • Identify **apex beat**. • Assess **chest expansion**. • Check **tactile fremitus** (symmetry). • Evaluate **tracheal deviation**.",
-            "**==Chest expansion== Apex Beat ==Tactile Fremitus== Tracheal Position**"
+            "![Assess anterior chest expansion](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/1c2232467b87ce08.jpg)![](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a0f45df7f8555fa5.png)![Palpate the apex beat](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/8ca5d6b961b0693a.jpg) **==Chest expansion== Apex Beat** ![Palpation of trachea - outline of steps](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/18485443cb31fa7f.jpg)**![JaypeeDigital | eBook Reader](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c64d4eb7d212440c.jpg) ==Tactile Fremitus== Tracheal Position**"
           ],
           [
             "**Percussion (Right Side of the Bed)**",
             "• Ensure **symmetry** .• Cover all areas: supraclavicular, intercostal, axillary. • Avoid scapula when percussing posterior chest (patient hugs a pillow and leans forward for aid).",
-            "**Sites of chest Percussion**"
+            "![Percuss the anterior chest wall](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/c9d475611f587910.jpg) **![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/8f675854fc11ca77.jpg)** ![Respiratory exam - OSCE](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/7c81dff7720f4fa1.jpg) **Sites of chest Percussion**"
           ],
           [
             "**Auscultation (Right Side of the Bed)**",
@@ -3463,56 +3043,6 @@
         "value": "Auscultation at **position 4**, located at the **5th intercostal space at the midclavicular line**, assesses the **mitral valve**. This allows detection of **murmurs, stenosis, or regurgitation**, providing crucial information about **left heart function**."
       },
       {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg",
-        "caption": "Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg",
-        "caption": "Assess for a parasternal heave"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg",
-        "caption": "Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg",
-        "caption": "Auscultate the mitral valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg",
-        "caption": "Auscultate the tricuspid valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg",
-        "caption": "Auscultate the pulmonary valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg",
-        "caption": "Auscultate the aortic valve"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg",
-        "caption": "Auscultate the carotid arteries for radiation of a murmur"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg",
-        "caption": "Cllinically Orieted Cardiac Anatomy"
-      },
-      {
-        "type": "image",
-        "src": "https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg",
-        "caption": "Peripheral edema - Wikipedia"
-      },
-      {
         "type": "table",
         "title": "CVS Examination",
         "headers": [
@@ -3538,19 +3068,19 @@
             "**3. Palpation (3)**",
             "a. Apex beat (5th ICS, MCL) b. Parasternal heaves c. Thrills",
             "Apex beat: fine fingertip assessment; Heaves: heel of hand; Thrills: flat fingers",
-            " **Apex Beat Parasternal Heave Thrill**"
+            "![Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/02c0b806ce64c5a6.jpg)![Assess for a parasternal heave](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/3a2fc3a28963db0c.jpg)  **Apex Beat Parasternal Heave ![Paediatric Cardiovascular Examination - OSCE Guide | Geeky Medics](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/eaf4c9c3ef1577cb.jpg) Thrill**"
           ],
           [
             "**4. Auscultation (6)**",
             "a. 4 areas with diaphragm b. 4 areas with bell c. Radiation to carotids (AS) d. Radiation to axilla (MR) e. Left lateral with bell (MS) f. Sitting, leaning forward, exhale with diaphragm (AR)",
             "Use both diaphragm & bell; note murmur characteristics",
-            "**Mitral Valve Tricuspid Valve Pulmonary valve  Aortic Valve Carotid Artery**"
+            "![Auscultate the mitral valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/e27efc9135a883ea.jpg)![Auscultate the tricuspid valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/b61f5da629f4952b.jpg) **Mitral Valve Tricuspid Valve ![Auscultate the pulmonary valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/90cf0ca2834f3e61.jpg)![Auscultate the aortic valve](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/41ed407a785abb63.jpg) Pulmonary valve  Aortic Valve ![Auscultate the carotid arteries for radiation of a murmur](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/a1f80d5580d0ec9e.jpg) Carotid Artery ![Cllinically Orieted Cardiac Anatomy](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/internal-medicine/f4c9d839fb5fed5a.jpg)**"
           ],
           [
             "**5. Peripheral check**",
             "Examine for edema",
             "Important for HF signs",
-            "**==Pitting edema==**"
+            "![Peripheral edema - Wikipedia](https://ylvioepdnlzkmhnsvnxs.supabase.co/storage/v1/object/public/question-images/remote/38c6d21c01f15288.jpg) **==Pitting edema==**"
           ],
           [
             "**6. Additional checks**",
