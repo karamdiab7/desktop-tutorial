@@ -708,8 +708,20 @@ def main():
     else:
         key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
         if not key:
-            sys.exit("SUPABASE_SERVICE_KEY not set. Export your service_role key to host "
-                     "figures on Storage, or pass --local for an offline run.")
+            # Same git-ignored keyfile the data/imports scripts read. Without
+            # this the convert step was the one stage of the pipeline that still
+            # demanded an exported variable, which stops a run halfway for no
+            # reason the operator can see from the other nine stages working.
+            kf = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "..", "..", "..", "..", "data", "imports", "keyfile.txt")
+            kf = os.path.normpath(kf)
+            if os.path.isfile(kf):
+                with open(kf) as f:
+                    key = f.read().strip()
+        if not key:
+            sys.exit("SUPABASE_SERVICE_KEY not set and no data/imports/keyfile.txt. "
+                     "Export your service_role key to host figures on Storage, "
+                     "or pass --local for an offline run.")
         host = make_storage_host(key, args.topic)
         where = "Supabase Storage bucket '%s'" % BUCKET
 
