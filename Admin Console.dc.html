@@ -943,7 +943,7 @@
                     </sc-if>
                     <sc-for list="{{ b.tableEditRows }}" as="r" hint-placeholder-count="3">
                       <tr>
-                        <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:3px"><input value="{{ c.value }}" onChange="{{ c.onChange }}" class="fld" style="height:30px"></td></sc-for>
+                        <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><td style="padding:3px;vertical-align:top"><sc-if value="{{ c.simple }}" hint-placeholder-val="{{ true }}"><input value="{{ c.value }}" onChange="{{ c.onChange }}" class="fld" style="height:30px"></sc-if><sc-if value="{{ c.rich }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:4px;min-width:190px"><sc-for list="{{ c.parts }}" as="p" hint-placeholder-count="2"><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ false }}"><input value="{{ p.value }}" onChange="{{ p.onChange }}" class="fld" style="height:28px" placeholder="text"></sc-if><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:4px;background:#f5f5f7;border:1px solid rgba(0,0,0,.07);border-radius:7px;padding:3px"><img src="{{ p.src }}" alt="" title="Click to enlarge" onClick="{{ p.onOpen }}" style="width:34px;height:34px;object-fit:cover;border-radius:5px;cursor:zoom-in;flex:none;background:#fff"><input value="{{ p.alt }}" onChange="{{ p.onAlt }}" class="fld" placeholder="caption" style="flex:1;min-width:0;height:26px;font-size:11.5px"><button onClick="{{ p.onUp }}" title="Move earlier" style="width:22px;height:24px;border:none;border-radius:5px;background:#ececf0;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;font-size:11px;flex:none">↑</button><button onClick="{{ p.onDown }}" title="Move later" style="width:22px;height:24px;border:none;border-radius:5px;background:#ececf0;color:rgba(0,0,0,.6);cursor:pointer;font-family:inherit;font-size:11px;flex:none">↓</button><button onClick="{{ p.onRemove }}" title="Remove this figure" style="width:22px;height:24px;border:none;border-radius:5px;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;font-size:11px;flex:none">✕</button></div></sc-if></sc-for></div></sc-if></td></sc-for>
                         <td style="width:30px;text-align:center;padding:3px"><button onClick="{{ r.onRemoveRow }}" title="Remove row" style="width:24px;height:24px;border-radius:6px;border:none;background:#fdecec;color:#d70015;cursor:pointer;font-family:inherit;font-size:11px">✕</button></td>
                       </tr>
                     </sc-for>
@@ -1576,6 +1576,64 @@ class Component extends DCLogic {
   }
   setTableCell(i, row, col, v) {
     this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const rows = (b[i].rows || []).map(r => r.slice()); rows[row][col] = v; b[i] = { ...b[i], rows }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
+  }
+  // ---- editing a cell that contains figures -------------------------------
+  // A figure is stored in the cell as ![caption](src), and a Storage URL is
+  // ~200 characters. Two of them in one cell turned the editor into a wall of
+  // text nobody could edit around. So the cell is edited as its parts: the
+  // words in their own field, each figure as a thumbnail you can caption,
+  // reorder or delete.
+  //
+  // The split is raw, unlike the preview's: a segment of only "**" is kept, so
+  // editing one part cannot quietly rewrite the rest of the cell.
+  cellEditParts(c) {
+    const s = String(c == null ? '' : c);
+    const RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
+    const out = [];
+    let last = 0, m;
+    while ((m = RE.exec(s)) !== null) {
+      if (s.slice(last, m.index)) out.push({ t: 'text', v: s.slice(last, m.index) });
+      out.push({ t: 'img', alt: m[1], src: m[2] });
+      last = m.index + m[0].length;
+    }
+    if (s.slice(last)) out.push({ t: 'text', v: s.slice(last) });
+    return out;
+  }
+  joinCellParts(parts) {
+    return parts.map(p => p.t === 'img' ? '![' + p.alt + '](' + p.src + ')' : p.v).join('');
+  }
+  // every part edit is "re-derive the cell string from its parts", so the parts
+  // are never a second source of truth that can drift from the cell
+  editCellParts(i, row, col, fn) {
+    this.setState(s => {
+      const b = s.draftQ.explanationBlocks.slice();
+      const rows = (b[i].rows || []).map(r => r.slice());
+      const parts = this.cellEditParts(rows[row][col]);
+      const next = fn(parts);
+      if (!next) return {};   // nothing to do (moving the first part up); merge nothing
+      rows[row][col] = this.joinCellParts(next);
+      b[i] = { ...b[i], rows };
+      return { draftQ: { ...s.draftQ, explanationBlocks: b } };
+    });
+  }
+  setCellPartText(i, row, col, idx, v) {
+    this.editCellParts(i, row, col, p => { p[idx] = { ...p[idx], v }; return p; });
+  }
+  setCellPartAlt(i, row, col, idx, alt) {
+    // strip what would break the marker it is written back into
+    const clean = String(alt || '').replace(/[\[\]()]/g, ' ');
+    this.editCellParts(i, row, col, p => { p[idx] = { ...p[idx], alt: clean }; return p; });
+  }
+  moveCellPart(i, row, col, idx, dir) {
+    this.editCellParts(i, row, col, p => {
+      const j = idx + dir;
+      if (j < 0 || j >= p.length) return null;
+      const t = p[idx]; p[idx] = p[j]; p[j] = t;
+      return p;
+    });
+  }
+  removeCellPart(i, row, col, idx) {
+    this.editCellParts(i, row, col, p => { p.splice(idx, 1); return p; });
   }
   toggleTableHeader(i) {
     this.setState(s => { const b = s.draftQ.explanationBlocks.slice(); const cols = this.tableColCount(b[i]); const hasHeader = (b[i].headers || []).length > 0; b[i] = { ...b[i], headers: hasHeader ? [] : Array(cols).fill('') }; return { draftQ: { ...s.draftQ, explanationBlocks: b } }; });
@@ -2848,7 +2906,26 @@ class Component extends DCLogic {
           toggleHeaderLabel: hasHeader ? 'Remove header row' : 'Add header row', onToggleTableHeader: () => this.toggleTableHeader(i),
           tableEditHeaders: (b.headers || []).map((h, ci) => ({ value: h, onChange: (e) => this.setTableHeaderCell(i, ci, e.target.value) })),
           tableEditRows: (b.rows || []).map((r, ri) => ({
-            cells: r.map((c, ci) => ({ value: c, onChange: (e) => this.setTableCell(i, ri, ci, e.target.value) })),
+            cells: r.map((c, ci) => {
+              const parts = this.cellEditParts(c);
+              const rich = parts.some(p => p.t === 'img');
+              return {
+                // a cell with no figure keeps the plain one-line input it always had
+                simple: !rich, rich, value: c,
+                onChange: (e) => this.setTableCell(i, ri, ci, e.target.value),
+                parts: parts.map((p, pi) => p.t === 'img' ? {
+                  isImg: true, isText: false, src: p.src, alt: p.alt,
+                  onOpen: () => this.openFigure(p.src, p.alt),
+                  onAlt: (e) => this.setCellPartAlt(i, ri, ci, pi, e.target.value),
+                  onUp: () => this.moveCellPart(i, ri, ci, pi, -1),
+                  onDown: () => this.moveCellPart(i, ri, ci, pi, 1),
+                  onRemove: () => this.removeCellPart(i, ri, ci, pi)
+                } : {
+                  isImg: false, isText: true, value: p.v,
+                  onChange: (e) => this.setCellPartText(i, ri, ci, pi, e.target.value)
+                })
+              };
+            }),
             onRemoveRow: () => this.removeTableRow(i, ri)
           })),
           onAddTableRow: () => this.addTableRow(i), onAddTableCol: () => this.addTableCol(i),
