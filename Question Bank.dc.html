@@ -559,8 +559,10 @@ class Component extends DCLogic {
     const s = String(c == null ? '' : c);
     const RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
     const parts = [];
+    // Measured after markers come off: the source leaves stray "**" between two
+    // figures, which is a part with nothing in it and an empty span on screen.
     const pushText = (t) => {
-      if (t && t.trim()) parts.push({ isImg: false, isText: true, runs: this.runs(t.trim()) });
+      if (t && this.plain(t).trim()) parts.push({ isImg: false, isText: true, runs: this.runs(t.trim()) });
     };
     let last = 0, m;
     while ((m = RE.exec(s)) !== null) {
