@@ -311,7 +311,8 @@
     trophy:  'M7 4h10v4a5 5 0 0 1-10 0zM12 13v4M9 20h6',
     courses: 'M3 8l9-4 9 4-9 4zM7 11v5c0 1 2 2 5 2s5-1 5-2v-5',
     user:    'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0',
-    subject: 'M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15l-6-3-6 3z'
+    subject: 'M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v15l-6-3-6 3z',
+    reset:   'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'
   };
 
   function go(href) { window.location.href = href; }
@@ -452,9 +453,15 @@
       link('Saved & flagged', 'Saved.dc.html', 'flag'),
       link('Results', 'Results.dc.html', 'trophy', 'Your latest score report')
     ] });
-    groups.push({ label: 'Account', items: [
-      link('Account', 'Account.dc.html', 'user')
-    ] });
+    var account = [link('Account', 'Account.dc.html', 'user')];
+    // The third entry point (C4). Only offered when there is something to
+    // reset, and it asks which course rather than assuming one.
+    if (subjects.length) {
+      account.push({ label: 'Reset progress', icon: ICONS.reset, cls: 'navbtn',
+        hasCount: false, count: '', title: 'Clear a course, or just some topics',
+        onClick: function () { openReset({ subjects: subjects }); } });
+    }
+    groups.push({ label: 'Account', items: account });
     return groups;
   }
 
@@ -547,6 +554,324 @@
     }).catch(function () { handoff(null); });
   }
 
+  // ---- reset: one implementation, however you reach it ---------------------
+  // Practice used to own this: its own sheet, its own six DELETEs, its own
+  // localStorage sweep. Create Test had none at all. Three copies of a
+  // destructive action is how they drift apart, and the one that drifts is the
+  // one that leaves a student in a state nobody can explain — so it lives here
+  // and every page calls the same thing.
+  //
+  // The database side is migration 0038: reset_preview says what would go,
+  // reset_progress does it in one transaction and hands back a token, and
+  // reset_undo puts it all back. The ten-second undo is real rather than a
+  // delayed delete, so closing the tab cannot leave a reset half-promised.
+  var RESET_BTN = 'height:42px;padding:0 20px;border-radius:980px;font-size:15px;'
+    + 'font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer';
+
+  function rpc(name, body) {
+    var A = window.RecallAuth;
+    if (!A || !A.isSignedIn()) return Promise.reject(new Error('signed out'));
+    return A.authedFetch('/rest/v1/rpc/' + name, {
+      method: 'POST', body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json(); });
+  }
+
+  // The progress mirror in localStorage. The RPC cannot reach it, so it is
+  // swept here — and snapshotted first, because undo has to put it back too.
+  function sweepLocal(subject, topics, blockIds) {
+    var saved = [], whole = !topics || !topics.length;
+    var take = function (k) {
+      try { saved.push([k, localStorage.getItem(k)]); localStorage.removeItem(k); } catch (e) {}
+    };
+    try {
+      if (whole) {
+        take('recall-progress:' + subject);
+        var pre = 'recall-progress:' + subject + ':topic:';
+        for (var i = localStorage.length - 1; i >= 0; i--) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf(pre) === 0) take(k);
+        }
+      } else {
+        // the course-wide key spans the reset topics, so it goes with them
+        take('recall-progress:' + subject);
+        for (var j = 0; j < topics.length; j++) {
+          take('recall-progress:' + subject + ':topic:' + topics[j]);
+        }
+      }
+      (blockIds || []).forEach(function (id) { take('recall-progress:test:' + id); });
+    } catch (e) {}
+    return saved;
+  }
+  function restoreLocal(saved) {
+    (saved || []).forEach(function (kv) {
+      try { if (kv[1] != null) localStorage.setItem(kv[0], kv[1]); } catch (e) {}
+    });
+  }
+
+  function resetToast(msg, token, saved) {
+    var old = document.getElementById('rc-reset-toast');
+    if (old) old.parentNode.removeChild(old);
+    var t = document.createElement('div');
+    t.id = 'rc-reset-toast';
+    t.setAttribute('role', 'status');
+    t.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex;'
+      + 'justify-content:center;padding:0 20px 26px;pointer-events:none';
+    var inner = document.createElement('div');
+    inner.style.cssText = 'display:flex;align-items:center;gap:14px;max-width:520px;'
+      + 'background:#1d1d1f;color:#fff;border-radius:12px;padding:13px 16px;font-size:14.5px;'
+      + 'letter-spacing:-.15px;box-shadow:rgba(0,0,0,.3) 0 12px 40px;pointer-events:auto';
+    var span = document.createElement('span');
+    span.textContent = msg;
+    inner.appendChild(span);
+    if (token) {
+      var b = document.createElement('button');
+      b.textContent = 'Undo';
+      b.style.cssText = 'border:none;background:none;color:#6cb6ff;font-family:inherit;'
+        + 'font-size:14.5px;font-weight:600;cursor:pointer;padding:0;flex:none';
+      b.onclick = function () {
+        b.disabled = true;
+        rpc('reset_undo', { p_token: token }).then(function (out) {
+          var ok = out && (out.found === true || out.restored > 0);
+          restoreLocal(saved);
+          if (window.RecallProgress) RecallProgress.changed();
+          resetToast(ok ? 'Progress restored.' : 'That undo has already expired.', null, null);
+        }).catch(function () {
+          resetToast('Could not undo — nothing was restored.', null, null);
+        });
+      };
+      inner.appendChild(b);
+    }
+    t.appendChild(inner);
+    document.body.appendChild(t);
+    // ten seconds is the window the undo is offered for; the backup itself
+    // lives 24h, so a lost click is still recoverable by hand
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, token ? 10000 : 4000);
+  }
+
+  // Reached from the rail, there is no course in hand — so ask for one first
+  // rather than guessing. One course means no question worth asking.
+  function pickCourse(subs) {
+    if (document.getElementById('rc-reset')) return;
+    var back = document.createElement('div');
+    back.id = 'rc-reset';
+    back.style.cssText = 'position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.5);'
+      + 'backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;'
+      + 'align-items:center;justify-content:center;padding:20px';
+    var sheet = document.createElement('div');
+    sheet.style.cssText = 'width:100%;max-width:420px;background:#fff;border-radius:16px;'
+      + 'padding:24px;box-shadow:rgba(0,0,0,.3) 0 30px 80px';
+    sheet.innerHTML = '<h2 style="margin:0 0 14px;font-size:20px;font-weight:600;'
+      + 'letter-spacing:-.35px">Reset which course?</h2>';
+    subs.forEach(function (s) {
+      var b = document.createElement('button');
+      b.textContent = s.name;
+      b.style.cssText = 'display:block;width:100%;text-align:left;margin-bottom:7px;height:44px;'
+        + 'padding:0 14px;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:#fff;'
+        + 'font-family:inherit;font-size:14.5px;letter-spacing:-.2px;color:#1d1d1f;cursor:pointer';
+      b.onclick = function () {
+        back.parentNode.removeChild(back);
+        openReset({ subjectId: s.id, subject: s.name });
+      };
+      sheet.appendChild(b);
+    });
+    var c = document.createElement('button');
+    c.textContent = 'Cancel';
+    c.style.cssText = RESET_BTN + ';margin-top:8px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f';
+    c.onclick = function () { back.parentNode.removeChild(back); };
+    sheet.appendChild(c);
+    back.appendChild(sheet);
+    back.onclick = function (e) { if (e.target === back) back.parentNode.removeChild(back); };
+    document.body.appendChild(back);
+  }
+
+  function openReset(opts) {
+    opts = opts || {};
+    var subject = opts.subject || '';
+    var subjectId = opts.subjectId;
+    var topics = (opts.topics || []).slice();
+    if (!subjectId) {
+      var subs = opts.subjects || [];
+      if (subs.length === 1) { subjectId = subs[0].id; subject = subs[0].name; }
+      else if (subs.length > 1) { pickCourse(subs); return; }
+      else return;
+    }
+    if (document.getElementById('rc-reset')) return;
+
+    var picked = {}, scope = 'all';
+    var want = { prog: true, tests: false, saved: false };
+
+    var back = document.createElement('div');
+    back.id = 'rc-reset';
+    back.style.cssText = 'position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.5);'
+      + 'backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;'
+      + 'align-items:center;justify-content:center;padding:20px';
+    var sheet = document.createElement('div');
+    sheet.style.cssText = 'width:100%;max-width:470px;max-height:88vh;overflow-y:auto;background:#fff;'
+      + 'border-radius:16px;padding:26px;box-shadow:rgba(0,0,0,.3) 0 30px 80px';
+    back.appendChild(sheet);
+    back.onclick = function (e) { if (e.target === back) close(); };
+    function close() { if (back.parentNode) back.parentNode.removeChild(back); }
+
+    sheet.innerHTML =
+      '<h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.4px">Reset ' + esc(subject) + '?</h2>'
+      + '<p style="margin:7px 0 16px;font-size:14.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.6)">'
+      + 'Choose what to clear. You get ten seconds to undo it.</p>'
+      + '<div id="rc-scope" style="display:flex;gap:6px;margin-bottom:12px"></div>'
+      + '<div id="rc-topics" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:14px;'
+      + 'max-height:150px;overflow-y:auto;padding:2px"></div>'
+      + '<div id="rc-opts" style="display:flex;flex-direction:column;gap:2px;margin-bottom:14px;'
+      + 'border:1px solid rgba(0,0,0,.09);border-radius:12px;padding:6px"></div>'
+      + '<p id="rc-counts" style="margin:0 0 18px;font-size:13.5px;line-height:1.5;'
+      + 'letter-spacing:-.1px;color:rgba(0,0,0,.62);min-height:20px">Counting…</p>'
+      + '<div style="display:flex;gap:10px;justify-content:flex-end">'
+      + '<button id="rc-cancel" style="' + RESET_BTN + ';border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f">Cancel</button>'
+      + '<button id="rc-go" style="' + RESET_BTN + ';border:none;background:#d70015;color:#fff">Reset</button>'
+      + '</div>';
+
+    var elScope = sheet.querySelector('#rc-scope');
+    var elTopics = sheet.querySelector('#rc-topics');
+    var elOpts = sheet.querySelector('#rc-opts');
+    var elCounts = sheet.querySelector('#rc-counts');
+    var elGo = sheet.querySelector('#rc-go');
+    sheet.querySelector('#rc-cancel').onclick = close;
+
+    function pill(label, on) {
+      return 'height:34px;padding:0 14px;border-radius:980px;font-family:inherit;font-size:13.5px;'
+        + 'letter-spacing:-.15px;cursor:pointer;border:1px solid '
+        + (on ? '#0071e3' : 'rgba(0,0,0,.16)') + ';background:' + (on ? '#0071e3' : '#fff')
+        + ';color:' + (on ? '#fff' : '#1d1d1f');
+    }
+    function drawScope() {
+      elScope.innerHTML = '';
+      [['all', 'Whole course'], ['some', 'Choose topics']].forEach(function (o) {
+        var b = document.createElement('button');
+        b.textContent = o[1];
+        b.style.cssText = pill(o[1], scope === o[0]);
+        b.onclick = function () {
+          scope = o[0];
+          elTopics.style.display = (scope === 'some') ? 'flex' : 'none';
+          drawScope(); refresh();
+        };
+        elScope.appendChild(b);
+      });
+    }
+    function drawTopics() {
+      elTopics.innerHTML = '';
+      topics.forEach(function (t) {
+        var b = document.createElement('button');
+        b.textContent = t;
+        b.style.cssText = pill(t, !!picked[t]);
+        b.onclick = function () { picked[t] = !picked[t]; drawTopics(); refresh(); };
+        elTopics.appendChild(b);
+      });
+      if (!topics.length) {
+        elTopics.innerHTML = '<span style="font-size:13px;color:rgba(0,0,0,.5)">No topics to choose from.</span>';
+      }
+    }
+    function row(key, title, hint) {
+      var b = document.createElement('button');
+      b.style.cssText = 'display:flex;align-items:center;gap:11px;width:100%;text-align:left;'
+        + 'border:none;background:none;border-radius:9px;padding:9px 10px;cursor:pointer;font-family:inherit';
+      var mark = document.createElement('span');
+      var label = document.createElement('span');
+      label.style.cssText = 'flex:1';
+      label.innerHTML = '<span style="display:block;font-size:14.5px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">'
+        + esc(title) + '</span><span style="display:block;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);margin-top:1px">'
+        + esc(hint) + '</span>';
+      var paint = function () {
+        mark.textContent = want[key] ? '✓' : '';
+        mark.style.cssText = 'width:21px;height:21px;border-radius:6px;flex:none;display:flex;'
+          + 'align-items:center;justify-content:center;font-size:12px;color:#fff;border:1.5px solid '
+          + (want[key] ? '#0071e3' : 'rgba(0,0,0,.22)') + ';background:' + (want[key] ? '#0071e3' : '#fff');
+      };
+      paint();
+      b.onclick = function () { want[key] = !want[key]; paint(); refresh(); };
+      b.appendChild(mark); b.appendChild(label);
+      return b;
+    }
+    elOpts.appendChild(row('prog', 'Question progress', 'Your answers, finished sets and unfinished sessions'));
+    elOpts.appendChild(row('tests', 'Tests you made', 'Frees their questions back into Unused'));
+    elOpts.appendChild(row('saved', 'Saved & flagged questions', 'Removes bookmarks, flags and your notes'));
+
+    function chosen() {
+      if (scope === 'all') return null;
+      return topics.filter(function (t) { return picked[t]; });
+    }
+    function refresh() {
+      var list = chosen();
+      var none = (scope === 'some' && (!list || !list.length)) || (!want.prog && !want.tests && !want.saved);
+      elGo.disabled = none;
+      elGo.style.opacity = none ? '.45' : '1';
+      elGo.style.cursor = none ? 'default' : 'pointer';
+      if (scope === 'some' && (!list || !list.length)) { elCounts.textContent = 'Pick at least one topic.'; return; }
+      elCounts.textContent = 'Counting…';
+      rpc('reset_preview', { p_subject_id: subjectId, p_topics: list }).then(function (p) {
+        if (!p) return;
+        var bits = [];
+        if (want.prog) {
+          bits.push(p.answers + (p.answers === 1 ? ' answer' : ' answers'));
+          if (p.sets) bits.push(p.sets + (p.sets === 1 ? ' finished set' : ' finished sets'));
+          if (p.sessions) bits.push(p.sessions + (p.sessions === 1 ? ' unfinished session' : ' unfinished sessions'));
+        }
+        if (want.tests && p.blocks) bits.push(p.blocks + (p.blocks === 1 ? ' test' : ' tests'));
+        if (want.saved && p.saved) bits.push(p.saved + ' saved');
+        var where = p.wholeCourse ? 'this whole course'
+          : (list.length + (list.length === 1 ? ' topic' : ' topics'));
+        elCounts.textContent = bits.length
+          ? ('This clears ' + bits.join(', ') + ' across ' + where + '.')
+          : 'Nothing selected would be cleared.';
+        // the honest footnote for decision 2 — say it rather than let them find out
+        if (p.blocksSkipped) {
+          elCounts.textContent += ' ' + p.blocksSkipped
+            + (p.blocksSkipped === 1 ? ' test also covers' : ' tests also cover')
+            + ' topics you are keeping, so ' + (p.blocksSkipped === 1 ? 'it stays' : 'they stay')
+            + ' and their questions stay used.';
+        }
+      }).catch(function () { elCounts.textContent = 'Could not count what this would clear.'; });
+    }
+
+    drawScope(); drawTopics(); refresh();
+
+    // Called from the rail the page has no topic list to hand over, so fetch
+    // it rather than offering a whole-course reset as the only option.
+    if (!topics.length && window.RecallAuth && RecallAuth.isSignedIn()) {
+      RecallAuth.authedFetch('/rest/v1/topic_stats?subject_id=eq.' + encodeURIComponent(subjectId)
+        + '&select=topic&order=topic')
+        .then(function (r) { return r.json(); })
+        .then(function (rows) {
+          if (!back.parentNode) return;          // the sheet was closed meanwhile
+          topics = (Array.isArray(rows) ? rows : []).map(function (x) { return x.topic; }).filter(Boolean);
+          drawTopics();
+        }).catch(function () {});
+    }
+
+    elGo.onclick = function () {
+      if (elGo.disabled) return;
+      elGo.disabled = true; elGo.textContent = 'Resetting…';
+      var list = chosen();
+      rpc('reset_progress', {
+        p_subject_id: subjectId, p_topics: list,
+        p_include_tests: !!want.tests, p_include_saved: !!want.saved
+      }).then(function (out) {
+        close();
+        var saved = sweepLocal(subject, list, (out && out.blockIds) || []);
+        if (window.RecallProgress) RecallProgress.changed();
+        resetToast('Progress reset.', out && out.token, saved);
+      }).catch(function () {
+        elGo.disabled = false; elGo.textContent = 'Reset';
+        elCounts.textContent = 'That did not go through. Nothing was cleared.';
+      });
+    };
+
+    document.body.appendChild(back);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
   function dueCounts() {
     var A = window.RecallAuth;
     if (!A || !A.isSignedIn()) return Promise.resolve([]);
@@ -598,4 +923,8 @@
     back: back, backLabel: backLabel,
     cached: function () { return (window.RecallCache && RecallCache.get('nav')) || null; }
   };
+
+  // The one reset. Practice, Create Test and the rail all call this; nobody
+  // deletes progress on their own any more.
+  window.RecallReset = { open: openReset };
 })();

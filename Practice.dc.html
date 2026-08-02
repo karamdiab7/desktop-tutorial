@@ -281,44 +281,6 @@
     </div>
   </sc-if>
 
-  <!-- Reset confirm sheet -->
-  <sc-if value="{{ resetOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeReset }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px">
-      <div onClick="{{ stop }}" style="width:100%;max-width:460px;background:#fff;border-radius:16px;padding:26px;box-shadow:rgba(0,0,0,.3) 0 30px 80px">
-        <sc-if value="{{ resetNotDone }}" hint-placeholder-val="{{ true }}">
-          <div style="width:46px;height:46px;border-radius:12px;background:#fdecec;color:#e02f2f;display:flex;align-items:center;justify-content:center;margin-bottom:16px"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></div>
-          <h2 style="margin:0;font-size:21px;font-weight:600;letter-spacing:-.4px">Reset {{ subjName }}?</h2>
-          <p style="margin:7px 0 18px;font-size:14.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.6)">Choose what to clear for this course. This can't be undone.</p>
-          <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:22px;border:1px solid rgba(0,0,0,.09);border-radius:12px;padding:6px">
-            <button onClick="{{ toggleProg }}" style="{{ progRowStyle }}">
-              <span style="{{ progBoxStyle }}">{{ progMark }}</span>
-              <span style="flex:1;text-align:left"><span style="display:block;font-size:14.5px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">Question progress</span><span style="display:block;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);margin-top:1px">{{ progHint }}</span></span>
-            </button>
-            <button onClick="{{ toggleTests }}" style="{{ testsRowStyle }}">
-              <span style="{{ testsBoxStyle }}">{{ testsMark }}</span>
-              <span style="flex:1;text-align:left"><span style="display:block;font-size:14.5px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">Tests you made</span><span style="display:block;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);margin-top:1px">{{ testsHint }}</span></span>
-            </button>
-            <button onClick="{{ toggleSaved }}" style="{{ savedRowStyle }}">
-              <span style="{{ savedBoxStyle }}">{{ savedMark }}</span>
-              <span style="flex:1;text-align:left"><span style="display:block;font-size:14.5px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">Saved & flagged questions</span><span style="display:block;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);margin-top:1px">Removes bookmarks, flags & your notes</span></span>
-            </button>
-          </div>
-          <div style="display:flex;gap:10px;justify-content:flex-end">
-            <button onClick="{{ closeReset }}" style="height:42px;padding:0 20px;border-radius:980px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Cancel</button>
-            <button onClick="{{ confirmReset }}" style="{{ confirmStyle }}">{{ confirmLabel }}</button>
-          </div>
-        </sc-if>
-        <sc-if value="{{ resetDone }}" hint-placeholder-val="{{ false }}">
-          <div style="text-align:center;padding:8px 0 4px">
-            <div style="width:52px;height:52px;border-radius:50%;background:#e5f5ea;color:#1a7f37;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px">✓</div>
-            <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-.35px">Progress reset</h2>
-            <p style="margin:7px auto 20px;max-width:320px;font-size:14px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.6)">{{ doneMsg }}</p>
-            <button onClick="{{ closeReset }}" style="height:42px;padding:0 24px;border-radius:980px;border:none;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Done</button>
-          </div>
-        </sc-if>
-      </div>
-    </div>
-  </sc-if>
 
 </div>
 </x-dc>
@@ -332,7 +294,7 @@ class Component extends DCLogic {
   state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
     view: 'library', subject: null, profile: {},
     subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRows: [],
-    resetOpen: false, resetProg: true, resetSaved: false, resetTests: false, resetDone: false, savedCount: 0, navCtx: null };
+    savedCount: 0, navCtx: null };
 
   META = {
     'Cardiovascular System': { tag: 'CV', hue: '#ff453a' },
@@ -485,48 +447,18 @@ class Component extends DCLogic {
     this.setState(s => ({ customTests: s.customTests.filter(t => t.id !== id) }));
   }
 
-  openReset() { this.setState({ resetOpen: true, resetProg: true, resetSaved: false, resetTests: false, resetDone: false }); }
-  closeReset() { this.setState({ resetOpen: false }); }
-  toggleProg() { this.setState(s => ({ resetProg: !s.resetProg })); }
-  toggleSaved() { this.setState(s => ({ resetSaved: !s.resetSaved })); }
-  toggleTests() { this.setState(s => ({ resetTests: !s.resetTests })); }
-  // reset acts on the live tables (all writes are RLS-scoped to this user)
-  confirmReset() {
-    const name = this.state.subject; if (!name) return;
-    const st = this.state;
-    if (!st.resetProg && !st.resetSaved && !st.resetTests) return;
-    const jobs = [];
-    if (st.resetProg) {
-      // The answers themselves. Progress is now read from question_responses
-      // (the live record submit_answer writes), so a reset that clears only the
-      // in-flight sessions leaves every number exactly where it was — the reset
-      // would appear to do nothing at all.
-      jobs.push(RecallAuth.authedFetch('/rest/v1/question_responses?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
-      // Finished sets, or Performance keeps reporting the old accuracy and
-      // time. attempt_items goes with them via the cascade.
-      jobs.push(RecallAuth.authedFetch('/rest/v1/attempts?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
-      jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=eq.' + encodeURIComponent('qbank:' + name), { method: 'DELETE' }));
-      // topic-block sessions live under qbank:<subject>:topic:<topic>
-      jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=like.' + encodeURIComponent('qbank:' + name + ':topic:*'), { method: 'DELETE' }));
-      // custom-test sessions live under their own set_key; match them via the snapshot's subject
-      jobs.push(RecallAuth.authedFetch('/rest/v1/session_progress?set_key=like.' + encodeURIComponent('qbank:test:*') + '&snapshot->>subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
-      try {
-        localStorage.removeItem('recall-progress:' + name);
-        const topicPrefix = 'recall-progress:' + name + ':topic:';
-        for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.indexOf(topicPrefix) === 0) localStorage.removeItem(k); }
-        (this.state.customTests || []).forEach(t => { if (t.subject === name) localStorage.removeItem('recall-progress:test:' + t.id); });
-      } catch (e) {}
-    }
-    if (st.resetSaved) jobs.push(RecallAuth.authedFetch('/rest/v1/saved_questions?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
-    // Deleting the blocks (rather than zeroing their progress) is what frees
-    // their questions back into the Unused pool — a question is "used" because
-    // it was allocated to a block, so the block has to go for it to return.
-    if (st.resetTests) jobs.push(RecallAuth.authedFetch('/rest/v1/custom_tests?subject=eq.' + encodeURIComponent(name), { method: 'DELETE' }));
-    Promise.all(jobs).then(() => {
-      // every cached progress number is now wrong, in this tab and any other
-      if (window.RecallProgress) RecallProgress.changed();
-      this.setState({ resetDone: true }, () => this.load());
-    }).catch(() => this.setState({ resetDone: true }));
+  // The sheet, the deletes and the localStorage sweep all moved to
+  // RecallReset in shell.js — Create Test and the rail need the same thing, and
+  // three copies of a destructive action drift apart. What is left here is the
+  // page's own knowledge: which course this is, and what its topics are.
+  openReset() {
+    const sub = this.subjByName(this.state.subject);
+    if (!sub || !window.RecallReset) return;
+    RecallReset.open({
+      subjectId: sub.id,
+      subject: sub.name,
+      topics: this.blocksFor(sub.id).map(t => t.name)
+    });
   }
 
   renderVals() {
@@ -681,30 +613,7 @@ class Component extends DCLogic {
       buildHint: '', bHasSubject: false, bSubjects: [], bTopicChips: [],
       bAllTopics: () => {}, bAllLabel: '', bCounts: [], bPools: [],
       bStart: () => {}, bStartLabel: '', bStartStyle: {},
-      // reset dialog (acts on live tables)
-      resetOpen: s.resetOpen, resetDone: s.resetDone, resetNotDone: !s.resetDone,
-      openReset: () => this.openReset(), closeReset: () => this.closeReset(),
-      toggleProg: () => this.toggleProg(), toggleSaved: () => this.toggleSaved(), toggleTests: () => this.toggleTests(),
-      confirmReset: () => this.confirmReset(), stop: (e) => e.stopPropagation(),
-      progMark: s.resetProg ? '✓' : '', savedMark: s.resetSaved ? '✓' : '', testsMark: s.resetTests ? '✓' : '',
-      testsHint: (() => { const n = (s.customTests || []).filter(t => t.subject === subjName).length; return n ? ('Deletes your ' + n + ' manual test' + (n === 1 ? '' : 's') + ' and returns their questions to Unused') : 'No manual tests for this subject yet'; })(),
-      testsRowStyle: { display: 'flex', alignItems: 'flex-start', gap: '11px', width: '100%', padding: '11px 11px', borderRadius: '9px', border: 'none', background: s.resetTests ? '#eaf3ff' : 'transparent', cursor: 'pointer', fontFamily: 'inherit' },
-      testsBoxStyle: { flex: 'none', width: '20px', height: '20px', borderRadius: '6px', marginTop: '1px', background: s.resetTests ? '#0071e3' : 'transparent', border: s.resetTests ? 'none' : '2px solid rgba(0,0,0,.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700' },
-      progHint: 'Clears the in-progress session for this subject (finished sets and analytics are kept)',
-      progRowStyle: { display: 'flex', alignItems: 'flex-start', gap: '11px', width: '100%', padding: '11px 11px', borderRadius: '9px', border: 'none', background: s.resetProg ? '#eaf3ff' : 'transparent', cursor: 'pointer', fontFamily: 'inherit' },
-      savedRowStyle: { display: 'flex', alignItems: 'flex-start', gap: '11px', width: '100%', padding: '11px 11px', borderRadius: '9px', border: 'none', background: s.resetSaved ? '#eaf3ff' : 'transparent', cursor: 'pointer', fontFamily: 'inherit' },
-      progBoxStyle: { flex: 'none', width: '20px', height: '20px', borderRadius: '6px', marginTop: '1px', background: s.resetProg ? '#0071e3' : 'transparent', border: s.resetProg ? 'none' : '2px solid rgba(0,0,0,.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700' },
-      savedBoxStyle: { flex: 'none', width: '20px', height: '20px', borderRadius: '6px', marginTop: '1px', background: s.resetSaved ? '#0071e3' : 'transparent', border: s.resetSaved ? 'none' : '2px solid rgba(0,0,0,.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: '700' },
-      confirmLabel: (s.resetProg || s.resetSaved || s.resetTests) ? 'Reset' : 'Select an option',
-      confirmStyle: { height: '42px', padding: '0 22px', borderRadius: '980px', border: 'none', background: (s.resetProg || s.resetSaved || s.resetTests) ? '#e02f2f' : 'rgba(0,0,0,.15)', color: '#fff', fontSize: '15px', fontWeight: '500', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: (s.resetProg || s.resetSaved || s.resetTests) ? 'pointer' : 'not-allowed' },
-      doneMsg: (() => {
-        const parts = [];
-        if (s.resetProg) parts.push('question progress');
-        if (s.resetTests) parts.push('your manual tests');
-        if (s.resetSaved) parts.push('saved & flagged');
-        if (!parts.length) return '';
-        return subjName + "'s " + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0]) + ' ' + (parts.length > 1 ? 'were' : 'was') + ' reset.';
-      })()
+      openReset: () => this.openReset(), stop: (e) => e.stopPropagation(),
     };
   }
 }
