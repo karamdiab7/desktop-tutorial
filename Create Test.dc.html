@@ -89,8 +89,13 @@
             <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
               <button onClick="{{ t.onClick }}" style="{{ t.style }}">
                 <span style="{{ t.checkStyle }}">{{ t.check }}</span>
-                <span style="flex:1;text-align:left;font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ t.name }}</span>
-                <span style="font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.42)">{{ t.count }}</span>
+                <span style="flex:1;min-width:0;text-align:left">
+                  <span style="display:block;font-size:15px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f">{{ t.name }}</span>
+                  <span style="display:block;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:2px">{{ t.breakdown }}</span>
+                </span>
+                <sc-if value="{{ t.exhausted }}" hint-placeholder-val="{{ false }}">
+                  <span style="flex:none;font-size:11px;letter-spacing:-.05px;color:#b25000;background:#fff4e5;padding:2px 7px;border-radius:980px">done</span>
+                </sc-if>
               </button>
             </sc-for>
           </div>
@@ -245,7 +250,12 @@ class Component extends DCLogic {
       }).then(([topicRows, qRows, itemRows, savedRows, respRows, testRows]) => {
         if (this.state.subject !== id) return; // a newer selection won the race
         const topics = (Array.isArray(topicRows) ? topicRows : []).map(t => ({ id: t.topic_id, name: t.topic, count: t.published_count || 0 }));
-        const topicSel = {}; topics.forEach(t => topicSel[t.id] = true);
+        // Nothing pre-ticked. Selecting every topic by default meant the common
+        // case — "I want to drill one topic" — started by clearing eight boxes,
+        // and a student who never opened this step got a test spanning the whole
+        // course without choosing to. The only default is the question pool
+        // (Unused); the topics are the student's call.
+        const topicSel = {};
         const subjQ = (Array.isArray(qRows) ? qRows : []).map(q => ({ id: q.id, topic_id: q.topic_id }));
         const attempted = {}, incorrect = {};
         (Array.isArray(itemRows) ? itemRows : []).forEach(it => {
@@ -297,6 +307,22 @@ class Component extends DCLogic {
   }
   poolCount(pool) { return this.poolIds(pool).length; }
 
+  // Per-topic breakdown, so a student can see where they actually are before
+  // choosing. Same rules as poolIds(), but scoped to one topic and independent
+  // of what is currently selected — otherwise every row would read 0 until you
+  // ticked it, which is exactly when you need the number to decide.
+  topicCounts(topicId) {
+    const s = this.state;
+    const ids = s.subjQ.filter(q => q.topic_id === topicId).map(q => q.id);
+    let unused = 0, incorrect = 0, done = 0;
+    ids.forEach(id => {
+      if (!s.attempted[id] && !s.allocated[id]) unused++;
+      if (s.incorrect[id]) incorrect++;
+      if (s.attempted[id]) done++;
+    });
+    return { total: ids.length, unused, incorrect, done };
+  }
+
   nav(label) {
     const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'Dashboard.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Practice.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
     const dest = map[label];
@@ -326,7 +352,19 @@ class Component extends DCLogic {
     const topicList = st.topics;
     const topics = topicList.map(t => {
       const on = !!st.topicSel[t.id];
-      return { name: t.name, count: (t.count || 0).toLocaleString(), onClick: () => this.toggleTopic(t.id), style: chip(on), checkStyle: check(on), check: on ? '✓' : '' };
+      const c = this.topicCounts(t.id);
+      // "47 unused" is the number that decides whether this topic is worth
+      // picking; "all used" is worth saying outright rather than showing a 0.
+      const parts = [c.total.toLocaleString() + ' total'];
+      parts.push(c.unused > 0 ? c.unused.toLocaleString() + ' unused' : 'all used');
+      if (c.incorrect > 0) parts.push(c.incorrect.toLocaleString() + ' incorrect');
+      return {
+        name: t.name,
+        count: (t.count || 0).toLocaleString(),
+        breakdown: parts.join(' · '),
+        exhausted: c.total > 0 && c.unused === 0,
+        onClick: () => this.toggleTopic(t.id), style: chip(on), checkStyle: check(on), check: on ? '✓' : ''
+      };
     });
     const selTopicCount = topicList.filter(t => st.topicSel[t.id]).length;
     const allTopicsOn = topicList.length > 0 && selTopicCount === topicList.length;
@@ -381,7 +419,13 @@ class Component extends DCLogic {
             ? 'No unused questions left in these topics — every one is already in a block. Try another topic or the Incorrect/Flagged pools.'
             : 'No questions match these filters yet.')
         : avail < count ? ('Only ' + avail.toLocaleString() + ' ' + poolName.toLowerCase() + ' question' + (avail === 1 ? '' : 's') + ' left in these topics — your block will use all of them.')
-        : avail.toLocaleString() + ' questions match your filters',
+        // say what is left AFTER this block, not just what matches now — the
+        // whole point of the Unused pool is knowing how much of the topic is
+        // still ahead of you
+        : (avail.toLocaleString() + ' available · ' +
+           (st.pool === 'unused'
+             ? (Math.max(0, avail - count).toLocaleString() + ' will remain unused after this block')
+             : ('using ' + count + ' of them'))),
       startDisabled: !canStart,
       startLabel: st.saving ? 'Creating…' : canStart ? 'Start ' + count + '-question test ›' : 'Select a topic',
       startBtnStyle: { width: '100%', height: '50px', borderRadius: '11px', border: 'none', background: canStart ? accent : 'rgba(255,255,255,.18)', color: '#fff', fontSize: '16px', fontWeight: '600', letterSpacing: '-.3px', fontFamily: 'inherit', cursor: canStart ? 'pointer' : 'default' },
@@ -405,6 +449,9 @@ class Component extends DCLogic {
       try {
         localStorage.setItem('recall-subject', st.subjectName);
         if (st.subject) localStorage.setItem('recall-subject-id', st.subject);
+        // a custom test carries its own pool and may span several topics — a
+        // topic left over from an earlier practice session must not narrow it
+        localStorage.removeItem('recall-topic');
         sessionStorage.setItem('recall-direct', '1');
       } catch (e) {}
       window.location.href = 'Question Bank.dc.html';
@@ -421,6 +468,9 @@ class Component extends DCLogic {
     }).then(r => r.json()).then(rows => {
       const row = Array.isArray(rows) ? rows[0] : rows;
       try { if (row && row.id) localStorage.setItem('recall-test-id', row.id); } catch (e) {}
+      // allocating questions to a block is what makes them "used", so every
+      // cached unused-count is now wrong — here and in any other open tab
+      if (window.RecallProgress) RecallProgress.changed();
       handoff();
     }).catch(() => handoff());
   }
