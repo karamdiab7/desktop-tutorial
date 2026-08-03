@@ -90,7 +90,7 @@
           <a href="{{ r.href }}" onClick="{{ r.go }}" style="display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:rgba(0,0,0,.05) 0 1px 6px">
             <span style="{{ r.iconWrap }}">{{ r.icon }}</span>
             <span style="flex:1;min-width:0">
-              <span style="display:flex;align-items:center;gap:8px"><span style="font-size:15.5px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</span><span style="{{ r.tagStyle }}">{{ r.kind }}</span><sc-if value="{{ r.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#8a5a00;background:#fdf3e0;padding:2px 7px;border-radius:980px">Locked</span></sc-if></span>
+              <span style="display:flex;align-items:flex-start;gap:8px"><span style="{{ r.titleStyle }}">{{ r.title }}</span><span style="{{ r.tagStyle }}">{{ r.kind }}</span><sc-if value="{{ r.locked }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#8a5a00;background:#fdf3e0;padding:2px 7px;border-radius:980px">Locked</span></sc-if></span>
               <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.52);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.sub }}</span>
             </span>
             <span style="flex:none;font-size:13px;font-weight:500;letter-spacing:-.15px;color:{{ r.actionColor }}">{{ r.action }} ›</span>
@@ -130,6 +130,16 @@ class Component extends DCLogic {
     }
   }
 
+  // A question result carries its topic, so the runner can build the block the
+  // question actually lives in, and its id, so it opens AT that question.
+  // enter() still writes the subject handoff, which is how the runner resolves
+  // entitlement for the right course.
+  questionHref(r) {
+    if (r._cat !== 'questions' || !r.qid) return 'Practice.dc.html';
+    let u = 'Question Bank.dc.html?';
+    if (r.topic) u += 'topic=' + encodeURIComponent(r.topic) + '&';
+    return u + 'qid=' + encodeURIComponent(r.qid);
+  }
   setFilter(f) { this.setState({ filter: f }); }
   visibleSubjects() { return (this.state.subjects || []).filter(x => !x.major_id || x.major_id === this.state.majorId); }
   onInput(e) {
@@ -147,7 +157,8 @@ class Component extends DCLogic {
     // RLS returns only questions this user may see (enrolled + published, or admin)
     // A failed search must not render as "nothing found" — that hides a broken
     // connection behind an answer the student will believe.
-    RecallAuth.authedFetch('/rest/v1/questions?or=(stem.ilike.' + enc + ',topic.ilike.' + enc + ')&select=id,stem,subject,topic,subject_id&limit=25')
+    RecallAuth.authedFetch('/rest/v1/questions?status=eq.Published&or=(stem.ilike.' + enc
+      + ',topic.ilike.' + enc + ')&select=id,stem,subject,topic,subject_id&order=subject,topic,id&limit=25')
       .then(r => { if (!r.ok) throw new Error('search failed'); return r.json(); })
       .then(rows => {
         this.setState({ qResults: Array.isArray(rows) ? rows : [], searching: false, searchErr: false });
@@ -175,6 +186,8 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
+    const TITLE_ONE_LINE = { fontSize: '15.5px', fontWeight: '600', letterSpacing: '-.2px', color: '#1d1d1f', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
+    const TITLE_CLAMP = { fontSize: '15.5px', fontWeight: '600', letterSpacing: '-.2px', color: '#1d1d1f', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical', overflow: 'hidden' };
     const q = s.query.trim().toLowerCase();
     const iconSubject = this.svg([React.createElement('rect', { key: 1, x: 3, y: 4, width: 18, height: 16, rx: 2 }), React.createElement('line', { key: 2, x1: 3, y1: 9, x2: 21, y2: 9 })]);
     const iconQuestion = this.svg([React.createElement('circle', { key: 1, cx: 12, cy: 12, r: 9 }), React.createElement('path', { key: 2, d: 'M9.5 9a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3' }), React.createElement('line', { key: 3, x1: 12, y1: 17, x2: 12, y2: 17 })]);
@@ -183,14 +196,22 @@ class Component extends DCLogic {
       _cat: 'subjects', kind: 'Subject', title: x.subject, sub: (x.published_count || 0).toLocaleString() + ' questions',
       icon: iconSubject, locked: !s.enrolled[x.subject_id], subject: x.subject, sid: x.subject_id
     }));
+    // The stem is stored with authoring markers — **bold**, ==highlight==,
+    // {i}…{/i}, {c:red}…{/c} and ![caption](src) for figures. Printed raw they
+    // showed up as literal punctuation in every result. RecallText.plain is the
+    // same stripper the runner and the Saved reader use.
+    const flat = (t) => (window.RecallText ? RecallText.plain(t || '') : String(t || ''));
     const questionResults = s.qResults.map(x => ({
-      _cat: 'questions', kind: 'Question', title: x.stem, sub: [x.subject, x.topic].filter(Boolean).join(' · '),
-      icon: iconQuestion, locked: false, subject: x.subject, sid: x.subject_id
+      _cat: 'questions', kind: 'Question', title: flat(x.stem),
+      sub: [x.subject, x.topic].filter(Boolean).join(' · '),
+      icon: iconQuestion, locked: false, subject: x.subject, sid: x.subject_id,
+      qid: x.id, topic: x.topic || ''
     }));
     const all = subjectResults.concat(questionResults);
 
     const counts = { all: all.length, subjects: subjectResults.length, questions: questionResults.length };
     const filtered = all.filter(r => s.filter === 'all' || r._cat === s.filter);
+
 
     const filters = [['all', 'All'], ['subjects', 'Subjects'], ['questions', 'Questions']].map(([k, label]) => {
       const on = k === s.filter;
@@ -201,8 +222,15 @@ class Component extends DCLogic {
 
     const results = filtered.map(r => ({
       title: r.title, sub: r.sub, kind: r.kind, icon: r.icon, locked: r.locked,
-      href: r.locked ? 'Payment.dc.html' : 'Practice.dc.html',
+      // A subject result opens the chooser; a QUESTION result opens that
+      // question, in its own topic block. The id was already being fetched and
+      // then thrown away, so finding a question and pressing Open dropped you on
+      // the topic chooser to go and find it by hand.
+      href: r.locked ? 'Payment.dc.html' : this.questionHref(r),
       go: r.locked ? () => this.buy(r.subject, r.sid) : () => this.enter(r.subject, r.sid),
+      // a stem needs more than one truncated line to be told apart from its
+      // neighbours; a subject name does not
+      titleStyle: r._cat === 'questions' ? TITLE_CLAMP : TITLE_ONE_LINE,
       action: r.locked ? 'Unlock' : 'Open', actionColor: r.locked ? '#8a5a00' : '#0071e3',
       iconWrap: { flex: 'none', width: '40px', height: '40px', borderRadius: '10px', background: r.locked ? '#fdf3e0' : '#e8f1fd', color: r.locked ? '#8a5a00' : '#0071e3', display: 'flex', alignItems: 'center', justifyContent: 'center' },
       tagStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', textTransform: 'uppercase', color: 'rgba(0,0,0,.4)', background: '#f0f0f3', padding: '2px 8px', borderRadius: '980px', flex: 'none' }
@@ -222,7 +250,10 @@ class Component extends DCLogic {
       hasResults: results.length > 0,
       showSuggest: q.length === 0,
       // a broken search is reported as broken, never as "no matches"
-      showNoResults: q.length >= 2 && !s.searching && results.length === 0 && !s.searchErr,
+      // Subject matches render from one character while the question search
+      // needs two, so a single non-matching character used to show neither
+      // results nor an empty state — a blank page that looked broken.
+      showNoResults: q.length >= 1 && !s.searching && results.length === 0 && !s.searchErr,
       showSearchError: !!s.searchErr && !s.searching,
       searchErrMsg: navigator.onLine
         ? 'We couldn’t run that search. Nothing is wrong with your library — try again.'

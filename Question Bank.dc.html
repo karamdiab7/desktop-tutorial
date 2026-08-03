@@ -155,6 +155,13 @@
           </div>
         </div>
         </sc-if>
+        <!-- opened from search, but that question is not in this block -->
+        <sc-if value="{{ showDeepMiss }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:flex-start;gap:8px;background:#eaf3ff;border:1px solid rgba(0,113,227,.22);border-radius:10px;padding:16px;margin-bottom:16px">
+          <i data-lucide="search" style="width:15px;height:15px;color:#0071e3;flex:none;margin-top:1px"></i>
+          <div style="font-size:13px;line-height:1.5;letter-spacing:-.1px;color:rgba(0,0,0,.72)">{{ deepMissMsg }}</div>
+        </div>
+        </sc-if>
         <div class="qstem" ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
           <!-- data-hl sits on the paragraph, not the wrapper. On the wrapper,
                textContent picks up the newlines and indentation between the two
@@ -542,6 +549,7 @@ class Component extends DCLogic {
     bootMsg: '',
     loadErr: false,     // a failed load, distinct from "no questions exist"
     cappedTotal: 0,     // set when a topic fell back to a capped slice
+    deepLinkMissed: '', // a ?qid= that is not in this block, so we can say so
     trialUsed: 0,
     needSignIn: false,
     notes: '',
@@ -600,7 +608,11 @@ class Component extends DCLogic {
     }));
     this.QUESTIONS = qs;
     this.setState({ loading: false, bootMsg: qs.length ? '' : ('No published questions for ' + (this.state.topic || this.state.subject || 'this subject') + ' yet.') },
-      () => this.loadProgress());
+      // The deep link has to be applied AFTER the session snapshot, not before:
+      // loadProgress restores idx from where you last were, which would quietly
+      // overwrite the question the link asked for. loadProgress is async and has
+      // several early returns, so chain on the promise rather than guessing.
+      () => this.loadProgress().then(() => this.applyDeepLink(), () => this.applyDeepLink()));
   }
   // Ceiling for the unscoped subject fallback — a block is always finite.
   SUBJECT_FALLBACK_LIMIT = 20;
@@ -677,6 +689,30 @@ class Component extends DCLogic {
   }
   urlParam(name) {
     try { return new URL(window.location.href).searchParams.get(name); } catch (e) { return null; }
+  }
+  // ?qid=<id> — open the block AT one question. Search hands this over so that
+  // finding a question and opening it land you on that question, inside its own
+  // topic block, rather than on the topic chooser to hunt for it again.
+  //
+  // One-shot, like the localStorage handoff: the id comes straight back out of
+  // the address once it has been used. Left in place, every refresh for the rest
+  // of the session would snap back to it and you could never keep your place.
+  applyDeepLink() {
+    const qid = this.urlParam('qid');
+    if (!qid) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('qid');
+      history.replaceState(null, '', url.toString());
+    } catch (e) {}
+    const i = this.QUESTIONS.findIndex(q => q && q.qid === qid);
+    if (i >= 0) { this.goTo(i); return; }
+    // Not in this block — an unpublished draft, or the topic moved under it.
+    // SAY so; landing silently on an unrelated question looks like the search
+    // returned the wrong thing. The session resume is deliberately left alone:
+    // failing to find one question is no reason to throw away the place you
+    // had already reached in the block.
+    this.setState({ deepLinkMissed: qid });
   }
   // Honor a custom-test pool (exact ids/order) from Create Test; else all Published for the subject.
   loadQuestionSet() {
@@ -1769,6 +1805,14 @@ class Component extends DCLogic {
       // student opening a whole, intact 92-question block was told across the
       // top of it that the block could not be built. A false alarm on a paid
       // product is worse than no alarm: it makes the true one unreadable.
+      showDeepMiss: !!s.deepLinkMissed,
+      // Says where you actually are. It used to promise "the start of the
+      // block", which was not true: a miss deliberately leaves the session
+      // resume alone rather than throwing away the place you had reached.
+      deepMissMsg: s.deepLinkMissed
+        ? ('Question ' + s.deepLinkMissed + ' is not in this block — it may be unpublished, '
+           + 'or it sits under a different topic. The block opened where you left off.')
+        : '',
       isCapped: s.cappedTotal > this.QUESTIONS.length,
       cappedMsg: s.cappedTotal > this.QUESTIONS.length
         ? ('Showing ' + this.QUESTIONS.length + ' of ' + s.cappedTotal + ' questions in ' +
