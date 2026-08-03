@@ -487,6 +487,13 @@ class Component extends DCLogic {
     // empty list that would read as "no topics" on Practice.
     const picked = st.topics.filter(t => st.topicSel[t.id]);
     const selTopics = picked.length ? picked : st.topics;
+    // What the block IS, so a list of three of them can be told apart. One topic
+    // is worth naming; four is a wall, so past two it says how many.
+    const poolName = (this.POOL_DEFS.find(p => p.k === st.pool) || {}).name || 'Revision';
+    const scope = picked.length === 0 ? (st.subjectName || 'all topics')
+      : picked.length <= 2 ? picked.map(t => t.name).join(' & ')
+      : picked.length + ' topics';
+    const title = poolName + ' · ' + scope;
     // pick the pool, shuffle, and take `count`
     let ids = this.poolIds(st.pool);
     if (ids.length === 0) return;
@@ -511,8 +518,10 @@ class Component extends DCLogic {
       headers: { 'Prefer': 'return=representation' },
       body: JSON.stringify({
         user_id: uid, subject_id: st.subject, subject: st.subjectName,
+        // topics stays truthful — 0038's topic-scoped reset compares it against
+        // real topic names, so the block's NAME goes in title, not in here
         topics: selTopics.map(t => t.name), question_count: ids.length,
-        mode: st.mode, pool: ids, done: 0
+        title, mode: st.mode, pool: ids, done: 0
       })
     }).then(r => r.json()).then(rows => {
       const row = Array.isArray(rows) ? rows[0] : rows;

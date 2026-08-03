@@ -581,7 +581,8 @@
         method: 'POST', headers: { 'Prefer': 'return=representation' },
         body: JSON.stringify({
           user_id: uid, subject_id: sub.id, subject: sub.name,
-          topics: [], question_count: ids.length, mode: 'review', pool: ids, done: 0
+          topics: [], title: 'Due today · ' + sub.name,
+          question_count: ids.length, mode: 'review', pool: ids, done: 0
         })
       }).then(function (r) { return r.json(); }).then(function (out) {
         var row = Array.isArray(out) && out[0];

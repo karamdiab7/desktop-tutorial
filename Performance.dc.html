@@ -239,7 +239,8 @@ class Component extends DCLogic {
       headers: { 'Prefer': 'return=representation' },
       body: JSON.stringify({
         user_id: RecallAuth.userId(), subject_id: subjectId, subject,
-        topics: ['Mistakes'], question_count: ids.length, mode: 'tutor', pool: ids, done: 0
+        topics: ['Mistakes'], title: 'Incorrect · your mistakes',
+        question_count: ids.length, mode: 'tutor', pool: ids, done: 0
       })
     }).then(r => r.json()).then(rowsOut => {
       const t = Array.isArray(rowsOut) && rowsOut[0];

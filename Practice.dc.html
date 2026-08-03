@@ -343,7 +343,7 @@ class Component extends DCLogic {
       // history — replaces the old last-50-attempts client-side join that both
       // double-counted re-answers and forgot older activity
       RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,topic,questions_done,questions_correct').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,topics,question_count,mode,done,completed_at,created_at&order=created_at.desc').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,topics,title,question_count,mode,done,completed_at,created_at&order=created_at.desc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject').then(r => r.json())
     ]).then(([profRows, stats, enrolls, topicRows, topicProg, tests, progress, saved]) => {
@@ -607,8 +607,11 @@ class Component extends DCLogic {
           const chipColor = complete ? '#1a7f37' : done > 0 ? '#0071e3' : 'rgba(0,0,0,.4)';
           const chipBg = complete ? '#e5f5ea' : done > 0 ? '#eaf3ff' : '#ededf2';
           return {
-            // a topic block is named after its topic; a built test by its shape
-            title: t.mode === 'topic'
+            // A block written since 0039 says what it is. Older ones have no
+            // title, so they keep being named the way they always were: after
+            // the topic for a topic block, by shape for anything else.
+            title: t.title ? (t.title + ' · ' + count + ' questions')
+              : t.mode === 'topic'
               ? ((Array.isArray(t.topics) && t.topics[0] ? t.topics[0] : 'Topic') + ' · ' + count + ' questions')
               : (count + '-question ' + (t.mode === 'exam' ? 'exam' : 'tutor') + ' test'),
             topics: topics.slice(0, 3).join(', ') + (topics.length > 3 ? ' +' + (topics.length - 3) : '') + (t.created_at ? ' · ' + fmtDate(t.created_at) : ''),

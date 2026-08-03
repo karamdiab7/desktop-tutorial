@@ -90,6 +90,8 @@
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px">
           <span style="{{ subjectChipStyle }}">{{ subjectChip }}</span>
           <sc-if value="{{ hasPaper }}" hint-placeholder-val="{{ true }}"><span style="{{ paperChipStyle }}"><i data-lucide="book-marked" style="width:14px;height:14px"></i>{{ paperLabel }}</span></sc-if>
+          <!-- why this question is here: wrong last time, flagged, or due -->
+          <sc-for list="{{ whyChips }}" as="w" hint-placeholder-count="0"><span style="{{ w.style }}">{{ w.label }}</span></sc-for>
         </div>
         <!-- the block couldn't be built, so this is a slice of the topic, not the
              topic. Say so — a silent cap reads as "that's all there is". -->
@@ -351,7 +353,9 @@ class Component extends DCLogic {
     trialUsed: 0,
     needSignIn: false,
     notes: '',
-    saved: {}           // qid -> true once written to saved_questions
+    saved: {},          // qid -> true once written to saved_questions
+    wasWrong: {},       // qid -> true when the last answer was wrong
+    isDue: {}           // qid -> true when the schedule says it is due
   };
   TRIAL_LIMIT = 30;
   letterFor(i) { return 'ABCDE'[i]; }
@@ -481,6 +485,7 @@ class Component extends DCLogic {
     RecallAuth.authedFetch('/rest/v1/trial_usage?user_id=eq.' + encodeURIComponent(uid) + '&subject=eq.' + encodeURIComponent(name || '') + '&select=questions_used').then(r => r.json())
       .then(rows => { const row = Array.isArray(rows) && rows[0]; if (row) this.setState({ trialUsed: row.questions_used || 0 }); }).catch(() => {});
     this.loadSaved();
+    this.loadWhy();
   }
   // Reflect which questions the user has already saved so the button shows the right state.
   loadSaved() {
@@ -488,6 +493,26 @@ class Component extends DCLogic {
     const uid = RecallAuth.userId(); if (!uid) return;
     RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json())
       .then(rows => { const m = {}; (Array.isArray(rows) ? rows : []).forEach(r => { if (r.question_id) m[r.question_id] = true; }); this.setState({ saved: m }); }).catch(() => {});
+  }
+  // Why this question is in front of you. A Revision block mixes questions that
+  // are here for different reasons, and without saying which, "Incorrect · 12
+  // questions" is a promise the runner never keeps — you cannot tell the one you
+  // got wrong from the one you flagged. Same two sources the pools are built
+  // from, so a label can never disagree with the block that selected it.
+  loadWhy() {
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const uid = RecallAuth.userId(); if (!uid) return;
+    RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) +
+      '&select=question_id,correct,due_at').then(r => r.json())
+      .then(rows => {
+        const wrong = {}, due = {}, now = Date.now();
+        (Array.isArray(rows) ? rows : []).forEach(r => {
+          if (!r.question_id) return;
+          if (r.correct === false) wrong[r.question_id] = true;
+          if (r.due_at && new Date(r.due_at).getTime() <= now) due[r.question_id] = true;
+        });
+        this.setState({ wasWrong: wrong, isDue: due });
+      }).catch(() => {});
   }
   isEnrolled() { return !!this.state.enrolled; }
 
@@ -877,6 +902,20 @@ class Component extends DCLogic {
     const paperChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#ececf0', color: 'rgba(0,0,0,.6)', display: 'inline-flex', alignItems: 'center', gap: '6px' };
     const diffChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#ececf0', color: 'rgba(0,0,0,.6)', display: 'inline-flex', alignItems: 'center' };
 
+    // Why this question is in front of you. A revision block mixes reasons, and
+    // the labels are read from the same two tables the pools are built from, so
+    // a chip can never claim something the block did not select on.
+    // Deliberately not shown once the question is submitted: by then the banner
+    // says how it went, and "Incorrect" next to a correct answer reads as the
+    // page contradicting itself.
+    const whyChip = (bg, fg) => ({ fontSize: '12px', fontWeight: '500', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: bg, color: fg, display: 'inline-flex', alignItems: 'center' });
+    const whyChips = [];
+    if (!s.submitted) {
+      if (s.wasWrong[q.qid]) whyChips.push({ label: 'Got this wrong last time', style: whyChip('#fdecec', '#c8102e') });
+      if (s.isDue[q.qid]) whyChips.push({ label: 'Due for review', style: whyChip('#fff4e5', '#9a4b00') });
+      if (s.saved[q.qid]) whyChips.push({ label: 'Flagged', style: whyChip('#fff9db', '#8a6d00') });
+    }
+
     const bb = { display: 'flex', alignItems: 'center', gap: '13px', padding: '16px 18px', borderRadius: '12px' };
     let bannerStyle, bannerIcon, bannerTitle, bannerSub, bannerIconWrap;
     if (isCorrect) {
@@ -978,7 +1017,7 @@ class Component extends DCLogic {
       toggleNotes: () => this.toggleNotes(), notesBtnStyle, toolBtnStyle: toolBase,
       timerRef: this.timerRef, stemRef: this.stemRef, onStemMouseUp: () => this.onStemMouseUp(),
       stemCursor: s.highlighterOn ? 'text' : 'auto',
-      subjectChipStyle, paperChipStyle,
+      subjectChipStyle, paperChipStyle, whyChips,
       gridCols: s.submitted ? 'minmax(0,1.04fr) minmax(0,0.96fr)' : 'minmax(0,1fr) minmax(0,0.74fr)',
       locked: !s.submitted, submitted: s.submitted,
       bannerStyle, bannerIcon, bannerTitle, bannerSub, bannerIconWrap,
