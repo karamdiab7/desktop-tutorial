@@ -430,9 +430,20 @@
         else if (window.RecallToast) RecallToast.show('Nothing left unused in ' + topic + ' — showing the whole topic.');
       }
 
+      // A block is finished when the student PRESSES Finish — which stamps
+      // completed_at, and the query above already excludes those. It is not
+      // finished merely because every question in it has been answered.
+      //
+      // That distinction was the bug behind "I answer questions, leave, come
+      // back, and I am at the beginning again": the guard also required
+      // done < question_count, so a block you had worked all the way through
+      // was treated as unavailable and re-entering the topic silently built a
+      // TWIN. The answers were never lost — they were stranded in a block
+      // nothing pointed at any more, while a brand-new empty one took its
+      // place. On a one-question topic it happened on the very first return.
       var open = (Array.isArray(res[1]) ? res[1] : []).filter(function (t) {
         var tp = Array.isArray(t.topics) ? t.topics : [];
-        return tp.length === 1 && tp[0] === topic && (t.done || 0) < (t.question_count || 0);
+        return tp.length === 1 && tp[0] === topic;
       })[0];
       // Resume wins, even over an unused-only request: an open block IS this
       // student's place in the topic, and starting a parallel one would split
