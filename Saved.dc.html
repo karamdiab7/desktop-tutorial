@@ -454,7 +454,11 @@ class Component extends DCLogic {
       headers: { 'Prefer': 'return=representation' },
       body: JSON.stringify({
         user_id: RecallAuth.userId(), subject_id: subjectId, subject: name,
-        topics: ['Flagged'], title: 'Flagged · saved questions',
+        // real topics, not the label — see Performance.dc.html for why:
+        // ['Flagged'] matched no topic, so a topic-scoped reset could not see
+        // this block at all
+        topics: Array.from(new Set(mine.map(q => q.topic).filter(Boolean))),
+        title: 'Flagged',
         question_count: ids.length, mode: 'tutor', pool: ids, done: 0
       })
     }).then(r => r.json()).then(rows => {

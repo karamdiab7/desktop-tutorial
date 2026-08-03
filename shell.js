@@ -1031,9 +1031,54 @@
     cached: function () { return (window.RecallCache && RecallCache.get('nav')) || null; }
   };
 
+  // ---- what a block is called ---------------------------------------------
+  // One line, in one place, because the same block was being named three
+  // different ways: Practice's list, Practice's resume card and the runner each
+  // built their own string, and blocks written before the `title` column
+  // existed fell through to "2-question tutor test", which says nothing about
+  // what is in it.
+  //
+  //   <count> <what> · <where> · <how>
+  //   "2 incorrect · Cardiology · tutor"
+  //   "92 questions · Cardiology · practice"
+  //   "12 flagged · 3 topics · exam"
+  //
+  // What it is comes first because that is what a student is scanning for; the
+  // date is not in here at all — it belongs next to the status chip, not in the
+  // name.
+  function blockName(row) {
+    row = row || {};
+    var count = row.question_count || (Array.isArray(row.pool) ? row.pool.length : 0) || 0;
+    var topics = Array.isArray(row.topics) ? row.topics.filter(Boolean) : [];
+    var mode = row.mode || 'tutor';
+
+    // `title` holds what the questions ARE. Older rows stored it as
+    // "Incorrect · Cardiology", so take the first segment and let `topics`
+    // supply the where — otherwise the topic would be printed twice.
+    var what = '';
+    if (row.title) what = String(row.title).split('·')[0].trim().toLowerCase();
+    else if (mode === 'review') what = 'due';
+    if (what === 'topic') what = '';
+
+    // A topic block is named by its topic, so "what" would be redundant there.
+    var where;
+    if (mode === 'topic') where = topics[0] || row.subject || '';
+    else if (topics.length === 1) where = topics[0];
+    else if (topics.length === 2) where = topics[0] + ' & ' + topics[1];
+    else if (topics.length > 2) where = topics.length + ' topics';
+    else where = row.subject || '';
+
+    var how = mode === 'topic' ? 'practice' : mode === 'exam' ? 'exam'
+            : mode === 'review' ? 'review' : 'tutor';
+
+    var head = count + ' ' + (what || (count === 1 ? 'question' : 'questions'));
+    return [head, where, how].filter(Boolean).join(' · ');
+  }
+
   // The one reset. Practice, Create Test and the rail all call this; nobody
   // deletes progress on their own any more.
   window.RecallReset = { open: openReset };
+  window.RecallBlock = { name: blockName };
 
   // The same toast, for any page that needs to say a write failed. Passing no
   // token means no Undo button — it just shows the message and goes.

@@ -153,8 +153,12 @@
                 <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="2">
                   <button onClick="{{ t.onClick }}" style="display:block;width:100%;text-align:left;background:#fff;border:none;border-radius:14px;padding:16px 17px;cursor:pointer;font-family:inherit;box-shadow:rgba(0,0,0,.06) 0 1px 3px">
                     <span style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-                      <span style="{{ t.chipStyle }}">{{ t.status }}</span>
-                      <span onClick="{{ t.onDelete }}" title="Delete this test" style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.35);padding:2px 6px">✕</span>
+                      <span style="display:inline-flex;align-items:center;gap:8px;min-width:0">
+                        <span style="{{ t.chipStyle }}">{{ t.status }}</span>
+                        <!-- the date belongs with the status, not inside the name -->
+                        <span style="font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.38);white-space:nowrap">{{ t.when }}</span>
+                      </span>
+                      <span onClick="{{ t.onDelete }}" title="Delete this block" style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.35);padding:2px 6px">✕</span>
                     </span>
                     <span style="display:block;font-size:16px;font-weight:600;letter-spacing:-.25px;color:#1d1d1f;line-height:1.28">{{ t.title }}</span>
                     <span style="display:block;font-size:12.5px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-top:4px">{{ t.topics }}</span>
@@ -489,6 +493,10 @@ class Component extends DCLogic {
     RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + encodeURIComponent(id), { method: 'DELETE' })
       .then(r => {
         if (!r.ok) throw new Error('delete failed');
+        // the block's autosave went with it — otherwise every deleted block
+        // leaves a session_progress row nothing will ever read again
+        RecallAuth.authedFetch('/rest/v1/session_progress?set_key=eq.' +
+          encodeURIComponent('qbank:test:' + id), { method: 'DELETE' }).catch(() => {});
         if (window.RecallProgress) RecallProgress.changed();
       })
       .catch(() => {
@@ -552,8 +560,11 @@ class Component extends DCLogic {
       if (rr.isTest && !t) return null;   // test was deleted — nothing to resume
       const subject = rr.subject || (t && t.subject) || '';
       return {
-        kicker: rr.isTest ? 'Continue test' : 'Continue',
-        title: rr.isTest ? (subject + ' — ' + rr.total + '-question test') : (subject + (rr.topic ? ' — ' + rr.topic : '')),
+        kicker: rr.isTest ? 'Continue' : 'Continue',
+        // the same namer as the list below, rather than a third variant
+        title: (t && window.RecallBlock)
+          ? RecallBlock.name(t)
+          : (subject + (rr.topic ? ' — ' + rr.topic : '')),
         meta: rr.answered + ' of ' + rr.total + ' questions answered',
         pct: Math.round((rr.answered / rr.total) * 100) + '%',
         onClick: () => { if (t) this.launchTest(t); else this.launch(subject, rr.topic); }
@@ -633,11 +644,13 @@ class Component extends DCLogic {
             // A block written since 0039 says what it is. Older ones have no
             // title, so they keep being named the way they always were: after
             // the topic for a topic block, by shape for anything else.
-            title: t.title ? (t.title + ' · ' + count + ' questions')
-              : t.mode === 'topic'
-              ? ((Array.isArray(t.topics) && t.topics[0] ? t.topics[0] : 'Topic') + ' · ' + count + ' questions')
-              : (count + '-question ' + (t.mode === 'exam' ? 'exam' : 'tutor') + ' test'),
-            topics: topics.slice(0, 3).join(', ') + (topics.length > 3 ? ' +' + (topics.length - 3) : '') + (t.created_at ? ' · ' + fmtDate(t.created_at) : ''),
+            // one name, from shell.js, so this list, the resume card and the
+            // runner cannot describe the same block three different ways
+            title: (window.RecallBlock ? RecallBlock.name(t) : (count + ' questions')),
+            // the second line is where it came from: course first, so two blocks
+            // from two courses stop looking identical
+            topics: [t.subject, topics.slice(0, 2).join(', ') + (topics.length > 2 ? ' +' + (topics.length - 2) : '')].filter(Boolean).join(' · '),
+            when: t.created_at ? fmtDate(t.created_at) : '',
             status, chipStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', color: chipColor, background: chipBg, padding: '3px 9px', borderRadius: '980px' },
             progress: complete ? 'Completed' : done > 0 ? (done + ' / ' + count + ' answered') : 'Not started',
             action: complete ? 'Review' : (done > 0 ? 'Resume' : 'Start'),

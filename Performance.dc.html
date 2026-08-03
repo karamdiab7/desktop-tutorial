@@ -239,7 +239,14 @@ class Component extends DCLogic {
       headers: { 'Prefer': 'return=representation' },
       body: JSON.stringify({
         user_id: RecallAuth.userId(), subject_id: subjectId, subject,
-        topics: ['Mistakes'], title: 'Incorrect · your mistakes',
+        // The REAL topics these questions come from. This used to write
+        // ['Mistakes'], which is not a topic: it matched nothing, so migration
+        // 0038's topic-scoped reset could never see this block — it survived
+        // every topic reset and only died course-wide — and the block namer had
+        // a fake topic to print. What the block IS goes in `title`; where its
+        // questions come from goes in `topics`. That is what 0039 was for.
+        topics: Array.from(new Set(mine.map(r => r.topic).filter(Boolean))),
+        title: 'Incorrect',
         question_count: ids.length, mode: 'tutor', pool: ids, done: 0
       })
     }).then(r => r.json()).then(rowsOut => {

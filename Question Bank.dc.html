@@ -1605,6 +1605,11 @@ class Component extends DCLogic {
       // the "Flagged n" count can no longer say something different from it
       const isFlagged = !!s.saved[qq.qid];
       if (isFlagged) st = { ...st, borderColor: accent };
+      // WHY this question is in the block, on the tile itself — so the grid is a
+      // map of why, not only of how, and a student can see it without opening
+      // every question. Same colours as the chips above the stem.
+      if (s.wasWrong[qq.qid]) st = { ...st, borderLeft: '3px solid #c8102e' };
+      else if (s.isDue[qq.qid]) st = { ...st, borderLeft: '3px solid #9a4b00' };
       // the ring sits outside the tile, so it never covers the fill
       if (isCur) st = { ...st, boxShadow: '0 0 0 2px #fff, 0 0 0 4px ' + accent, fontWeight: '600' };
       return {
