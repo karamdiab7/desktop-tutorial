@@ -365,6 +365,16 @@
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
           <sc-for list="{{ calcForms }}" as="cf" hint-placeholder-count="5"><button onClick="{{ cf.onClick }}" style="{{ cf.style }}">{{ cf.name }}</button></sc-for>
         </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+          <sc-if value="{{ calcShowUnits }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ onCalcSI }}" style="{{ calcSIStyle }}">{{ calcSILabel }}</button>
+            <button onClick="{{ onCalcConv }}" style="{{ calcConvStyle }}">{{ calcConvLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ calcShowSex }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ onCalcMale }}" style="{{ calcMaleStyle }}">Male</button>
+            <button onClick="{{ onCalcFemale }}" style="{{ calcFemaleStyle }}">Female</button>
+          </sc-if>
+        </div>
         <sc-for list="{{ calcFields }}" as="cfd" hint-placeholder-count="3">
           <label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
             <span style="flex:1;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.7)">{{ cfd.label }}<span style="color:rgba(0,0,0,.4)"> {{ cfd.unit }}</span></span>
@@ -477,7 +487,9 @@ class Component extends DCLogic {
     navFilter: 'all',   // all | unanswered | incorrect | flagged
     shortcutsOpen: false,
     serverNotes: {},    // qid -> saved_questions.note, shared with the Saved page
-    calcOpen: false, calcForm: 'ag', calcVals: {},
+    // SI by default — this curriculum is SI, and a calculator that silently
+    // assumes mg/dL would be wrong far more often than it was right here
+    calcOpen: false, calcForm: 'ag', calcVals: {}, calcSI: true, calcFemale: false,
     highlights: {},     // qid -> rows from question_highlights
     picker: null        // the colour bar shown at a live selection
   };
@@ -1044,36 +1056,51 @@ class Component extends DCLogic {
   // Units: both conventional (mg/dL) and SI are offered, because corrected
   // calcium and Cockcroft-Gault take different constants in each and getting
   // that silently wrong is worse than not having the tool.
+  // Fields are [key, label, SI unit, conventional unit]. SI is the default
+  // because that is what this curriculum uses; the conventional column exists
+  // so a question quoting mg/dL does not have to be converted by hand.
   CALC_FORMS = [
     { k: 'ag', name: 'Anion gap', unit: 'mmol/L',
-      fields: [['na', 'Na⁺', 'mmol/L'], ['cl', 'Cl⁻', 'mmol/L'], ['hco3', 'HCO₃⁻', 'mmol/L']],
+      fields: [['na', 'Na⁺', 'mmol/L', 'mmol/L'], ['cl', 'Cl⁻', 'mmol/L', 'mmol/L'], ['hco3', 'HCO₃⁻', 'mmol/L', 'mmol/L']],
       run: (v) => ({ value: v.na - (v.cl + v.hco3),
         working: v.na + ' − (' + v.cl + ' + ' + v.hco3 + ')',
-        note: 'Normal 8–12 mmol/L without K⁺. Add K⁺ if your reference includes it.' }) },
+        // The textbook "8-12" predates modern chloride electrodes; most labs
+        // now report 3-11 or 4-12. Quoting the old range as fact would have
+        // students calling a normal gap raised.
+        note: 'K⁺ not included. Most modern labs report 3–11 mmol/L — check your own lab’s range. Falls about 2.5 mmol/L for every 10 g/L the albumin drops.' }) },
     { k: 'ca', name: 'Corrected calcium', unit: '',
-      fields: [['ca', 'Measured Ca', 'mg/dL or mmol/L'], ['alb', 'Albumin', 'g/dL or g/L'], ['si', 'SI units? 1 = yes', '']],
-      run: (v) => (v.si === 1
-        ? { value: v.ca + 0.02 * (40 - v.alb), working: v.ca + ' + 0.02 × (40 − ' + v.alb + ')', note: 'SI: Ca mmol/L, albumin g/L.' }
-        : { value: v.ca + 0.8 * (4 - v.alb), working: v.ca + ' + 0.8 × (4.0 − ' + v.alb + ')', note: 'Conventional: Ca mg/dL, albumin g/dL. Put 1 in the last box for SI.' }) },
+      fields: [['ca', 'Measured Ca', 'mmol/L', 'mg/dL'], ['alb', 'Albumin', 'g/L', 'g/dL']],
+      run: (v, si) => (si
+        ? { value: v.ca + 0.02 * (40 - v.alb), working: v.ca + ' + 0.02 × (40 − ' + v.alb + ')', note: 'Payne formula. Ca mmol/L, albumin g/L.' }
+        : { value: v.ca + 0.8 * (4 - v.alb), working: v.ca + ' + 0.8 × (4.0 − ' + v.alb + ')', note: 'Payne formula. Ca mg/dL, albumin g/dL.' }) },
     { k: 'bmi', name: 'BMI', unit: 'kg/m²',
-      fields: [['kg', 'Weight', 'kg'], ['m', 'Height', 'm']],
+      fields: [['kg', 'Weight', 'kg', 'kg'], ['m', 'Height', 'm', 'm']],
       run: (v) => ({ value: v.m ? v.kg / (v.m * v.m) : NaN,
         working: v.kg + ' ÷ ' + v.m + '²', note: 'Height in metres, not centimetres.' }) },
     { k: 'crcl', name: 'Creatinine clearance', unit: 'mL/min',
-      fields: [['age', 'Age', 'years'], ['kg', 'Weight', 'kg'], ['cr', 'Creatinine', 'mg/dL or µmol/L'], ['female', 'Female? 1 = yes', ''], ['si', 'SI units? 1 = yes', '']],
-      run: (v) => {
-        const cr = v.si === 1 ? v.cr / 88.4 : v.cr;   // µmol/L → mg/dL
+      fields: [['age', 'Age', 'years', 'years'], ['kg', 'Weight', 'kg', 'kg'], ['cr', 'Creatinine', 'µmol/L', 'mg/dL']],
+      run: (v, si, female) => {
+        // µmol/L → mg/dL at 88.4. This is the same equation as the SI form
+        // quoted with constants 1.23 (male) and 1.04 (female): 88.4 ÷ 72 =
+        // 1.228, and × 0.85 = 1.044.
+        const cr = si ? v.cr / 88.4 : v.cr;
         const base = ((140 - v.age) * v.kg) / (72 * cr);
-        return { value: v.female === 1 ? base * 0.85 : base,
-          working: '((140 − ' + v.age + ') × ' + v.kg + ') ÷ (72 × ' + (Math.round(cr * 100) / 100) + ')' + (v.female === 1 ? ' × 0.85' : ''),
-          note: 'Cockcroft–Gault. SI creatinine is converted at 88.4 µmol/L per mg/dL.' };
+        return { value: female ? base * 0.85 : base,
+          working: '((140 − ' + v.age + ') × ' + v.kg + ') ÷ (72 × ' + (Math.round(cr * 1000) / 1000) + ')' + (female ? ' × 0.85' : ''),
+          note: 'Cockcroft–Gault' + (si ? ', creatinine converted at 88.4 µmol/L per mg/dL' : '') + '. Uses actual body weight.' };
       } },
     { k: 'map', name: 'Mean arterial pressure', unit: 'mmHg',
-      fields: [['sbp', 'Systolic', 'mmHg'], ['dbp', 'Diastolic', 'mmHg']],
+      fields: [['sbp', 'Systolic', 'mmHg', 'mmHg'], ['dbp', 'Diastolic', 'mmHg', 'mmHg']],
       run: (v) => ({ value: v.dbp + (v.sbp - v.dbp) / 3,
-        working: v.dbp + ' + (' + v.sbp + ' − ' + v.dbp + ') ÷ 3', note: '' }) }
+        working: v.dbp + ' + (' + v.sbp + ' − ' + v.dbp + ') ÷ 3', note: 'Assumes a normal heart rate; the third is the diastolic weighting.' }) }
   ];
+  CALC_NEEDS_UNITS = { ca: true, crcl: true };
+  CALC_NEEDS_SEX = { crcl: true };
   toggleCalc() { this.setState(s => ({ calcOpen: !s.calcOpen })); }
+  calcPill(on) {
+    return { height: '26px', padding: '0 10px', borderRadius: '980px', border: '1px solid ' + (on ? '#0071e3' : 'rgba(0,0,0,.14)'),
+      background: on ? '#0071e3' : '#fff', color: on ? '#fff' : 'rgba(0,0,0,.6)', fontSize: '11.5px', fontFamily: 'inherit', cursor: 'pointer' };
+  }
   setCalcForm(k) { this.setState({ calcForm: k, calcVals: {} }); }
   setCalcField(name, raw) {
     this.setState(st => ({ calcVals: { ...st.calcVals, [name]: raw } }));
@@ -1085,12 +1112,14 @@ class Component extends DCLogic {
     let missing = false;
     def.fields.forEach(f => {
       const n = parseFloat(raw[f[0]]);
-      if (isNaN(n)) { if (f[0] !== 'female' && f[0] !== 'si') missing = true; vals[f[0]] = f[0] === 'female' || f[0] === 'si' ? 0 : NaN; }
-      else vals[f[0]] = n;
+      if (isNaN(n)) missing = true;
+      vals[f[0]] = n;
     });
     if (missing) return { incomplete: true, def };
-    const out = def.run(vals);
+    const out = def.run(vals, this.state.calcSI !== false, !!this.state.calcFemale);
     if (!out || isNaN(out.value) || !isFinite(out.value)) return { invalid: true, def };
+    // two decimals is what a lab reports; more would imply a precision the
+    // inputs do not have
     return { def, value: Math.round(out.value * 100) / 100, working: out.working, note: out.note };
   }
   // The navigator's open/closed state is a preference, so it is remembered.
@@ -1592,9 +1621,22 @@ class Component extends DCLogic {
         style: { height: '28px', padding: '0 10px', borderRadius: '980px', border: '1px solid ' + (s.calcForm === f.k ? accent : 'rgba(0,0,0,.14)'), background: s.calcForm === f.k ? accent : '#fff', color: s.calcForm === f.k ? '#fff' : 'rgba(0,0,0,.66)', fontSize: '12px', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' }
       })),
       calcFields: (calcDef.fields || []).map(f => ({
-        label: f[1], unit: f[2], value: (s.calcVals || {})[f[0]] || '',
+        label: f[1], unit: (s.calcSI !== false) ? f[2] : f[3],
+        value: (s.calcVals || {})[f[0]] || '',
         onInput: (e) => this.setCalcField(f[0], e.target.value)
       })),
+      // the unit switch only appears where the two systems actually differ
+      calcShowUnits: !!this.CALC_NEEDS_UNITS[calcDef.k],
+      calcSILabel: 'SI', calcConvLabel: 'mg/dL',
+      calcSIStyle: this.calcPill(s.calcSI !== false),
+      calcConvStyle: this.calcPill(s.calcSI === false),
+      onCalcSI: () => this.setState({ calcSI: true }),
+      onCalcConv: () => this.setState({ calcSI: false }),
+      calcShowSex: !!this.CALC_NEEDS_SEX[calcDef.k],
+      calcMaleStyle: this.calcPill(!s.calcFemale),
+      calcFemaleStyle: this.calcPill(!!s.calcFemale),
+      onCalcMale: () => this.setState({ calcFemale: false }),
+      onCalcFemale: () => this.setState({ calcFemale: true }),
       calcValue: calcOut && calcOut.value != null ? (calcOut.value + (calcOut.def.unit ? ' ' + calcOut.def.unit : '')) : '—',
       calcWorking: calcOut && calcOut.working ? calcOut.working
         : calcOut && calcOut.invalid ? 'Check those numbers.' : 'Fill in the fields above.',
