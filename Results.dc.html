@@ -145,7 +145,7 @@ class Component extends DCLogic {
   arcRef = React.createRef();
   numRef = React.createRef();
 
-  state = { spaced: false, set: null, retrying: false };
+  state = { spaced: false, set: null, retrying: false, retryErr: '' };
 
   SCORE = 72;
   CIRC = 515.2; // 2 * PI * 82
@@ -205,7 +205,14 @@ class Component extends DCLogic {
       '&select=pool,topics,subject,subject_id').then(r => r.json()).then(rows => {
         const src = Array.isArray(rows) && rows[0];
         const pool = src && Array.isArray(src.pool) ? src.pool : [];
-        if (!pool.length) { this.setState({ retrying: false }); return done(null); }
+        // Nothing to retry. Navigating anyway sent the student to the runner
+        // with no block, which is exactly the path that serves a 20-question
+        // slice — so the button quietly did something other than what it said.
+        // Stay put and say so instead.
+        if (!pool.length) {
+          this.setState({ retrying: false, retryErr: 'That set is no longer available to retry.' });
+          return null;
+        }
         return RecallAuth.authedFetch('/rest/v1/custom_tests', {
           method: 'POST', headers: { 'Prefer': 'return=representation' },
           body: JSON.stringify({
@@ -365,7 +372,7 @@ class Component extends DCLogic {
         nextSteps.push({
           icon: 'repeat',
           title: s.retrying ? 'Building the set…' : 'Retry this set in exam mode',
-          sub: 'Same ' + set.total + ' items · timed, no feedback',
+          sub: s.retryErr || ('Same ' + set.total + ' items · timed, no feedback'),
           href: 'Question Bank.dc.html',
           onClick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.retryExam(); }
         });

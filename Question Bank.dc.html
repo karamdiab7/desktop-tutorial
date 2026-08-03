@@ -580,21 +580,55 @@ class Component extends DCLogic {
     // so the student is told, rather than silently getting 20 of 92. A silent
     // cap is exactly what hid the split-session bug for weeks.
     if (this.state.topic) this.countTopic(filter);
-    // Every block is finite. A topic normally arrives as a built custom_tests
-    // pool; this path is the fallback when that write failed, and a whole course
-    // never has a bounded set — cap both rather than serving 92 or 400 at once.
-    filter += '&limit=' + this.SUBJECT_FALLBACK_LIMIT;
+    // A TOPIC IS A BOUNDED SET, so it is served whole. The cap survives only for
+    // the genuinely unbounded case — a whole course with no topic — where the
+    // isCapped banner below explains itself. Capping a topic was the other half
+    // of the 20-question report: even once the block id survived a refresh, a
+    // topic that fell back to this path still lost three quarters of itself.
+    if (!this.state.topic) filter += '&limit=' + this.SUBJECT_FALLBACK_LIMIT;
     // A failed fetch must never be reported as "this course has no questions" —
     // that reads as lost content to a student whose connection simply dropped.
     this.fetchQuestions(filter)
       .then(rows => this.buildQuestions(rows))
       .catch(() => this.setState({ loading: false, loadErr: true }));
   }
+  // ---- which block am I in? -----------------------------------------------
+  // The answer lives in the URL. It used to live in localStorage and be DELETED
+  // the moment it was read, which meant anything that loaded the questions a
+  // second time had no block any more and fell through to loadBySubject's
+  // 20-question cap. A plain browser refresh did it: a 92-question block came
+  // back as 20. So did "try again" after a dropped connection.
+  //
+  // The URL fixes that, and two things a durable localStorage key would not:
+  // a second block opened in another tab no longer overwrites the first, and a
+  // block can be bookmarked and reloaded.
+  //
+  // The localStorage keys stay, but only as a one-shot bootstrap from whichever
+  // page launched us: read once, written into the address, then cleared.
+  adoptHandoff() {
+    let testId = null, topic = null;
+    try {
+      testId = localStorage.getItem('recall-test-id');
+      topic = localStorage.getItem('recall-topic');
+      if (testId) localStorage.removeItem('recall-test-id');
+      if (topic) localStorage.removeItem('recall-topic');
+    } catch (e) {}
+    const url = new URL(window.location.href);
+    if (testId) { url.searchParams.set('test', testId); url.searchParams.delete('topic'); }
+    else if (topic) url.searchParams.set('topic', topic);
+    if (testId || topic) {
+      try { history.replaceState(null, '', url.toString()); } catch (e) {}
+    }
+  }
+  urlParam(name) {
+    try { return new URL(window.location.href).searchParams.get(name); } catch (e) { return null; }
+  }
   // Honor a custom-test pool (exact ids/order) from Create Test; else all Published for the subject.
   loadQuestionSet() {
-    let testId = null; try { testId = localStorage.getItem('recall-test-id'); } catch (e) {}
+    // state first: a retry after an error must reload the same block, and by
+    // then the address is already authoritative
+    const testId = this.state.testId || this.urlParam('test');
     if (!testId) { this.loadBySubject(); return; }
-    try { localStorage.removeItem('recall-test-id'); } catch (e) {}
     RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + testId + '&select=pool').then(r => r.json()).then(rows => {
       const t = Array.isArray(rows) && rows[0];
       const pool = t && Array.isArray(t.pool) ? t.pool.filter(Boolean) : null;
@@ -701,10 +735,14 @@ class Component extends DCLogic {
         this.setState({ shortcutsOpen: true });
       }
     } catch (e) {}
-    let subj = null, prog = null, topic = null;
+    // adopt whatever launched us into the address, then read from the address —
+    // so a refresh, a retry or a bookmark all resolve to the same block
+    this.adoptHandoff();
+    let subj = null, prog = null;
     try { subj = localStorage.getItem('recall-subject'); prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
-    // one-shot topic hand-off from a Practice topic block (consumed like recall-test-id)
-    try { topic = localStorage.getItem('recall-topic') || null; localStorage.removeItem('recall-topic'); } catch (e) {}
+    // the topic had the same read-once-and-delete bug: on refresh a topic block
+    // lost its topic and widened to the whole course
+    const topic = this.urlParam('topic');
     try { if (sessionStorage.getItem('recall-direct') === '1') sessionStorage.removeItem('recall-direct'); } catch (e) {}
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     // The Question Bank is a pure runtime — subjects/topics are chosen in Practice / Create Test.
