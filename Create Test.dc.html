@@ -177,7 +177,7 @@ class Component extends DCLogic {
   // Question pools, computed live from this user's attempt history + saved flags.
   POOL_DEFS = [
     { k: 'unused', name: 'Unused', desc: 'Not attempted yet' },
-    { k: 'incorrect', name: 'Incorrect', desc: 'Got wrong before' },
+    { k: 'incorrect', name: 'Incorrect', desc: 'Your last answer was wrong' },
     { k: 'flagged', name: 'Flagged', desc: 'Marked for review' },
     { k: 'all', name: 'All questions', desc: 'Everything in these topics' }
   ];
@@ -192,7 +192,18 @@ class Component extends DCLogic {
     pool: 'unused', mode: 'tutor', count: 40, saving: false
   };
 
-  componentDidMount() { this.load(); }
+  componentDidMount() {
+    this.load();
+    // The one page A6 missed. Dashboard, Performance and Practice all listen;
+    // without this, deleting a block or answering a question in another tab left
+    // this page still counting those questions as used, or still offering
+    // questions the student has since got right.
+    if (window.RecallProgress) {
+      RecallProgress.onChange(() => {
+        if (this.state.subject) this.selectSubject(this.state.subject, this.state.subjectName);
+      });
+    }
+  }
 
   retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
@@ -246,7 +257,7 @@ class Component extends DCLogic {
           RecallAuth.authedFetch('/rest/v1/questions?subject_id=eq.' + id + '&status=eq.Published&select=id,topic_id').then(r => r.json()),
           itemsP,
           RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json()),
-          RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id,correct,ever_correct').then(r => r.json()),
+          RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id,correct').then(r => r.json()),
           // every question already reserved by a test this student BUILT —
           // allocation, not answering, is what makes a question "used".
           // mode 'topic' blocks are excluded: opening a topic to practise is not
@@ -275,7 +286,12 @@ class Component extends DCLogic {
         (Array.isArray(respRows) ? respRows : []).forEach(r => {
           if (!r.question_id) return;
           attempted[r.question_id] = true;
-          if (!r.ever_correct) incorrect[r.question_id] = true; else delete incorrect[r.question_id];
+          // `correct` is the most recent answer; `ever_correct` is monotone and
+          // was the wrong column here. Under it a question left Incorrect the
+          // first time it was answered right and could never return — get it
+          // wrong again next month and the pool stayed silent. It also made the
+          // label a lie: "got wrong before" was true of questions this excluded.
+          if (!r.correct) incorrect[r.question_id] = true; else delete incorrect[r.question_id];
         });
         const flagged = {}; (Array.isArray(savedRows) ? savedRows : []).forEach(s => { if (s.question_id) flagged[s.question_id] = true; });
         const allocated = {};

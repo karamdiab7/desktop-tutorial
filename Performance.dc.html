@@ -191,9 +191,12 @@ class Component extends DCLogic {
       // user_topic_progress (migration 0026) — all history, aggregated in the DB
       RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=total,answered,correct,subject,duration_sec,created_at&order=created_at.asc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,subject,topic,items_answered,items_correct').then(r => r.json()),
-      // questions this student has never got right — the mistake pool that a
-      // "review my mistakes" block is built from
-      RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&ever_correct=eq.false&select=question_id,subject_id,subject,topic').then(r => r.json())
+      // The questions this student is CURRENTLY getting wrong — `correct` is the
+      // most recent answer. It used to read ever_correct, which is monotone: a
+      // question answered right once left the mistake pool for good, so a lapse
+      // months later never came back and the review went quiet about exactly
+      // the questions the student had started failing again.
+      RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&correct=eq.false&select=question_id,subject_id,subject,topic').then(r => r.json())
     ]).then(([attempts, topicProg, missed]) => {
       const fresh = {
         attempts: Array.isArray(attempts) ? attempts : [],
@@ -350,10 +353,10 @@ class Component extends DCLogic {
       linePoints, areaPoints, dots: pts, weeks, systems,
       // mistake review
       hasMistakes: missedCount > 0,
-      mistakesTitle: missedCount + ' question' + (missedCount === 1 ? '' : 's') + " you haven't got right yet",
+      mistakesTitle: missedCount + ' question' + (missedCount === 1 ? '' : 's') + ' you are getting wrong',
       mistakesSub: missedCount
         ? ('Mostly in ' + (missedTop || 'your courses') + '. Drilling these is the fastest way to move your score.')
-        : 'Nothing to review yet — questions you miss will collect here.',
+        : 'Nothing to review yet — questions you answer wrong will collect here, and leave once you get them right.',
       mistakesLabel: st.buildingMistakes ? 'Building…' : 'Review my mistakes ›',
       reviewMistakes: () => this.reviewMistakes(),
       mistakesBtnStyle: { height: '42px', padding: '0 20px', borderRadius: '980px', border: 'none', background: st.buildingMistakes ? 'rgba(0,113,227,.5)' : '#0071e3', color: '#fff', fontSize: '14.5px', fontWeight: '600', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: st.buildingMistakes ? 'default' : 'pointer' }

@@ -927,4 +927,8 @@
   // The one reset. Practice, Create Test and the rail all call this; nobody
   // deletes progress on their own any more.
   window.RecallReset = { open: openReset };
+
+  // The same toast, for any page that needs to say a write failed. Passing no
+  // token means no Undo button — it just shows the message and goes.
+  window.RecallToast = { show: function (msg) { resetToast(msg, null, null); } };
 })();

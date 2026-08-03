@@ -442,9 +442,26 @@ class Component extends DCLogic {
     try { localStorage.setItem('recall-test-id', t.id); } catch (e) {}
     window.location.href = 'Question Bank.dc.html';
   }
+  // Deleting a block frees its questions back into Unused, so two things have to
+  // happen that did not before. The row only leaves the screen once the server
+  // agrees it is gone — this used to be fire-and-forget, so a failed DELETE took
+  // the block off the page and left it in the database, where it went on holding
+  // its questions out of the pool and came back on the next reload. And the
+  // other pages have to be told, or Create Test keeps counting those questions
+  // as allocated in whatever tab it is open in.
   deleteTest(id) {
-    RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => {});
+    const gone = this.state.customTests.find(t => t.id === id);
     this.setState(s => ({ customTests: s.customTests.filter(t => t.id !== id) }));
+    RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + encodeURIComponent(id), { method: 'DELETE' })
+      .then(r => {
+        if (!r.ok) throw new Error('delete failed');
+        if (window.RecallProgress) RecallProgress.changed();
+      })
+      .catch(() => {
+        // put it back rather than let the screen disagree with the database
+        if (gone) this.setState(s => ({ customTests: s.customTests.concat([gone]) }));
+        if (window.RecallToast) RecallToast.show('Could not delete that test — it is still there.');
+      });
   }
 
   // The sheet, the deletes and the localStorage sweep all moved to
