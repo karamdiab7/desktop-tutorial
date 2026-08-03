@@ -1550,13 +1550,23 @@ class Component extends DCLogic {
     // Colouring a tile green while the explanation is withheld hands the answer
     // over anyway; the set reveals itself on the Results page when it is done.
     const hideMarks = s.mode === 'exam';
+    // WHERE YOU ARE AND HOW YOU DID ARE INDEPENDENT FACTS, and they used to share
+    // one channel. `state` was 'current' whenever the tile was the open question,
+    // which overwrote 'correct'/'incorrect' — so clicking a tile in the Incorrect
+    // filter flipped its state and the filter dropped the tile from under the
+    // cursor; and the solid blue fill painted over the result, so a question you
+    // had just answered told you nothing until you navigated away.
+    //
+    // Three channels now, and they cannot collide:
+    //   fill  = how you did      (white / green / red / neutral in exam mode)
+    //   ring  = where you are    (accent outline, drawn outside the fill)
+    //   wedge = flagged
+    // `state` means result only, so the filter reads it safely.
     const palette = this.QUESTIONS.map((qq, i) => {
       const isCur = i === s.idx;
       const done = !!s.submittedMap[i];
       const gotRight = done && !!(s.submittedInfo[i] && s.submittedInfo[i].correct);
-      // The state is data, so the filter and the styling cannot disagree.
-      const state = isCur ? 'current'
-        : !done ? 'unanswered'
+      const state = !done ? 'unanswered'
         : hideMarks ? 'answered'
         : gotRight ? 'correct' : 'incorrect';
       let st = { width: '40px', height: '40px', flex: 'none', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: '500', border: '1px solid #d2d2d7', background: '#fff', color: 'rgba(0,0,0,.42)', cursor: 'pointer', position: 'relative', fontVariantNumeric: 'tabular-nums', fontFamily: 'inherit' };
@@ -1565,7 +1575,8 @@ class Component extends DCLogic {
         ? { ...st, background: GREEN_BG, borderColor: GREEN_BORDER, color: GREEN }
         : { ...st, background: RED_BG, borderColor: RED_BORDER, color: RED };
       if (s.flags[i]) st = { ...st, borderColor: accent };
-      if (isCur) st = { ...st, background: accent, borderColor: accent, color: '#fff', fontWeight: '600' };
+      // the ring sits outside the tile, so it never covers the fill
+      if (isCur) st = { ...st, boxShadow: '0 0 0 2px #fff, 0 0 0 4px ' + accent, fontWeight: '600' };
       return {
         n: i + 1, style: st, state, flagged: !!s.flags[i], onGo: () => this.goTo(i),
         title: 'Question ' + (i + 1) + (s.flags[i] ? ' · flagged' : ''),
@@ -1574,13 +1585,17 @@ class Component extends DCLogic {
         flagDot: { position: 'absolute', top: '0', right: '0', width: '0', height: '0', borderTop: '10px solid ' + accent, borderLeft: '10px solid transparent', borderTopRightRadius: '7px' }
       };
     });
+    // No special case for the current tile any more. It used to need one —
+    // `|| (p.state === 'current' && …)` — precisely because 'current' was
+    // stealing the state; with the ring carrying position, membership depends
+    // only on how the question went, so nothing moves when you click it.
     const navShown = palette.filter(p => {
-      if (s.navFilter === 'unanswered') return p.state === 'unanswered' || (p.state === 'current' && !s.submittedMap[s.idx]);
+      if (s.navFilter === 'unanswered') return p.state === 'unanswered';
       if (s.navFilter === 'incorrect') return p.state === 'incorrect';
       if (s.navFilter === 'flagged') return p.flagged;
       return true;
     });
-    const navAnswered = palette.filter(p => p.state !== 'unanswered' && !(p.state === 'current' && !s.submittedMap[s.idx])).length;
+    const navAnswered = palette.filter(p => p.state !== 'unanswered').length;
     const navCorrect = this.QUESTIONS.filter((qq, i) => s.submittedMap[i] && s.submittedInfo[i] && s.submittedInfo[i].correct).length;
     const navFlagged = palette.filter(p => p.flagged).length;
     const navTotal = this.QUESTIONS.length;
