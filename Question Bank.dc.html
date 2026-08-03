@@ -179,7 +179,11 @@
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
           <sc-for list="{{ qImages }}" as="qi" hint-placeholder-count="1">
             <figure style="margin:0">
-              <img src="{{ qi.src }}" alt="{{ qi.alt }}" title="Click to enlarge" onClick="{{ qi.onOpen }}" style="display:block;width:100%;border-radius:12px;border:1px solid #ececf0;cursor:zoom-in">
+              <!-- max-height is the fix. width:100% UPSCALED the source: a
+                   portrait photo rendered about 1100px tall in an 853px column
+                   and pushed the choices off the screen. Now it fits the space
+                   the question has, and never claims more. -->
+              <img src="{{ qi.src }}" alt="{{ qi.alt }}" loading="lazy" style="display:block;max-width:100%;max-height:360px;width:auto;height:auto;margin:0 auto;border-radius:12px;border:1px solid #ececf0">
               <sc-if value="{{ qi.hasCaption }}" hint-placeholder-val="{{ false }}">
                 <figcaption style="margin-top:6px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.5);text-align:center">{{ qi.caption }}</figcaption>
               </sc-if>
@@ -1800,7 +1804,17 @@ class Component extends DCLogic {
       })),
       authored: false, showStemSlot: false, showExplSlot: false,
       hasQImage: !!(q.images && q.images.length), qImage: q.image || '',
-      qImages: (q.images || []).map(im => this.figurePart(im.src, im.caption || '')),
+      // The stem figure is part of the question, not a thing you go and inspect:
+      // it is sized to be read in place and does not open. figurePart() stays
+      // exactly as it is — the explanation and table figures still zoom through
+      // it — so this list is built directly rather than by adding a flag to a
+      // helper three other call sites depend on.
+      qImages: (q.images || []).map(im => ({
+        src: im.src || '',
+        alt: this.plain(im.caption || ''),
+        caption: this.plain(im.caption || ''),
+        hasCaption: !!String(im.caption || '').trim()
+      })),
       figureOpen: !!s.figureSrc, figureSrc: s.figureSrc, figureCaption: s.figureCaption,
       figureHasCaption: !!(s.figureCaption && s.figureCaption.trim()),
       closeFigure: () => this.closeFigure(),
