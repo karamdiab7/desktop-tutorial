@@ -113,8 +113,13 @@
           </div>
         </div>
         </sc-if>
-        <div ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" data-hl="stem" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
-          <p style="margin:0 0 14px"><sc-for list="{{ stemRuns }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
+        <div ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
+          <!-- data-hl sits on the paragraph, not the wrapper. On the wrapper,
+               textContent picks up the newlines and indentation between the two
+               <p> tags, so every offset came out shifted by eleven characters
+               against plain(). Here the element's text IS the rendered run
+               text, which is exactly what the offsets are measured against. -->
+          <p data-hl="stem" style="margin:0 0 14px"><sc-for list="{{ stemRuns }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
           <p style="margin:0;font-weight:600;color:#1d1d1f">{{ questionText }}</p>
         </div>
         <!-- a failed load offers a way out; it is never mistaken for "no content" -->
@@ -428,7 +433,10 @@
         <div style="display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f"><i data-lucide="pencil-line" style="color:#0071e3"></i>My notes</div>
         <button onClick="{{ toggleNotes }}" style="width:32px;height:32px;border-radius:50%;border:none;background:#ededf2;color:rgba(0,0,0,.6);cursor:pointer;display:flex;align-items:center;justify-content:center"><i data-lucide="x"></i></button>
       </div>
-      <textarea value="{{ notes }}" onChange="{{ onNotesChange }}" placeholder="Jot down mnemonics, key facts, or anything to revisit for this item…" style="flex:1;border:none;outline:none;resize:none;padding:16px 18px;font-size:15px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.82)"></textarea>
+      <!-- onInput, not onChange: the native change event only fires on blur, so
+           a note typed and then navigated away from was never saved. The Saved
+           page's note field has always used onInput. -->
+      <textarea value="{{ notes }}" onInput="{{ onNotesChange }}" placeholder="Jot down mnemonics, key facts, or anything to revisit for this item…" style="flex:1;border:none;outline:none;resize:none;padding:16px 18px;font-size:15px;line-height:1.55;letter-spacing:-.2px;color:rgba(0,0,0,.82)"></textarea>
       <div style="padding:11px 18px;border-top:1px solid #ececf0;font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.42);display:flex;align-items:center;gap:6px"><i data-lucide="check" style="width:14px;height:14px;color:#1a7f37"></i>Saved automatically to this item</div>
     </div>
   </sc-if>
@@ -785,9 +793,12 @@ class Component extends DCLogic {
   // render markup, so hand it runs to loop over (RecallText in shell.js). The
   // fallback keeps the words on screen if shell.js is missing — losing emphasis
   // is acceptable, losing the explanation is not.
-  runs(t) {
+  // `marks` must be forwarded, not dropped: this wrapper took one argument and
+  // silently swallowed the highlights, so they were written to the database and
+  // then never drawn.
+  runs(t, marks) {
     return window.RecallText
-      ? RecallText.runs(t)
+      ? RecallText.runs(t, marks)
       : [{ text: this.plain(t), bold: false, hl: false, style: '' }];
   }
   // One figure, wherever it appears — a table cell, the explanation, the stem.
@@ -922,7 +933,7 @@ class Component extends DCLogic {
       flags: snap.flags || {}, times: snap.times || {}, mode: snap.mode || this.state.mode,
       selected: (snap.answers || {})[idx] || null, submitted: !!(snap.submittedMap || {})[idx],
       notes: this.loadNote(idx)
-    });
+    }, () => this.pushLocalNotes());
   }
 
   isLocked() { return !this.isEnrolled(); }
@@ -1031,7 +1042,12 @@ class Component extends DCLogic {
     this.setState(st => { const m = { ...st.saved }; if (want) m[qid] = true; else delete m[qid]; return { saved: m }; });
     const rollback = () => this.setState(st => { const m = { ...st.saved }; if (want) delete m[qid]; else m[qid] = true; return { saved: m }; });
     const req = want
-      ? RecallAuth.authedFetch('/rest/v1/saved_questions', {
+      // on_conflict names the constraint to merge on. Without it PostgREST
+      // infers the PRIMARY KEY — `id`, which we never send — so the upsert
+      // degrades to a plain insert and returns 409 against the (user_id,
+      // question_id) unique index. Flagging a question that already had a row
+      // failed silently that way.
+      ? RecallAuth.authedFetch('/rest/v1/saved_questions?on_conflict=user_id,question_id', {
           method: 'POST',
           headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
           body: JSON.stringify({ user_id: uid, question_id: qid, subject: this.state.subject || null })
@@ -1313,7 +1329,7 @@ class Component extends DCLogic {
     this.setState(st => ({ serverNotes: { ...st.serverNotes, [qid]: v } }));
     // A note IS an implicit bookmark: writing one creates the row if there is
     // none, which is what a student expects and what makes it findable again.
-    RecallAuth.authedFetch('/rest/v1/saved_questions', {
+    RecallAuth.authedFetch('/rest/v1/saved_questions?on_conflict=user_id,question_id', {
       method: 'POST',
       headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
       body: JSON.stringify({ user_id: uid, question_id: qid, subject: this.state.subject || null, note: v })
@@ -1321,8 +1337,13 @@ class Component extends DCLogic {
       if (r && r.ok) this.setState(st => ({ saved: { ...st.saved, [qid]: true } }));
     }).catch(() => {});
   }
-  // One-time lift of anything typed before notes were on the server.
+  // One-time lift of anything typed before notes were on the server. Called
+  // from both the saved_questions load and once the questions themselves are
+  // in, because whichever arrives second is the one that can actually do it —
+  // saved_questions usually wins the race, and QUESTIONS is empty then.
   pushLocalNotes() {
+    if (this._pushedNotes || !(this.QUESTIONS || []).length) return;
+    this._pushedNotes = true;
     (this.QUESTIONS || []).forEach((q, i) => {
       if (!q || !q.qid) return;
       const server = this.state.serverNotes[q.qid];
