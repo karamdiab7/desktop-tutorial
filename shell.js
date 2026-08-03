@@ -354,6 +354,11 @@
   // Open a subject's study page (topics + your blocks). A subject is NEVER a
   // block: opening a course must never hand the student all 404 questions as one
   // endless session. Only a topic (or a built test) becomes a runnable block.
+  // Clicking a subject in the rail should SHOW YOU THAT SUBJECT'S TOPICS. It
+  // used to set the subject and reload Practice at the top of the page — so if
+  // you were already on Practice, the whole visible result was a flash, and the
+  // topics you asked for were further down, unopened. That is the "it just takes
+  // me to the home of the Practice page" report.
   function goSubject(sub) {
     if (!sub || !sub.name) return;
     try {
@@ -361,7 +366,17 @@
       if (sub.id) localStorage.setItem('recall-subject-id', sub.id); else localStorage.removeItem('recall-subject-id');
       localStorage.removeItem('recall-topic');
       localStorage.removeItem('recall-test-id');
+      // read by Practice on load, and by the listener below when it is already open
+      localStorage.setItem('recall-open-subject', sub.name);
     } catch (e) {}
+    // Already on Practice: don't navigate, just open it. A page reload to reach
+    // something further down the page you are already looking at is not
+    // navigation, it is a flash.
+    var here = (location.pathname.split('/').pop() || '').toLowerCase();
+    if (here.indexOf('practice') === 0) {
+      try { window.dispatchEvent(new CustomEvent('recall-open-subject', { detail: sub.name })); } catch (e) {}
+      return;
+    }
     go('Practice.dc.html');
   }
 

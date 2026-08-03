@@ -60,7 +60,7 @@
           <h1 style="margin:0;font-size:34px;line-height:1.08;letter-spacing:-.7px;font-weight:600">Pick up where you left off.</h1>
           <p style="margin:8px 0 0;font-size:16px;letter-spacing:-.2px;color:rgba(0,0,0,.55)">{{ libSub }}</p>
         </div>
-        <button onClick="{{ openBuild }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;border:none;font-family:inherit;cursor:pointer"><span style="font-size:18px;line-height:1">+</span>New test</button>
+        <button onClick="{{ openBuild }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;border:none;font-family:inherit;cursor:pointer"><span style="font-size:18px;line-height:1">+</span>New revision block</button>
       </div>
 
       <!-- Load failed with nothing cached: say so and offer a retry, rather than
@@ -138,7 +138,7 @@
 
       <sc-if value="{{ hasTests }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px">
-          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">Your tests · made by you</div>
+          <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.4)">Your blocks</div>
           <button onClick="{{ openBuild }}" style="border:none;background:none;padding:0;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:-.15px;color:#0066cc;cursor:pointer">Make another ›</button>
         </div>
         <div style="margin-bottom:28px;display:flex;flex-direction:column;gap:22px">
@@ -198,7 +198,7 @@
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex:none">
           <button onClick="{{ openReset }}" title="Reset this course's progress" style="display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:980px;background:#fff;color:#1d1d1f;font-size:14px;font-weight:500;letter-spacing:-.15px;border:1px solid rgba(0,0,0,.14);font-family:inherit;cursor:pointer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Reset</button>
-          <button onClick="{{ openBuildHere }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:980px;background:#fff;color:#0071e3;font-size:14.5px;font-weight:500;letter-spacing:-.2px;border:1px solid rgba(0,113,227,.35);font-family:inherit;cursor:pointer"><span style="font-size:17px;line-height:1">+</span>New test</button>
+          <button onClick="{{ openBuildHere }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:980px;background:#fff;color:#0071e3;font-size:14.5px;font-weight:500;letter-spacing:-.2px;border:1px solid rgba(0,113,227,.35);font-family:inherit;cursor:pointer"><span style="font-size:17px;line-height:1">+</span>New revision block</button>
           <button onClick="{{ startAll }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;border:none;font-family:inherit;cursor:pointer">Practise all topics</button>
         </div>
       </div>
@@ -229,13 +229,13 @@
     </div>
   </sc-if>
 
-  <!-- New test builder sheet (2-3 taps: subject -> topics -> start) -->
+  <!-- New revision block sheet (2-3 taps: subject -> topics -> start) -->
   <sc-if value="{{ buildOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeBuild }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center">
       <div onClick="{{ stop }}" style="width:100%;max-width:640px;background:#fff;border-radius:18px 18px 0 0;padding:26px 26px 30px;box-shadow:rgba(0,0,0,.3) 0 -20px 70px;max-height:88vh;overflow-y:auto">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px">
           <div>
-            <h2 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-.4px">New test</h2>
+            <h2 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-.4px">New revision block</h2>
             <p style="margin:5px 0 0;font-size:14px;letter-spacing:-.15px;color:rgba(0,0,0,.55)">{{ buildHint }}</p>
           </div>
           <button onClick="{{ closeBuild }}" style="width:30px;height:30px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:16px;cursor:pointer;font-family:inherit">✕</button>
@@ -283,7 +283,7 @@
 
           <div style="display:flex;align-items:center;gap:12px">
             <button onClick="{{ bStart }}" style="{{ bStartStyle }}">{{ bStartLabel }}</button>
-            <a href="Create Test.dc.html" style="font-size:13.5px;letter-spacing:-.15px;color:#0066cc;flex:none">Advanced options ›</a>
+            <a href="Create Test.dc.html" style="font-size:13.5px;letter-spacing:-.15px;color:#0066cc;flex:none">More revision options ›</a>
           </div>
         </sc-if>
       </div>
@@ -319,6 +319,19 @@ class Component extends DCLogic {
     // another tab, or resets. RecallProgress fires here and in every other tab,
     // and the caches have already been dropped, so this re-read is fresh.
     if (window.RecallProgress) RecallProgress.onChange(() => this.load());
+    // Opening a subject from the rail. When Practice is already the open page
+    // the rail fires this instead of reloading, so the topics appear where the
+    // student is looking rather than after a page flash.
+    this._openSubj = (e) => {
+      const name = (e && e.detail) || null;
+      if (name) this.enterSubject(name);
+    };
+    window.addEventListener('recall-open-subject', this._openSubj);
+    // and the same key on a cold load, for the case where we did navigate
+    try {
+      const want = localStorage.getItem('recall-open-subject');
+      if (want) { localStorage.removeItem('recall-open-subject'); this._wantSubject = want; }
+    } catch (e) {}
     const cached = RecallNav.cached();
     if (cached) this.setState({ navCtx: cached });
     RecallNav.load().then(ctx => this.setState({ navCtx: ctx }));
@@ -393,7 +406,11 @@ class Component extends DCLogic {
         savedCount: Array.isArray(saved) ? saved.length : 0, savedBySubject: (Array.isArray(saved) ? saved : []).reduce((m, x) => { m[x.subject] = (m[x.subject] || 0) + 1; return m; }, {})
       };
       if (window.RecallCache) RecallCache.put('practice', fresh);
-      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh });
+      this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh }, () => {
+        // a subject asked for from the rail on another page opens once the
+        // topics it needs have actually arrived
+        if (this._wantSubject) { const w = this._wantSubject; this._wantSubject = null; this.enterSubject(w); }
+      });
     }).catch(() => this.setState({ loading: false, signedIn: true, err: true, retrying: false }));
   }
 
@@ -404,7 +421,13 @@ class Component extends DCLogic {
   subjPct(id) { const t = this.subjTotal(id); return t ? Math.round((this.subjDone(id) / t) * 100) : 0; }
   subjByName(name) { return this.state.subjects.find(x => x.name === name) || this.state.allSubjects.find(x => x.name === name) || null; }
 
-  enterSubject(name) { this.setState({ subject: name, view: 'subject' }); }
+  enterSubject(name) {
+    this.setState({ subject: name, view: 'subject' }, () => {
+      // put the topics at the top of the viewport rather than leaving the
+      // student to find them further down the page
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    });
+  }
   backToLibrary() { this.setState({ view: 'library' }); }
 
   // SUBJECT-level hand-off only — for routing to the test builder, or opening a
