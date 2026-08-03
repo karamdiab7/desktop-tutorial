@@ -27,8 +27,14 @@
   ::selection{background:#b9d6fb}
   textarea{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif}
   @media(max-width:880px){ .qgrid{grid-template-columns:1fr !important} .toolhide{display:none !important} }
-  .palette::-webkit-scrollbar{height:6px}
-  .palette::-webkit-scrollbar-thumb{background:#d2d2d7;border-radius:3px}
+  /* Below 1100px there is not enough width for a 264px column beside a
+     vignette, so the navigator becomes a slide-over with a scrim — the same
+     shape as the notes drawer already on this page. */
+  @media(max-width:1100px){
+    .qnav{position:fixed;top:0;right:0;bottom:0;z-index:35;width:min(88vw,320px);
+          box-shadow:rgba(0,0,0,.3) -10px 0 40px}
+    .qnavrail{position:fixed;right:0;top:52px;bottom:60px;z-index:34}
+  }
 </style>
 </helmet>
 <div style="display:flex;flex-direction:column;height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
@@ -60,7 +66,7 @@
       <div style="height:24px;width:1px;background:#d2d2d7" class="toolhide"></div>
       <button onClick="{{ toggleHighlighter }}" title="Highlighter" style="{{ hlBtnStyle }}"><i data-lucide="highlighter"></i></button>
       <button onClick="{{ toggleNotes }}" title="My notes" style="{{ notesBtnStyle }}"><i data-lucide="pencil-line"></i></button>
-      <button title="Lab values" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="flask-conical"></i></button>
+      <button onClick="{{ openShortcuts }}" title="Keyboard shortcuts (?)" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="keyboard"></i></button>
       <button title="Calculator" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="calculator"></i></button>
     </div>
   </header>
@@ -83,7 +89,8 @@
     </div>
   </sc-if>
 
-  <div style="flex:1;overflow-y:auto;padding:24px 22px 28px;display:flex;justify-content:center">
+  <div style="flex:1;display:flex;min-height:0">
+  <div style="{{ mainStyle }}">
     <div class="qgrid" style="width:100%;max-width:1160px;display:grid;grid-template-columns:{{ gridCols }};gap:20px;align-items:start">
 
       <div style="background:#fff;border-radius:12px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px;padding:28px 30px">
@@ -270,19 +277,77 @@
     </div>
   </div>
 
+  <!-- QUESTION NAVIGATOR
+       Every question in the set at once. The footer strip this replaces was
+       capped at 560px — about 17 of a 92-question block, the rest reachable
+       only by dragging a 6px scrollbar. -->
+  <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ true }}">
+  <aside class="qnav" style="flex:none;width:264px;background:#fff;border-left:1px solid #d2d2d7;display:flex;flex-direction:column;min-height:0">
+    <div style="flex:none;padding:14px 14px 10px;border-bottom:1px solid #ececf0">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px">
+        <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.45)">Questions</span>
+        <button onClick="{{ toggleNav }}" title="Hide the navigator" style="border:none;background:none;padding:0 2px;color:rgba(0,0,0,.4);font-size:15px;line-height:1;cursor:pointer;font-family:inherit">›</button>
+      </div>
+      <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.66);font-variant-numeric:tabular-nums">{{ navSummary }}</div>
+      <sc-if value="{{ navHasFlagged }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12px;letter-spacing:-.1px;color:#0071e3;margin-top:2px">{{ navFlaggedLabel }}</div>
+      </sc-if>
+      <span style="display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:10px"><span style="{{ navBarStyle }}"></span></span>
+    </div>
+    <div style="flex:none;display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #ececf0">
+      <sc-for list="{{ navFilters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
+    </div>
+    <div style="flex:1;overflow-y:auto;padding:14px">
+      <sc-if value="{{ navHasNone }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:13px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.45)">{{ navEmptyMsg }}</div>
+      </sc-if>
+      <div style="display:grid;grid-template-columns:repeat(5,40px);gap:8px">
+        <sc-for list="{{ navTiles }}" as="p" hint-placeholder-count="20">
+          <button onClick="{{ p.onGo }}" title="{{ p.title }}" style="{{ p.style }}">{{ p.n }}<sc-if value="{{ p.flagged }}" hint-placeholder-val="{{ false }}"><span style="{{ p.flagDot }}"></span></sc-if></button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:none;padding:12px 14px;border-top:1px solid #ececf0">
+      <button onClick="{{ onFinish }}" style="width:100%;height:40px;border-radius:10px;border:none;background:#1d1d1f;color:#fff;font-size:14px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">{{ navFinishLabel }}</button>
+      <div style="text-align:center;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:6px">{{ navUnansweredNote }}</div>
+    </div>
+  </aside>
+  </sc-if>
+  <sc-if value="{{ navClosed }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ toggleNav }}" title="Show the question navigator" class="qnavrail" style="flex:none;width:44px;background:#fff;border:none;border-left:1px solid #d2d2d7;color:rgba(0,0,0,.5);font-family:inherit;font-size:15px;cursor:pointer">‹</button>
+  </sc-if>
+  </div>
+
   <footer style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px;padding:0 20px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #d2d2d7;z-index:5">
     <button onClick="{{ onPrev }}" style="display:flex;align-items:center;gap:5px;padding:8px 16px;border-radius:980px;border:none;background:#ededf2;color:#1d1d1f;font-weight:400;font-size:14px;letter-spacing:-.2px;font-family:inherit;cursor:pointer">
       <i data-lucide="chevron-left"></i>Previous
     </button>
-    <div class="palette" style="display:flex;align-items:center;gap:6px;overflow-x:auto;max-width:560px;padding:6px 2px">
-      <sc-for list="{{ palette }}" as="p" hint-placeholder-count="4">
-        <span onClick="{{ p.onGo }}" style="{{ p.style }}">{{ p.n }}<sc-if value="{{ p.flagged }}" hint-placeholder-val="{{ false }}"><span style="{{ p.flagDot }}"></span></sc-if></span>
-      </sc-for>
-    </div>
+    <!-- the question strip that was here is now the navigator panel: it could
+         only show about 17 of a 92-question block before scrolling sideways -->
+    <span style="flex:1;min-width:0"></span>
     <button onClick="{{ primaryAction }}" disabled="{{ primaryDisabled }}" style="{{ primaryBtnStyle }}">
       {{ primaryLabel }}<i data-lucide="{{ primaryIcon }}"></i>
     </button>
   </footer>
+
+  <!-- KEYBOARD SHORTCUTS -->
+  <sc-if value="{{ shortcutsOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeShortcuts }}" style="position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:45;display:flex;align-items:center;justify-content:center;padding:24px">
+      <div onClick="{{ stopEvt }}" style="width:100%;max-width:440px;max-height:82vh;overflow-y:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:rgba(0,0,0,.3) 0 30px 80px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-.35px">Keyboard shortcuts</h2>
+          <button onClick="{{ closeShortcuts }}" title="Close" style="width:28px;height:28px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:15px;cursor:pointer;font-family:inherit;flex:none">✕</button>
+        </div>
+        <p style="margin:0 0 16px;font-size:13.5px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.55)">Answer a whole block without leaving the keyboard. Press <b>?</b> any time to see this again.</p>
+        <sc-for list="{{ shortcutRows }}" as="k" hint-placeholder-count="9">
+          <div style="display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid #f0f0f2">
+            <span style="flex:none;min-width:96px;display:flex;gap:4px;flex-wrap:wrap"><sc-for list="{{ k.keys }}" as="cap" hint-placeholder-count="2"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:5px;background:#f0f0f4;border:1px solid rgba(0,0,0,.1);border-bottom-width:2px;font-size:11.5px;font-weight:600;color:rgba(0,0,0,.62);font-family:inherit">{{ cap }}</span></sc-for></span>
+            <span style="flex:1;font-size:13.5px;letter-spacing:-.12px;color:rgba(0,0,0,.78)">{{ k.does }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
 
   <sc-if value="{{ figureOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeFigure }}" style="position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;cursor:zoom-out">
@@ -355,7 +420,10 @@ class Component extends DCLogic {
     notes: '',
     saved: {},          // qid -> true once written to saved_questions
     wasWrong: {},       // qid -> true when the last answer was wrong
-    isDue: {}           // qid -> true when the schedule says it is due
+    isDue: {},          // qid -> true when the schedule says it is due
+    navOpen: true,      // the question navigator panel
+    navFilter: 'all',   // all | unanswered | incorrect | flagged
+    shortcutsOpen: false
   };
   TRIAL_LIMIT = 30;
   letterFor(i) { return 'ABCDE'[i]; }
@@ -517,6 +585,24 @@ class Component extends DCLogic {
   isEnrolled() { return !!this.state.enrolled; }
 
   componentDidMount() {
+    // the navigator's remembered state; open on a first visit, because an
+    // overview nobody finds is not an overview
+    try {
+      const nv = localStorage.getItem('recall-nav-open');
+      if (nv === '0') this.setState({ navOpen: false });
+    } catch (e) {}
+    // Capture phase so the handler sees the key before anything else, and one
+    // listener for the page rather than a handler per control.
+    this._onKey = (e) => this.onKey(e);
+    document.addEventListener('keydown', this._onKey, true);
+    // Shown once, ever. A shortcut layer nobody knows about is worth nothing,
+    // and one that reintroduces itself every session is an irritation.
+    try {
+      if (!localStorage.getItem('recall-shortcuts-seen')) {
+        localStorage.setItem('recall-shortcuts-seen', '1');
+        this.setState({ shortcutsOpen: true });
+      }
+    } catch (e) {}
     let subj = null, prog = null, topic = null;
     try { subj = localStorage.getItem('recall-subject'); prog = JSON.parse(localStorage.getItem('recall-program') || 'null'); } catch (e) {}
     // one-shot topic hand-off from a Practice topic block (consumed like recall-test-id)
@@ -541,7 +627,73 @@ class Component extends DCLogic {
     this.refreshIcons();
   }
   componentDidUpdate() { this.refreshIcons(); }
-  componentWillUnmount() { clearInterval(this._timer); }
+  componentWillUnmount() {
+    clearInterval(this._timer);
+    if (this._onKey) document.removeEventListener('keydown', this._onKey, true);
+  }
+
+  // ---- keyboard ------------------------------------------------------------
+  // Every action here already exists as a method, and the shortcut calls that
+  // method — so a key can never do something subtly different from the button
+  // beside it. The guards run in this order because that is where keyboard
+  // layers usually go wrong: typing "a" in the notes box must not jump the
+  // question, and Ctrl+A must stay Ctrl+A.
+  onKey(e) {
+    if (!e || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target || {};
+    const tag = (t.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t.isContentEditable) return;
+    const s = this.state;
+    const key = e.key;
+    const stop = () => { e.preventDefault(); e.stopPropagation(); };
+
+    // while something is over the page, Escape is the only live key
+    if (s.figureSrc || s.shortcutsOpen) {
+      if (key === 'Escape') {
+        stop();
+        if (s.figureSrc) this.closeFigure(); else this.setState({ shortcutsOpen: false });
+      }
+      return;
+    }
+    if (key === 'Escape') {
+      if (s.notesOpen) { stop(); this.setState({ notesOpen: false }); }
+      return;
+    }
+    // '?' is Shift+/ on most layouts, so match the character, not the code
+    if (key === '?') { stop(); this.setState({ shortcutsOpen: true }); return; }
+    if (s.grading) return;                       // never double-submit
+
+    // Only letters this question actually has. E is inert on a four-choice
+    // question rather than selecting something that isn't there.
+    const q = this.cur() || { choices: [] };
+    const letters = (q.choices || []).map(c => c.letter);
+    const upper = (key || '').toUpperCase();
+    const byNumber = /^[1-9]$/.test(key) ? letters[parseInt(key, 10) - 1] : null;
+    const picked = letters.indexOf(upper) >= 0 ? upper : byNumber;
+    if (picked) {
+      if (s.submittedMap[s.idx]) return;         // answered: choices are settled
+      stop(); this.select(picked); return;
+    }
+
+    if (key === 'Enter') {
+      stop();
+      if (s.submittedMap[s.idx]) {
+        // A guard against the double-tap that skips an explanation you never
+        // read. Submitting is worth nothing if the next Enter lands before your
+        // eyes do.
+        if (Date.now() - (this._submittedAt || 0) < 400) return;
+        this.next();
+      } else if (s.selected) { this._submittedAt = Date.now(); this.submit(); }
+      return;
+    }
+    if (key === 'ArrowRight' || key === ' ' || key === 'Spacebar') { stop(); this.next(); return; }
+    if (key === 'ArrowLeft') { stop(); this.prev(); return; }
+    if (upper === 'F') { stop(); this.toggleFlag(); return; }
+    if (upper === 'S') { stop(); this.toggleSave(); return; }
+    if (upper === 'H') { stop(); this.toggleHighlighter(); return; }
+    if (upper === 'N') { stop(); this.toggleNotes(); return; }
+    if (upper === 'T') { stop(); this.toggleMode(); return; }
+  }
 
   refreshIcons() {
     if (window.lucide && window.lucide.createIcons) {
@@ -795,6 +947,15 @@ class Component extends DCLogic {
     req.then(r => { if (!r || !r.ok) rollback(); }).catch(rollback);
   }
   toggleMode() { this.setState(s => ({ mode: s.mode === 'tutor' ? 'exam' : 'tutor' })); }
+  // The navigator's open/closed state is a preference, so it is remembered.
+  toggleNav() {
+    this.setState(s => {
+      const open = !s.navOpen;
+      try { localStorage.setItem('recall-nav-open', open ? '1' : '0'); } catch (e) {}
+      return { navOpen: open };
+    });
+  }
+  setNavFilter(f) { this.setState({ navFilter: f }); }
   toggleHighlighter() { this.setState(s => ({ highlighterOn: !s.highlighterOn })); }
   toggleNotes() { this.setState(s => ({ notesOpen: !s.notesOpen })); }
   // Full-size figure viewer. A table thumbnail is capped at 88px tall, which is
@@ -941,18 +1102,55 @@ class Component extends DCLogic {
       primaryAction = last ? (() => this.finishSet()) : (() => this.next());
     }
 
+    // In exam mode the panel must not say what the page is refusing to say.
+    // Colouring a tile green while the explanation is withheld hands the answer
+    // over anyway; the set reveals itself on the Results page when it is done.
+    const hideMarks = s.mode === 'exam';
     const palette = this.QUESTIONS.map((qq, i) => {
       const isCur = i === s.idx;
       const done = !!s.submittedMap[i];
       const gotRight = done && !!(s.submittedInfo[i] && s.submittedInfo[i].correct);
-      let st = { width: '26px', height: '26px', flex: 'none', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11.5px', fontWeight: '500', border: '1px solid #d2d2d7', background: '#fff', color: 'rgba(0,0,0,.42)', cursor: 'pointer', position: 'relative' };
-      if (done) st = gotRight
+      // The state is data, so the filter and the styling cannot disagree.
+      const state = isCur ? 'current'
+        : !done ? 'unanswered'
+        : hideMarks ? 'answered'
+        : gotRight ? 'correct' : 'incorrect';
+      let st = { width: '40px', height: '40px', flex: 'none', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: '500', border: '1px solid #d2d2d7', background: '#fff', color: 'rgba(0,0,0,.42)', cursor: 'pointer', position: 'relative', fontVariantNumeric: 'tabular-nums', fontFamily: 'inherit' };
+      if (done && hideMarks) st = { ...st, background: '#ededf2', borderColor: '#d2d2d7', color: 'rgba(0,0,0,.62)' };
+      else if (done) st = gotRight
         ? { ...st, background: GREEN_BG, borderColor: GREEN_BORDER, color: GREEN }
         : { ...st, background: RED_BG, borderColor: RED_BORDER, color: RED };
       if (s.flags[i]) st = { ...st, borderColor: accent };
       if (isCur) st = { ...st, background: accent, borderColor: accent, color: '#fff', fontWeight: '600' };
-      return { n: i + 1, style: st, flagged: !!s.flags[i], onGo: () => this.goTo(i), flagDot: { position: 'absolute', top: '-3px', right: '-3px', width: '7px', height: '7px', borderRadius: '50%', background: accent, border: '1.5px solid #fff' } };
+      return {
+        n: i + 1, style: st, state, flagged: !!s.flags[i], onGo: () => this.goTo(i),
+        title: 'Question ' + (i + 1) + (s.flags[i] ? ' · flagged' : ''),
+        // a corner wedge inside the tile: it cannot collide with its neighbour
+        // the way the old 7px dot hanging off the corner did
+        flagDot: { position: 'absolute', top: '0', right: '0', width: '0', height: '0', borderTop: '10px solid ' + accent, borderLeft: '10px solid transparent', borderTopRightRadius: '7px' }
+      };
     });
+    const navShown = palette.filter(p => {
+      if (s.navFilter === 'unanswered') return p.state === 'unanswered' || (p.state === 'current' && !s.submittedMap[s.idx]);
+      if (s.navFilter === 'incorrect') return p.state === 'incorrect';
+      if (s.navFilter === 'flagged') return p.flagged;
+      return true;
+    });
+    const navAnswered = palette.filter(p => p.state !== 'unanswered' && !(p.state === 'current' && !s.submittedMap[s.idx])).length;
+    const navCorrect = this.QUESTIONS.filter((qq, i) => s.submittedMap[i] && s.submittedInfo[i] && s.submittedInfo[i].correct).length;
+    const navFlagged = palette.filter(p => p.flagged).length;
+    const navTotal = this.QUESTIONS.length;
+    const navUnanswered = Math.max(0, navTotal - navAnswered);
+    const navFilters = [
+      { k: 'all', label: 'All', n: navTotal },
+      { k: 'unanswered', label: 'Unanswered', n: navUnanswered },
+      { k: 'incorrect', label: 'Incorrect', n: hideMarks ? 0 : (navAnswered - navCorrect) },
+      { k: 'flagged', label: 'Flagged', n: navFlagged }
+    ].filter(f => !(f.k === 'incorrect' && hideMarks)).map(f => ({
+      label: f.label + ' ' + f.n,
+      onClick: () => this.setNavFilter(f.k),
+      style: { height: '30px', padding: '0 11px', borderRadius: '980px', border: '1px solid ' + (s.navFilter === f.k ? accent : 'rgba(0,0,0,.14)'), background: s.navFilter === f.k ? accent : '#fff', color: s.navFilter === f.k ? '#fff' : 'rgba(0,0,0,.66)', fontSize: '12.5px', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' }
+    }));
 
     // Explanation content comes from submit_answer's response (protected columns).
     const blocks = info.explanationBlocks || [];
@@ -1031,6 +1229,46 @@ class Component extends DCLogic {
       statsGridStyle: 'display:grid;grid-template-columns:' +
         (peer ? '1fr 1fr 1fr' : '1fr 1fr') + ';gap:10px',
       onPrev: () => this.prev(), palette,
+      // keyboard shortcuts
+      shortcutsOpen: s.shortcutsOpen,
+      openShortcuts: () => this.setState({ shortcutsOpen: true }),
+      closeShortcuts: () => this.setState({ shortcutsOpen: false }),
+      stopEvt: (e) => e.stopPropagation(),
+      // The letters are the ones this question actually has, so the list never
+      // promises a key that does nothing.
+      shortcutRows: [
+        { keys: (q.choices || []).map(c => c.letter), does: 'Pick that answer' },
+        { keys: ['1', '…', String((q.choices || []).length || 5)], does: 'Same, from the number row' },
+        { keys: ['Enter'], does: 'Submit — then again to go on' },
+        { keys: ['→', 'Space'], does: 'Next question' },
+        { keys: ['←'], does: 'Previous question' },
+        { keys: ['F'], does: 'Flag this question' },
+        { keys: ['S'], does: 'Save to my list' },
+        { keys: ['H'], does: 'Highlighter on / off' },
+        { keys: ['N'], does: 'Notes' },
+        { keys: ['T'], does: 'Tutor / Exam mode' },
+        { keys: ['?'], does: 'This list' },
+        { keys: ['Esc'], does: 'Close whatever is open' }
+      ],
+      // the question navigator
+      navOpen: s.navOpen, navClosed: !s.navOpen,
+      toggleNav: () => this.toggleNav(),
+      navTiles: navShown, navFilters,
+      navHasNone: navShown.length === 0,
+      navEmptyMsg: s.navFilter === 'incorrect' ? 'Nothing wrong so far.'
+        : s.navFilter === 'flagged' ? 'You have not flagged anything in this set.'
+        : s.navFilter === 'unanswered' ? 'Every question answered.' : 'No questions.',
+      navSummary: navAnswered + ' of ' + navTotal + ' answered'
+        + (hideMarks ? '' : (navAnswered ? ' · ' + navCorrect + ' correct' : '')),
+      navFlaggedLabel: navFlagged ? (navFlagged + ' flagged') : '',
+      navHasFlagged: navFlagged > 0,
+      navBarStyle: { display: 'block', height: '100%', width: (navTotal ? Math.round((navAnswered / navTotal) * 100) : 0) + '%', background: accent, borderRadius: '3px' },
+      navFinishLabel: 'Finish set',
+      navUnansweredNote: navUnanswered ? (navUnanswered + ' still unanswered') : 'All answered',
+      onFinish: () => this.finishSet(),
+      // the panel sits beside the content rather than over it, so nothing is
+      // hidden behind an overlay while a vignette is being read
+      mainStyle: 'flex:1;overflow-y:auto;padding:24px 22px 28px;display:flex;justify-content:center;min-width:0',
       primaryAction, primaryBtnStyle, primaryLabel, primaryIcon, primaryDisabled,
       notesOpen: s.notesOpen, notes: s.notes, onNotesChange: (e) => this.onNotesChange(e),
       subjectContext,
