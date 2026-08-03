@@ -225,7 +225,7 @@
                 </sc-for>
                 <sc-for list="{{ explTables }}" as="tbl" hint-placeholder-count="0">
                   <figure style="margin:6px 0 16px">
-                    <sc-if value="{{ tbl.hasTitle }}" hint-placeholder-val="{{ false }}"><figcaption style="font-size:12.5px;font-weight:600;letter-spacing:-.1px;color:rgba(0,0,0,.6);margin-bottom:7px">{{ tbl.title }}</figcaption></sc-if>
+                    <sc-if value="{{ tbl.hasTitle }}" hint-placeholder-val="{{ false }}"><figcaption onMouseUp="{{ onStemMouseUp }}" data-hl="{{ tbl.titleKey }}" style="font-size:12.5px;font-weight:600;letter-spacing:-.1px;color:rgba(0,0,0,.6);margin-bottom:7px;cursor:{{ stemCursor }}"><sc-for list="{{ tbl.titleRuns }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></figcaption></sc-if>
                     <!-- "Clean lines": no vertical rules, a tinted header, roomy
                          rows and hairline dividers. The figures are the reason —
                          at 88px in a bordered grid a pedigree symbol competed
@@ -234,13 +234,13 @@
                       <table style="border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55;letter-spacing:-.15px">
                         <thead>
                           <tr>
-                            <sc-for list="{{ tbl.headers }}" as="h" hint-placeholder-count="3"><th style="text-align:left;vertical-align:bottom;padding:10px 14px;background:#f7f7f9;color:rgba(0,0,0,.5);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid rgba(0,0,0,.09)"><sc-for list="{{ h.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></th></sc-for>
+                            <sc-for list="{{ tbl.headers }}" as="h" hint-placeholder-count="3"><th style="text-align:left;vertical-align:bottom;padding:10px 14px;background:#f7f7f9;color:rgba(0,0,0,.5);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid rgba(0,0,0,.09)"><span onMouseUp="{{ onStemMouseUp }}" data-hl="{{ h.hlKey }}" style="cursor:{{ stemCursor }}"><sc-for list="{{ h.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></span></th></sc-for>
                           </tr>
                         </thead>
                         <tbody>
                           <sc-for list="{{ tbl.rows }}" as="row" hint-placeholder-count="3">
                             <tr>
-                              <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3"><td style="text-align:left;vertical-align:top;padding:12px 14px;color:rgba(0,0,0,.82);border-bottom:1px solid rgba(0,0,0,.055)"><sc-for list="{{ cell.parts }}" as="p" hint-placeholder-count="1"><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ false }}"><span style="display:block;text-align:center;margin:0 0 9px"><img src="{{ p.src }}" alt="{{ p.alt }}" title="Click to enlarge" loading="lazy" onClick="{{ p.onOpen }}" style="display:inline-block;max-width:100%;max-height:130px;width:auto;height:auto;border-radius:8px;cursor:zoom-in;background:#fff;border:1px solid rgba(0,0,0,.08);padding:4px"><sc-if value="{{ p.hasCaption }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:5px;font-size:11px;line-height:1.4;color:rgba(0,0,0,.5)">{{ p.caption }}</span></sc-if></span></sc-if><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ p.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></sc-if></sc-for></td></sc-for>
+                              <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3"><td style="text-align:left;vertical-align:top;padding:12px 14px;color:rgba(0,0,0,.82);border-bottom:1px solid rgba(0,0,0,.055)"><sc-for list="{{ cell.parts }}" as="p" hint-placeholder-count="1"><sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ false }}"><span style="display:block;text-align:center;margin:0 0 9px"><img src="{{ p.src }}" alt="{{ p.alt }}" title="Click to enlarge" loading="lazy" onClick="{{ p.onOpen }}" style="display:inline-block;max-width:100%;max-height:130px;width:auto;height:auto;border-radius:8px;cursor:zoom-in;background:#fff;border:1px solid rgba(0,0,0,.08);padding:4px"><sc-if value="{{ p.hasCaption }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:5px;font-size:11px;line-height:1.4;color:rgba(0,0,0,.5)">{{ p.caption }}</span></sc-if></span></sc-if><sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}"><span onMouseUp="{{ onStemMouseUp }}" data-hl="{{ p.hlKey }}" style="cursor:{{ stemCursor }}"><sc-for list="{{ p.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></span></sc-if></sc-for></td></sc-for>
                             </tr>
                           </sc-for>
                         </tbody>
@@ -380,6 +380,12 @@
             <button onClick="{{ onCalcFemale }}" style="{{ calcFemaleStyle }}">Female</button>
           </sc-if>
         </div>
+        <sc-if value="{{ calcHasFormula }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-bottom:11px;padding:9px 11px;border-radius:9px;background:#f0f4ff;border:1px solid rgba(0,113,227,.16)">
+            <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:rgba(0,0,0,.4);margin-bottom:3px">Formula</div>
+            <div style="font-size:12.5px;line-height:1.45;color:#0055b8;font-family:ui-monospace,'SF Mono',Menlo,monospace">{{ calcFormula }}</div>
+          </div>
+        </sc-if>
         <sc-for list="{{ calcFields }}" as="cfd" hint-placeholder-count="3">
           <label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
             <span style="flex:1;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.7)">{{ cfd.label }}<span style="color:rgba(0,0,0,.4)"> {{ cfd.unit }}</span></span>
@@ -680,6 +686,13 @@ class Component extends DCLogic {
     // listener for the page rather than a handler per control.
     this._onKey = (e) => this.onKey(e);
     document.addEventListener('keydown', this._onKey, true);
+    // One mouseup for the page rather than a binding per element. onHighlightUp
+    // already finds its target with closest('[data-hl]'), so every highlightable
+    // thing works the moment it carries the attribute — the stem, explanation
+    // paragraphs, table cells, table headers and the table caption. Per-element
+    // onMouseUp only ever fired on some of them.
+    this._onUp = (e) => this.onHighlightUp(e);
+    document.addEventListener('mouseup', this._onUp, true);
     // Shown once, ever. A shortcut layer nobody knows about is worth nothing,
     // and one that reintroduces itself every session is an irritation.
     try {
@@ -715,6 +728,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     clearInterval(this._timer);
     if (this._onKey) document.removeEventListener('keydown', this._onKey, true);
+    if (this._onUp) document.removeEventListener('mouseup', this._onUp, true);
   }
 
   // ---- keyboard ------------------------------------------------------------
@@ -824,14 +838,24 @@ class Component extends DCLogic {
   // carries a label and a figure per step: "**Chest expansion**![](…) **Apex
   // Beat**![](…)". Taking only the first match and the leftover text would drop
   // the second figure outright and leave both labels naming nothing.
-  cellView(c) {
+  // `hlBase` makes the cell highlightable. A cell can hold several parts —
+  // words, a figure, more words — so each TEXT part is its own target: the
+  // offsets have to be measured against exactly the string that part renders,
+  // and that string is the trimmed segment, not the whole cell.
+  cellView(c, hlBase, qid) {
     const s = String(c == null ? '' : c);
     const RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
     const parts = [];
     // Measured after markers come off: the source leaves stray "**" between two
     // figures, which is a part with nothing in it and an empty span on screen.
     const pushText = (t) => {
-      if (t && this.plain(t).trim()) parts.push({ isImg: false, isText: true, runs: this.runs(t.trim()) });
+      if (!t || !this.plain(t).trim()) return;
+      const txt = t.trim();
+      const key = hlBase ? (hlBase + ':' + parts.length) : '';
+      parts.push({
+        isImg: false, isText: true, hlKey: key,
+        runs: this.runs(txt, key ? this.marksFor(qid, key, txt) : null)
+      });
     };
     let last = 0, m;
     while ((m = RE.exec(s)) !== null) {
@@ -1076,7 +1100,7 @@ class Component extends DCLogic {
   // because that is what this curriculum uses; the conventional column exists
   // so a question quoting mg/dL does not have to be converted by hand.
   CALC_FORMS = [
-    { k: 'ag', name: 'Anion gap', unit: 'mmol/L',
+    { k: 'ag', name: 'Anion gap', unit: 'mmol/L', formula: 'Na⁺ − (Cl⁻ + HCO₃⁻)',
       fields: [['na', 'Na⁺', 'mmol/L', 'mmol/L'], ['cl', 'Cl⁻', 'mmol/L', 'mmol/L'], ['hco3', 'HCO₃⁻', 'mmol/L', 'mmol/L']],
       run: (v) => ({ value: v.na - (v.cl + v.hco3),
         working: v.na + ' − (' + v.cl + ' + ' + v.hco3 + ')',
@@ -1085,15 +1109,18 @@ class Component extends DCLogic {
         // students calling a normal gap raised.
         note: 'K⁺ not included. Most modern labs report 3–11 mmol/L — check your own lab’s range. Falls about 2.5 mmol/L for every 10 g/L the albumin drops.' }) },
     { k: 'ca', name: 'Corrected calcium', unit: '',
+      formula: 'Ca + 0.02 × (40 − albumin)', formulaConv: 'Ca + 0.8 × (4.0 − albumin)',
       fields: [['ca', 'Measured Ca', 'mmol/L', 'mg/dL'], ['alb', 'Albumin', 'g/L', 'g/dL']],
       run: (v, si) => (si
         ? { value: v.ca + 0.02 * (40 - v.alb), working: v.ca + ' + 0.02 × (40 − ' + v.alb + ')', note: 'Payne formula. Ca mmol/L, albumin g/L.' }
         : { value: v.ca + 0.8 * (4 - v.alb), working: v.ca + ' + 0.8 × (4.0 − ' + v.alb + ')', note: 'Payne formula. Ca mg/dL, albumin g/dL.' }) },
-    { k: 'bmi', name: 'BMI', unit: 'kg/m²',
+    { k: 'bmi', name: 'BMI', unit: 'kg/m²', formula: 'weight ÷ height²',
       fields: [['kg', 'Weight', 'kg', 'kg'], ['m', 'Height', 'm', 'm']],
       run: (v) => ({ value: v.m ? v.kg / (v.m * v.m) : NaN,
         working: v.kg + ' ÷ ' + v.m + '²', note: 'Height in metres, not centimetres.' }) },
     { k: 'crcl', name: 'Creatinine clearance', unit: 'mL/min',
+      formula: '((140 − age) × weight) ÷ (0.814 × creatinine)   × 0.85 if female',
+      formulaConv: '((140 − age) × weight) ÷ (72 × creatinine)   × 0.85 if female',
       fields: [['age', 'Age', 'years', 'years'], ['kg', 'Weight', 'kg', 'kg'], ['cr', 'Creatinine', 'µmol/L', 'mg/dL']],
       run: (v, si, female) => {
         // µmol/L → mg/dL at 88.4. This is the same equation as the SI form
@@ -1105,7 +1132,7 @@ class Component extends DCLogic {
           working: '((140 − ' + v.age + ') × ' + v.kg + ') ÷ (72 × ' + (Math.round(cr * 1000) / 1000) + ')' + (female ? ' × 0.85' : ''),
           note: 'Cockcroft–Gault' + (si ? ', creatinine converted at 88.4 µmol/L per mg/dL' : '') + '. Uses actual body weight.' };
       } },
-    { k: 'map', name: 'Mean arterial pressure', unit: 'mmHg',
+    { k: 'map', name: 'Mean arterial pressure', unit: 'mmHg', formula: 'diastolic + (systolic − diastolic) ÷ 3',
       fields: [['sbp', 'Systolic', 'mmHg', 'mmHg'], ['dbp', 'Diastolic', 'mmHg', 'mmHg']],
       run: (v) => ({ value: v.dbp + (v.sbp - v.dbp) / 3,
         working: v.dbp + ' + (' + v.sbp + ' − ' + v.dbp + ') ÷ 3', note: 'Assumes a normal heart rate; the third is the diastolic weighting.' }) }
@@ -1575,12 +1602,23 @@ class Component extends DCLogic {
         runs: this.runs(t, this.marksFor(q.qid, 'expl:' + i, t))
       })),
       explImages: explImages.map(im => this.figurePart(im.src, im.caption || '')),
-      explTables: explTables.map(t => ({
+      // A table is as worth highlighting as a paragraph — often more, since a
+      // comparison table is the thing being learned. Its caption and its header
+      // row are part of that: they are the context that tells you what the cell
+      // underneath actually means.
+      explTables: explTables.map((t, ti) => ({
         title: this.plain(t.title || ''), hasTitle: !!(t.title && t.title.trim()),
-        headers: (t.headers || []).map(h => ({ text: this.plain(h), runs: this.runs(h) })),
+        titleKey: 'tbl:' + ti + ':title',
+        titleRuns: this.runs(t.title || '', this.marksFor(q.qid, 'tbl:' + ti + ':title', t.title || '')),
+        headers: (t.headers || []).map((h, ci) => ({
+          text: this.plain(h), hlKey: 'tbl:' + ti + ':h:' + ci,
+          runs: this.runs(h, this.marksFor(q.qid, 'tbl:' + ti + ':h:' + ci, h))
+        })),
         // no zebra: the hairline divider separates the rows, and striping on
         // top of it made a table with figures in it read as a grid of boxes
-        rows: (t.rows || []).map(r => ({ cells: r.map(c => this.cellView(c)) }))
+        rows: (t.rows || []).map((r, ri) => ({
+          cells: r.map((c, ci) => this.cellView(c, 'tbl:' + ti + ':' + ri + ':' + ci, q.qid))
+        }))
       })),
       authored: false, showStemSlot: false, showExplSlot: false,
       hasQImage: !!(q.images && q.images.length), qImage: q.image || '',
@@ -1647,6 +1685,12 @@ class Component extends DCLogic {
         onInput: (e) => this.setCalcField(f[0], e.target.value)
       })),
       // the unit switch only appears where the two systems actually differ
+      // The formula itself, shown before anything is typed. A number with no
+      // derivation is something to copy, not something to learn; and in SI the
+      // constant differs, so the formula on screen has to be the one actually
+      // being used.
+      calcFormula: (s.calcSI === false && calcDef.formulaConv) ? calcDef.formulaConv : (calcDef.formula || ''),
+      calcHasFormula: !!(calcDef.formula || calcDef.formulaConv),
       calcShowUnits: !!this.CALC_NEEDS_UNITS[calcDef.k],
       calcSILabel: 'SI', calcConvLabel: 'mg/dL',
       calcSIStyle: this.calcPill(s.calcSI !== false),
