@@ -198,8 +198,31 @@
 
         <div style="margin-top:22px;background:#eef5ff;border-radius:12px;padding:18px 20px">
           <div style="font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#0071e3;margin-bottom:9px">Explanation</div>
+          <!-- An ECG used to arrive here as the literal text "[Figure]", and a
+               comparison table as "[Table]" — the two things you most need to
+               look at again, reduced to a word naming their own absence. The
+               reader now renders the same three block kinds the runner does. -->
           <sc-for list="{{ rd.explanation }}" as="p" hint-placeholder-count="1">
-            <p style="margin:0 0 10px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:#1d1d1f"><sc-for list="{{ p.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
+            <sc-if value="{{ p.isText }}" hint-placeholder-val="{{ true }}">
+              <p style="margin:0 0 10px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:#1d1d1f"><sc-for list="{{ p.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
+            </sc-if>
+            <sc-if value="{{ p.isImg }}" hint-placeholder-val="{{ false }}">
+              <figure style="margin:0 0 12px">
+                <img src="{{ p.src }}" alt="{{ p.alt }}" title="Click to enlarge" onClick="{{ p.onOpen }}" style="display:block;max-width:100%;border-radius:10px;border:1px solid #ececf0;cursor:zoom-in;background:#fff">
+                <sc-if value="{{ p.hasCaption }}" hint-placeholder-val="{{ false }}"><figcaption style="margin-top:6px;font-size:12.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45)">{{ p.caption }}</figcaption></sc-if>
+              </figure>
+            </sc-if>
+            <sc-if value="{{ p.isTable }}" hint-placeholder-val="{{ false }}">
+              <figure style="margin:0 0 14px">
+                <sc-if value="{{ p.hasTitle }}" hint-placeholder-val="{{ false }}"><figcaption style="font-size:12.5px;font-weight:600;letter-spacing:-.1px;color:rgba(0,0,0,.6);margin-bottom:7px">{{ p.title }}</figcaption></sc-if>
+                <div style="overflow-x:auto;border:1px solid rgba(0,0,0,.08);border-radius:12px;background:#fff">
+                  <table style="border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55;letter-spacing:-.15px">
+                    <thead><tr><sc-for list="{{ p.headers }}" as="h" hint-placeholder-count="3"><th style="text-align:left;vertical-align:bottom;padding:10px 14px;background:#f7f7f9;color:rgba(0,0,0,.5);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid rgba(0,0,0,.09)">{{ h.text }}</th></sc-for></tr></thead>
+                    <tbody><sc-for list="{{ p.rows }}" as="row" hint-placeholder-count="3"><tr><sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3"><td style="text-align:left;vertical-align:top;padding:12px 14px;color:rgba(0,0,0,.82);border-bottom:1px solid rgba(0,0,0,.055)"><sc-for list="{{ cell.parts }}" as="cp" hint-placeholder-count="1"><sc-if value="{{ cp.isImg }}" hint-placeholder-val="{{ false }}"><span style="display:block;text-align:center;margin:0 0 9px"><img src="{{ cp.src }}" alt="{{ cp.alt }}" title="Click to enlarge" loading="lazy" onClick="{{ cp.onOpen }}" style="display:inline-block;max-width:100%;max-height:130px;width:auto;height:auto;border-radius:8px;cursor:zoom-in;background:#fff;border:1px solid rgba(0,0,0,.08);padding:4px"></span></sc-if><sc-if value="{{ cp.isText }}" hint-placeholder-val="{{ true }}"><span><sc-for list="{{ cp.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></span></sc-if></sc-for></td></sc-for></tr></sc-for></tbody>
+                  </table>
+                </div>
+              </figure>
+            </sc-if>
           </sc-for>
           <sc-if value="{{ rd.hasWhyNot }}" hint-placeholder-val="{{ false }}">
             <div style="margin-top:6px;padding-top:13px;border-top:1px solid rgba(0,113,227,.18)">
@@ -230,6 +253,16 @@
     </div>
   </sc-if>
 
+  <!-- FIGURE VIEWER — a shadow here is correct: this really is over the page -->
+  <sc-if value="{{ figureOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeFigure }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;cursor:zoom-out">
+      <img src="{{ figureSrc }}" alt="{{ figureCap }}" style="max-width:100%;max-height:86vh;border-radius:10px;background:#fff;box-shadow:rgba(0,0,0,.5) 0 24px 70px">
+      <sc-if value="{{ figureHasCap }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px;max-width:640px;text-align:center;font-size:13.5px;line-height:1.5;letter-spacing:-.12px;color:rgba(255,255,255,.78)">{{ figureCap }}</div>
+      </sc-if>
+    </div>
+  </sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1120, &quot;height&quot;: 900 } }">
@@ -238,7 +271,7 @@ class Component extends DCLogic {
   // readable question columns (stem/topic). Answer + explanation are protected
   // columns a student can't SELECT, so review happens in the Question Bank
   // (via submit_answer), not inline here.
-  state = { loading: true, signedIn: false, view: 'library', subject: null, saved: [], savedFlash: {}, noteErr: {}, removeErr: '', err: false, retrying: false, navCtx: null,
+  state = { loading: true, signedIn: false, figureSrc: '', figureCap: '', view: 'library', subject: null, saved: [], savedFlash: {}, noteErr: {}, removeErr: '', err: false, retrying: false, navCtx: null,
     // reader: the full question (answer + explanation) for a question this
     // student has earned — served by get_saved_question_full (0032).
     readerQid: null, readerData: null, readerLoading: false, readerErr: '' };
@@ -288,6 +321,20 @@ class Component extends DCLogic {
           .replace(/\{c:[a-z]+\}/g, '').split('{/c}').join('');
   }
 
+  // One figure, wherever it appears — same contract as the runner's, so a
+  // thumbnail in a table cell and a full-width ECG both open full size and a
+  // student never has to guess which pictures are zoomable.
+  figurePart(src, caption) {
+    const cap = caption || '';
+    return {
+      isImg: true, isText: false,
+      src: src || '', alt: this.plain(cap), caption: this.plain(cap),
+      hasCaption: !!cap.trim(), onOpen: () => this.openFigure(src, cap)
+    };
+  }
+  openFigure(src, caption) { this.setState({ figureSrc: src || '', figureCap: caption || '' }); }
+  closeFigure() { this.setState({ figureSrc: '' }); }
+
   // Shape the RPC payload for the reader template. Explanation blocks are the
   // admin schema ({type:'text'|'image'|'table'}); the reader renders prose, so
   // text blocks are surfaced and non-text ones are named rather than dropped.
@@ -296,24 +343,60 @@ class Component extends DCLogic {
     const d = s.readerData || {};
     const row = (list || []).find(x => x.qid === s.readerQid) || {};
     const idx = (list || []).findIndex(x => x.qid === s.readerQid);
-    const flat = (blocks) => (Array.isArray(blocks) ? blocks : []).map(b => {
-      if (!b) return '';
-      if (typeof b === 'string') return b;
-      if (b.type === 'text') return b.value || '';
-      // named, not dropped — and markers stripped, since a flattened label has
-      // no runs to render them with
-      if (b.type === 'image') return b.caption ? ('[Figure] ' + this.plain(b.caption)) : '[Figure]';
-      if (b.type === 'table') return b.title ? ('[Table] ' + this.plain(b.title)) : '[Table]';
-      return b.value || '';
-    }).filter(x => x && String(x).trim());
+    // A text block, ready for the template. **bold** in the stored text is
+    // MCQology's emphasis on the key terms — split into runs so the template
+    // can weight them (see RecallText/shell.js).
+    const textBlock = (t) => ({
+      isText: true, isImg: false, isTable: false, text: t, runs: this.runs(t)
+    });
+    // A figure inside a table cell travels as ![caption](src), the way ** and ==
+    // do, because cells are plain strings all the way through the pipeline. Same
+    // split as the runner's cellView: parts in source order, so a legend table
+    // keeps each symbol next to the words that explain it.
+    const cellParts = (c) => {
+      const str = String(c == null ? '' : c);
+      const RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
+      const parts = [];
+      const pushText = (t) => {
+        if (!t || !this.plain(t).trim()) return;
+        parts.push({ isText: true, isImg: false, runs: this.runs(t.trim()) });
+      };
+      let last = 0, m;
+      while ((m = RE.exec(str)) !== null) {
+        pushText(str.slice(last, m.index));
+        parts.push(this.figurePart(m[2], m[1]));
+        last = m.index + m[0].length;
+      }
+      pushText(str.slice(last));
+      return { parts };
+    };
+    const view = (blocks) => (Array.isArray(blocks) ? blocks : []).map(b => {
+      if (!b) return null;
+      if (typeof b === 'string') return b.trim() ? textBlock(b) : null;
+      if (b.type === 'image' && b.src) {
+        const fp = this.figurePart(b.src, b.caption || '');
+        fp.isTable = false;
+        return fp;
+      }
+      if (b.type === 'table' && Array.isArray(b.rows) && b.rows.length) {
+        return {
+          isText: false, isImg: false, isTable: true,
+          hasTitle: !!String(b.title || '').trim(), title: this.plain(b.title || ''),
+          headers: (b.headers || []).map(h => ({ text: this.plain(h) })),
+          rows: b.rows.map(r => ({ cells: (r || []).map(cellParts) }))
+        };
+      }
+      const t = (b.type === 'text' || !b.type) ? (b.value || '') : '';
+      return String(t).trim() ? textBlock(t) : null;
+    }).filter(Boolean);
 
     const busy = s.readerLoading, problem = s.readerErr;
-    const explText = problem ? [problem]
-      : busy ? ['Loading the explanation…']
-      : (() => { const e = flat(d.explanationBlocks); return e.length ? e : ['No explanation was written for this question yet.']; })();
-    // **bold** in the stored text is MCQology's emphasis on the key terms —
-    // split into runs so the template can weight them (see RecallText/shell.js).
-    const explanation = explText.map(t => ({ text: t, runs: this.runs(t) }));
+    const explanation = problem ? [textBlock(problem)]
+      : busy ? [textBlock('Loading the explanation…')]
+      : (() => {
+          const e = view(d.explanationBlocks);
+          return e.length ? e : [textBlock('No explanation was written for this question yet.')];
+        })();
 
     const correct = String(d.correct || '').toUpperCase();
     const choices = (Array.isArray(d.choices) ? d.choices : []).map(c => {
@@ -523,6 +606,9 @@ class Component extends DCLogic {
       yes: true, n12: 12,
       navGroups: RecallNav.build({ activePage: 'Saved.dc.html', ...(s.navCtx || {}) }),
       isReader: s.view === 'reader', rd: this.readerVals(subjLive),
+      figureOpen: !!s.figureSrc, figureSrc: s.figureSrc || '',
+      figureCap: s.figureCap || '', figureHasCap: !!String(s.figureCap || '').trim(),
+      closeFigure: () => this.closeFigure(),
       navLinks: ['Dashboard', 'My courses', 'Browse', 'Practice', 'Lectures', 'Performance', 'Search'],
       onNav: (l) => this.nav(l),
       isLibrary: s.view === 'library', isSubject: s.view === 'subject',

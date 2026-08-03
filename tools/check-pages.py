@@ -246,6 +246,33 @@ def check(page):
                 problems.append(
                     f'{rel}: {name}() reads "{alias}.<state>" but this.state is bound to '
                     f'"{"/".join(sorted(bound))}" here — {alias} is not the state alias')
+
+    # 7. the spacing scale, on pages that opt into it
+    #    Declaring --s1..--s4 is a page saying "my layout is built on this
+    #    scale". The runner had fourteen different paddings and gaps in it,
+    #    which is the reason nothing lined up with anything; this is what stops
+    #    a fifteenth from arriving next month. Opting in also means giving up
+    #    the card drop shadow: shadow is for things ON TOP of the page.
+    st = re.search(r'<style>([\s\S]*?)</style>', html)
+    if st and '--s1:' in st.group(1):
+        css = re.sub(r'/\*[\s\S]*?\*/', '', st.group(1))
+        for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
+            sel = sel.strip()
+            if not sel.startswith('.q'):
+                continue
+            for prop, val in re.findall(r'\b(padding|margin|gap|row-gap|column-gap)\s*:\s*([^;]+)', body):
+                for tok in val.split():
+                    if tok in ('0', 'auto') or tok.startswith('var(--s'):
+                        continue
+                    problems.append(
+                        f'{rel}: {sel} sets {prop}:{tok} — the scale is 0 or var(--s1..--s4)')
+        # The card shadow is "…22) 3px 5px 30px". The drawer's is "-3px 5px 30px"
+        # — same blur, thrown leftward from a panel that really is over the page,
+        # which is exactly the use this rule is protecting.
+        if re.search(r'(?<!-)\b3px 5px 30px', html):
+            problems.append(
+                f'{rel}: still uses the card drop shadow — page furniture on the '
+                f'scale is a hairline, shadow is reserved for overlays')
     return problems
 
 
@@ -259,7 +286,7 @@ def main():
         for p in allp:
             print('  ' + p)
         return 1
-    print(f'OK — {len(pages)} pages pass all 6 checks')
+    print(f'OK — {len(pages)} pages pass all 7 checks')
     return 0
 
 

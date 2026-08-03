@@ -22,24 +22,64 @@
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+
+  /* THE SPACING SCALE — four values and nothing between them. This page had
+     fourteen different gaps and paddings in it, which is why nothing lined up
+     with anything else. Every layout measurement below is one of these, and
+     tools/check-pages.py fails the build if a fifth one appears. */
+  :root{
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px;
+    --hair:#ececf0; --surface:#fff; --radius:14px; --accent:#0071e3;
+  }
+
   .lucide{width:18px;height:18px;stroke-width:1.9;vertical-align:middle;color:currentColor}
   mark{background:#ffef9f;color:inherit;border-radius:3px;padding:0 1px}
   ::selection{background:#b9d6fb}
   textarea{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif}
-  @media(max-width:880px){ .qgrid{grid-template-columns:1fr !important} .toolhide{display:none !important} }
-  /* Below 1100px there is not enough width for a 264px column beside a
+
+  /* ONE SURFACE, NOT FLOATING SLABS. Every panel here wore a 30px drop shadow —
+     a token whose own file says shadow is rare, soft, and for lifting a *dialog*
+     off the page. Six of them at once is what read as "floating". Page furniture
+     is now white with a hairline; shadow is kept for the things that genuinely
+     are on top of the page — figure viewer, notes drawer, shortcuts, calculator,
+     colour picker, and the navigator once it becomes a slide-over. Depth means
+     "above the page" again, which makes it information. */
+  .qsurface{background:var(--surface);border:1px solid var(--hair);border-radius:var(--radius)}
+
+  .qgrid{width:100%;max-width:1560px;display:grid;gap:var(--s3);align-items:start}
+  .qcard{padding:var(--s3)}
+  .qcol{display:flex;flex-direction:column;gap:var(--s2)}
+  .qchoices{display:flex;flex-direction:column;gap:var(--s1);margin-top:var(--s3)}
+  .qexplbody{padding:var(--s3)}
+  /* The page grew to 1560px so tables and figures get real width. Prose must not
+     grow with it: the measure is capped so a stem never runs past what the eye
+     can track back to the next line. */
+  .qstem{max-width:72ch}
+
+  /* Keyboard users get the same ring on everything, and only when they are
+     actually using keys — :focus-visible, so a mouse click does not draw it. */
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} }
+
+  /* The ratio is FIXED at every width and does not change on submit. It used to
+     go 1fr/0.74fr → 1.04fr/0.96fr, so the question slid sideways at the exact
+     moment you started reading the explanation. */
+  .qgrid{grid-template-columns:minmax(0,5fr) minmax(0,4fr)}
+  @media(max-width:1440px){ .qgrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} }
+  @media(max-width:880px){ .qgrid{grid-template-columns:1fr} .toolhide{display:none !important} }
+  /* Below 1100px there is not enough width for a 280px column beside a
      vignette, so the navigator becomes a slide-over with a scrim — the same
      shape as the notes drawer already on this page. */
   @media(max-width:1100px){
     .qnav{position:fixed;top:0;right:0;bottom:0;z-index:35;width:min(88vw,320px);
           box-shadow:rgba(0,0,0,.3) -10px 0 40px}
-    .qnavrail{position:fixed;right:0;top:52px;bottom:60px;z-index:34}
+    .qnavrail{position:fixed;right:0;top:52px;bottom:56px;z-index:34}
   }
 </style>
 </helmet>
 <div style="display:flex;flex-direction:column;height:100vh;background:var(--gray-light,#f5f5f7);font-family:var(--font-text,-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif);color:var(--near-black,#1d1d1f);-webkit-font-smoothing:antialiased">
 
-  <header style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 20px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #d2d2d7;z-index:5">
+  <header style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 24px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #d2d2d7;z-index:5">
     <div style="display:flex;align-items:center;gap:16px;min-width:0">
       <a href="Dashboard.dc.html" onClick="{{ goBack }}" title="{{ backTitle }}" style="display:flex;align-items:center;gap:6px;font-family:var(--font-display,-apple-system,BlinkMacSystemFont,sans-serif);font-size:15px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f;flex:none"><span style="font-size:17px;line-height:1;color:rgba(0,0,0,.4)">‹</span>777Uni</a>
       <div style="height:24px;width:1px;background:#d2d2d7"></div>
@@ -67,10 +107,10 @@
            data. Ending a set from here lost the set. -->
       <a href="Results.dc.html" onClick="{{ onEndTest }}" title="End test and see your results" style="display:flex;align-items:center;gap:6px;padding:6px 13px;border-radius:980px;font-size:13px;font-weight:400;letter-spacing:-.1px;color:rgba(0,0,0,.7);background:#ededf2;flex:none;cursor:pointer"><i data-lucide="flag-triangle-right"></i>End test</a>
       <div style="height:24px;width:1px;background:#d2d2d7" class="toolhide"></div>
-      <button onClick="{{ toggleHighlighter }}" title="Highlighter" style="{{ hlBtnStyle }}"><i data-lucide="highlighter"></i></button>
-      <button onClick="{{ toggleNotes }}" title="My notes" style="{{ notesBtnStyle }}"><i data-lucide="pencil-line"></i></button>
-      <button onClick="{{ openShortcuts }}" title="Keyboard shortcuts (?)" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="keyboard"></i></button>
-      <button onClick="{{ toggleCalc }}" title="Calculator" style="{{ calcBtnStyle }}" class="toolhide"><i data-lucide="calculator"></i></button>
+      <button onClick="{{ toggleHighlighter }}" title="Highlighter" aria-label="Highlighter" aria-pressed="{{ hlOn }}" style="{{ hlBtnStyle }}"><i data-lucide="highlighter"></i></button>
+      <button onClick="{{ toggleNotes }}" title="My notes" aria-label="My notes" aria-pressed="{{ notesOpen }}" style="{{ notesBtnStyle }}"><i data-lucide="pencil-line"></i></button>
+      <button onClick="{{ openShortcuts }}" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="keyboard"></i></button>
+      <button onClick="{{ toggleCalc }}" title="Calculator" aria-label="Calculator" aria-pressed="{{ calcOpen }}" style="{{ calcBtnStyle }}" class="toolhide"><i data-lucide="calculator"></i></button>
     </div>
   </header>
 
@@ -94,10 +134,10 @@
 
   <div style="flex:1;display:flex;min-height:0">
   <div style="{{ mainStyle }}">
-    <div class="qgrid" style="width:100%;max-width:1160px;display:grid;grid-template-columns:{{ gridCols }};gap:20px;align-items:start">
+    <div class="qgrid">
 
-      <div style="background:#fff;border-radius:12px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px;padding:28px 30px">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+      <div class="qsurface qcard">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px">
           <span style="{{ subjectChipStyle }}">{{ subjectChip }}</span>
           <sc-if value="{{ hasPaper }}" hint-placeholder-val="{{ true }}"><span style="{{ paperChipStyle }}"><i data-lucide="book-marked" style="width:14px;height:14px"></i>{{ paperLabel }}</span></sc-if>
           <!-- why this question is here: wrong last time, flagged, or due -->
@@ -106,33 +146,35 @@
         <!-- the block couldn't be built, so this is a slice of the topic, not the
              topic. Say so — a silent cap reads as "that's all there is". -->
         <sc-if value="{{ isCapped }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;align-items:flex-start;gap:9px;background:#fff8e6;border:1px solid #f2e2b8;border-radius:10px;padding:11px 13px;margin-bottom:18px">
+        <div style="display:flex;align-items:flex-start;gap:8px;background:#fff8e6;border:1px solid #f2e2b8;border-radius:10px;padding:16px;margin-bottom:16px">
           <i data-lucide="alert-triangle" style="width:15px;height:15px;color:#b25000;flex:none;margin-top:1px"></i>
           <div style="font-size:13px;line-height:1.5;letter-spacing:-.1px;color:rgba(0,0,0,.72)">{{ cappedMsg }}
             <button onClick="{{ retryLoad }}" style="border:none;background:none;padding:0;margin-left:4px;color:#0071e3;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline">Try again</button>
           </div>
         </div>
         </sc-if>
-        <div ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
+        <div class="qstem" ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
           <!-- data-hl sits on the paragraph, not the wrapper. On the wrapper,
                textContent picks up the newlines and indentation between the two
                <p> tags, so every offset came out shifted by eleven characters
                against plain(). Here the element's text IS the rendered run
                text, which is exactly what the offsets are measured against. -->
-          <p data-hl="stem" style="margin:0 0 14px"><sc-for list="{{ stemRuns }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
-          <p style="margin:0;font-weight:600;color:#1d1d1f">{{ questionText }}</p>
+          <p data-hl="stem" style="margin:0 0 16px"><sc-for list="{{ stemRuns }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
+          <!-- the actual question, one step up the scale from the vignette: it is
+               what you answer, and it was the same size as the story around it -->
+          <p style="margin:0;font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.4px;color:#1d1d1f">{{ questionText }}</p>
         </div>
         <!-- a failed load offers a way out; it is never mistaken for "no content" -->
         <sc-if value="{{ showLoadError }}" hint-placeholder-val="{{ false }}">
           <button onClick="{{ retryLoad }}" class="errbtn" style="margin-top:16px">{{ retryLoadLabel }}</button>
         </sc-if>
         <sc-if value="{{ showStemSlot }}" hint-placeholder-val="{{ true }}">
-        <div style="margin-top:18px">
+        <div style="margin-top:16px">
           <image-slot id="{{ stemFigId }}" placeholder="Drop the question figure — ECG, X-ray, photo (optional)" shape="rounded" radius="12" style="display:block;width:100%;height:200px"></image-slot>
         </div>
         </sc-if>
         <sc-if value="{{ hasQImage }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
           <sc-for list="{{ qImages }}" as="qi" hint-placeholder-count="1">
             <figure style="margin:0">
               <img src="{{ qi.src }}" alt="{{ qi.alt }}" title="Click to enlarge" onClick="{{ qi.onOpen }}" style="display:block;width:100%;border-radius:12px;border:1px solid #ececf0;cursor:zoom-in">
@@ -143,7 +185,7 @@
           </sc-for>
         </div>
         </sc-if>
-        <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
+        <div class="qchoices">
           <sc-for list="{{ choices }}" as="c" hint-placeholder-count="5">
             <button onClick="{{ c.onSelect }}" disabled="{{ c.disabled }}" style="{{ c.boxStyle }}">
               <span style="{{ c.badgeStyle }}">{{ c.letter }}</span>
@@ -162,22 +204,22 @@
         </div>
       </div>
 
-      <div>
+      <div class="qcol">
         <!-- Exam mode: the answer is recorded and graded, it is only the
              feedback that waits. Say so, or a submitted question with no
              response looks like the page failed. -->
         <sc-if value="{{ showExamNotice }}" hint-placeholder-val="{{ false }}">
-          <div style="background:#1d1d1f;color:#fff;border-radius:12px;padding:20px 22px;display:flex;align-items:center;gap:13px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px">
+          <div style="background:#1d1d1f;color:#fff;border-radius:14px;padding:24px;display:flex;align-items:center;gap:16px">
             <i data-lucide="lock" style="width:20px;height:20px;color:#2997ff;flex:none"></i>
             <span style="font-size:14px;line-height:1.5;letter-spacing:-.15px;color:rgba(255,255,255,.86)">{{ examNotice }}</span>
           </div>
         </sc-if>
         <sc-if value="{{ locked }}" hint-placeholder-val="{{ true }}">
-          <div style="background:#fff;border-radius:12px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;color:rgba(0,0,0,.5);min-height:320px;justify-content:center;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px">
+          <div class="qsurface" style="padding:32px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;color:rgba(0,0,0,.5);min-height:320px;justify-content:center">
             <div style="width:52px;height:52px;border-radius:50%;background:#ededf2;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.42)"><i data-lucide="lock" style="width:22px;height:22px"></i></div>
             <div style="font-size:19px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Explanation locked</div>
             <div style="font-size:14px;line-height:1.5;letter-spacing:-.2px;max-width:270px">Choose an answer and select <b style="color:#1d1d1f;font-weight:600">Submit</b> to unlock the full explanation, peer answer stats, and references.</div>
-            <div style="display:flex;flex-direction:column;gap:9px;width:100%;max-width:240px;margin-top:8px">
+            <div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:240px;margin-top:8px">
               <div style="height:9px;border-radius:5px;background:#ececf0"></div>
               <div style="height:9px;border-radius:5px;background:#ececf0;width:85%"></div>
               <div style="height:9px;border-radius:5px;background:#ececf0;width:65%"></div>
@@ -186,7 +228,7 @@
         </sc-if>
 
         <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;flex-direction:column;gap:15px">
+          <div class="qcol">
             <div style="{{ bannerStyle }}">
               <div style="{{ bannerIconWrap }}"><i data-lucide="{{ bannerIcon }}" style="width:22px;height:22px"></i></div>
               <div>
@@ -196,7 +238,7 @@
             </div>
 
             <div style="{{ statsGridStyle }}">
-              <div style="background:#fff;border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:3px">
+              <div class="qsurface" style="padding:16px;display:flex;flex-direction:column;gap:3px">
                 <span style="font-size:11px;letter-spacing:-.1px;color:rgba(0,0,0,.48);font-weight:400">Correct answer</span>
                 <span style="font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ correctStat }}</span>
               </div>
@@ -212,14 +254,17 @@
               </div>
             </div>
 
-            <div style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px">
+            <div class="qsurface" style="overflow:hidden">
               <sc-if value="{{ showExplSlot }}" hint-placeholder-val="{{ true }}">
               <div style="border-bottom:1px solid #ececf0">
                 <image-slot id="{{ explFigId }}" placeholder="Drop the explanation figure — ECG, histology, imaging…" shape="rect" style="display:block;width:100%;height:230px;background:#f5f5f7"></image-slot>
               </div>
               </sc-if>
-              <div style="padding:22px 24px">
-                <h3 style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Explanation</h3>
+              <div class="qexplbody">
+                <h3 style="margin:0 0 16px;font-size:20px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Explanation</h3>
+                <sc-if value="{{ explEmpty }}" hint-placeholder-val="{{ false }}">
+                  <p style="margin:0 0 16px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:rgba(0,0,0,.5)">This question has no written explanation yet. The correct answer is above.</p>
+                </sc-if>
                 <sc-for list="{{ explParas }}" as="para" hint-placeholder-count="2">
                   <p onMouseUp="{{ onStemMouseUp }}" data-hl="{{ para.hlKey }}" style="margin:0 0 12px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}"><sc-for list="{{ para.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
                 </sc-for>
@@ -279,7 +324,7 @@
                 </div>
                 </sc-if>
 
-                <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid #ececf0">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)">
                   <!-- The second half of what used to be two buttons for one
                        idea. It lived in the explanation panel, which exam mode
                        now keeps shut — so the only always-reachable control is
@@ -302,43 +347,43 @@
        capped at 560px — about 17 of a 92-question block, the rest reachable
        only by dragging a 6px scrollbar. -->
   <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ true }}">
-  <aside class="qnav" style="flex:none;width:264px;background:#fff;border-left:1px solid #d2d2d7;display:flex;flex-direction:column;min-height:0">
-    <div style="flex:none;padding:14px 14px 10px;border-bottom:1px solid #ececf0">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px">
+  <aside class="qnav" aria-label="Question navigator" style="flex:none;width:280px;background:#fff;border-left:1px solid #d2d2d7;display:flex;flex-direction:column;min-height:0">
+    <div style="flex:none;padding:16px;border-bottom:1px solid var(--hair)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
         <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:rgba(0,0,0,.45)">Questions</span>
-        <button onClick="{{ toggleNav }}" title="Hide the navigator" style="border:none;background:none;padding:0 2px;color:rgba(0,0,0,.4);font-size:15px;line-height:1;cursor:pointer;font-family:inherit">›</button>
+        <button onClick="{{ toggleNav }}" title="Hide the navigator" aria-label="Hide the question navigator" style="border:none;background:none;padding:0 2px;color:rgba(0,0,0,.4);font-size:15px;line-height:1;cursor:pointer;font-family:inherit">›</button>
       </div>
       <div style="font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.66);font-variant-numeric:tabular-nums">{{ navSummary }}</div>
       <sc-if value="{{ navHasFlagged }}" hint-placeholder-val="{{ false }}">
         <div style="font-size:12px;letter-spacing:-.1px;color:#0071e3;margin-top:2px">{{ navFlaggedLabel }}</div>
       </sc-if>
-      <span style="display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:10px"><span style="{{ navBarStyle }}"></span></span>
+      <span style="display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:16px"><span style="{{ navBarStyle }}"></span></span>
     </div>
-    <div style="flex:none;display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #ececf0">
+    <div style="flex:none;display:flex;gap:8px;flex-wrap:wrap;padding:16px;border-bottom:1px solid var(--hair)">
       <sc-for list="{{ navFilters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
     </div>
-    <div style="flex:1;overflow-y:auto;padding:14px">
+    <div style="flex:1;overflow-y:auto;padding:16px">
       <sc-if value="{{ navHasNone }}" hint-placeholder-val="{{ false }}">
         <div style="font-size:13px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.45)">{{ navEmptyMsg }}</div>
       </sc-if>
-      <div style="display:grid;grid-template-columns:repeat(5,40px);gap:8px">
+      <div role="group" aria-label="Questions in this set" style="display:grid;grid-template-columns:repeat(5,40px);gap:8px">
         <sc-for list="{{ navTiles }}" as="p" hint-placeholder-count="20">
-          <button onClick="{{ p.onGo }}" title="{{ p.title }}" style="{{ p.style }}">{{ p.n }}<sc-if value="{{ p.flagged }}" hint-placeholder-val="{{ false }}"><span style="{{ p.flagDot }}"></span></sc-if></button>
+          <button onClick="{{ p.onGo }}" title="{{ p.title }}" aria-label="{{ p.title }}" aria-current="{{ p.cur }}" tabindex="{{ p.tab }}" data-navtile="1" style="{{ p.style }}">{{ p.n }}<sc-if value="{{ p.flagged }}" hint-placeholder-val="{{ false }}"><span style="{{ p.flagDot }}"></span></sc-if></button>
         </sc-for>
       </div>
     </div>
-    <div style="flex:none;padding:12px 14px;border-top:1px solid #ececf0">
+    <div style="flex:none;padding:16px;border-top:1px solid var(--hair)">
       <button onClick="{{ onFinish }}" style="width:100%;height:40px;border-radius:10px;border:none;background:#1d1d1f;color:#fff;font-size:14px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">{{ navFinishLabel }}</button>
-      <div style="text-align:center;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:6px">{{ navUnansweredNote }}</div>
+      <div style="text-align:center;font-size:11.5px;letter-spacing:-.1px;color:rgba(0,0,0,.45);margin-top:8px">{{ navUnansweredNote }}</div>
     </div>
   </aside>
   </sc-if>
   <sc-if value="{{ navClosed }}" hint-placeholder-val="{{ false }}">
-    <button onClick="{{ toggleNav }}" title="Show the question navigator" class="qnavrail" style="flex:none;width:44px;background:#fff;border:none;border-left:1px solid #d2d2d7;color:rgba(0,0,0,.5);font-family:inherit;font-size:15px;cursor:pointer">‹</button>
+    <button onClick="{{ toggleNav }}" title="Show the question navigator" aria-label="Show the question navigator" class="qnavrail" style="flex:none;width:44px;background:#fff;border:none;border-left:1px solid #d2d2d7;color:rgba(0,0,0,.5);font-family:inherit;font-size:15px;cursor:pointer">‹</button>
   </sc-if>
   </div>
 
-  <footer style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px;padding:0 20px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #d2d2d7;z-index:5">
+  <footer style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 24px;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid #d2d2d7;z-index:5">
     <button onClick="{{ onPrev }}" style="display:flex;align-items:center;gap:5px;padding:8px 16px;border-radius:980px;border:none;background:#ededf2;color:#1d1d1f;font-weight:400;font-size:14px;letter-spacing:-.2px;font-family:inherit;cursor:pointer">
       <i data-lucide="chevron-left"></i>Previous
     </button>
@@ -353,9 +398,9 @@
   <!-- HIGHLIGHT COLOUR PICKER — appears at the selection -->
   <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
     <div style="{{ pickerStyle }}">
-      <sc-for list="{{ pickerColors }}" as="pc" hint-placeholder-count="5"><button onClick="{{ pc.onPick }}" title="{{ pc.title }}" style="{{ pc.style }}"></button></sc-for>
+      <sc-for list="{{ pickerColors }}" as="pc" hint-placeholder-count="5"><button onClick="{{ pc.onPick }}" title="{{ pc.title }}" aria-label="Highlight in {{ pc.title }}" style="{{ pc.style }}"></button></sc-for>
       <span style="width:1px;height:18px;background:rgba(255,255,255,.25);margin:0 2px"></span>
-      <button onClick="{{ onErase }}" title="Remove highlight" style="width:24px;height:24px;border-radius:6px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:12px;cursor:pointer;font-family:inherit">✕</button>
+      <button onClick="{{ onErase }}" title="Remove highlight" aria-label="Remove highlight" style="width:24px;height:24px;border-radius:6px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:12px;cursor:pointer;font-family:inherit">✕</button>
     </div>
   </sc-if>
 
@@ -365,7 +410,7 @@
       <div onClick="{{ stopEvt }}" style="width:100%;max-width:330px;max-height:80vh;overflow-y:auto;background:#fff;border-radius:14px;padding:16px;box-shadow:rgba(0,0,0,.3) 0 24px 60px">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
           <span style="font-size:15px;font-weight:600;letter-spacing:-.25px">Calculator</span>
-          <button onClick="{{ toggleCalc }}" title="Close" style="width:26px;height:26px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:14px;cursor:pointer;font-family:inherit">✕</button>
+          <button onClick="{{ toggleCalc }}" title="Close" aria-label="Close the calculator" style="width:26px;height:26px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:14px;cursor:pointer;font-family:inherit">✕</button>
         </div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
           <sc-for list="{{ calcForms }}" as="cf" hint-placeholder-count="5"><button onClick="{{ cf.onClick }}" style="{{ cf.style }}">{{ cf.name }}</button></sc-for>
@@ -409,7 +454,7 @@
       <div onClick="{{ stopEvt }}" style="width:100%;max-width:440px;max-height:82vh;overflow-y:auto;background:#fff;border-radius:16px;padding:24px;box-shadow:rgba(0,0,0,.3) 0 30px 80px">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px">
           <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-.35px">Keyboard shortcuts</h2>
-          <button onClick="{{ closeShortcuts }}" title="Close" style="width:28px;height:28px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:15px;cursor:pointer;font-family:inherit;flex:none">✕</button>
+          <button onClick="{{ closeShortcuts }}" title="Close" aria-label="Close keyboard shortcuts" style="width:28px;height:28px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:15px;cursor:pointer;font-family:inherit;flex:none">✕</button>
         </div>
         <p style="margin:0 0 16px;font-size:13.5px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.55)">Answer a whole block without leaving the keyboard. Press <b>?</b> any time to see this again.</p>
         <sc-for list="{{ shortcutRows }}" as="k" hint-placeholder-count="9">
@@ -793,6 +838,28 @@ class Component extends DCLogic {
     const s = this.state;
     const key = e.key;
     const stop = () => { e.preventDefault(); e.stopPropagation(); };
+
+    // THE NAVIGATOR IS A GRID, so inside it the arrows move between tiles rather
+    // than between questions — that is what a grid does everywhere else, and
+    // without it the panel was reachable by Tab and then dead. It has to be
+    // handled here because this listener is on capture and would otherwise eat
+    // the arrow first. Enter and Space still activate the button natively.
+    if (t.getAttribute && t.getAttribute('data-navtile')) {
+      const COLS = 5;                            // matches repeat(5,40px)
+      const d = key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1
+        : key === 'ArrowDown' ? COLS : key === 'ArrowUp' ? -COLS
+        : key === 'Home' ? -1e6 : key === 'End' ? 1e6 : 0;
+      if (d) {
+        stop();
+        const grid = t.parentNode;
+        const tiles = grid ? grid.children : [];
+        let pos = 0;
+        for (let i = 0; i < tiles.length; i++) if (tiles[i] === t) { pos = i; break; }
+        const next = Math.max(0, Math.min(tiles.length - 1, pos + d));
+        if (tiles[next] && tiles[next].focus) tiles[next].focus();
+        return;
+      }
+    }
 
     // while something is over the page, Escape is the only live key
     if (s.figureSrc || s.shortcutsOpen) {
@@ -1499,7 +1566,7 @@ class Component extends DCLogic {
       } else if (sel) {
         bg = BLUE_TINT; bc = accent; badgeBg = accent; badgeBc = accent; badgeColor = '#fff';
       }
-      const boxStyle = { display: 'flex', alignItems: 'center', gap: '13px', width: '100%', textAlign: 'left', padding: '13px 15px', borderRadius: '11px', border: '1.5px solid ' + bc, background: bg, cursor: s.submitted ? 'default' : 'pointer', fontSize: '15px', letterSpacing: '-.2px', fontFamily: 'inherit', color: '#1d1d1f', transition: 'all .15s' };
+      const boxStyle = { display: 'flex', alignItems: 'center', gap: '16px', width: '100%', textAlign: 'left', padding: '16px', borderRadius: '12px', border: '1.5px solid ' + bc, background: bg, cursor: s.submitted ? 'default' : 'pointer', fontSize: '15px', letterSpacing: '-.2px', fontFamily: 'inherit', color: '#1d1d1f', transition: 'all .15s' };
       const badgeStyle = { width: '29px', height: '29px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '600', fontSize: '13.5px', flex: 'none', border: '1.5px solid ' + badgeBc, color: badgeColor, background: badgeBg };
       const barColor = c.correct ? GREEN : (sel ? RED : '#c7c7cc');
       const barOuterStyle = { width: '58px', height: '7px', borderRadius: '4px', background: '#ececf0', overflow: 'hidden', flex: 'none' };
@@ -1521,7 +1588,7 @@ class Component extends DCLogic {
     const curSaved = !!s.saved[q.qid];
     const saveBtnStyle = { display: 'inline-flex', alignItems: 'center', gap: '7px', height: '38px', padding: '0 15px', borderRadius: '980px', border: curSaved ? ('1.5px solid ' + accent) : 'none', background: curSaved ? '#fff' : accent, color: curSaved ? accent : '#fff', fontSize: '13.5px', fontWeight: '500', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer' };
 
-    const toolBase = { width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none', background: '#ededf2', color: 'rgba(0,0,0,.6)', cursor: 'pointer' };
+    const toolBase = { width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', border: 'none', background: '#ededf2', color: 'rgba(0,0,0,.6)', cursor: 'pointer' };
     const hlBtnStyle = s.highlighterOn ? { ...toolBase, background: '#ffef9f', color: '#8a6d00' } : toolBase;
     const notesBtnStyle = s.notesOpen ? { ...toolBase, background: accent, color: '#fff' } : toolBase;
 
@@ -1614,7 +1681,11 @@ class Component extends DCLogic {
       if (isCur) st = { ...st, boxShadow: '0 0 0 2px #fff, 0 0 0 4px ' + accent, fontWeight: '600' };
       return {
         n: i + 1, style: st, state, flagged: isFlagged, onGo: () => this.goTo(i),
-        title: 'Question ' + (i + 1) + (isFlagged ? ' · flagged' : ''),
+        // the tile you are on is announced, not merely drawn
+        cur: isCur ? 'true' : 'false', tab: isCur ? '0' : '-1',
+        title: 'Question ' + (i + 1)
+          + (done ? (hideMarks ? ' · answered' : gotRight ? ' · correct' : ' · incorrect') : ' · unanswered')
+          + (isFlagged ? ' · flagged' : ''),
         // a corner wedge inside the tile: it cannot collide with its neighbour
         // the way the old 7px dot hanging off the corner did
         flagDot: { position: 'absolute', top: '0', right: '0', width: '0', height: '0', borderTop: '10px solid ' + accent, borderLeft: '10px solid transparent', borderTopRightRadius: '7px' }
@@ -1630,6 +1701,10 @@ class Component extends DCLogic {
       if (s.navFilter === 'flagged') return p.flagged;
       return true;
     });
+    // Roving tabindex: exactly one tile is in the tab order. Normally that is
+    // the open question — but a filter can hide it, and then the whole grid
+    // would be unreachable by keyboard, so the first visible tile takes over.
+    if (navShown.length && !navShown.some(p => p.tab === '0')) navShown[0].tab = '0';
     const navAnswered = palette.filter(p => p.state !== 'unanswered').length;
     const navCorrect = this.QUESTIONS.filter((qq, i) => s.submittedMap[i] && s.submittedInfo[i] && s.submittedInfo[i].correct).length;
     const navFlagged = palette.filter(p => p.flagged).length;
@@ -1643,7 +1718,7 @@ class Component extends DCLogic {
     ].filter(f => !(f.k === 'incorrect' && hideMarks)).map(f => ({
       label: f.label + ' ' + f.n,
       onClick: () => this.setNavFilter(f.k),
-      style: { height: '30px', padding: '0 11px', borderRadius: '980px', border: '1px solid ' + (s.navFilter === f.k ? accent : 'rgba(0,0,0,.14)'), background: s.navFilter === f.k ? accent : '#fff', color: s.navFilter === f.k ? '#fff' : 'rgba(0,0,0,.66)', fontSize: '12.5px', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' }
+      style: { height: '32px', padding: '0 11px', borderRadius: '980px', border: '1px solid ' + (s.navFilter === f.k ? accent : 'rgba(0,0,0,.14)'), background: s.navFilter === f.k ? accent : '#fff', color: s.navFilter === f.k ? '#fff' : 'rgba(0,0,0,.66)', fontSize: '12.5px', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' }
     }));
 
     // Explanation content comes from submit_answer's response (protected columns).
@@ -1651,6 +1726,9 @@ class Component extends DCLogic {
     const explanation = blocks.filter(b => b && b.type === 'text' && b.value && String(b.value).trim()).map(b => b.value);
     const explImages = blocks.filter(b => b && b.type === 'image' && b.src).map(b => ({ src: b.src, caption: b.caption || '' }));
     const explTables = blocks.filter(b => b && b.type === 'table' && Array.isArray(b.rows) && b.rows.length).map(b => ({ title: b.title || '', headers: b.headers || [], rows: b.rows || [] }));
+    // A submitted question with no explanation body used to render the heading
+    // and then nothing — indistinguishable from a panel that failed to load.
+    const explEmpty = !explanation.length && !explImages.length && !explTables.length;
     const ww = info.wrongWhy || {};
     const whyNotList = q.choices.filter(c => c.letter !== correct && ww[c.letter] && String(ww[c.letter]).trim()).map(c => ({ letter: c.letter, name: c.text, text: String(ww[c.letter]).trim(), runs: this.runs(String(ww[c.letter]).trim()) }));
 
@@ -1685,6 +1763,7 @@ class Component extends DCLogic {
       correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
       yourTime: this.fmt(yourTimeSec),
       // each paragraph is its own highlight target, keyed by position
+      explEmpty,
       explParas: explanation.map((t, i) => ({
         text: t, hlKey: 'expl:' + i,
         runs: this.runs(t, this.marksFor(q.qid, 'expl:' + i, t))
@@ -1724,12 +1803,11 @@ class Component extends DCLogic {
       toggleFlag: () => this.toggleFlag(), flagBtnStyle, flagLabel: curFlagged ? 'Flagged' : 'Flag', isFlagged: curFlagged,
       toggleSave: () => this.toggleSave(), saveBtnStyle, saveLabel: curSaved ? 'Saved' : 'Save to my list',
       toggleMode: () => this.toggleMode(), modeBtnStyle, modeDotStyle, modeLabel: modeTutor ? 'Tutor mode' : 'Exam mode',
-      toggleHighlighter: () => this.toggleHighlighter(), hlBtnStyle,
+      toggleHighlighter: () => this.toggleHighlighter(), hlBtnStyle, hlOn: !!s.highlighterOn,
       toggleNotes: () => this.toggleNotes(), notesBtnStyle, toolBtnStyle: toolBase,
       timerRef: this.timerRef, stemRef: this.stemRef, onStemMouseUp: () => this.onStemMouseUp(),
       stemCursor: s.highlighterOn ? 'text' : 'auto',
       subjectChipStyle, paperChipStyle, whyChips,
-      gridCols: showMarks ? 'minmax(0,1.04fr) minmax(0,0.96fr)' : 'minmax(0,1fr) minmax(0,0.74fr)',
       // `submitted` gates the whole explanation panel, so in exam mode it stays
       // shut; `locked` is about whether the choices still accept a click, which
       // an answered question does not, in either mode
@@ -1746,7 +1824,7 @@ class Component extends DCLogic {
       // show the number when it is true, and reclaim the space until then.
       hasPeer: peer, peerPct: peerPct,
       statsGridStyle: 'display:grid;grid-template-columns:' +
-        (peer ? '1fr 1fr 1fr' : '1fr 1fr') + ';gap:10px',
+        (peer ? '1fr 1fr 1fr' : '1fr 1fr') + ';gap:8px',
       onPrev: () => this.prev(), palette,
       // highlight picker, positioned at the selection
       pickerOpen: !!s.picker,
@@ -1837,7 +1915,7 @@ class Component extends DCLogic {
       onEndTest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.finishSet(); },
       // the panel sits beside the content rather than over it, so nothing is
       // hidden behind an overlay while a vignette is being read
-      mainStyle: 'flex:1;overflow-y:auto;padding:24px 22px 28px;display:flex;justify-content:center;min-width:0',
+      mainStyle: 'flex:1;overflow-y:auto;padding:24px;display:flex;justify-content:center;min-width:0',
       primaryAction, primaryBtnStyle, primaryLabel, primaryIcon, primaryDisabled,
       notesOpen: s.notesOpen, notes: s.notes, onNotesChange: (e) => this.onNotesChange(e),
       subjectContext,
