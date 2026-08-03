@@ -1,12 +1,12 @@
-# Plan — Saved figures, bold stems, keyboard shortcuts, and working tools
+# Plan — Saved figures, bold stems, keyboard shortcuts, working tools, and the question navigator
 
-Four requests, in the order you gave them. Each section says **what is wrong
+Five requests, in the order you gave them. Each section says **what is wrong
 today** (verified in the code, with line numbers), **what it should do**, and
 **how it gets built**. Nothing here is guesswork — I read every file first.
 
 Read the "Decisions I need from you" list at the bottom before we start. There
-are only four, and I have a recommendation for each, so if you agree with all
-four just say "go".
+are five, and I have a recommendation for each, so if you agree with all of them
+just say "go".
 
 ---
 
@@ -378,6 +378,136 @@ list. A button that does nothing is worse than no button.
 
 ---
 
+## Block 5 — Move the question navigator to a proper right-hand panel
+
+### What is wrong
+
+The navigator is a single horizontal strip squeezed into the footer, between
+the Previous button and the Submit button (`Question Bank.dc.html` line 275):
+
+```html
+<div class="palette" style="display:flex;...;overflow-x:auto;max-width:560px;padding:6px 2px">
+```
+
+Each question is a 26×26px square (line 908). At 560px wide with a 6px gap,
+**about 17 squares fit before it starts scrolling sideways.**
+
+That was fine when a block was 20 questions. It is not fine now — you asked for
+full topic sessions, so a Cardiology topic block is 92 questions. That means:
+
+- **75 of the 92 are off-screen**, reachable only by dragging a 6px-tall
+  scrollbar (line 30–31 of the stylesheet).
+- **There is no overview.** The whole point of a navigator is to see at a glance
+  what you've answered, what you got wrong, and what you flagged. You currently
+  cannot see that for more than a fifth of the set.
+- **Jumping is guesswork.** To reach question 78 you drag, overshoot, drag back.
+- **The flag dot is 7px** on a 26px square, positioned at `top:-3px;right:-3px`
+  — it overlaps the neighbouring square in a tight row.
+- It competes with the two most important buttons on the page for footer space.
+
+### What it should do
+
+A dedicated panel on the right-hand side of the screen showing **every question
+in the set at once**, colour-coded by state, with a summary at the top and a
+filter so a student can say "show me only the ones I got wrong" and work
+straight down the list.
+
+### The design
+
+Built entirely from the Cupertino tokens in
+`_ds/cupertino-design-system-…/tokens/` — no new colours, no new radii, no new
+shadows invented for this panel.
+
+**Layout**
+
+- Fixed to the right edge, full height below the toolbar, **width 264px**.
+- Background `var(--white)`, left border `1px solid #d2d2d7` — the same divider
+  weight the footer and toolbar already use.
+- The question area gets `margin-right:264px` on wide screens, so the panel
+  **sits beside the content rather than covering it**. Nothing is hidden behind
+  an overlay while a student reads a vignette.
+- Below 1100px it collapses to a slide-over drawer with the standard scrim,
+  reusing the notes-drawer pattern already on the page (line 296) — same
+  `--shadow-card`, same 88vw cap, so it inherits behaviour that is already
+  tested on mobile.
+
+**Header — the summary strip**
+
+Three counts, tabular-numeric, in the type scale the page already uses:
+
+```
+   47 answered  ·  38 correct  ·  9 incorrect        6 flagged
+```
+
+Then a thin progress bar in `var(--blue)` — the proportion of the set answered.
+This is the single thing the current footer strip cannot tell you at all.
+
+**Filter row**
+
+Four pill chips (`--radius-pill`, the same `#ededf2` / `var(--blue)` active
+pair the Tutor/Exam pill uses): **All · Unanswered · Incorrect · Flagged**.
+Selecting one filters the grid below. "Incorrect" is the one students will
+live in — it turns the navigator into a review queue without leaving the page.
+
+**The grid**
+
+- 5 columns of 40×40px tiles, `--radius-standard` (8px), gap `--space-8`.
+  40px is a comfortable click target; the current 26px is not.
+- **92 questions = 19 rows, all reachable by ordinary vertical scroll.** No
+  horizontal scrollbar anywhere.
+- The state colours are the ones already defined in the file — `GREEN/GREEN_BG/
+  GREEN_BORDER` for correct, `RED/RED_BG/RED_BORDER` for incorrect, white with
+  `#d2d2d7` for untouched, `accent` fill for the current question. **I am
+  reusing the exact constants the footer palette uses**, so answered-green in
+  the panel is the same green as everywhere else in the app.
+- The flag moves from a 7px overlapping dot to a **small corner triangle inside
+  the tile** — visible at a glance, and it cannot collide with its neighbour.
+- Focus ring is `--focus-ring`, so the grid is keyboard-navigable (arrow keys
+  move within the grid, Enter jumps) — which ties into Block 3.
+
+**Sticky footer inside the panel**
+
+One button: **Finish set** — with the count of unanswered questions under it
+(`9 unanswered`), so nobody finishes by accident. The page footer then keeps
+only Previous / Submit-or-Next, which is what a footer should be.
+
+**Collapse**
+
+A chevron button in the panel header collapses it to a 44px rail showing just
+the progress bar and the answered count. The state is remembered in
+`localStorage`, per student.
+
+### How it gets built
+
+1. **The `palette` builder (line 905) barely changes.** It already computes
+   `isCur`, `done`, `gotRight` and `flagged` per question — exactly the four
+   states the panel needs. It gains a `state` string (`'correct'` /
+   `'incorrect'` / `'flagged'` / `'current'` / `'untouched'`) so the filter can
+   work on data instead of on styles, and larger tile styles.
+2. **New state**: `navOpen` (default true on desktop), `navFilter` (default
+   `'all'`). Both trivial.
+3. **New template section** — the panel markup, and `margin-right` on the
+   content column driven by `navOpen`.
+4. **Delete the footer strip** (lines 275–279) and the `.palette` scrollbar CSS
+   (lines 30–31). Its job is done properly elsewhere now.
+5. **Wire the counts** from `submittedMap` / `submittedInfo` / `flags` — all
+   already in state, no new reads, no new queries. **This block adds zero
+   database work.**
+
+### Why this is worth doing before the rest
+
+It is the change a student notices in the first three seconds, and it is the
+one that makes 92-question topic blocks — the thing you specifically asked for
+earlier — actually usable. A 92-question set with a 17-square window is a
+worse experience than the 20-question sets we replaced.
+
+**Risk: low-medium.** One file, no shared code, no migration. The medium part
+is purely layout: adding a fixed right column means checking the question card,
+the explanation panel, and the figure viewer still breathe at 1280px, 1440px
+and on a laptop at 1366×768. That gets verified before it is pushed.
+
+---
+
 ## Order of work
 
 Sequenced so you see the fixes fastest, and so the risky parts come last.
@@ -386,11 +516,16 @@ Sequenced so you see the fixes fastest, and so the risky parts come last.
 |---|---|---|---|
 | 1 | **Block 1** — Saved figures | Pure front-end, no migration, biggest visible gap | low |
 | 2 | **Block 2**, pieces 1–2 — weighted question line + stem runs | Two files, immediate visual change on all 1044 questions | low |
-| 3 | **Block 3** — shortcuts + tutorial button | Additive; nothing existing changes | low |
-| 4 | **4b** flag → `saved_questions`, **4c** notes → server | One small migration, fixes two silent data-loss bugs | medium |
-| 5 | **4a** highlighter | The largest piece: migration + `runs()` change + colour UI | medium |
-| 6 | **4d** Tutor/Exam, **4e** calculator | Behavioural; wants a careful look before shipping | medium |
-| 7 | **Block 2**, piece 3 — stem bold capture + backfill | Content work; needs the raw MCQology sessions | content |
+| 3 | **Block 5** — right-hand navigator panel | Most-noticed change; no database work; makes 92-question blocks usable | low-med |
+| 4 | **Block 3** — shortcuts + tutorial button | Additive, and the navigator grid is built to be keyboard-navigable | low |
+| 5 | **4b** flag → `saved_questions`, **4c** notes → server | One small migration, fixes two silent data-loss bugs | medium |
+| 6 | **4a** highlighter | The largest piece: migration + `runs()` change + colour UI | medium |
+| 7 | **4d** Tutor/Exam, **4e** calculator | Behavioural; wants a careful look before shipping | medium |
+| 8 | **Block 2**, piece 3 — stem bold capture + backfill | Content work; needs the raw MCQology sessions | content |
+
+Block 5 goes before Block 3 on purpose: the navigator's flag filter and its
+grid arrow-key handling are part of the shortcut layer, so building the panel
+first means the shortcuts are written once, against their final target.
 
 Every step ends with `tools/check-pages.py` green and a push to
 `claude/test-wqbg7q`.
@@ -427,5 +562,9 @@ Stated so nothing gets undone by accident:
    double-tap and skip past an explanation. Add a short guard (Enter does
    nothing for ~400ms after submitting), or leave it fast?
    *Recommendation: add the guard. A skipped explanation is a wasted question.*
+5. **The navigator panel — open or closed by default** on a desktop screen?
+   Open costs 264px of reading width; closed means students may never find it.
+   *Recommendation: open by default, collapsible, and remember the choice —
+   the panel is the overview, and an overview nobody sees is not an overview.*
 
-If all four recommendations are fine, say "go" and I'll start at step 1.
+If all five recommendations are fine, say "go" and I'll start at step 1.
