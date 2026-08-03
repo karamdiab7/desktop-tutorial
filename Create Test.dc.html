@@ -260,9 +260,13 @@ class Component extends DCLogic {
           RecallAuth.authedFetch('/rest/v1/questions?subject_id=eq.' + id + '&status=eq.Published&select=id,topic_id').then(r => r.json()),
           itemsP,
           RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json()),
-          RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id,correct,due_at').then(r => r.json())
+          RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id,correct,due_at').then(r => r.json()),
+          // What you have got wrong, ever. Separate from progress on purpose:
+          // a reset clears progress but keeps this, so the Incorrect pool
+          // survives starting the course again.
+          RecallAuth.authedFetch('/rest/v1/question_mistakes?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id').then(r => r.json())
         ]);
-      }).then(([topicRows, qRows, itemRows, savedRows, respRows]) => {
+      }).then(([topicRows, qRows, itemRows, savedRows, respRows, mistakeRows]) => {
         if (this.state.subject !== id) return; // a newer selection won the race
         const topics = (Array.isArray(topicRows) ? topicRows : []).map(t => ({ id: t.topic_id, name: t.topic, count: t.published_count || 0 }));
         // Nothing pre-ticked. Selecting every topic by default meant the common
@@ -290,6 +294,13 @@ class Component extends DCLogic {
           // wrong again next month and the pool stayed silent. It also made the
           // label a lie: "got wrong before" was true of questions this excluded.
           if (!r.correct) incorrect[r.question_id] = true; else delete incorrect[r.question_id];
+        });
+        // The durable record goes on LAST and is never removed by a right
+        // answer. A question you once got wrong stays revisable after a reset
+        // has cleared the answer that proved it — which is exactly the case the
+        // student asked for: reset the course, keep what I got wrong.
+        (Array.isArray(mistakeRows) ? mistakeRows : []).forEach(m => {
+          if (m.question_id) incorrect[m.question_id] = true;
         });
         const flagged = {}; (Array.isArray(savedRows) ? savedRows : []).forEach(s => { if (s.question_id) flagged[s.question_id] = true; });
         // The spaced-repetition schedule (0036/0037) writes due_at on every

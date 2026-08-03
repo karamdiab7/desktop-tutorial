@@ -781,7 +781,12 @@
     if (document.getElementById('rc-reset')) return;
 
     var picked = {}, scope = 'all';
-    var want = { prog: true, tests: false, saved: false };
+    // `mistakes` defaults OFF, and that default is the point. Resetting a course
+    // to study it again must not erase the record of what you have got wrong —
+    // that record is what the Incorrect pool and the "you got this wrong before"
+    // label are built from, and it is the most useful thing the app knows about
+    // a student. It goes only if they ask for it here.
+    var want = { prog: true, tests: false, saved: false, mistakes: false };
 
     var back = document.createElement('div');
     back.id = 'rc-reset';
@@ -875,6 +880,7 @@
     elOpts.appendChild(row('prog', 'Question progress', 'Your answers, finished sets and unfinished sessions'));
     elOpts.appendChild(row('tests', 'Tests you made', 'Frees their questions back into Unused'));
     elOpts.appendChild(row('saved', 'Saved & flagged questions', 'Removes bookmarks, flags and your notes'));
+    elOpts.appendChild(row('mistakes', 'What you got wrong', 'Kept by default. Clearing it empties the Incorrect pool and removes the “you got this wrong before” labels'));
 
     function chosen() {
       if (scope === 'all') return null;
@@ -882,7 +888,8 @@
     }
     function refresh() {
       var list = chosen();
-      var none = (scope === 'some' && (!list || !list.length)) || (!want.prog && !want.tests && !want.saved);
+      var none = (scope === 'some' && (!list || !list.length))
+        || (!want.prog && !want.tests && !want.saved && !want.mistakes);
       elGo.disabled = none;
       elGo.style.opacity = none ? '.45' : '1';
       elGo.style.cursor = none ? 'default' : 'pointer';
@@ -898,6 +905,7 @@
         }
         if (want.tests && p.blocks) bits.push(p.blocks + (p.blocks === 1 ? ' test' : ' tests'));
         if (want.saved && p.saved) bits.push(p.saved + ' saved');
+        if (want.mistakes && p.mistakes) bits.push(p.mistakes + ' remembered mistake' + (p.mistakes === 1 ? '' : 's'));
         var where = p.wholeCourse ? 'this whole course'
           : (list.length + (list.length === 1 ? ' topic' : ' topics'));
         elCounts.textContent = bits.length
@@ -934,7 +942,8 @@
       var list = chosen();
       rpc('reset_progress', {
         p_subject_id: subjectId, p_topics: list,
-        p_include_tests: !!want.tests, p_include_saved: !!want.saved
+        p_include_tests: !!want.tests, p_include_saved: !!want.saved,
+        p_include_mistakes: !!want.mistakes
       }).then(function (out) {
         close();
         var saved = sweepLocal(subject, list, (out && out.blockIds) || []);

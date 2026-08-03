@@ -695,17 +695,27 @@ class Component extends DCLogic {
   loadWhy() {
     if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
     const uid = RecallAuth.userId(); if (!uid) return;
-    RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) +
-      '&select=question_id,correct,due_at').then(r => r.json())
-      .then(rows => {
-        const wrong = {}, due = {}, now = Date.now();
-        (Array.isArray(rows) ? rows : []).forEach(r => {
-          if (!r.question_id) return;
-          if (r.correct === false) wrong[r.question_id] = true;
-          if (r.due_at && new Date(r.due_at).getTime() <= now) due[r.question_id] = true;
-        });
-        this.setState({ wasWrong: wrong, isDue: due });
-      }).catch(() => {});
+    // Two sources, on purpose. `question_responses` is where you are now, and a
+    // reset clears it. `question_mistakes` is what you have got wrong, ever, and
+    // a reset leaves it alone unless the student ticks the box — so the label
+    // survives starting a course again, which is when it is most worth reading.
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) +
+        '&select=question_id,correct,due_at').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/question_mistakes?user_id=eq.' + encodeURIComponent(uid) +
+        '&select=question_id').then(r => r.json())
+    ]).then(([resp, mistakes]) => {
+      const wrong = {}, due = {}, now = Date.now();
+      (Array.isArray(mistakes) ? mistakes : []).forEach(m => {
+        if (m.question_id) wrong[m.question_id] = true;
+      });
+      (Array.isArray(resp) ? resp : []).forEach(r => {
+        if (!r.question_id) return;
+        if (r.correct === false) wrong[r.question_id] = true;
+        if (r.due_at && new Date(r.due_at).getTime() <= now) due[r.question_id] = true;
+      });
+      this.setState({ wasWrong: wrong, isDue: due });
+    }).catch(() => {});
   }
   isEnrolled() { return !!this.state.enrolled; }
 
@@ -1510,13 +1520,14 @@ class Component extends DCLogic {
     // Why this question is in front of you. A revision block mixes reasons, and
     // the labels are read from the same two tables the pools are built from, so
     // a chip can never claim something the block did not select on.
-    // Deliberately not shown once the question is submitted: by then the banner
-    // says how it went, and "Incorrect" next to a correct answer reads as the
-    // page contradicting itself.
+    // They used to hide once the question was submitted, because "Incorrect"
+    // beside a correct answer contradicts itself. The tense fixes that instead:
+    // "You got this wrong BEFORE" stays true whatever happens this time, and is
+    // in fact most worth reading at the moment you get it right. So they stay.
     const whyChip = (bg, fg) => ({ fontSize: '12px', fontWeight: '500', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: bg, color: fg, display: 'inline-flex', alignItems: 'center' });
     const whyChips = [];
-    if (!s.submitted) {
-      if (s.wasWrong[q.qid]) whyChips.push({ label: 'Got this wrong last time', style: whyChip('#fdecec', '#c8102e') });
+    {
+      if (s.wasWrong[q.qid]) whyChips.push({ label: 'You got this wrong before', style: whyChip('#fdecec', '#c8102e') });
       if (s.isDue[q.qid]) whyChips.push({ label: 'Due for review', style: whyChip('#fff4e5', '#9a4b00') });
       if (s.saved[q.qid]) whyChips.push({ label: 'Flagged', style: whyChip('#fff9db', '#8a6d00') });
     }
