@@ -228,13 +228,27 @@
   // without it, so a whole-line label is emphasised even with no markers.
   var LABEL_RE = /^[A-Z][^.!?]{0,58}:$/;
 
-  // Colour is applied last so it wins over the grey that bold carries.
-  function styleFor(bold, hl, it, colour) {
+  // A student's own highlighter. Five colours, light enough to read black text
+  // through. Stored by NAME like the text colours, so nothing out of the
+  // database reaches a style attribute.
+  var MARKERS = {
+    yellow: '#fff3bf', green: '#d3f9d8', blue: '#d0ebff',
+    pink: '#ffdeeb', orange: '#ffe8cc'
+  };
+
+  // Colour is applied last so it wins over the grey that bold carries; the
+  // student's highlight is applied after that, because it is the one thing on
+  // the line they put there themselves.
+  function styleFor(bold, hl, it, colour, mark) {
     var css = [];
     if (bold) css.push(BOLD_CSS);
     if (it) css.push(IT_CSS);
     if (hl) css.push(HL_CSS);
     if (colour && COLOURS[colour]) css.push('color:' + COLOURS[colour]);
+    if (mark && MARKERS[mark]) {
+      css.push('background:' + MARKERS[mark]);
+      css.push('border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone');
+    }
     return css.join(';');
   }
 
@@ -242,8 +256,13 @@
   // pairing games a regex would need. An odd count means the source left one
   // open; those are stripped up front so a stray marker can never leak onto the
   // screen, and can never emphasise the whole rest of a paragraph.
-  function runs(s) {
+  // `marks` is optional: a list of {start, end, color} in offsets into plain()
+  // output — markers stripped — so emphasis in the source can never shift a
+  // student's highlight. Called with one argument this behaves exactly as it
+  // always has, which every page that already uses it depends on.
+  function runs(s, marks) {
     var str = String(s == null ? '' : s);
+    var hs = (marks && marks.length) ? marks : null;
     if (str.split(BOLD).length % 2 === 0) str = str.split(BOLD).join('');
     if (str.split(HL).length % 2 === 0) str = str.split(HL).join('');
     // The braced markers are not symmetric, so they are balanced by counting
@@ -254,14 +273,26 @@
     if ((str.match(COL_ANY) || []).length !== str.split(COL_C).length - 1) {
       str = str.replace(COL_ANY, '').split(COL_C).join('');
     }
-    if (LABEL_RE.test(str.trim()) && str.indexOf(BOLD) < 0 && str.indexOf(HL) < 0) {
-      return [{ text: str, bold: true, hl: false, italic: false, colour: '', style: BOLD_CSS }];
+    // the whole-line label shortcut cannot apply when part of that line is
+    // highlighted, or the highlight would be swallowed by the single run
+    if (!hs && LABEL_RE.test(str.trim()) && str.indexOf(BOLD) < 0 && str.indexOf(HL) < 0) {
+      return [{ text: str, bold: true, hl: false, italic: false, colour: '', mark: '', style: BOLD_CSS }];
     }
     var out = [], buf = '', bold = false, hl = false, it = false, colour = '', i = 0;
+    // pos counts characters actually emitted — i.e. the plain-text offset —
+    // so it stays in step with what the offsets were measured against
+    var pos = 0, mark = '';
+    function markAt(p) {
+      if (!hs) return '';
+      for (var k = 0; k < hs.length; k++) {
+        if (p >= hs[k].start && p < hs[k].end) return hs[k].color || 'yellow';
+      }
+      return '';
+    }
     function push() {
       if (buf) out.push({
-        text: buf, bold: bold, hl: hl, italic: it, colour: colour,
-        style: styleFor(bold, hl, it, colour)
+        text: buf, bold: bold, hl: hl, italic: it, colour: colour, mark: mark,
+        style: styleFor(bold, hl, it, colour, mark)
       });
       buf = '';
     }
@@ -278,11 +309,14 @@
         // without their colour instead of showing "{c:mauve}" to a student.
         if (m) { push(); colour = COLOURS[m[1]] ? m[1] : ''; i += m[0].length; continue; }
       }
-      buf += str.charAt(i); i++;
+      // a change of highlight splits the run the same way a marker does
+      var here = markAt(pos);
+      if (here !== mark) { push(); mark = here; }
+      buf += str.charAt(i); i++; pos++;
     }
     push();
     return out.length ? out
-      : [{ text: '', bold: false, hl: false, italic: false, colour: '', style: '' }];
+      : [{ text: '', bold: false, hl: false, italic: false, colour: '', mark: '', style: '' }];
   }
 
   // For places that can only take a flat string (chips, titles, search
@@ -294,7 +328,7 @@
       .replace(COL_ANY, '').split(COL_C).join('');
   }
 
-  window.RecallText = { runs: runs, plain: plain, colours: COLOURS };
+  window.RecallText = { runs: runs, plain: plain, colours: COLOURS, markers: MARKERS };
 
   // ---- shared study-page sidebar: structure, launch behaviour and the data it
   //      needs, in ONE place so all five pages render an identical rail. Pages

@@ -62,12 +62,15 @@
       <div style="display:flex;align-items:center;gap:7px;font-family:ui-monospace,'SF Mono',Menlo,Monaco,monospace;font-size:13px;font-weight:500;letter-spacing:-.2px;color:#1d1d1f;background:#ededf2;padding:6px 11px;border-radius:8px">
         <i data-lucide="clock" style="color:rgba(0,0,0,.5)"></i><span ref="{{ timerRef }}">0:00</span>
       </div>
-      <a href="Results.dc.html" title="End test and see your results" style="display:flex;align-items:center;gap:6px;padding:6px 13px;border-radius:980px;font-size:13px;font-weight:400;letter-spacing:-.1px;color:rgba(0,0,0,.7);background:#ededf2;flex:none"><i data-lucide="flag-triangle-right"></i>End test</a>
+      <!-- This was a bare link to Results, which skipped finishSet() entirely:
+           no attempts row, no attempt_items, and Results falling back to stale
+           data. Ending a set from here lost the set. -->
+      <a href="Results.dc.html" onClick="{{ onEndTest }}" title="End test and see your results" style="display:flex;align-items:center;gap:6px;padding:6px 13px;border-radius:980px;font-size:13px;font-weight:400;letter-spacing:-.1px;color:rgba(0,0,0,.7);background:#ededf2;flex:none;cursor:pointer"><i data-lucide="flag-triangle-right"></i>End test</a>
       <div style="height:24px;width:1px;background:#d2d2d7" class="toolhide"></div>
       <button onClick="{{ toggleHighlighter }}" title="Highlighter" style="{{ hlBtnStyle }}"><i data-lucide="highlighter"></i></button>
       <button onClick="{{ toggleNotes }}" title="My notes" style="{{ notesBtnStyle }}"><i data-lucide="pencil-line"></i></button>
       <button onClick="{{ openShortcuts }}" title="Keyboard shortcuts (?)" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="keyboard"></i></button>
-      <button title="Calculator" style="{{ toolBtnStyle }}" class="toolhide"><i data-lucide="calculator"></i></button>
+      <button onClick="{{ toggleCalc }}" title="Calculator" style="{{ calcBtnStyle }}" class="toolhide"><i data-lucide="calculator"></i></button>
     </div>
   </header>
 
@@ -110,8 +113,8 @@
           </div>
         </div>
         </sc-if>
-        <div ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
-          <p style="margin:0 0 14px">{{ stemText }}</p>
+        <div ref="{{ stemRef }}" onMouseUp="{{ onStemMouseUp }}" data-hl="stem" style="font-size:17px;line-height:1.6;letter-spacing:-.3px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}">
+          <p style="margin:0 0 14px"><sc-for list="{{ stemRuns }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
           <p style="margin:0;font-weight:600;color:#1d1d1f">{{ questionText }}</p>
         </div>
         <!-- a failed load offers a way out; it is never mistaken for "no content" -->
@@ -155,6 +158,15 @@
       </div>
 
       <div>
+        <!-- Exam mode: the answer is recorded and graded, it is only the
+             feedback that waits. Say so, or a submitted question with no
+             response looks like the page failed. -->
+        <sc-if value="{{ showExamNotice }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#1d1d1f;color:#fff;border-radius:12px;padding:20px 22px;display:flex;align-items:center;gap:13px;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px">
+            <i data-lucide="lock" style="width:20px;height:20px;color:#2997ff;flex:none"></i>
+            <span style="font-size:14px;line-height:1.5;letter-spacing:-.15px;color:rgba(255,255,255,.86)">{{ examNotice }}</span>
+          </div>
+        </sc-if>
         <sc-if value="{{ locked }}" hint-placeholder-val="{{ true }}">
           <div style="background:#fff;border-radius:12px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;color:rgba(0,0,0,.5);min-height:320px;justify-content:center;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0px">
             <div style="width:52px;height:52px;border-radius:50%;background:#ededf2;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.42)"><i data-lucide="lock" style="width:22px;height:22px"></i></div>
@@ -204,7 +216,7 @@
               <div style="padding:22px 24px">
                 <h3 style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">Explanation</h3>
                 <sc-for list="{{ explParas }}" as="para" hint-placeholder-count="2">
-                  <p style="margin:0 0 12px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:rgba(0,0,0,.82)"><sc-for list="{{ para.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
+                  <p onMouseUp="{{ onStemMouseUp }}" data-hl="{{ para.hlKey }}" style="margin:0 0 12px;font-size:15px;line-height:1.6;letter-spacing:-.2px;color:rgba(0,0,0,.82);cursor:{{ stemCursor }}"><sc-for list="{{ para.runs }}" as="r" hint-placeholder-count="1"><span style="{{ r.style }}">{{ r.text }}</span></sc-for></p>
                 </sc-for>
                 <sc-for list="{{ explTables }}" as="tbl" hint-placeholder-count="0">
                   <figure style="margin:6px 0 16px">
@@ -263,7 +275,10 @@
                 </sc-if>
 
                 <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid #ececf0">
-                  <button onClick="{{ toggleSave }}" style="{{ saveBtnStyle }}"><i data-lucide="bookmark" style="width:15px;height:15px"></i>{{ saveLabel }}</button>
+                  <!-- The second half of what used to be two buttons for one
+                       idea. It lived in the explanation panel, which exam mode
+                       now keeps shut — so the only always-reachable control is
+                       the one in the header, and that is the one to keep. -->
                   <sc-if value="{{ hasLecture }}" hint-placeholder-val="{{ true }}">
                     <a href="Lectures.dc.html" title="{{ lectureBy }}" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:980px;background:#ededf2;color:#1d1d1f;font-size:13.5px;font-weight:500;letter-spacing:-.15px"><i data-lucide="play-circle" style="width:15px;height:15px"></i>{{ lectureLabel }}</a>
                   </sc-if>
@@ -329,6 +344,43 @@
       {{ primaryLabel }}<i data-lucide="{{ primaryIcon }}"></i>
     </button>
   </footer>
+
+  <!-- HIGHLIGHT COLOUR PICKER — appears at the selection -->
+  <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ pickerStyle }}">
+      <sc-for list="{{ pickerColors }}" as="pc" hint-placeholder-count="5"><button onClick="{{ pc.onPick }}" title="{{ pc.title }}" style="{{ pc.style }}"></button></sc-for>
+      <span style="width:1px;height:18px;background:rgba(255,255,255,.25);margin:0 2px"></span>
+      <button onClick="{{ onErase }}" title="Remove highlight" style="width:24px;height:24px;border-radius:6px;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:12px;cursor:pointer;font-family:inherit">✕</button>
+    </div>
+  </sc-if>
+
+  <!-- CALCULATOR -->
+  <sc-if value="{{ calcOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ toggleCalc }}" style="position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:44;display:flex;align-items:flex-start;justify-content:flex-end;padding:64px 20px 20px">
+      <div onClick="{{ stopEvt }}" style="width:100%;max-width:330px;max-height:80vh;overflow-y:auto;background:#fff;border-radius:14px;padding:16px;box-shadow:rgba(0,0,0,.3) 0 24px 60px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <span style="font-size:15px;font-weight:600;letter-spacing:-.25px">Calculator</span>
+          <button onClick="{{ toggleCalc }}" title="Close" style="width:26px;height:26px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:14px;cursor:pointer;font-family:inherit">✕</button>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
+          <sc-for list="{{ calcForms }}" as="cf" hint-placeholder-count="5"><button onClick="{{ cf.onClick }}" style="{{ cf.style }}">{{ cf.name }}</button></sc-for>
+        </div>
+        <sc-for list="{{ calcFields }}" as="cfd" hint-placeholder-count="3">
+          <label style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+            <span style="flex:1;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.7)">{{ cfd.label }}<span style="color:rgba(0,0,0,.4)"> {{ cfd.unit }}</span></span>
+            <input value="{{ cfd.value }}" onInput="{{ cfd.onInput }}" inputmode="decimal" style="flex:none;width:88px;height:32px;border-radius:8px;border:1px solid rgba(0,0,0,.14);padding:0 9px;font-size:14px;font-family:inherit;text-align:right">
+          </label>
+        </sc-for>
+        <div style="margin-top:12px;padding:12px;border-radius:10px;background:#f5f5f7">
+          <div style="font-size:22px;font-weight:600;letter-spacing:-.4px;color:#1d1d1f;font-variant-numeric:tabular-nums">{{ calcValue }}</div>
+          <div style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.55);margin-top:3px;font-family:ui-monospace,'SF Mono',Menlo,monospace">{{ calcWorking }}</div>
+        </div>
+        <sc-if value="{{ calcHasNote }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:11.5px;line-height:1.45;letter-spacing:-.08px;color:rgba(0,0,0,.5);margin-top:9px">{{ calcNote }}</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
 
   <!-- KEYBOARD SHORTCUTS -->
   <sc-if value="{{ shortcutsOpen }}" hint-placeholder-val="{{ false }}">
@@ -423,7 +475,11 @@ class Component extends DCLogic {
     isDue: {},          // qid -> true when the schedule says it is due
     navOpen: true,      // the question navigator panel
     navFilter: 'all',   // all | unanswered | incorrect | flagged
-    shortcutsOpen: false
+    shortcutsOpen: false,
+    serverNotes: {},    // qid -> saved_questions.note, shared with the Saved page
+    calcOpen: false, calcForm: 'ag', calcVals: {},
+    highlights: {},     // qid -> rows from question_highlights
+    picker: null        // the colour bar shown at a live selection
   };
   TRIAL_LIMIT = 30;
   letterFor(i) { return 'ABCDE'[i]; }
@@ -554,13 +610,22 @@ class Component extends DCLogic {
       .then(rows => { const row = Array.isArray(rows) && rows[0]; if (row) this.setState({ trialUsed: row.questions_used || 0 }); }).catch(() => {});
     this.loadSaved();
     this.loadWhy();
+    this.loadHighlights();
   }
   // Reflect which questions the user has already saved so the button shows the right state.
   loadSaved() {
     if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
     const uid = RecallAuth.userId(); if (!uid) return;
-    RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json())
-      .then(rows => { const m = {}; (Array.isArray(rows) ? rows : []).forEach(r => { if (r.question_id) m[r.question_id] = true; }); this.setState({ saved: m }); }).catch(() => {});
+    RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id,note').then(r => r.json())
+      .then(rows => {
+        const m = {}, notes = {};
+        (Array.isArray(rows) ? rows : []).forEach(r => {
+          if (!r.question_id) return;
+          m[r.question_id] = true;
+          if (r.note) notes[r.question_id] = r.note;
+        });
+        this.setState({ saved: m, serverNotes: notes, notes: this.loadNote() }, () => this.pushLocalNotes());
+      }).catch(() => {});
   }
   // Why this question is in front of you. A Revision block mixes questions that
   // are here for different reasons, and without saying which, "Incorrect · 12
@@ -926,27 +991,108 @@ class Component extends DCLogic {
   }
   next() { this.goTo(this.state.idx + 1); }
   prev() { this.goTo(this.state.idx - 1); }
-  toggleFlag() { const i = this.state.idx; this.setState(st => ({ flags: { ...st.flags, [i]: !st.flags[i] } }), () => this.queueSave()); }
-  // Real write to saved_questions (was a dead <a href> to the Saved page).
-  toggleSave() {
-    const q = this.cur();
-    if (!q || !q.qid || q.qid === '—') return;
+  // Flag and save are ONE act. They were two: Save wrote saved_questions and
+  // survived, Flag flipped a bit in the session snapshot and died with the set,
+  // so a student who flagged twenty questions for review found nothing on the
+  // Saved page afterwards. Two buttons for one idea is also what made that
+  // possible to miss for so long.
+  //
+  // The local flags map stays as the instant mirror: the navigator's wedge and
+  // its Flagged filter update on the click, not on the round-trip.
+  toggleFlag() {
+    const i = this.state.idx, q = this.cur();
+    const qid = q && q.qid;
+    const was = !!this.state.flags[i];
+    this.setState(st => ({ flags: { ...st.flags, [i]: !was } }), () => this.queueSave());
+    if (!qid || qid === '—') return;
     if (!(window.RecallAuth && RecallAuth.isSignedIn())) { this.setState({ needSignIn: true }); return; }
-    const uid = RecallAuth.userId(); if (!uid) { this.setState({ needSignIn: true }); return; }
-    const qid = q.qid, wasSaved = !!this.state.saved[qid];
-    // optimistic flip; roll back if the write fails
-    this.setState(st => { const m = { ...st.saved }; if (wasSaved) delete m[qid]; else m[qid] = true; return { saved: m }; });
-    const rollback = () => this.setState(st => { const m = { ...st.saved }; if (wasSaved) m[qid] = true; else delete m[qid]; return { saved: m }; });
-    const req = wasSaved
-      ? RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&question_id=eq.' + encodeURIComponent(qid), { method: 'DELETE' })
-      : RecallAuth.authedFetch('/rest/v1/saved_questions', {
+    this.writeSaved(qid, !was).catch(() => {
+      // put the local mirror back so it cannot disagree with the server
+      this.setState(st => ({ flags: { ...st.flags, [i]: was } }), () => this.queueSave());
+    });
+  }
+  // The single write behind flagging. Optimistic on `saved`, rolls back on
+  // failure, and rejects so the caller can undo its own state too.
+  writeSaved(qid, want) {
+    const uid = RecallAuth.userId();
+    if (!uid) return Promise.reject(new Error('signed out'));
+    this.setState(st => { const m = { ...st.saved }; if (want) m[qid] = true; else delete m[qid]; return { saved: m }; });
+    const rollback = () => this.setState(st => { const m = { ...st.saved }; if (want) delete m[qid]; else m[qid] = true; return { saved: m }; });
+    const req = want
+      ? RecallAuth.authedFetch('/rest/v1/saved_questions', {
           method: 'POST',
           headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
           body: JSON.stringify({ user_id: uid, question_id: qid, subject: this.state.subject || null })
-        });
-    req.then(r => { if (!r || !r.ok) rollback(); }).catch(rollback);
+        })
+      : RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&question_id=eq.' + encodeURIComponent(qid), { method: 'DELETE' });
+    return req.then(r => {
+      if (!r || !r.ok) { rollback(); throw new Error('save failed'); }
+    }).catch(err => { rollback(); throw err; });
   }
+  // Real write to saved_questions (was a dead <a href> to the Saved page).
+  // Kept as an alias so the S shortcut and any older call site still work:
+  // saving and flagging are the same act now, so they must not be able to
+  // diverge into two different writes.
+  toggleSave() { this.toggleFlag(); }
   toggleMode() { this.setState(s => ({ mode: s.mode === 'tutor' ? 'exam' : 'tutor' })); }
+
+  // ---- calculator ----------------------------------------------------------
+  // The button had no onClick at all. It does the arithmetic an MCQ actually
+  // asks for, and every formula shows its working — under exam conditions a
+  // number with no derivation is not something you can check or learn from.
+  //
+  // Units: both conventional (mg/dL) and SI are offered, because corrected
+  // calcium and Cockcroft-Gault take different constants in each and getting
+  // that silently wrong is worse than not having the tool.
+  CALC_FORMS = [
+    { k: 'ag', name: 'Anion gap', unit: 'mmol/L',
+      fields: [['na', 'Na⁺', 'mmol/L'], ['cl', 'Cl⁻', 'mmol/L'], ['hco3', 'HCO₃⁻', 'mmol/L']],
+      run: (v) => ({ value: v.na - (v.cl + v.hco3),
+        working: v.na + ' − (' + v.cl + ' + ' + v.hco3 + ')',
+        note: 'Normal 8–12 mmol/L without K⁺. Add K⁺ if your reference includes it.' }) },
+    { k: 'ca', name: 'Corrected calcium', unit: '',
+      fields: [['ca', 'Measured Ca', 'mg/dL or mmol/L'], ['alb', 'Albumin', 'g/dL or g/L'], ['si', 'SI units? 1 = yes', '']],
+      run: (v) => (v.si === 1
+        ? { value: v.ca + 0.02 * (40 - v.alb), working: v.ca + ' + 0.02 × (40 − ' + v.alb + ')', note: 'SI: Ca mmol/L, albumin g/L.' }
+        : { value: v.ca + 0.8 * (4 - v.alb), working: v.ca + ' + 0.8 × (4.0 − ' + v.alb + ')', note: 'Conventional: Ca mg/dL, albumin g/dL. Put 1 in the last box for SI.' }) },
+    { k: 'bmi', name: 'BMI', unit: 'kg/m²',
+      fields: [['kg', 'Weight', 'kg'], ['m', 'Height', 'm']],
+      run: (v) => ({ value: v.m ? v.kg / (v.m * v.m) : NaN,
+        working: v.kg + ' ÷ ' + v.m + '²', note: 'Height in metres, not centimetres.' }) },
+    { k: 'crcl', name: 'Creatinine clearance', unit: 'mL/min',
+      fields: [['age', 'Age', 'years'], ['kg', 'Weight', 'kg'], ['cr', 'Creatinine', 'mg/dL or µmol/L'], ['female', 'Female? 1 = yes', ''], ['si', 'SI units? 1 = yes', '']],
+      run: (v) => {
+        const cr = v.si === 1 ? v.cr / 88.4 : v.cr;   // µmol/L → mg/dL
+        const base = ((140 - v.age) * v.kg) / (72 * cr);
+        return { value: v.female === 1 ? base * 0.85 : base,
+          working: '((140 − ' + v.age + ') × ' + v.kg + ') ÷ (72 × ' + (Math.round(cr * 100) / 100) + ')' + (v.female === 1 ? ' × 0.85' : ''),
+          note: 'Cockcroft–Gault. SI creatinine is converted at 88.4 µmol/L per mg/dL.' };
+      } },
+    { k: 'map', name: 'Mean arterial pressure', unit: 'mmHg',
+      fields: [['sbp', 'Systolic', 'mmHg'], ['dbp', 'Diastolic', 'mmHg']],
+      run: (v) => ({ value: v.dbp + (v.sbp - v.dbp) / 3,
+        working: v.dbp + ' + (' + v.sbp + ' − ' + v.dbp + ') ÷ 3', note: '' }) }
+  ];
+  toggleCalc() { this.setState(s => ({ calcOpen: !s.calcOpen })); }
+  setCalcForm(k) { this.setState({ calcForm: k, calcVals: {} }); }
+  setCalcField(name, raw) {
+    this.setState(st => ({ calcVals: { ...st.calcVals, [name]: raw } }));
+  }
+  calcResult() {
+    const def = this.CALC_FORMS.find(f => f.k === (this.state.calcForm || 'ag'));
+    if (!def) return null;
+    const vals = {}, raw = this.state.calcVals || {};
+    let missing = false;
+    def.fields.forEach(f => {
+      const n = parseFloat(raw[f[0]]);
+      if (isNaN(n)) { if (f[0] !== 'female' && f[0] !== 'si') missing = true; vals[f[0]] = f[0] === 'female' || f[0] === 'si' ? 0 : NaN; }
+      else vals[f[0]] = n;
+    });
+    if (missing) return { incomplete: true, def };
+    const out = def.run(vals);
+    if (!out || isNaN(out.value) || !isFinite(out.value)) return { invalid: true, def };
+    return { def, value: Math.round(out.value * 100) / 100, working: out.working, note: out.note };
+  }
   // The navigator's open/closed state is a preference, so it is remembered.
   toggleNav() {
     this.setState(s => {
@@ -956,7 +1102,115 @@ class Component extends DCLogic {
     });
   }
   setNavFilter(f) { this.setState({ navFilter: f }); }
-  toggleHighlighter() { this.setState(s => ({ highlighterOn: !s.highlighterOn })); }
+  toggleHighlighter() { this.setState(s => ({ highlighterOn: !s.highlighterOn, picker: null })); }
+
+  // ---- highlights ----------------------------------------------------------
+  loadHighlights() {
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const uid = RecallAuth.userId(); if (!uid) return;
+    RecallAuth.authedFetch('/rest/v1/question_highlights?user_id=eq.' + encodeURIComponent(uid) +
+      '&select=id,question_id,target,start_off,end_off,anchor,before,color').then(r => r.json())
+      .then(rows => {
+        const m = {};
+        (Array.isArray(rows) ? rows : []).forEach(h => {
+          if (!h.question_id) return;
+          (m[h.question_id] = m[h.question_id] || []).push(h);
+        });
+        this.setState({ highlights: m });
+      }).catch(() => {});
+  }
+  // The anchor check. Offsets alone are not enough now that the console can
+  // edit a stem: shift the text by one word and every later highlight lands on
+  // different words while looking perfectly valid. So the stored text is
+  // compared against what is actually there; if it moved, it is looked up once
+  // by its anchor; if it cannot be found, it is dropped rather than shown in
+  // the wrong place.
+  marksFor(qid, target, text) {
+    const all = (this.state.highlights[qid] || []).filter(h => h.target === target);
+    if (!all.length) return null;
+    const plain = this.plain(text || '');
+    const out = [];
+    all.forEach(h => {
+      if (plain.slice(h.start_off, h.end_off) === h.anchor) {
+        out.push({ start: h.start_off, end: h.end_off, color: h.color, id: h.id });
+        return;
+      }
+      if (!h.anchor) return;
+      // one attempt to re-find it, preferring a match that still follows the
+      // same preceding text so a word repeated twice cannot capture it
+      let at = h.before ? plain.indexOf(h.before + h.anchor) : -1;
+      if (at >= 0) at += h.before.length; else at = plain.indexOf(h.anchor);
+      if (at >= 0) out.push({ start: at, end: at + h.anchor.length, color: h.color, id: h.id });
+      // else: the text it marked is gone, so the highlight goes with it
+    });
+    return out.length ? out : null;
+  }
+  // Selection → plain-text offsets, counted over the rendered text of the
+  // target. The runs render plain text, so those offsets are the same basis
+  // plain() produces, which is what makes the two agree.
+  onHighlightUp(e) {
+    if (!this.state.highlighterOn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) { this.setState({ picker: null }); return; }
+    const range = sel.getRangeAt(0);
+    let node = range.startContainer;
+    if (node.nodeType === 3) node = node.parentNode;
+    const box = node.closest ? node.closest('[data-hl]') : null;
+    if (!box) { this.setState({ picker: null }); return; }
+    const before = document.createRange();
+    before.selectNodeContents(box);
+    before.setEnd(range.startContainer, range.startOffset);
+    const start = before.toString().length;
+    const end = start + range.toString().length;
+    if (end <= start) { this.setState({ picker: null }); return; }
+    const rect = range.getBoundingClientRect();
+    this.setState({ picker: {
+      target: box.getAttribute('data-hl'), start, end,
+      text: box.textContent.slice(start, end),
+      contextBefore: box.textContent.slice(Math.max(0, start - 24), start),
+      x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top)
+    } });
+  }
+  addHighlight(color) {
+    const p = this.state.picker; if (!p) return;
+    const q = this.cur(); const qid = q && q.qid;
+    this.setState({ picker: null });
+    if (!qid || qid === '—' || !(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    const uid = RecallAuth.userId(); if (!uid) return;
+    const row = { user_id: uid, question_id: qid, target: p.target, start_off: p.start,
+                  end_off: p.end, anchor: p.text, before: p.contextBefore, color };
+    // optimistic, like every other write on this page
+    const tmp = { ...row, id: 'tmp-' + Date.now() };
+    this.setState(st => ({ highlights: { ...st.highlights, [qid]: (st.highlights[qid] || []).concat([tmp]) } }));
+    try { window.getSelection().removeAllRanges(); } catch (_) {}
+    RecallAuth.authedFetch('/rest/v1/question_highlights', {
+      method: 'POST', headers: { 'Prefer': 'return=representation' }, body: JSON.stringify(row)
+    }).then(r => r.json()).then(out => {
+      const saved = Array.isArray(out) ? out[0] : out;
+      this.setState(st => ({ highlights: { ...st.highlights,
+        [qid]: (st.highlights[qid] || []).map(h => h.id === tmp.id ? (saved || h) : h) } }));
+    }).catch(() => {
+      this.setState(st => ({ highlights: { ...st.highlights,
+        [qid]: (st.highlights[qid] || []).filter(h => h.id !== tmp.id) } }));
+    });
+  }
+  // The eraser: clear any highlight overlapping the selection.
+  eraseHighlight() {
+    const p = this.state.picker; if (!p) return;
+    const q = this.cur(); const qid = q && q.qid;
+    this.setState({ picker: null });
+    if (!qid) return;
+    const hit = (this.state.highlights[qid] || []).filter(h =>
+      h.target === p.target && h.start_off < p.end && h.end_off > p.start);
+    if (!hit.length) return;
+    this.setState(st => ({ highlights: { ...st.highlights,
+      [qid]: (st.highlights[qid] || []).filter(h => hit.indexOf(h) < 0) } }));
+    try { window.getSelection().removeAllRanges(); } catch (_) {}
+    hit.forEach(h => {
+      if (String(h.id).indexOf('tmp-') === 0) return;
+      RecallAuth.authedFetch('/rest/v1/question_highlights?id=eq.' + encodeURIComponent(h.id), { method: 'DELETE' }).catch(() => {});
+    });
+  }
   toggleNotes() { this.setState(s => ({ notesOpen: !s.notesOpen })); }
   // Full-size figure viewer. A table thumbnail is capped at 88px tall, which is
   // enough to recognise a pedigree symbol and not enough to read an ECG.
@@ -979,23 +1233,75 @@ class Component extends DCLogic {
       () => { this.loadEntitlement(); this.loadQuestionSet(); });   // load the newly-picked subject live
   }
 
-  onStemMouseUp() {
-    if (!this.state.highlighterOn) return;
-    const sel = window.getSelection();
-    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
-    const range = sel.getRangeAt(0);
-    const stem = this.stemRef.current;
-    if (!stem || !stem.contains(range.commonAncestorContainer)) return;
-    const mark = document.createElement('mark');
-    try { range.surroundContents(mark); sel.removeAllRanges(); } catch (e) {}
-  }
+  // The old highlighter lived here: it wrapped the selection in a <mark> in the
+  // live DOM, which React discarded on the next render, and threw on any
+  // selection crossing a bold term into a catch that said nothing. It is now
+  // onHighlightUp above, which stores offsets and lets runs() draw them.
+  onStemMouseUp(e) { this.onHighlightUp(e); }
 
-  noteKey(i) { return 'pyq-notes-' + this.QUESTIONS[i == null ? this.state.idx : i].qid; }
-  loadNote(i) { try { return localStorage.getItem(this.noteKey(i)) || ''; } catch (_) { return ''; } }
+  // ---- notes ---------------------------------------------------------------
+  // There were two note stores that never met: the runner wrote
+  // localStorage['pyq-notes-<qid>'], while the Saved page reads and writes
+  // saved_questions.note. A note typed here was invisible there, and a note
+  // typed there was invisible here — on the same question.
+  //
+  // The server column wins, because it follows the student between devices.
+  // localStorage stays as the offline cache and the migration path: a local
+  // note with no server note is pushed up the first time the question is
+  // opened, so nothing anyone has already written is lost.
+  noteKey(i) {
+    const row = (this.QUESTIONS || [])[i == null ? this.state.idx : i];
+    return 'pyq-notes-' + ((row && row.qid) || 'unknown');
+  }
+  loadNote(i) {
+    // saved_questions can come back before the questions do
+    const row = (this.QUESTIONS || [])[i == null ? this.state.idx : i];
+    if (!row || !row.qid) return this.state.notes || '';
+    const qid = row.qid;
+    const server = this.state.serverNotes[qid];
+    if (server != null && server !== '') return server;
+    try { return localStorage.getItem(this.noteKey(i)) || ''; } catch (_) { return ''; }
+  }
   onNotesChange(e) {
     const v = e.target.value;
     this.setState({ notes: v });
+    // the local copy is written immediately so a dropped connection or a closed
+    // tab never costs the words that were just typed
     try { localStorage.setItem(this.noteKey(), v); } catch (_) {}
+    this.queueNote(v);
+  }
+  // Debounced, because a note is typed a character at a time and each keystroke
+  // is not worth a round-trip.
+  queueNote(v) {
+    const q = this.cur(); const qid = q && q.qid;
+    if (!qid || qid === '—') return;
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    clearTimeout(this._noteTimer);
+    this._noteTimer = setTimeout(() => this.saveNote(qid, v), 700);
+  }
+  saveNote(qid, v) {
+    const uid = RecallAuth.userId(); if (!uid) return;
+    this.setState(st => ({ serverNotes: { ...st.serverNotes, [qid]: v } }));
+    // A note IS an implicit bookmark: writing one creates the row if there is
+    // none, which is what a student expects and what makes it findable again.
+    RecallAuth.authedFetch('/rest/v1/saved_questions', {
+      method: 'POST',
+      headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ user_id: uid, question_id: qid, subject: this.state.subject || null, note: v })
+    }).then(r => {
+      if (r && r.ok) this.setState(st => ({ saved: { ...st.saved, [qid]: true } }));
+    }).catch(() => {});
+  }
+  // One-time lift of anything typed before notes were on the server.
+  pushLocalNotes() {
+    (this.QUESTIONS || []).forEach((q, i) => {
+      if (!q || !q.qid) return;
+      const server = this.state.serverNotes[q.qid];
+      if (server != null && server !== '') return;
+      let local = '';
+      try { local = localStorage.getItem('pyq-notes-' + q.qid) || ''; } catch (_) {}
+      if (local.trim()) this.saveNote(q.qid, local);
+    });
   }
 
   renderVals() {
@@ -1022,11 +1328,29 @@ class Component extends DCLogic {
 
     const data = q.choices.map((c) => ({ letter: c.letter, text: c.text, pct: 0, correct: !!(correct && c.letter === correct) }));
 
+    // EXAM MODE. The answer is still graded and still recorded — submit_answer
+    // runs exactly as before, so progress and the review schedule are
+    // unaffected. What changes is only what the page is willing to show: no
+    // explanation, no green or red on the choices, no verdict banner, until the
+    // set is finished and Results reveals it. Until now the switch flipped a
+    // label and nothing else, while Results has been promising "timed, no
+    // feedback" for months.
+    const examLive = s.mode === 'exam';
+    const showMarks = s.submitted && !examLive;
+
+    // the five highlighter colours, from the shared model so the picker can
+    // never offer one the renderer does not know how to draw
+    const MARKER_COLOURS = (window.RecallText && RecallText.markers)
+      || { yellow: '#fff3bf', green: '#d3f9d8', blue: '#d0ebff', pink: '#ffdeeb', orange: '#ffe8cc' };
+
+    const calcOut = this.calcResult();
+    const calcDef = (calcOut && calcOut.def) || this.CALC_FORMS[0];
+
     const choices = data.map(c => {
       const sel = s.selected === c.letter;
       let bg = '#fff', bc = '#d2d2d7', badgeBg = '#fff', badgeBc = '#c7c7cc', badgeColor = 'rgba(0,0,0,.55)';
       let status = null;
-      if (s.submitted) {
+      if (showMarks) {
         if (c.correct) { bg = GREEN_BG; bc = GREEN_BORDER; badgeBg = GREEN; badgeBc = GREEN; badgeColor = '#fff'; status = 'correct'; }
         else if (sel) { bg = RED_BG; bc = RED_BORDER; badgeBg = RED; badgeBc = RED; badgeColor = '#fff'; status = 'wrong'; }
         else { bg = '#fff'; bc = '#e4e4e9'; }
@@ -1042,10 +1366,15 @@ class Component extends DCLogic {
       let statusStyle = { display: 'none' }, statusChar = '';
       if (status === 'correct') { statusStyle = { width: '20px', height: '20px', borderRadius: '50%', background: GREEN, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flex: 'none' }; statusChar = '✓'; }
       else if (status === 'wrong') { statusStyle = { width: '20px', height: '20px', borderRadius: '50%', background: RED, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flex: 'none' }; statusChar = '✕'; }
-      return { letter: c.letter, text: c.text, boxStyle, badgeStyle, disabled: s.submitted, onSelect: () => this.select(c.letter), showStatus: s.submitted, showBar: s.submitted && peer, barOuterStyle, barInnerStyle, pctStyle, pctLabel: c.pct + '%', statusStyle, statusChar };
+      // disabled stays on s.submitted — an answered question is settled either
+      // way; only the tick and cross wait for the set to end in exam mode
+      return { letter: c.letter, text: c.text, boxStyle, badgeStyle, disabled: s.submitted, onSelect: () => this.select(c.letter), showStatus: showMarks, showBar: showMarks && peer, barOuterStyle, barInnerStyle, pctStyle, pctLabel: c.pct + '%', statusStyle, statusChar };
     });
 
-    const curFlagged = !!s.flags[s.idx];
+    // The server row is the truth; the session map is the mirror that updates
+    // on the click. Either being set means flagged, so a question flagged in an
+    // earlier set still shows as flagged when it comes round again.
+    const curFlagged = !!s.flags[s.idx] || !!s.saved[q.qid];
     const flagBtnStyle = { display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 13px', borderRadius: '980px', cursor: 'pointer', fontFamily: 'inherit', letterSpacing: '-.1px', border: 'none', background: curFlagged ? accent : '#ededf2', color: curFlagged ? '#fff' : 'rgba(0,0,0,.7)' };
 
     const curSaved = !!s.saved[q.qid];
@@ -1167,7 +1496,11 @@ class Component extends DCLogic {
       choices, paperLabel, hasPaper: !!(paperLabel && paperLabel.trim()),
       itemNo: s.idx + 1, itemTotal: this.QUESTIONS.length, qidLabel: q.qid,
       subjectChip: shortSubj,
+      // the stem renders as runs now, so a highlight can be drawn inside it —
+      // and, as a side effect, **bold** in a stem would finally render as bold
+      // rather than as two literal asterisks
       stemText: q.stem, questionText: q.question,
+      stemRuns: this.runs(q.stem || '', this.marksFor(q.qid, 'stem', q.stem || '')),
       // the href stays as a real link so middle-click and "open in new tab" keep
       // working; the handler is what makes a plain click go somewhere useful
       goBack: (e) => {
@@ -1186,7 +1519,11 @@ class Component extends DCLogic {
       stemFigId: 'stem-fig-' + q.qid, explFigId: 'expl-fig-' + q.qid,
       correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
       yourTime: this.fmt(yourTimeSec),
-      explParas: explanation.map(t => ({ text: t, runs: this.runs(t) })),
+      // each paragraph is its own highlight target, keyed by position
+      explParas: explanation.map((t, i) => ({
+        text: t, hlKey: 'expl:' + i,
+        runs: this.runs(t, this.marksFor(q.qid, 'expl:' + i, t))
+      })),
       explImages: explImages.map(im => this.figurePart(im.src, im.caption || '')),
       explTables: explTables.map(t => ({
         title: this.plain(t.title || ''), hasTitle: !!(t.title && t.title.trim()),
@@ -1216,8 +1553,14 @@ class Component extends DCLogic {
       timerRef: this.timerRef, stemRef: this.stemRef, onStemMouseUp: () => this.onStemMouseUp(),
       stemCursor: s.highlighterOn ? 'text' : 'auto',
       subjectChipStyle, paperChipStyle, whyChips,
-      gridCols: s.submitted ? 'minmax(0,1.04fr) minmax(0,0.96fr)' : 'minmax(0,1fr) minmax(0,0.74fr)',
-      locked: !s.submitted, submitted: s.submitted,
+      gridCols: showMarks ? 'minmax(0,1.04fr) minmax(0,0.96fr)' : 'minmax(0,1fr) minmax(0,0.74fr)',
+      // `submitted` gates the whole explanation panel, so in exam mode it stays
+      // shut; `locked` is about whether the choices still accept a click, which
+      // an answered question does not, in either mode
+      locked: !s.submitted, submitted: showMarks,
+      examLive, examNotice: examLive && s.submitted
+        ? 'Answer recorded. Exam mode — the explanation appears when you finish the set.' : '',
+      showExamNotice: examLive && s.submitted,
       bannerStyle, bannerIcon, bannerTitle, bannerSub, bannerIconWrap,
       // The peer tile is hidden until there is a real cohort figure to put in
       // it (roadmap B2 aggregates question_responses across users). It used to
@@ -1229,6 +1572,34 @@ class Component extends DCLogic {
       statsGridStyle: 'display:grid;grid-template-columns:' +
         (peer ? '1fr 1fr 1fr' : '1fr 1fr') + ';gap:10px',
       onPrev: () => this.prev(), palette,
+      // highlight picker, positioned at the selection
+      pickerOpen: !!s.picker,
+      pickerStyle: s.picker
+        ? ('position:fixed;z-index:46;transform:translate(-50%,-120%);left:' + s.picker.x + 'px;top:' + s.picker.y
+           + 'px;display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:10px;background:#1d1d1f;box-shadow:rgba(0,0,0,.35) 0 8px 24px')
+        : 'display:none',
+      pickerColors: Object.keys(MARKER_COLOURS).map(name => ({
+        title: name.charAt(0).toUpperCase() + name.slice(1),
+        onPick: () => this.addHighlight(name),
+        style: 'width:24px;height:24px;border-radius:6px;cursor:pointer;padding:0;border:1px solid rgba(255,255,255,.3);background:' + MARKER_COLOURS[name]
+      })),
+      onErase: () => this.eraseHighlight(),
+      // calculator
+      calcOpen: s.calcOpen, toggleCalc: () => this.toggleCalc(),
+      calcBtnStyle: s.calcOpen ? { ...toolBase, background: accent, color: '#fff' } : toolBase,
+      calcForms: this.CALC_FORMS.map(f => ({
+        name: f.name, onClick: () => this.setCalcForm(f.k),
+        style: { height: '28px', padding: '0 10px', borderRadius: '980px', border: '1px solid ' + (s.calcForm === f.k ? accent : 'rgba(0,0,0,.14)'), background: s.calcForm === f.k ? accent : '#fff', color: s.calcForm === f.k ? '#fff' : 'rgba(0,0,0,.66)', fontSize: '12px', letterSpacing: '-.1px', fontFamily: 'inherit', cursor: 'pointer' }
+      })),
+      calcFields: (calcDef.fields || []).map(f => ({
+        label: f[1], unit: f[2], value: (s.calcVals || {})[f[0]] || '',
+        onInput: (e) => this.setCalcField(f[0], e.target.value)
+      })),
+      calcValue: calcOut && calcOut.value != null ? (calcOut.value + (calcOut.def.unit ? ' ' + calcOut.def.unit : '')) : '—',
+      calcWorking: calcOut && calcOut.working ? calcOut.working
+        : calcOut && calcOut.invalid ? 'Check those numbers.' : 'Fill in the fields above.',
+      calcNote: (calcOut && calcOut.note) || '',
+      calcHasNote: !!(calcOut && calcOut.note),
       // keyboard shortcuts
       shortcutsOpen: s.shortcutsOpen,
       openShortcuts: () => this.setState({ shortcutsOpen: true }),
@@ -1266,6 +1637,9 @@ class Component extends DCLogic {
       navFinishLabel: 'Finish set',
       navUnansweredNote: navUnanswered ? (navUnanswered + ' still unanswered') : 'All answered',
       onFinish: () => this.finishSet(),
+      // the href stays as the fallback: if this handler never runs, the student
+      // still lands on Results rather than on a dead button
+      onEndTest: (e) => { if (e && e.preventDefault) e.preventDefault(); this.finishSet(); },
       // the panel sits beside the content rather than over it, so nothing is
       // hidden behind an overlay while a vignette is being read
       mainStyle: 'flex:1;overflow-y:auto;padding:24px 22px 28px;display:flex;justify-content:center;min-width:0',
