@@ -1055,9 +1055,12 @@ class Component extends DCLogic {
       // ('correct','incorrect','unanswered'); 'wrong' made the whole insert fail
       if (done && info) { answered++; if (info.correct) { correct++; status = 'correct'; } else status = 'incorrect'; }
       time += s.times[i] || 0;
-      return { question_id: q.qid, topic: q.topic, status, selected_letter: s.answers[i] || null, correct_letter: (info && info.correctLetter) || null, flagged: !!s.flags[i] };
+      // flagged reads the server truth like everything else: a question flagged
+      // before this block was ever built is still flagged, and the finished set
+      // should say so rather than recording it as clean
+      return { question_id: q.qid, topic: q.topic, status, selected_letter: s.answers[i] || null, correct_letter: (info && info.correctLetter) || null, flagged: !!s.saved[q.qid] };
     });
-    const flagged = Object.keys(s.flags).filter(k => s.flags[k]).length;
+    const flagged = perItem.filter(it => it.flagged).length;
     // recall-last-set is the immediate hand-off; Results prefers the persisted attempt (below)
     const summary = { subject: s.subject || '', total, answered, correct, flagged, timeSec: time, when: Date.now(), mode: s.mode,
       items: perItem.map(it => ({ topic: it.topic, status: it.status, flagged: it.flagged })) };
@@ -1094,13 +1097,27 @@ class Component extends DCLogic {
   //
   // The local flags map stays as the instant mirror: the navigator's wedge and
   // its Flagged filter update on the click, not on the round-trip.
+  // ONE SOURCE OF TRUTH, KEYED BY QUESTION ID.
+  //
+  // This read `flags[idx]` — the position in THIS block — while the button's
+  // label read `flags[idx] || saved[qid]`. Two sources for one control, and
+  // they disagree the moment you meet a question you flagged somewhere else:
+  // the label correctly says Flagged, the handler sees `flags[idx] === false`,
+  // decides "not flagged, so flag it", and writes the flag again. Pressing the
+  // lit button did nothing. You could not un-flag a question outside the block
+  // you first flagged it in.
+  //
+  // `saved[qid]` is the server's answer and travels with the question, so it is
+  // the only thing anything reads now. `flags` stays purely as the local mirror
+  // that lets the navigator's wedge respond on the click instead of on the
+  // round-trip, and as what finishSet writes into attempt_items.
   toggleFlag() {
     const i = this.state.idx, q = this.cur();
     const qid = q && q.qid;
-    const was = !!this.state.flags[i];
-    this.setState(st => ({ flags: { ...st.flags, [i]: !was } }), () => this.queueSave());
     if (!qid || qid === '—') return;
     if (!(window.RecallAuth && RecallAuth.isSignedIn())) { this.setState({ needSignIn: true }); return; }
+    const was = !!this.state.saved[qid];
+    this.setState(st => ({ flags: { ...st.flags, [i]: !was } }), () => this.queueSave());
     this.writeSaved(qid, !was).catch(() => {
       // put the local mirror back so it cannot disagree with the server
       this.setState(st => ({ flags: { ...st.flags, [i]: was } }), () => this.queueSave());
@@ -1496,10 +1513,9 @@ class Component extends DCLogic {
       return { letter: c.letter, text: c.text, boxStyle, badgeStyle, disabled: s.submitted, onSelect: () => this.select(c.letter), showStatus: showMarks, showBar: showMarks && peer, barOuterStyle, barInnerStyle, pctStyle, pctLabel: c.pct + '%', statusStyle, statusChar };
     });
 
-    // The server row is the truth; the session map is the mirror that updates
-    // on the click. Either being set means flagged, so a question flagged in an
-    // earlier set still shows as flagged when it comes round again.
-    const curFlagged = !!s.flags[s.idx] || !!s.saved[q.qid];
+    // The server row, and only the server row. ORing the block-local mirror in
+    // here is what let the label and the handler disagree.
+    const curFlagged = !!s.saved[q.qid];
     const flagBtnStyle = { display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 13px', borderRadius: '980px', cursor: 'pointer', fontFamily: 'inherit', letterSpacing: '-.1px', border: 'none', background: curFlagged ? accent : '#ededf2', color: curFlagged ? '#fff' : 'rgba(0,0,0,.7)' };
 
     const curSaved = !!s.saved[q.qid];
@@ -1585,12 +1601,15 @@ class Component extends DCLogic {
       else if (done) st = gotRight
         ? { ...st, background: GREEN_BG, borderColor: GREEN_BORDER, color: GREEN }
         : { ...st, background: RED_BG, borderColor: RED_BORDER, color: RED };
-      if (s.flags[i]) st = { ...st, borderColor: accent };
+      // flagged reads the same source as the toolbar button, so the wedge and
+      // the "Flagged n" count can no longer say something different from it
+      const isFlagged = !!s.saved[qq.qid];
+      if (isFlagged) st = { ...st, borderColor: accent };
       // the ring sits outside the tile, so it never covers the fill
       if (isCur) st = { ...st, boxShadow: '0 0 0 2px #fff, 0 0 0 4px ' + accent, fontWeight: '600' };
       return {
-        n: i + 1, style: st, state, flagged: !!s.flags[i], onGo: () => this.goTo(i),
-        title: 'Question ' + (i + 1) + (s.flags[i] ? ' · flagged' : ''),
+        n: i + 1, style: st, state, flagged: isFlagged, onGo: () => this.goTo(i),
+        title: 'Question ' + (i + 1) + (isFlagged ? ' · flagged' : ''),
         // a corner wedge inside the tile: it cannot collide with its neighbour
         // the way the old 7px dot hanging off the corner did
         flagDot: { position: 'absolute', top: '0', right: '0', width: '0', height: '0', borderTop: '10px solid ' + accent, borderLeft: '10px solid transparent', borderTopRightRadius: '7px' }
