@@ -65,7 +65,9 @@
      go 1fr/0.74fr → 1.04fr/0.96fr, so the question slid sideways at the exact
      moment you started reading the explanation. */
   .qgrid{grid-template-columns:minmax(0,5fr) minmax(0,4fr)}
-  @media(max-width:1440px){ .qgrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} }
+  /* 1439.98, not 1440: max-width is inclusive, so a screen that is exactly
+     1440 wide would otherwise get the narrow layout meant for smaller ones. */
+  @media(max-width:1439.98px){ .qgrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} }
   @media(max-width:880px){ .qgrid{grid-template-columns:1fr} .toolhide{display:none !important} }
   /* Below 1100px there is not enough width for a 280px column beside a
      vignette, so the navigator becomes a slide-over with a scrim — the same
@@ -607,7 +609,7 @@ class Component extends DCLogic {
       .then(r => {
         const cr = r.headers.get('content-range') || '';
         const total = parseInt((cr.split('/')[1] || ''), 10);
-        if (total > this.SUBJECT_FALLBACK_LIMIT) this.setState({ cappedTotal: total });
+        if (total > 0) this.setState({ cappedTotal: total });
       }).catch(() => {});
   }
 
@@ -624,7 +626,11 @@ class Component extends DCLogic {
     // about to serve a capped slice instead of the topic. Count the topic first
     // so the student is told, rather than silently getting 20 of 92. A silent
     // cap is exactly what hid the split-session bug for weeks.
-    if (this.state.topic) this.countTopic(filter);
+    // Counted on BOTH paths: the topic path to prove the block is whole, the
+    // unbounded path because that is the one that really does cap, and it was
+    // the only one never counted — so the banner could not fire where it was
+    // needed and fired everywhere it was not.
+    this.countTopic(filter);
     // A TOPIC IS A BOUNDED SET, so it is served whole. The cap survives only for
     // the genuinely unbounded case — a whole course with no topic — where the
     // isCapped banner below explains itself. Capping a topic was the other half
@@ -1754,10 +1760,15 @@ class Component extends DCLogic {
       backTitle: 'Back to ' + (window.RecallNav && RecallNav.backLabel
         ? RecallNav.backLabel('Dashboard.dc.html') : 'dashboard'),
       showLoadError: !!s.loadErr, retryLoad: () => this.retryLoad(), retryLoadLabel: 'Try again',
-      isCapped: !!s.cappedTotal,
-      cappedMsg: s.cappedTotal
+      // Warn only when something was ACTUALLY left out. Removing the topic cap
+      // left this firing on every topic with more than 20 questions, so a
+      // student opening a whole, intact 92-question block was told across the
+      // top of it that the block could not be built. A false alarm on a paid
+      // product is worse than no alarm: it makes the true one unreadable.
+      isCapped: s.cappedTotal > this.QUESTIONS.length,
+      cappedMsg: s.cappedTotal > this.QUESTIONS.length
         ? ('Showing ' + this.QUESTIONS.length + ' of ' + s.cappedTotal + ' questions in ' +
-           (s.topic || 'this topic') + ' — the full block could not be built.')
+           (s.topic || 'this course') + ' — the full block could not be built.')
         : '',
       stemFigId: 'stem-fig-' + q.qid, explFigId: 'expl-fig-' + q.qid,
       correctStat: correct + ' · ' + (correctChoice.text.length > 22 ? correctChoice.text.slice(0, 20) + '…' : correctChoice.text),
