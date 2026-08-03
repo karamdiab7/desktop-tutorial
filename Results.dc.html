@@ -35,7 +35,7 @@
 
     <div style="display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:-.12px;color:rgba(0,0,0,.5);margin-bottom:18px">
       <a href="Dashboard.dc.html" style="color:#0066cc">Dashboard</a><span style="color:rgba(0,0,0,.3)">›</span>
-      <a href="Create Test.dc.html" style="color:#0066cc">{{ crumbLabel }}</a><span style="color:rgba(0,0,0,.3)">›</span>
+      <a href="Practice.dc.html" style="color:#0066cc">{{ crumbLabel }}</a><span style="color:rgba(0,0,0,.3)">›</span>
       <span>Results</span>
     </div>
 
@@ -126,7 +126,7 @@
           <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#2997ff;margin-bottom:10px">What to do next</div>
           <div style="display:flex;flex-direction:column;gap:12px">
             <sc-for list="{{ nextSteps }}" as="ns" hint-placeholder-count="3">
-              <a href="{{ ns.href }}" style="display:flex;align-items:center;gap:12px">
+              <a href="{{ ns.href }}" onClick="{{ ns.onClick }}" style="display:flex;align-items:center;gap:12px">
                 <span style="flex:none;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#2997ff"><i data-lucide="{{ ns.icon }}"></i></span>
                 <span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:500;letter-spacing:-.2px;color:#fff">{{ ns.title }}</span><span style="display:block;font-size:12px;letter-spacing:-.12px;color:rgba(255,255,255,.5)">{{ ns.sub }}</span></span>
                 <span style="flex:none;color:rgba(255,255,255,.4)">›</span>
@@ -145,7 +145,7 @@ class Component extends DCLogic {
   arcRef = React.createRef();
   numRef = React.createRef();
 
-  state = { spaced: false, set: null };
+  state = { spaced: false, set: null, retrying: false };
 
   SCORE = 72;
   CIRC = 515.2; // 2 * PI * 82
@@ -157,13 +157,16 @@ class Component extends DCLogic {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (aid && signedIn) {
       Promise.all([
-        RecallAuth.authedFetch('/rest/v1/attempts?id=eq.' + aid + '&select=total,answered,correct,duration_sec,mode,subject').then(r => r.json()),
+        RecallAuth.authedFetch('/rest/v1/attempts?id=eq.' + aid + '&select=total,answered,correct,duration_sec,mode,subject,subject_id,custom_test_id').then(r => r.json()),
         RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=eq.' + aid + '&select=topic,status,flagged').then(r => r.json())
       ]).then(([aRows, items]) => {
         const a = Array.isArray(aRows) && aRows[0];
         if (!a) { this.useLocalSet(); return; }
         const set = {
           total: a.total, answered: a.answered, correct: a.correct, timeSec: a.duration_sec, mode: a.mode, subject: a.subject,
+          // kept so "retry in exam mode" can rebuild THIS set rather than
+          // sending the student to a page that no longer builds arbitrary sets
+          subjectId: a.subject_id || null, customTestId: a.custom_test_id || null,
           items: (Array.isArray(items) ? items : []).map(it => ({ topic: it.topic, status: it.status, flagged: !!it.flagged }))
         };
         this.applySet(set);
@@ -177,6 +180,47 @@ class Component extends DCLogic {
     let set = null;
     try { const raw = localStorage.getItem('recall-last-set'); if (raw) { const s = JSON.parse(raw); if (s && s.total) set = s; } } catch (e) {}
     this.applySet(set);
+  }
+
+  // Retry the SAME questions in exam mode. This used to be a link to the test
+  // builder, which no longer builds arbitrary sets — that page is Revision now
+  // and only serves incorrect/flagged/due. The ids are still on the block the
+  // attempt came from, so the honest fix is to rebuild from those rather than
+  // drop a student on a page that cannot do what the button promised.
+  retryExam() {
+    const set = this.state.set || {};
+    if (this.state.retrying || !set.customTestId) return;
+    this.setState({ retrying: true });
+    const done = (testId) => {
+      try {
+        if (set.subject) localStorage.setItem('recall-subject', set.subject);
+        if (set.subjectId) localStorage.setItem('recall-subject-id', set.subjectId);
+        localStorage.removeItem('recall-topic');
+        if (testId) localStorage.setItem('recall-test-id', testId);
+        sessionStorage.setItem('recall-direct', '1');
+      } catch (e) {}
+      window.location.href = 'Question Bank.dc.html';
+    };
+    RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + encodeURIComponent(set.customTestId) +
+      '&select=pool,topics,subject,subject_id').then(r => r.json()).then(rows => {
+        const src = Array.isArray(rows) && rows[0];
+        const pool = src && Array.isArray(src.pool) ? src.pool : [];
+        if (!pool.length) { this.setState({ retrying: false }); return done(null); }
+        return RecallAuth.authedFetch('/rest/v1/custom_tests', {
+          method: 'POST', headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify({
+            user_id: RecallAuth.userId(),
+            subject_id: src.subject_id || set.subjectId, subject: src.subject || set.subject,
+            topics: Array.isArray(src.topics) ? src.topics : [],
+            title: 'Exam retry · ' + (src.subject || set.subject || 'set'),
+            question_count: pool.length, mode: 'exam', pool, done: 0
+          })
+        }).then(r => r.json()).then(out => {
+          const row = Array.isArray(out) ? out[0] : out;
+          if (window.RecallProgress) RecallProgress.changed();
+          done(row && row.id ? row.id : null);
+        });
+      }).catch(() => { this.setState({ retrying: false }); done(null); });
   }
 
   applySet(set) {
@@ -314,7 +358,18 @@ class Component extends DCLogic {
 
     let nextSteps;
     if (items) {
-      nextSteps = [{ icon: 'repeat', title: 'Retry this set in exam mode', sub: 'Same ' + set.total + ' items · timed, no feedback', href: 'Create Test.dc.html' }];
+      nextSteps = [];
+      // offered only when the block it came from is still there to rebuild from;
+      // a button that cannot keep its promise is worse than no button
+      if (set.customTestId) {
+        nextSteps.push({
+          icon: 'repeat',
+          title: s.retrying ? 'Building the set…' : 'Retry this set in exam mode',
+          sub: 'Same ' + set.total + ' items · timed, no feedback',
+          href: 'Question Bank.dc.html',
+          onClick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.retryExam(); }
+        });
+      }
       // weakest topic with at least one answered item
       const weak = systemsRaw.filter(sy => sy.total > 0 && sy.correct < sy.total)
         .sort((a, b) => (a.correct / a.total) - (b.correct / b.total))[0];
@@ -327,7 +382,7 @@ class Component extends DCLogic {
       if (unanswered > 0) nextSteps.push({ icon: 'circle-dashed', title: 'Finish the unanswered items', sub: unanswered + ' item' + (unanswered === 1 ? '' : 's') + ' still open in this set', href: 'Question Bank.dc.html' });
     } else {
       nextSteps = [
-        { icon: 'repeat', title: 'Retry this block in exam mode', sub: 'Same 40 items · timed, no feedback', href: 'Create Test.dc.html' },
+        { icon: 'repeat', title: 'Retry this block in exam mode', sub: 'Same 40 items · timed, no feedback', href: 'Practice.dc.html' },
         { icon: 'graduation-cap', title: 'Watch: Arrhythmias & the 12-lead ECG', sub: 'Your weakest topic today — 63%', href: 'Lectures.dc.html' },
         { icon: 'bookmark', title: 'Review your flagged valvular items', sub: 'Clear up the 4/7 you missed', href: 'Saved.dc.html' }
       ];

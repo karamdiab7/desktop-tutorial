@@ -10,6 +10,81 @@ just say "go".
 
 ---
 
+## AMENDMENTS — 2026-08-03, after commits f39c6aa / 35d6553
+
+The five blocks below still stand and their claims were re-verified against the
+code. Five commits landed after this was written, and three of them change what
+it assumes. **Read this section first; where it disagrees with a block below,
+this wins.**
+
+**Decisions now settled.** All five recommendations at the bottom are adopted
+(five highlight colours; exam mode hides explanation and correctness, keeps the
+timer; Lab values hidden until reference ranges exist; ~400ms Enter guard;
+navigator open by default and remembered). Plus: flag and save become one act,
+and the order of work is the one in the table at the end of this section.
+
+**a · No `is_flag` column (supersedes 4b).** `saved_questions` already has
+`flagged_at` (from `0001`, used only for ordering), so a second flag column
+beside it is confusing. `Saved.dc.html` deliberately renders a *"single flagged
+concept — one filter chip"*, and Revision's Flagged pool reads the whole table,
+so splitting the two forces it to pick a meaning. Instead `toggleFlag()` uses the
+same path `toggleSave()` already has, the runner's two buttons collapse into one,
+and the in-session `flags` map stays as the offline mirror. The real bug — a flag
+dying with the session — is fixed with no migration.
+
+**b · Block 1 must port the CURRENT renderer.** The line numbers quoted (539–578)
+have moved, and the table markup changed: explanation tables are now "Clean
+lines" — tinted uppercase header, no vertical rules, hairline dividers, figures
+at 130px in a soft frame with the caption beneath, no zebra. Copying the old
+markup would give Saved a second, older-looking table. Port what is in the file
+on the day, then diff the two blocks to prove they match.
+
+**c · Highlights need a text anchor, not bare offsets (amends 4a).** Storing
+`{target, start, end}` was sound while the content was frozen. It is not any
+more: the Admin Console now has a formatting toolbar, so stems and explanations
+get edited. Change one word early in a stem and every later highlight slides
+silently onto the wrong words. Store the highlighted substring plus a short
+prefix and suffix; on render, verify the text at those offsets still matches,
+re-locate once if not, and drop the highlight if that fails. A highlight that
+disappears is recoverable; one silently attached to the wrong sentence is not.
+
+Note also that offsets are into `RecallText.plain()`, which now strips `{i}`,
+`{/i}`, `{c:name}` and `{/c}` as well as `**` and `==`. Whatever computes run
+boundaries must use the same basis, or highlights inside coloured text land a few
+characters off. Assert that with a test before building the colour UI on it.
+
+**d · Exam mode and the navigator collide (amends 4d and 5).** Block 5 colours
+tiles from `submittedInfo`; block 4d hides correctness until the set ends. Built
+as written, the panel shows the student exactly what exam mode is hiding. While
+an exam-mode set is live the panel shows answered/unanswered only, and reveals
+the colours when it finishes.
+
+**e · A regression to fix first.** `Results.dc.html` offers "Retry this set in
+exam mode" and routes to `Create Test.dc.html` — which is now Revision and only
+builds incorrect/flagged/due, so it cannot rebuild an arbitrary set. Rebuild the
+block from the attempt's `custom_tests` pool instead. (It is also evidence for
+4d: the UI has been promising "timed, no feedback" while both modes behaved
+identically.)
+
+**f · Small things.** The highlights table should reference `auth.users(id)`, not
+`public.profiles(id)` — every other user-owned table in this schema does, with
+the `user_id = (select auth.uid())` policy shape used since `0030`. `?` needs
+Shift on most layouts, so match `event.key === '?'` rather than a key code. Load
+highlights once per subject, the way `loadSaved()` and `loadWhy()` already do in
+the runner.
+
+**Verification, honestly.** The Chrome extension is not connected, so none of
+this can be checked by looking at it. As much as possible moves into pure
+functions tested in the JScript harness already used for `RecallText.runs` and
+the Console toolbar — the per-tile `state` string, the filter predicate, the
+shortcut guards, the highlight offset mapping. The layout checks (1280, 1440,
+1366×768, the drawer below 1100px) have to be done by a human.
+
+**Revised order:** (0) these amendments, (1) the Results regression, (2) Block 5,
+(3) Block 3, then Block 1, Block 2, 4a, 4c, 4d, 4e as originally sequenced.
+
+---
+
 ## Block 1 — Saved & flagged shows no figures
 
 ### What is wrong
