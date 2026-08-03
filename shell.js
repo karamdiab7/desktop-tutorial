@@ -343,9 +343,15 @@
   //  - it is marked mode:'topic' so it does NOT consume the Create-a-test
   //    "Unused" pool (opening a topic is not the same as reserving its
   //    questions for a built test).
-  function goPractise(sub, topic) {
+  // opts.unusedOnly builds the block from the questions this student has not
+  // answered yet. Practice owns topics now, so it also owns the thing the test
+  // builder's "Unused" pool used to be the only way to get: a student who has
+  // done 80% of Cardiology should not have to wade through it to reach the 20%
+  // that is new.
+  function goPractise(sub, topic, opts) {
     if (!sub || !sub.name) return;
     if (!topic) { goSubject(sub); return; }
+    opts = opts || {};
     var A = window.RecallAuth;
     // hand-off used whether or not the block row is written
     var handoff = function (testId) {
@@ -366,17 +372,46 @@
       // an existing open block for this exact topic is resumed, never duplicated
       A.authedFetch('/rest/v1/custom_tests?user_id=eq.' + enc + '&subject_id=eq.' + sub.id +
         '&mode=eq.topic&completed_at=is.null&select=id,topics,question_count,done&order=created_at.desc')
-        .then(function (r) { return r.json(); })
+        .then(function (r) { return r.json(); }),
+      // only needed to subtract, so it is skipped for a whole-topic block
+      opts.unusedOnly
+        ? A.authedFetch('/rest/v1/question_responses?user_id=eq.' + enc + '&subject_id=eq.' +
+            sub.id + '&select=question_id').then(function (r) { return r.json(); })
+        : Promise.resolve([])
     ]).then(function (res) {
       var qs = Array.isArray(res[0]) ? res[0] : [];
       var ids = qs.map(function (q) { return q.id; }).filter(Boolean);
       if (!ids.length) { handoff(null); return; }
 
+      if (opts.unusedOnly) {
+        var seen = {};
+        (Array.isArray(res[2]) ? res[2] : []).forEach(function (r) {
+          if (r && r.question_id) seen[r.question_id] = true;
+        });
+        var fresh = ids.filter(function (id) { return !seen[id]; });
+        // nothing left unused: give the whole topic rather than an empty block,
+        // and let the page say so instead of starting something with no
+        // questions in it
+        if (fresh.length) ids = fresh;
+        else if (window.RecallToast) RecallToast.show('Nothing left unused in ' + topic + ' — showing the whole topic.');
+      }
+
       var open = (Array.isArray(res[1]) ? res[1] : []).filter(function (t) {
         var tp = Array.isArray(t.topics) ? t.topics : [];
         return tp.length === 1 && tp[0] === topic && (t.done || 0) < (t.question_count || 0);
       })[0];
-      if (open && open.id) { handoff(open.id); return; }   // resume, don't spawn a twin
+      // Resume wins, even over an unused-only request: an open block IS this
+      // student's place in the topic, and starting a parallel one would split
+      // their progress across two blocks for the same topic — the exact twin
+      // this guard exists to prevent. Say so rather than silently ignoring the
+      // choice they just made.
+      if (open && open.id) {
+        if (opts.unusedOnly && window.RecallToast) {
+          RecallToast.show('Picking up where you left off in ' + topic + '. Finish or delete that block to start a fresh-questions one.');
+        }
+        handoff(open.id);
+        return;
+      }
 
       A.authedFetch('/rest/v1/custom_tests', {
         method: 'POST', headers: { 'Prefer': 'return=representation' },
@@ -432,7 +467,9 @@
           title: resume ? 'Resume your open block' : (subjects.length ? 'Pick a topic or build a test' : 'Unlock a subject first'),
           onClick: function () { launchQuestionBank({ subjects: subjects, subjStats: subjStats, resume: resume }); } },
         link('Practice', 'Practice.dc.html', 'practice', 'Subjects, topic blocks and your tests'),
-        link('Create a test', 'Create Test.dc.html', 'build', 'Build a custom set'),
+        // The file is still Create Test.dc.html — the page became Revision, but
+        // the name is referenced two dozen times and a student never sees it.
+        link('Revision', 'Create Test.dc.html', 'build', 'Incorrect, flagged and due questions'),
         link('Lectures', 'Lectures.dc.html', 'play', 'Video library')
       ]}
     ];

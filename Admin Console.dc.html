@@ -2486,7 +2486,7 @@ class Component extends DCLogic {
     const PAGE = {
       overview: { title: 'Overview', sub: '' /* filled below once totals exist */ },
       questions: { title: 'Questions', sub: '', primary: ['New question', () => this.openNewQ()], secondary: ['Bulk import', () => { location.href = 'Question Import.dc.html'; }] },
-      pricing: { title: 'Courses', sub: "Each subject's details, pricing, and catalogue order. Drives Browse, Payment, Create Test, and the program funnel.", primary: ['Add course', () => this.addSubject()] },
+      pricing: { title: 'Courses', sub: "Each subject's details, pricing, and catalogue order. Drives Browse, Payment, Revision, and the program funnel.", primary: ['Add course', () => this.addSubject()] },
       programs: { title: 'Programs', sub: 'Universities and majors behind the student funnel. Courses assigned to a major only show for its students; unassigned courses are shared.' },
       topics: { title: 'Topics', sub: 'Create, rename, merge, and clean up topics per subject. Renames and merges update every question in the topic.' },
       lectures: { title: 'Lectures', sub: '', primary: ['Add lecture', () => this.openNewLec()] },

@@ -205,6 +205,7 @@
 
       <div class="blockgrid">
         <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;gap:6px">
           <button onClick="{{ b.onClick }}" style="{{ b.cardStyle }}">
             <span style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
               <span style="{{ b.badgeStyle }}">{{ b.status }}</span>
@@ -215,6 +216,14 @@
             <span style="display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:14px"><span style="{{ b.barStyle }}"></span></span>
             <span style="display:flex;align-items:center;justify-content:space-between;margin-top:9px"><span style="font-size:12px;letter-spacing:-.12px;color:rgba(0,0,0,.5)">{{ b.progress }}</span><span style="font-size:13px;font-weight:500;letter-spacing:-.15px;color:#0071e3">{{ b.action }} ›</span></span>
           </button>
+          <!-- Only the fresh questions. This is what the test builder's
+               "Unused" pool used to be the only way to get; topics live here
+               now, so this does too. Hidden when the whole topic is unused,
+               because then the card above already is it. -->
+          <sc-if value="{{ b.hasUnused }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ b.onUnused }}" style="{{ b.unusedStyle }}">{{ b.unusedLabel }}</button>
+          </sc-if>
+          </div>
         </sc-for>
       </div>
     </div>
@@ -422,14 +431,16 @@ class Component extends DCLogic {
   // "qbank:<subject>:topic:<topic>" instead of "qbank:test:<id>". Opening
   // Cardiology here and from the Dashboard produced two separate sessions with
   // separate answers. One launcher, one session.
-  launch(name, topic) {
+  launch(name, topic, unusedOnly) {
     const sub = this.subjByName(name); if (!sub) return;
-    if (topic) { RecallNav.goPractise(sub, topic); return; }
+    if (topic) { RecallNav.goPractise(sub, topic, { unusedOnly: !!unusedOnly }); return; }
     RecallNav.goSubject(sub);
   }
   startAll(name) { this.launch(name); }
 
-  // the real test builder lives on the Create Test page - route there with the subject preselected
+  // Revision (still Create Test.dc.html on disk) — route there with the subject
+  // preselected. Topics are this page's job; that page handles the questions
+  // you have already seen.
   openBuild(subject) {
     const sub = subject ? this.subjByName(subject) : null;
     if (sub) this.handoff(sub);
@@ -538,11 +549,20 @@ class Component extends DCLogic {
       const status = complete ? 'Completed' : started ? 'In progress' : 'Not started';
       const badgeColor = complete ? '#1a7f37' : started ? '#0071e3' : 'rgba(0,0,0,.4)';
       const badgeBg = complete ? '#e5f5ea' : started ? '#eaf3ff' : '#ededf2';
+      const unused = Math.max(0, total - done);
       return {
-        name: t.name, sub: '', count: total.toLocaleString() + ' Qs',
+        name: t.name,
+        // what is left, which is the question a student actually asks of a topic
+        sub: unused ? (unused.toLocaleString() + ' unused') : 'Every question attempted',
+        count: total.toLocaleString() + ' Qs',
         status, progress: complete ? 'All done' : started ? (done + ' / ' + total) : 'Ready',
         action: complete ? 'Review' : started ? 'Continue' : 'Start',
         onClick: () => this.launch(subjName, t.name),
+        // pointless before they have answered anything: the whole topic is unused
+        hasUnused: started && unused > 0,
+        unusedLabel: 'Start ' + unused.toLocaleString() + ' unused ›',
+        onUnused: () => this.launch(subjName, t.name, true),
+        unusedStyle: { width: '100%', height: '34px', borderRadius: '10px', border: '1px solid rgba(0,0,0,.1)', background: '#fff', color: '#0071e3', fontSize: '12.5px', fontWeight: '500', letterSpacing: '-.12px', fontFamily: 'inherit', cursor: 'pointer' },
         badgeStyle: { fontSize: '11px', fontWeight: '600', letterSpacing: '.02em', color: badgeColor, background: badgeBg, padding: '3px 9px', borderRadius: '980px' },
         barStyle: { display: 'block', height: '100%', width: pct + '%', background: complete ? '#1a7f37' : '#0071e3', borderRadius: '3px' },
         cardStyle: { display: 'block', width: '100%', textAlign: 'left', background: '#fff', border: 'none', borderRadius: '14px', padding: '16px 17px', cursor: 'pointer', fontFamily: 'inherit', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px' }
@@ -623,7 +643,7 @@ class Component extends DCLogic {
       subjName,
       subjMeta: (sid ? this.blocksFor(sid).length : 0) + ' topic blocks · ' + (sid ? this.subjTotal(sid).toLocaleString() : 0) + ' questions · ' + (sid ? this.subjPct(sid) : 0) + '% complete',
       blocks, startAll: () => this.startAll(subjName),
-      // the builder routes to the real Create Test page (single test-building flow)
+      // routes to Revision — one place for incorrect / flagged / due
       buildOpen: false,
       openBuild: () => this.openBuild(null), openBuildHere: () => this.openBuild(s.subject),
       closeBuild: () => {},

@@ -32,8 +32,8 @@
   <dc-import name="AppHeader" hint-size="100%,48px"></dc-import>
 
   <div style="max-width:980px;margin:0 auto;padding:34px 22px 80px">
-    <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Create a test</h1>
-    <p style="margin:0 0 26px;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">Pick a subject, choose the topics, then the questions you want to be tested on.</p>
+    <h1 style="margin:0 0 4px;font-size:34px;line-height:1.1;letter-spacing:-.8px;font-weight:600;font-family:var(--font-display,sans-serif)">Revision</h1>
+    <p style="margin:0 0 26px;font-size:17px;letter-spacing:-.37px;color:rgba(0,0,0,.56)">Go back over what you got wrong, flagged, or are due to see again. To work through a topic, use Practice.</p>
 
     <!-- the catalogue failed to load: an empty subject list would look like "you own nothing" -->
     <sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
@@ -160,8 +160,8 @@
           <button onClick="{{ goStart }}" disabled="{{ startDisabled }}" style="{{ startBtnStyle }}">{{ startLabel }}</button>
           <div style="text-align:center;font-size:12px;letter-spacing:-.12px;color:rgba(255,255,255,.42);margin-top:10px">{{ availableNote }}</div>
           <!-- Reset belongs here as much as on Practice: this is the page that
-               tells you nothing is left unused, so it should be the page that
-               can give the questions back. -->
+               tells you what you keep getting wrong, so it should be the page
+               that can wipe the slate. -->
           <sc-if value="{{ canReset }}" hint-placeholder-val="{{ false }}">
             <button onClick="{{ openReset }}" style="width:100%;margin-top:14px;height:38px;border-radius:980px;border:1px solid rgba(255,255,255,.22);background:none;color:rgba(255,255,255,.72);font-family:inherit;font-size:13.5px;letter-spacing:-.15px;cursor:pointer">Reset this course’s progress…</button>
           </sc-if>
@@ -175,11 +175,14 @@
 <script type="text/x-dc" data-dc-script data-props="{ &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 980 } }">
 class Component extends DCLogic {
   // Question pools, computed live from this user's attempt history + saved flags.
+  // This page builds REVISION: the questions you are meant to see again. Picking
+  // fresh questions by topic is Practice's job — it owns topic blocks, and
+  // offering the same thing here twice only made students wonder which one they
+  // were supposed to use. So "Unused" and "All questions" are gone.
   POOL_DEFS = [
-    { k: 'unused', name: 'Unused', desc: 'Not attempted yet' },
     { k: 'incorrect', name: 'Incorrect', desc: 'Your last answer was wrong' },
     { k: 'flagged', name: 'Flagged', desc: 'Marked for review' },
-    { k: 'all', name: 'All questions', desc: 'Everything in these topics' }
+    { k: 'due', name: 'Due today', desc: 'The schedule says you are about to forget these' }
   ];
 
   state = {
@@ -188,8 +191,8 @@ class Component extends DCLogic {
     // selected subject + its lazily-loaded topics/questions/history
     subject: null, subjectName: '',
     subjLoading: false, topics: [], topicSel: {},
-    subjQ: [], attempted: {}, incorrect: {}, flagged: {}, allocated: {},
-    pool: 'unused', mode: 'tutor', count: 40, saving: false
+    subjQ: [], attempted: {}, incorrect: {}, flagged: {}, due: {},
+    pool: 'incorrect', mode: 'tutor', count: 40, saving: false
   };
 
   componentDidMount() {
@@ -241,7 +244,7 @@ class Component extends DCLogic {
   }
 
   selectSubject(id, name) {
-    this.setState({ subject: id, subjectName: name, subjLoading: true, topics: [], topicSel: {}, subjQ: [], attempted: {}, incorrect: {}, flagged: {}, allocated: {}, pool: 'unused', count: 40 });
+    this.setState({ subject: id, subjectName: name, subjLoading: true, topics: [], topicSel: {}, subjQ: [], attempted: {}, incorrect: {}, flagged: {}, due: {}, pool: 'incorrect', count: 40 });
     const uid = RecallAuth.userId();
     // this subject's attempts → their items are a legacy source for the pools;
     // question_responses (0030) is authoritative and records every graded answer,
@@ -257,14 +260,9 @@ class Component extends DCLogic {
           RecallAuth.authedFetch('/rest/v1/questions?subject_id=eq.' + id + '&status=eq.Published&select=id,topic_id').then(r => r.json()),
           itemsP,
           RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json()),
-          RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id,correct').then(r => r.json()),
-          // every question already reserved by a test this student BUILT —
-          // allocation, not answering, is what makes a question "used".
-          // mode 'topic' blocks are excluded: opening a topic to practise is not
-          // the same as reserving its questions for a custom test.
-          RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&mode=neq.topic&select=pool').then(r => r.json())
+          RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&subject_id=eq.' + id + '&select=question_id,correct,due_at').then(r => r.json())
         ]);
-      }).then(([topicRows, qRows, itemRows, savedRows, respRows, testRows]) => {
+      }).then(([topicRows, qRows, itemRows, savedRows, respRows]) => {
         if (this.state.subject !== id) return; // a newer selection won the race
         const topics = (Array.isArray(topicRows) ? topicRows : []).map(t => ({ id: t.topic_id, name: t.topic, count: t.published_count || 0 }));
         // Nothing pre-ticked. Selecting every topic by default meant the common
@@ -294,12 +292,15 @@ class Component extends DCLogic {
           if (!r.correct) incorrect[r.question_id] = true; else delete incorrect[r.question_id];
         });
         const flagged = {}; (Array.isArray(savedRows) ? savedRows : []).forEach(s => { if (s.question_id) flagged[s.question_id] = true; });
-        const allocated = {};
-        (Array.isArray(testRows) ? testRows : []).forEach(t => {
-          const pool = Array.isArray(t.pool) ? t.pool : [];
-          pool.forEach(qid => { if (qid) allocated[qid] = true; });
+        // The spaced-repetition schedule (0036/0037) writes due_at on every
+        // answer. Dashboard's one-tap card reads it through due_review_ids,
+        // which also checks enrollment; here the rows are already in hand, so
+        // the same question is asked of the data directly.
+        const due = {}; const now = Date.now();
+        (Array.isArray(respRows) ? respRows : []).forEach(r => {
+          if (r.question_id && r.due_at && new Date(r.due_at).getTime() <= now) due[r.question_id] = true;
         });
-        this.setState({ subjLoading: false, topics, topicSel, subjQ, attempted, incorrect, flagged, allocated });
+        this.setState({ subjLoading: false, topics, topicSel, subjQ, attempted, incorrect, flagged, due });
       }).catch(() => { if (this.state.subject === id) this.setState({ subjLoading: false, topics: [], subjQ: [] }); });
   }
 
@@ -312,19 +313,25 @@ class Component extends DCLogic {
   setPool(p) { this.setState({ pool: p }); }
   buyLocked(name, id) { try { localStorage.setItem('recall-pay-subject', name); if (id) localStorage.setItem('recall-pay-subject-id', id); } catch (e) {} }
 
-  // question ids in the currently selected topics
-  selectedIds() { return this.state.subjQ.filter(q => this.state.topicSel[q.topic_id]).map(q => q.id); }
-  // ids matching a given pool within the selected topics
+  // Question ids the topic filter allows. Topics are a FILTER here now, not a
+  // way of choosing questions — picking questions by topic is Practice's job —
+  // so selecting none means every topic rather than none of them.
+  selectedIds() {
+    const s = this.state;
+    const anyPicked = s.topics.some(t => s.topicSel[t.id]);
+    return s.subjQ.filter(q => !anyPicked || s.topicSel[q.topic_id]).map(q => q.id);
+  }
+  // ids matching a given pool within the topic filter
   poolIds(pool) {
     const s = this.state;
     return this.selectedIds().filter(id => {
-      // "Unused" means never answered AND never handed out to a block: a question
-      // leaves this pool the moment it is allocated, so building two blocks in a
-      // row can never serve the same question twice.
-      if (pool === 'unused') return !s.attempted[id] && !s.allocated[id];
-      if (pool === 'incorrect') return !!s.incorrect[id];   // deliberately repeatable
-      if (pool === 'flagged') return !!s.flagged[id];       // deliberately repeatable
-      return true; // all
+      // All three are deliberately repeatable: these are questions you are meant
+      // to see again, and they leave on their own when you stop getting them
+      // wrong, unflag them, or answer them before the schedule comes round.
+      if (pool === 'incorrect') return !!s.incorrect[id];
+      if (pool === 'flagged') return !!s.flagged[id];
+      if (pool === 'due') return !!s.due[id];
+      return false;
     });
   }
   poolCount(pool) { return this.poolIds(pool).length; }
@@ -333,16 +340,18 @@ class Component extends DCLogic {
   // choosing. Same rules as poolIds(), but scoped to one topic and independent
   // of what is currently selected — otherwise every row would read 0 until you
   // ticked it, which is exactly when you need the number to decide.
+  // "Unused" moved to Practice with the topic blocks, so these are the review
+  // pools only.
   topicCounts(topicId) {
     const s = this.state;
     const ids = s.subjQ.filter(q => q.topic_id === topicId).map(q => q.id);
-    let unused = 0, incorrect = 0, done = 0;
+    let incorrect = 0, flagged = 0, due = 0;
     ids.forEach(id => {
-      if (!s.attempted[id] && !s.allocated[id]) unused++;
       if (s.incorrect[id]) incorrect++;
-      if (s.attempted[id]) done++;
+      if (s.flagged[id]) flagged++;
+      if (s.due[id]) due++;
     });
-    return { total: ids.length, unused, incorrect, done };
+    return { total: ids.length, incorrect, flagged, due };
   }
 
   nav(label) {
@@ -375,16 +384,18 @@ class Component extends DCLogic {
     const topics = topicList.map(t => {
       const on = !!st.topicSel[t.id];
       const c = this.topicCounts(t.id);
-      // "47 unused" is the number that decides whether this topic is worth
-      // picking; "all used" is worth saying outright rather than showing a 0.
-      const parts = [c.total.toLocaleString() + ' total'];
-      parts.push(c.unused > 0 ? c.unused.toLocaleString() + ' unused' : 'all used');
+      // What this topic has waiting for you to revise. A topic with nothing in
+      // any pool is worth saying outright rather than showing three zeroes.
+      const parts = [];
       if (c.incorrect > 0) parts.push(c.incorrect.toLocaleString() + ' incorrect');
+      if (c.flagged > 0) parts.push(c.flagged.toLocaleString() + ' flagged');
+      if (c.due > 0) parts.push(c.due.toLocaleString() + ' due');
+      const empty = !parts.length;
       return {
         name: t.name,
         count: (t.count || 0).toLocaleString(),
-        breakdown: parts.join(' · '),
-        exhausted: c.total > 0 && c.unused === 0,
+        breakdown: empty ? 'nothing to revise yet' : parts.join(' · '),
+        exhausted: empty,
         onClick: () => this.toggleTopic(t.id), style: chip(on), checkStyle: check(on), check: on ? '✓' : ''
       };
     });
@@ -393,7 +404,11 @@ class Component extends DCLogic {
     const subjLabel = st.subjectName || 'this subject';
     const topicsHint = st.subjLoading ? 'Loading topics…'
       : topicList.length === 0 ? 'No topics in ' + subjLabel + ' yet.'
-      : selTopicCount === 0 ? 'Select at least one topic within ' + subjLabel + '.'
+      // A filter, not a chooser: nothing ticked means the whole course, which is
+      // the sane default for "revise what I got wrong". C1 un-ticked everything
+      // because ticking all eight silently built a course-wide test out of fresh
+      // questions — a different control with a different risk.
+      : selTopicCount === 0 ? 'All topics in ' + subjLabel + ' — tick any to narrow it down.'
       : selTopicCount + ' of ' + topicList.length + ' topics in ' + subjLabel;
 
     // STEP 3 — question type (live pool sizes)
@@ -407,7 +422,8 @@ class Component extends DCLogic {
     const maxCount = Math.max(5, Math.min(80, Math.floor(avail / 5) * 5)) || 5;
     const count = Math.min(st.count, maxCount);
     const poolName = (this.POOL_DEFS.find(p => p.k === st.pool) || {}).name || '';
-    const canStart = !st.saving && selTopicCount > 0 && avail > 0;
+    // no topic requirement any more — an empty filter is a valid filter
+    const canStart = !st.saving && avail > 0;
 
     return {
       yes: true, n12: 12,
@@ -431,25 +447,23 @@ class Component extends DCLogic {
       count, maxCount, availLabel: maxCount,
       onCount: (e) => this.setState({ count: parseInt(e.target.value, 10) }),
       subjectSummary: st.subjectName || '—',
-      topicSummary: allTopicsOn ? 'All (' + topicList.length + ')' : selTopicCount + ' selected',
+      topicSummary: selTopicCount === 0 ? 'All (' + topicList.length + ')'
+        : allTopicsOn ? 'All (' + topicList.length + ')' : selTopicCount + ' selected',
       poolSummary: poolName + ' · ' + avail.toLocaleString(),
       modeSummary: st.mode === 'tutor' ? 'Tutor' : 'Exam',
-      availableNote: st.saving ? 'Creating your test…'
-        : selTopicCount === 0 ? 'Pick a topic to continue'
-        // honest exhaustion: never silently repeat questions the student has already been given
-        : avail === 0 ? (st.pool === 'unused'
-            ? 'No unused questions left in these topics — every one is already in a block. Try another topic or the Incorrect/Flagged pools.'
-            : 'No questions match these filters yet.')
-        : avail < count ? ('Only ' + avail.toLocaleString() + ' ' + poolName.toLowerCase() + ' question' + (avail === 1 ? '' : 's') + ' left in these topics — your block will use all of them.')
-        // say what is left AFTER this block, not just what matches now — the
-        // whole point of the Unused pool is knowing how much of the topic is
-        // still ahead of you
-        : (avail.toLocaleString() + ' available · ' +
-           (st.pool === 'unused'
-             ? (Math.max(0, avail - count).toLocaleString() + ' will remain unused after this block')
-             : ('using ' + count + ' of them'))),
+      availableNote: st.saving ? 'Building your revision…'
+        // An empty pool is good news here, not an error: it means there is
+        // nothing of that kind left to revise. Say which, so the student knows
+        // to try another pool rather than thinking the page is broken.
+        : avail === 0 ? (st.pool === 'incorrect'
+            ? 'Nothing you are currently getting wrong' + (selTopicCount ? ' in these topics' : '') + '. Try Flagged or Due today.'
+            : st.pool === 'flagged'
+            ? 'Nothing flagged' + (selTopicCount ? ' in these topics' : '') + ' yet — flag a question while answering to collect it here.'
+            : 'Nothing due yet' + (selTopicCount ? ' in these topics' : '') + '. The schedule brings questions back as you are about to forget them.')
+        : avail < count ? ('Only ' + avail.toLocaleString() + ' ' + poolName.toLowerCase() + ' question' + (avail === 1 ? '' : 's') + ' — your block will use all of them.')
+        : (avail.toLocaleString() + ' available · using ' + count + ' of them'),
       startDisabled: !canStart,
-      startLabel: st.saving ? 'Creating…' : canStart ? 'Start ' + count + '-question test ›' : 'Select a topic',
+      startLabel: st.saving ? 'Building…' : canStart ? 'Revise ' + count + ' question' + (count === 1 ? '' : 's') + ' ›' : 'Nothing to revise',
       startBtnStyle: { width: '100%', height: '50px', borderRadius: '11px', border: 'none', background: canStart ? accent : 'rgba(255,255,255,.18)', color: '#fff', fontSize: '16px', fontWeight: '600', letterSpacing: '-.3px', fontFamily: 'inherit', cursor: canStart ? 'pointer' : 'default' },
       goStart: () => this.goStart(count),
       // the shared reset (shell.js) — this page only says which course it is
@@ -468,8 +482,11 @@ class Component extends DCLogic {
   goStart(count) {
     const st = this.state;
     if (st.saving || !st.signedIn) return;
-    const selTopics = st.topics.filter(t => st.topicSel[t.id]);
-    if (selTopics.length === 0) return;
+    // No topics ticked is a valid filter now — it means the whole course — so
+    // the block records every topic it could have drawn from rather than an
+    // empty list that would read as "no topics" on Practice.
+    const picked = st.topics.filter(t => st.topicSel[t.id]);
+    const selTopics = picked.length ? picked : st.topics;
     // pick the pool, shuffle, and take `count`
     let ids = this.poolIds(st.pool);
     if (ids.length === 0) return;
@@ -500,8 +517,8 @@ class Component extends DCLogic {
     }).then(r => r.json()).then(rows => {
       const row = Array.isArray(rows) ? rows[0] : rows;
       try { if (row && row.id) localStorage.setItem('recall-test-id', row.id); } catch (e) {}
-      // allocating questions to a block is what makes them "used", so every
-      // cached unused-count is now wrong — here and in any other open tab
+      // a new block changes what Practice has left to offer, so every cached
+      // count is now wrong — here and in any other open tab
       if (window.RecallProgress) RecallProgress.changed();
       handoff();
     }).catch(() => handoff());
