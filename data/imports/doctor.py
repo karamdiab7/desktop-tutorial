@@ -159,12 +159,27 @@ def main():
     print("\nfiles vs database   (the console is authoritative)")
     only_db = [q["id"] for q in rows if q["id"] not in files]
     only_file = [qid for qid in files if qid not in {r["id"] for r in rows}]
-    diverged = []
+    # A question recorded as deliberately unanswered is EXPECTED to differ on the
+    # answer fields: the repo holds the reviewed blank while the console editor
+    # fills in whatever it defaults to. Reporting that as console work the repo
+    # has not captured is how a known-and-accepted state turns into noise that
+    # gets scrolled past — the same reasoning that put these in
+    # answer-overrides.json in the first place.
+    #
+    # Narrow on purpose. Only these two fields, only for these ids: if such a
+    # question diverges on its stem, its status or its explanation, that IS real
+    # console work and still fails.
+    EXPECTED = ("choices", "correct")
+    diverged, excused = [], []
     for r in rows:
         f = files.get(r["id"])
         if not f:
             continue
         d = [k for k in GUARDED if not same(to_admin(r, {}).get(k), f.get(k))]
+        if r["id"] in ok_blank:
+            if [k for k in d if k in EXPECTED]:
+                excused.append(r["id"])
+            d = [k for k in d if k not in EXPECTED]
         if d:
             diverged.append((r["id"], d))
     if args.course:
@@ -176,6 +191,11 @@ def main():
     if diverged:
         print("        -> console work the repo has not captured. Run:")
         print("           python data/imports/pull_course_edits.py <course> --apply")
+    if excused:
+        # listed, not hidden: the same treatment the answer check gives them
+        line(True, "answer fields left as reviewed", "%d" % len(excused))
+        for qid in excused[:5]:
+            print("        %-14s console editor filled it in; the repo keeps the blank" % qid)
     line(True, "in database only", "%d" % len(only_db))
     line(True, "in files only", "%d" % len(only_file))
     for qid in only_file[:8]:

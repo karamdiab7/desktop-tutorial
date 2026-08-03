@@ -5876,7 +5876,7 @@
       },
       {
         "type": "text",
-        "value": "Jaundice characterized by both pale (acholic) stools and dark urine typically points to a post-hepatic (obstructive) pattern of hyperbilirubinemia. Conjugated bilirubin is water-soluble and excreted via the biliary system into the gastrointestinal tract, where gut bacteria convert it into stercobilin, giving stool its normal brown color. When a mechanical obstruction blocks the biliary tree, bilirubin cannot reach the duodenum, resulting in pale, clay-colored stools. Concurrently, the excess conjugated bilirubin backs up into the bloodstream and is filtered by the kidneys, spilling into the urine and causing a dark, tea-colored appearance."
+        "value": "Jaundice characterized by both pale (acholic) stools and dark urine typically points to a post-hepatic (obstructive) pattern of hyperbilirubinemia. Conjugated bilirubin is water-soluble and excreted via the biliary system into the gastrointestinal tract, where gut bacteria convert it into stercobilin, giving stool its normal brown color. When a mechanical obstruction blocks the biliary tree, bilirubin cannot reach the duodenum, resulting in pale, clay-colored stools. Concurrently, the excess conjugated bilirubin backs up into the bloodstream and is filtered by the kidneys, spilling into the urine and causing a dark, tea-colored **{c:blue}{i}appearance{/i}{/c}**."
       },
       {
         "type": "text",

@@ -180,15 +180,38 @@ def main():
             where[q["id"]] = slug
             private[q["id"]] = {k: q[k] for k in PRIVATE if k in q}
 
+    # Questions reviewed as deliberately unanswered. answer-overrides.json
+    # records these with "letter": null — the item is not really
+    # multiple-choice, so it is left without an answer ON PURPOSE.
+    #
+    # The console still shows such a question as a question, and its editor will
+    # happily put an option and an answer on it: mcq-21357 came back as
+    # "Choose it" / "Choose the above" with A correct. Pulling that in would
+    # overwrite a recorded human decision with an editor default, in a bank
+    # students pay for. Only the two answer fields are held back — everything
+    # else about the question pulls normally, so a real console edit to its
+    # stem or explanation is still captured.
+    KEEP = ("choices", "correct")
+    unanswered = set()
+    ovr = os.path.join(cdir, "answer-overrides.json")
+    if os.path.isfile(ovr):
+        for k, v in json.load(open(ovr, encoding="utf-8")).items():
+            if k != "_readme" and isinstance(v, dict) and v.get("letter") is None:
+                unanswered.add("mcq-" + k)
+
     rows = fetch(get_key(), subject)
     print("database: %d question(s) in %r" % (len(rows), subject))
     print("on disk : %d question(s)" % len(on_disk))
 
-    changed, added, moved = [], [], []
+    changed, added, moved, held = [], [], [], []
     by_slug = {}
     for row in rows:
         qid = row["id"]
         rec = to_admin(row, private.get(qid, {}))
+        if qid in unanswered and qid in on_disk:
+            for k in KEEP:
+                rec[k] = on_disk[qid].get(k)
+            held.append(qid)
         slug = slugify(rec["topic"])
         by_slug.setdefault(slug, []).append(rec)
 
@@ -224,6 +247,10 @@ def main():
         print("  > %-12s %s -> %s" % (qid, a, b))
     for qid, slug in removed[:20]:
         print("  - %-12s %s" % (qid, slug))
+    if held:
+        print("\nheld back (reviewed as deliberately unanswered) : %d" % len(held))
+        for qid in held[:10]:
+            print("  = %-12s answer fields kept as reviewed, not pulled" % qid)
 
     if not (changed or added or moved or removed):
         print("\nfiles already match the database — nothing to pull.")

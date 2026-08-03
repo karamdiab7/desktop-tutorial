@@ -157,10 +157,16 @@ offline, and it syncs when they're back online.
 - **Change your Supabase key** — it appeared on screen in old screenshots. Only
   you can do this.
 - **Turn on leaked-password protection** — one toggle in Supabase settings.
-- **The 640 new questions** are imported but unpublished. They need the flagged
-  answers and figures reviewed, then publishing.
-- **107 questions have broken images** — they should stay unpublished until
-  fixed.
+
+Two items that used to live here are done, and are recorded rather than deleted
+because a stale "still outstanding" list is worse than none — anyone reading it
+would act on something that is no longer true:
+
+- ~~The 640 new questions are imported but unpublished.~~ **Done.** All 1044
+  questions across both courses are `Published`.
+- ~~107 questions have broken images.~~ **Done.** Every figure is self-hosted:
+  928 storage objects referenced, none missing, no third-party URLs in either
+  the database or the repo files. `python data/imports/doctor.py` is the check.
 
 ---
 
