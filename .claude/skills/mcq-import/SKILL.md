@@ -68,19 +68,40 @@ choices, correct answer (`options[].is_correct`) and the explanation as HTML,
 so nothing is OCR'd or guessed.
 
 `tools/mcqology-session-exporter.user.js` (Tampermonkey). Install it, open the
-session, **page through every question**, then click the green button. It writes
-one file per session: `{ data: [...], images: {src: dataURI}, meta, session_id }`.
+session, **ANSWER every question** (see below), then click the green button. It
+writes one file per session:
+`{ data: [...], images: {src: dataURI}, meta, session_id }`.
 
-Two properties the rest of the pipeline depends on:
+> ### ANSWER THE SESSION. Do not just page through it.
+>
+> Each option carries `percentage` — the share of people who picked it. The site
+> only sends it for a question **you have already answered**; browsing past a
+> question returns `percentage: null`. That is deliberate on their side, since
+> the top option is the correct one ~98% of the time.
+>
+> So a capture made by paging looks complete, imports cleanly, and is silently
+> missing every statistic. It happened to **1100 of 1677 questions** across three
+> courses, and it was not noticed for months. It cannot be recovered afterwards
+> except by answering those questions again.
+>
+> The exporter now reports `N with stats` on the button and **refuses a FULL
+> export when that is zero**. TEXT ONLY is never blocked — a repair capture
+> legitimately has none.
+
+Three properties the rest of the pipeline depends on:
 
 - `explanation` is stored **verbatim as HTML**. `<strong>`, `<mark>`, `bgcolor`
   and `rowspan` live in there — strip them at capture and the emphasis and table
   structure are **unrecoverable**.
 - figure keys in `images` must match what `norm_src()` builds (canonical
   `https://www.mcqology.com` origin).
+- `options[].percentage` is the answer distribution and seeds the cohort
+  statistics (peer percentages, automatic wrong-key detection). Present only if
+  the question was answered before export.
 
-The button shows `captured / total`. If they disagree, keep paging — stage 0
-will catch it, but only if you run it.
+The button shows `captured / total · N with stats`. If captured and total
+disagree, keep paging. If `with stats` is below the captured count, you browsed
+past those questions rather than answering them.
 
 **PDF path**, for questions that exist only on paper:
 

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MCQology Session Exporter (777Uni)
 // @namespace    777uni
-// @version      3.3
+// @version      3.4
 // @description  Downloads a whole question session as ONE self-contained JSON: all questions/pages in order, plus every figure embedded as base64.
 // @match        https://www.mcqology.com/*
 // @match        https://mcqology.com/*
@@ -28,6 +28,14 @@
 //               the repair for you, or when you need to send the file anywhere.
 //               ~50x smaller, and loses nothing a repair needs: emphasis and
 //               table structure live entirely in the `explanation` HTML.
+//
+// Changes in 3.4:
+//   - the button now reports how many questions carry the ANSWER DISTRIBUTION
+//     (options[].percentage), and the FULL export refuses when that is zero.
+//     The site only sends the distribution for a question you have already
+//     answered, so a session captured by browsing looks complete and silently
+//     has no statistics. That happened to 1100 of 1677 questions across three
+//     courses before anyone noticed. ANSWER THE SESSION, THEN EXPORT.
 //
 // Changes in 3.3:
 //   - added the TEXT ONLY button (see above).
@@ -136,6 +144,33 @@
     return out;
   }
 
+  // HOW MANY QUESTIONS CARRY THE ANSWER DISTRIBUTION.
+  //
+  // Each option has a `percentage` — the share of people who picked it. The site
+  // only sends it for a question you have ALREADY ANSWERED, which is sensible on
+  // their side: the top option is the correct one ~98% of the time, so sending it
+  // early would give the answer away.
+  //
+  // That makes the distribution silently conditional on how the session was
+  // worked, and it has already cost us: of 1677 questions captured across three
+  // courses, 1100 came back with no distribution at all, and every single one of
+  // those was unanswered when it was exported. Nobody noticed for months, because
+  // an export with no statistics looks exactly like an export with them.
+  //
+  // It cannot be recovered afterwards except by answering the questions again.
+  function statsCount(merged) {
+    var n = 0;
+    merged.forEach(function (q) {
+      var opts = q && q.options;
+      if (!opts || !opts.length) return;
+      for (var i = 0; i < opts.length; i++) {
+        if (!opts[i] || opts[i].percentage === null || opts[i].percentage === undefined) return;
+      }
+      n++;
+    });
+    return n;
+  }
+
   function download(payload, name) {
     var blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
     var a = document.createElement('a');
@@ -203,16 +238,31 @@
         wrap.appendChild(lite);
       }
 
-      var count = mergedFor(sid).length;
+      var merged0 = mergedFor(sid);
+      var count = merged0.length;
+      var withStats = statsCount(merged0);
       var total = (metaStore[sid] || {}).total;
       // captured vs total makes a half-paged session obvious BEFORE it is
-      // downloaded and imported as if it were the whole thing
+      // downloaded and imported as if it were the whole thing; "with stats"
+      // does the same for the answer distribution, which is invisible otherwise
       btn.textContent = '⬇ Full session ' + sid + ' (' + count
-        + (total ? ' / ' + total : '') + ' Q) + figures';
+        + (total ? ' / ' + total : '') + ' Q · ' + withStats + ' with stats) + figures';
       lite.textContent = '⬇ Text only (small — for a repair)';
+      // green only when every captured question carries its distribution
+      btn.style.background = withStats === 0 ? '#c0392b'
+                           : withStats < count ? '#d68910' : '#22bb77';
 
       btn.onclick = function () {
         var merged = mergedFor(sid);
+        // A full export with no distribution at all is a capture that will look
+        // complete, import cleanly, and quietly be missing the statistics — so
+        // it is refused rather than warned about. TEXT ONLY is never blocked: a
+        // repair capture legitimately has none.
+        if (statsCount(merged) === 0) {
+          btn.textContent = '✋ no answer stats — answer the questions first, then export';
+          setTimeout(function () { showButton(sid); }, 4500);
+          return;
+        }
         var urls = figureUrls(merged);
         btn.disabled = true;
         btn.textContent = '⏳ fetching ' + urls.length + ' figures…';
@@ -227,7 +277,7 @@
                                 meta: metaStore[sid] || {}, session_id: sid },
                               'mcqology_session_' + sid + '.json');
           btn.disabled = false;
-          btn.textContent = '✅ full: ' + count + ' Q, '
+          btn.textContent = '✅ full: ' + count + ' Q, ' + withStats + ' with stats, '
             + Object.keys(images).length + ' figures, ' + mb(size);
         });
       };
