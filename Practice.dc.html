@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804"></script>
-<script src="./supabase-client.js?v=20260804"></script>
-<script src="./shell.js?v=20260804"></script>
+<script src="./support.js?v=20260804b"></script>
+<script src="./supabase-client.js?v=20260804b"></script>
+<script src="./shell.js?v=20260804b"></script>
 </head>
 <body>
 <x-dc>
@@ -108,7 +108,7 @@
           <sc-for list="{{ libSubjects }}" as="c" hint-placeholder-count="2">
             <button onClick="{{ c.onClick }}" style="{{ c.cardStyle }}">
               <span style="display:flex;align-items:flex-start;gap:14px">
-                <span style="{{ c.iconStyle }}">{{ c.tag }}</span>
+                <sc-if value="{{ c.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ c.logoUrl }}" alt="{{ c.logoAlt }}" style="{{ c.logoStyle }}"></sc-if><sc-if value="{{ c.noLogo }}" hint-placeholder-val="{{ true }}"><span style="{{ c.iconStyle }}">{{ c.tag }}</span></sc-if>
                 <span style="flex:1;min-width:0;text-align:left">
                   <span class="{{ skCls }}" style="display:block;font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</span>
                   <span class="{{ skCls }}" style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.meta }}</span>
@@ -145,7 +145,7 @@
           <sc-for list="{{ myTestGroups }}" as="g" hint-placeholder-count="2">
             <div>
               <div style="display:flex;align-items:center;gap:9px;margin-bottom:11px">
-                <span style="{{ g.tagStyle }}">{{ g.tag }}</span>
+                <sc-if value="{{ g.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ g.logoUrl }}" alt="{{ g.logoAlt }}" style="{{ g.logoStyle }}"></sc-if><sc-if value="{{ g.noLogo }}" hint-placeholder-val="{{ true }}"><span style="{{ g.tagStyle }}">{{ g.tag }}</span></sc-if>
                 <span style="font-size:14.5px;font-weight:600;letter-spacing:-.2px;color:#1d1d1f">{{ g.subject }}</span>
                 <span style="font-size:12px;letter-spacing:-.1px;color:rgba(0,0,0,.4)">{{ g.countLabel }}</span>
               </div>
@@ -202,8 +202,7 @@
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex:none">
           <button onClick="{{ openReset }}" title="Reset this course's progress" style="display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:980px;background:#fff;color:#1d1d1f;font-size:14px;font-weight:500;letter-spacing:-.15px;border:1px solid rgba(0,0,0,.14);font-family:inherit;cursor:pointer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Reset</button>
-          <button onClick="{{ openBuildHere }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:980px;background:#fff;color:#0071e3;font-size:14.5px;font-weight:500;letter-spacing:-.2px;border:1px solid rgba(0,113,227,.35);font-family:inherit;cursor:pointer"><span style="font-size:17px;line-height:1">+</span>New revision block</button>
-          <button onClick="{{ startAll }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;border:none;font-family:inherit;cursor:pointer">Practise all topics</button>
+          <button onClick="{{ openBuildHere }}" style="flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.2px;border:none;font-family:inherit;cursor:pointer"><span style="font-size:17px;line-height:1">+</span>New revision block</button>
         </div>
       </div>
 
@@ -309,13 +308,6 @@ class Component extends DCLogic {
     subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRows: [],
     savedCount: 0, navCtx: null };
 
-  META = {
-    'Cardiovascular System': { tag: 'CV', hue: '#ff453a' },
-    'Respiratory System': { tag: 'RS', hue: '#2997ff' },
-    'Internal Medicine': { tag: 'IM', hue: '#30d158' },
-    'Surgery': { tag: 'SU', hue: '#ff9f0a' },
-    'Nervous System': { tag: 'NS', hue: '#bf5af2' }
-  };
 
   componentDidMount() {
     this.load();
@@ -353,7 +345,7 @@ class Component extends DCLogic {
     if (cached) this.setState({ loading: false, signedIn: true, hasData: true, ...cached });
     Promise.all([
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=year,major_id').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,major_id').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,year,published_count,active,major_id,university_id').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/topic_stats?select=subject_id,topic_id,topic,published_count&order=topic').then(r => r.json()),
       // user_topic_progress (migration 0026): DISTINCT questions per topic, all
@@ -362,7 +354,9 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,topic,questions_done,questions_correct').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,topics,title,question_count,mode,done,completed_at,created_at&order=created_at.desc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject').then(r => r.json())
+      RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject').then(r => r.json()),
+      // university logos, so a course is badged with its own university's mark
+      RecallBrand.load()
     ]).then(([profRows, stats, enrolls, topicRows, topicProg, tests, progress, saved]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
@@ -371,7 +365,7 @@ class Component extends DCLogic {
         if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) active[e.subject_id] = true;
       });
       const allSubjects = (Array.isArray(stats) ? stats : []).filter(x => x.active !== false)
-        .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, majorId: x.major_id || null, count: x.published_count || 0 }));
+        .map(x => ({ id: x.subject_id, name: x.subject, year: x.year, majorId: x.major_id || null, universityId: x.university_id || null, count: x.published_count || 0 }));
       const subjects = allSubjects.filter(x => active[x.id]);
       const topicsBySubject = {};
       (Array.isArray(topicRows) ? topicRows : []).forEach(t => {
@@ -463,7 +457,11 @@ class Component extends DCLogic {
     if (topic) { RecallNav.goPractise(sub, topic, { unusedOnly: !!unusedOnly }); return; }
     RecallNav.goSubject(sub);
   }
-  startAll(name) { this.launch(name); }
+  // "Practise all topics" was here. It called launch() with no topic, which
+  // meant goSubject — on the very page you were already looking at. So the one
+  // button offering a whole-course block quietly did nothing at all, which is
+  // the only reason nobody noticed it was offering the wrong thing. A course is
+  // entered by topic block or by a Revision block; there is no third way.
 
   // Revision (still Create Test.dc.html on disk) — route there with the subject
   // preselected. Topics are this page's job; that page handles the questions
@@ -530,12 +528,14 @@ class Component extends DCLogic {
     const libSubjects = (libLoading
       ? [{ id: '_sk1', name: 'Subject placeholder' }, { id: '_sk2', name: 'Subject placeholder' }]
       : s.subjects).map(sub => {
-      const m = this.META[sub.name] || { tag: sub.name.slice(0, 2).toUpperCase(), hue: '#0071e3' };
+      const m = RecallBrand.forSubject(sub);
       const pct = this.subjPct(sub.id);
       const blocks = this.blocksFor(sub.id);
       const started = blocks.filter(t => this.topicDone(t, sub.id) > 0).length;
       return {
         name: sub.name, tag: m.tag, pct: pct + '%',
+        hasLogo: m.hasLogo, noLogo: m.noLogo, logoUrl: m.logoUrl, logoAlt: m.uniName,
+        logoStyle: RecallBrand.tile(46, 12),
         meta: this.subjTotal(sub.id).toLocaleString() + ' questions',
         blocksMeta: started + ' of ' + blocks.length + ' topics started',
         ringOffset: (RING * (1 - pct / 100)).toFixed(1),
@@ -664,10 +664,15 @@ class Component extends DCLogic {
         const order = s.subjects.map(x => x.name);
         Object.keys(bySubj).forEach(k => { if (order.indexOf(k) === -1) order.push(k); });
         return order.filter(name => bySubj[name] && bySubj[name].length).map(name => {
-          const m = this.META[name] || { tag: (name || '?').slice(0, 2).toUpperCase(), hue: '#0071e3' };
+          // the block list groups by course NAME, so find the row to get its
+          // university rather than inventing a second source of truth
+          const subRow = (s.subjects || []).filter(x => x.name === name)[0] || { name };
+          const m = RecallBrand.forSubject(subRow);
           const items = bySubj[name].map(mapTest);
           return {
             subject: name, tag: m.tag,
+            hasLogo: m.hasLogo, noLogo: m.noLogo, logoUrl: m.logoUrl, logoAlt: m.uniName,
+            logoStyle: RecallBrand.tile(26, 8),
             countLabel: items.length + ' test' + (items.length === 1 ? '' : 's'),
             tagStyle: { flex: 'none', width: '26px', height: '26px', borderRadius: '8px', background: m.hue + '1a', color: m.hue, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '700', letterSpacing: '-.2px' },
             items
@@ -681,7 +686,7 @@ class Component extends DCLogic {
       backToLibrary: () => this.backToLibrary(),
       subjName,
       subjMeta: (sid ? this.blocksFor(sid).length : 0) + ' topic blocks · ' + (sid ? this.subjTotal(sid).toLocaleString() : 0) + ' questions · ' + (sid ? this.subjPct(sid) : 0) + '% complete',
-      blocks, startAll: () => this.startAll(subjName),
+      blocks,
       // routes to Revision — one place for incorrect / flagged / due
       buildOpen: false,
       openBuild: () => this.openBuild(null), openBuildHere: () => this.openBuild(s.subject),

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804"></script>
-<script src="./supabase-client.js?v=20260804"></script>
-<script src="./shell.js?v=20260804"></script>
+<script src="./support.js?v=20260804b"></script>
+<script src="./supabase-client.js?v=20260804b"></script>
+<script src="./shell.js?v=20260804b"></script>
 </head>
 <body>
 <x-dc>
@@ -82,7 +82,7 @@
         <sc-for list="{{ subjectCards }}" as="c" hint-placeholder-count="2">
           <button onClick="{{ c.onClick }}" style="{{ c.cardStyle }}">
             <span style="display:flex;align-items:flex-start;gap:14px">
-              <span style="{{ c.iconStyle }}">{{ c.tag }}</span>
+              <sc-if value="{{ c.hasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ c.logoUrl }}" alt="{{ c.logoAlt }}" style="{{ c.logoStyle }}"></sc-if><sc-if value="{{ c.noLogo }}" hint-placeholder-val="{{ true }}"><span style="{{ c.iconStyle }}">{{ c.tag }}</span></sc-if>
               <span style="flex:1;min-width:0;text-align:left">
                 <span style="display:block;font-size:18px;font-weight:600;letter-spacing:-.3px;color:#1d1d1f">{{ c.name }}</span>
                 <span style="display:block;font-size:13px;letter-spacing:-.15px;color:rgba(0,0,0,.5);margin-top:2px">{{ c.total }} saved</span>
@@ -437,13 +437,6 @@ class Component extends DCLogic {
 
   retry() { this.setState({ retrying: true, err: false }, () => this.load()); }
 
-  META = {
-    'Cardiovascular System': { tag: 'CV', hue: '#ff453a' },
-    'Respiratory System': { tag: 'RS', hue: '#2997ff' },
-    'Internal Medicine': { tag: 'IM', hue: '#30d158' },
-    'Surgery': { tag: 'SU', hue: '#ff9f0a' },
-    'Neurology': { tag: 'NE', hue: '#bf5af2' }
-  };
 
   componentDidMount() {
     this.load();
@@ -459,8 +452,12 @@ class Component extends DCLogic {
     // stale-while-revalidate: last visit's saved list paints instantly
     const cached = window.RecallCache && RecallCache.get('saved');
     if (cached) this.setState({ loading: false, signedIn: true, ...cached });
-    RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,question_id,subject,note,flagged_at&order=flagged_at.desc').then(r => r.json())
-      .then(rows => {
+    Promise.all([
+      RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,question_id,subject,note,flagged_at&order=flagged_at.desc').then(r => r.json()),
+      // university logos, so a course here wears the same mark as everywhere else
+      RecallBrand.load()
+    ])
+      .then(([rows]) => {
         rows = Array.isArray(rows) ? rows : [];
         const qids = rows.map(r => r.question_id).filter(Boolean);
         const metaP = qids.length
@@ -565,9 +562,13 @@ class Component extends DCLogic {
     live.forEach(q => { (bySubject[q.subject] = bySubject[q.subject] || []).push(q); });
     const subjectCards = Object.keys(bySubject).map(name => {
       const arr = bySubject[name];
-      const m = this.META[name] || { tag: name.slice(0, 2).toUpperCase(), hue: '#0071e3' };
+      // any row in the group carries the course id, which is all the resolver
+      // needs to find the university whose logo this course wears
+      const m = RecallBrand.forSubject({ name, id: (arr[0] || {}).subjectId });
       return {
         name, tag: m.tag, total: arr.length, flagged: arr.length, saved: '',
+        hasLogo: m.hasLogo, noLogo: m.noLogo, logoUrl: m.logoUrl, logoAlt: m.uniName,
+        logoStyle: RecallBrand.tile(46, 12),
         onClick: () => this.enterSubject(name),
         iconStyle: { flex: 'none', width: '46px', height: '46px', borderRadius: '12px', background: m.hue + '1a', color: m.hue, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: '700', letterSpacing: '-.3px' },
         cardStyle: { display: 'block', width: '100%', background: '#fff', border: 'none', borderRadius: '16px', padding: '20px 22px', cursor: 'pointer', fontFamily: 'inherit', boxShadow: 'rgba(0,0,0,.06) 0 1px 3px' },

@@ -1075,6 +1075,84 @@
     return [head, where, how].filter(Boolean).join(' · ');
   }
 
+  // ---- WHAT A COURSE LOOKS LIKE -------------------------------------------
+  // A course belongs to exactly one university (0031), and that university has
+  // a logo the Admin Console already uploads. It was drawn in precisely one
+  // place — the Browse picker — while everything UNDER the university fell back
+  // to a two-letter chip from a hardcoded table that Practice and Saved each
+  // kept their own drifting copy of, keyed by course names that no longer
+  // exist. So a real course got the first two letters of its name on a flat
+  // blue tile: "IN" for Introductory Course 4th year.
+  //
+  // The logo is the mark for everything under the university. One resolver, so
+  // the pages cannot drift again — the same reason RecallBlock.name exists.
+  var UNIS = {};        // university id -> { name, logoUrl }
+  var SUBJ_UNI = {};    // course id     -> university id
+  var unisPromise = null;
+
+  // Cached for the page's lifetime: a handful of rows that change only when an
+  // admin uploads a logo, read by three pages that would otherwise each fetch
+  // them. The course -> university map comes too, so a page holding nothing but
+  // a subject_id (Saved) does not have to wire its own join to ask.
+  function loadBrands() {
+    if (unisPromise) return unisPromise;
+    if (!(window.RecallAuth && RecallAuth.authedFetch)) return Promise.resolve(UNIS);
+    unisPromise = Promise.all([
+      RecallAuth.authedFetch('/rest/v1/universities?select=id,name,logo_url').then(function (r) { return r.json(); }),
+      RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,university_id').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      (Array.isArray(res[0]) ? res[0] : []).forEach(function (u) {
+        if (u && u.id) UNIS[u.id] = { name: u.name || '', logoUrl: u.logo_url || '' };
+      });
+      (Array.isArray(res[1]) ? res[1] : []).forEach(function (x) {
+        if (x && x.subject_id) SUBJ_UNI[x.subject_id] = x.university_id || null;
+      });
+      return UNIS;
+    })['catch'](function () { return UNIS; });
+    return unisPromise;
+  }
+
+  // Initials of the first two WORDS, not the first two letters. "Introductory
+  // Course 4th year" is IC, not IN; "Internal Medicine" is IM. Only ever seen
+  // when a university has not uploaded a logo yet.
+  function initials(name) {
+    var words = String(name || '').split(/\s+/).filter(Boolean);
+    if (!words.length) return '?';
+    var out = words[0].charAt(0);
+    if (words.length > 1) out += words[1].charAt(0);
+    return out.toUpperCase();
+  }
+
+  // `sub` needs a name, plus either universityId or the course's own id — pages
+  // hold one or the other and neither should have to go looking for the other.
+  // A missing logo falls back to initials rather than rendering a broken image,
+  // which is what a bare <img src=""> would do for a university nobody has got
+  // round to yet.
+  function brandFor(sub) {
+    var uid = (sub && sub.universityId) || (sub && sub.id && SUBJ_UNI[sub.id]) || null;
+    var uni = (uid && UNIS[uid]) || null;
+    var logo = uni ? uni.logoUrl : '';
+    return {
+      logoUrl: logo || '',
+      hasLogo: !!logo,
+      noLogo: !logo,
+      uniName: uni ? uni.name : '',
+      tag: initials(sub && sub.name),
+      hue: '#0071e3'
+    };
+  }
+
+  // A logo is a wordmark of unknown aspect: contain it on a neutral tile so it
+  // stays legible and the page rhythm does not change. cover would crop it.
+  function brandTile(px, radius) {
+    return {
+      flex: 'none', width: px + 'px', height: px + 'px', borderRadius: (radius || 12) + 'px',
+      objectFit: 'contain', background: '#fff', border: '1px solid rgba(0,0,0,.08)', padding: '4px'
+    };
+  }
+
+  window.RecallBrand = { load: loadBrands, forSubject: brandFor, tile: brandTile };
+
   // The one reset. Practice, Create Test and the rail all call this; nobody
   // deletes progress on their own any more.
   window.RecallReset = { open: openReset };

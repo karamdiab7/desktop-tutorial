@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804"></script>
-<script src="./supabase-client.js?v=20260804"></script>
-<script src="./shell.js?v=20260804"></script>
+<script src="./support.js?v=20260804b"></script>
+<script src="./supabase-client.js?v=20260804b"></script>
+<script src="./shell.js?v=20260804b"></script>
 </head>
 <body>
 <x-dc>
@@ -140,7 +140,8 @@
 
       <div class="qsurface qcard">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-          <span style="{{ subjectChipStyle }}">{{ subjectChip }}</span>
+          <!-- the course chip wears its university's mark, same as everywhere else -->
+          <span style="{{ subjectChipStyle }}"><sc-if value="{{ subjectHasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ subjectLogo }}" alt="{{ subjectLogoAlt }}" style="{{ subjectLogoStyle }}"></sc-if>{{ subjectChip }}</span>
           <sc-if value="{{ hasPaper }}" hint-placeholder-val="{{ true }}"><span style="{{ paperChipStyle }}"><i data-lucide="book-marked" style="width:14px;height:14px"></i>{{ paperLabel }}</span></sc-if>
           <!-- why this question is here: wrong last time, flagged, or due -->
           <sc-for list="{{ whyChips }}" as="w" hint-placeholder-count="0"><span style="{{ w.style }}">{{ w.label }}</span></sc-for>
@@ -800,6 +801,8 @@ class Component extends DCLogic {
     this.loadSaved();
     this.loadWhy();
     this.loadHighlights();
+    // the course chip's mark; a re-render is enough, nothing waits on it
+    if (window.RecallBrand) RecallBrand.load().then(() => this.setState({ brandReady: true }));
     return entitled;
   }
   // Reflect which questions the user has already saved so the button shows the right state.
@@ -1681,6 +1684,9 @@ class Component extends DCLogic {
     const modeBtnStyle = { display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '980px', cursor: 'pointer', fontSize: '13px', fontWeight: '400', fontFamily: 'inherit', letterSpacing: '-.1px', border: 'none', background: modeTutor ? '#ededf2' : '#1d1d1f', color: modeTutor ? 'rgba(0,0,0,.75)' : '#fff' };
     const modeDotStyle = { width: '7px', height: '7px', borderRadius: '50%', background: modeTutor ? accent : '#2997ff', flex: 'none' };
 
+    const brand = (window.RecallBrand
+      ? RecallBrand.forSubject({ name: s.subject, id: s.subjectId })
+      : { hasLogo: false, logoUrl: '', uniName: '' });
     const subjectChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: BLUE_TINT, color: '#0066cc', display: 'inline-flex', alignItems: 'center' };
     const paperChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#ececf0', color: 'rgba(0,0,0,.6)', display: 'inline-flex', alignItems: 'center', gap: '6px' };
     const diffChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#ececf0', color: 'rgba(0,0,0,.6)', display: 'inline-flex', alignItems: 'center' };
@@ -1824,6 +1830,8 @@ class Component extends DCLogic {
       choices, paperLabel, hasPaper: !!(paperLabel && paperLabel.trim()),
       itemNo: s.idx + 1, itemTotal: this.QUESTIONS.length, qidLabel: q.qid,
       subjectChip: shortSubj,
+      subjectHasLogo: brand.hasLogo, subjectLogo: brand.logoUrl, subjectLogoAlt: brand.uniName,
+      subjectLogoStyle: { width: '16px', height: '16px', objectFit: 'contain', marginRight: '6px', borderRadius: '3px' },
       // the stem renders as runs now, so a highlight can be drawn inside it —
       // and, as a side effect, **bold** in a stem would finally render as bold
       // rather than as two literal asterisks
