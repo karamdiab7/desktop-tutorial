@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804e"></script>
-<script src="./supabase-client.js?v=20260804e"></script>
+<script src="./support.js?v=20260804f"></script>
+<script src="./supabase-client.js?v=20260804f"></script>
 </head>
 <body>
 <x-dc>
@@ -1084,7 +1084,8 @@ class Component extends DCLogic {
   };
   state = {
     role: 'guest', signedIn: false, checkingRole: true, tab: 'overview',
-    reports: [],   // student-filed problem reports (0042)
+    reports: [],      // student-filed problem reports (0042)
+    suspectKeys: [],  // cohort says the key is probably wrong (0043)
     figureSrc: '', figureCaption: '',   // full-size figure viewer; '' means closed
     // Courses is a two-subtab section: the courses themselves, and their topics
     courseTab: 'details',
@@ -1435,8 +1436,11 @@ class Component extends DCLogic {
       // what students have reported: the faults no static check can find —
       // a plausible answer key that is simply wrong, an explanation that
       // contradicts itself, a figure of the wrong side
-      RecallAuth.authedFetch('/rest/v1/rpc/admin_question_reports', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json()).catch(() => [])
-    ]).then(([subjects, topics, questions, stats, unis, majors, reports]) => {
+      RecallAuth.authedFetch('/rest/v1/rpc/admin_question_reports', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json()).catch(() => []),
+      // questions almost everyone gets wrong cold: usually a wrong answer key
+      // rather than a hard question (0043, gated on a minimum cohort)
+      RecallAuth.authedFetch('/rest/v1/rpc/admin_suspect_keys', { method: 'POST', body: JSON.stringify({}) }).then(r => r.json()).catch(() => [])
+    ]).then(([subjects, topics, questions, stats, unis, majors, reports, suspect]) => {
       const subs = Array.isArray(subjects) ? subjects : [];
       const st = Array.isArray(stats) ? stats : [];
       this.setState({
@@ -1447,6 +1451,7 @@ class Component extends DCLogic {
         questions: Array.isArray(questions) && questions.length ? questions : (this.state.questions.length ? this.state.questions : this.SEED_Q.map((q, i) => ({ ...q, updated: Date.now() - i * 3600000 }))),
         pricing: st.length ? st.map(sx => this.pricingRowFromStat(sx)) : this.state.pricing,
         reports: Array.isArray(reports) ? reports : [],
+        suspectKeys: Array.isArray(suspect) ? suspect : [],
         loadingQ: false
       });
     }).catch(() => {
@@ -2664,9 +2669,13 @@ class Component extends DCLogic {
     // only one that can catch a wrong answer key that LOOKS right, which is the
     // fault class that destroys trust fastest.
     const REPORT_WORDS = this.REPORT_WORDS;
+    // A question nearly everyone gets wrong on first sight is usually not hard,
+    // it is mis-keyed. Silent until the cohort is big enough to mean anything.
+    const suspect = {};
+    (s.suspectKeys || []).forEach(k => { if (k && k.question_id) suspect[k.question_id] = k; });
     const reportedOpen = {};
     (s.reports || []).forEach(r => { if (r && r.status === 'open') reportedOpen[r.question_id] = (reportedOpen[r.question_id] || 0) + 1; });
-    const needsAttention = (x) => this.qIssues(x.qq).length > 0 || !!reportedOpen[x.qq.id];
+    const needsAttention = (x) => this.qIssues(x.qq).length > 0 || !!reportedOpen[x.qq.id] || !!suspect[x.qq.id];
     filtered.forEach(x => { if (needsAttention(x)) statusCounts['Needs attention']++; });
     if (s.fStatus === 'Needs attention') filtered = filtered.filter(needsAttention);
     else if (s.fStatus !== 'All') filtered = filtered.filter(x => x.qq.status === s.fStatus);
@@ -2702,6 +2711,9 @@ class Component extends DCLogic {
           parts.unshift('⚑ ' + (mine.length > 1 ? mine.length + ' reports · ' : '') + label
             + (mine[0].note ? ' — “' + String(mine[0].note).slice(0, 80) + '”' : ''));
         }
+        const sk = suspect[qq.id];
+        if (sk) parts.unshift('⚠ only ' + sk.pct_correct + '% get this right first time ('
+          + sk.answers + ' answers) — check the key');
         const issueLabel = parts.join(' · ');
         return { id: qq.id, stem: qq.stem, choiceCount: (qq.choices || []).length, hasImg: imgN > 0, noExp, status: qq.status, selected: sel,
           hasIssues: !!issueLabel, issueLabel,

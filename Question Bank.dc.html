@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804e"></script>
-<script src="./supabase-client.js?v=20260804e"></script>
-<script src="./shell.js?v=20260804e"></script>
+<script src="./support.js?v=20260804f"></script>
+<script src="./supabase-client.js?v=20260804f"></script>
+<script src="./shell.js?v=20260804f"></script>
 </head>
 <body>
 <x-dc>
@@ -598,6 +598,7 @@ class Component extends DCLogic {
     loadErr: false,     // a failed load, distinct from "no questions exist"
     cappedTotal: 0,     // set when a topic fell back to a capped slice
     deepLinkMissed: '', // a ?qid= that is not in this block, so we can say so
+    peerPct: {},        // qid -> % of the cohort who got it right cold, when known
     reportOpen: false, reportReason: '', reportNote: '', reportBusy: false,
     reportErr: '', reportedQids: {},   // qid -> true once reported this session
     trialUsed: 0,
@@ -1289,8 +1290,23 @@ class Component extends DCLogic {
           submittedMap: { ...st.submittedMap, [i]: true },
           submittedInfo: { ...st.submittedInfo, [i]: info },
           trialUsed: this.isLocked() ? st.trialUsed + 1 : st.trialUsed
-        }), () => { this.queueSave(); this.pushTestProgress(false); });
+        }), () => { this.queueSave(); this.pushTestProgress(false); this.loadPeerPct(q.qid); });
       }).catch(() => this.setState({ grading: false }));
+  }
+  // How the rest of the cohort did, fetched after the answer is in so it never
+  // delays the grade. Null below the minimum sample, and null renders nothing —
+  // the tile stays absent rather than showing a percentage built on three
+  // people. Failure is silent for the same reason: an absent statistic costs a
+  // student nothing, a wrong one costs them their trust in every other number.
+  loadPeerPct(qid) {
+    if (!qid || qid === '—') return;
+    if (this.state.peerPct[qid] !== undefined) return;
+    RecallAuth.authedFetch('/rest/v1/rpc/question_peer_pct', {
+      method: 'POST', body: JSON.stringify({ p_question_id: qid })
+    }).then(r => r.json()).then(v => {
+      if (typeof v !== 'number') return;
+      this.setState(st => ({ peerPct: { ...st.peerPct, [qid]: v } }));
+    }).catch(() => {});
   }
   goSignIn() { try { localStorage.setItem('recall-return', 'Question Bank.dc.html'); } catch (e) {} window.location.href = 'Auth.dc.html'; }
   finishSet() {
@@ -1706,10 +1722,14 @@ class Component extends DCLogic {
     const q = this.cur();
     const info = s.submittedInfo[s.idx] || {};
     const correct = String(info.correctLetter || '');      // known only after submit_answer
-    // Real cohort statistics arrive with roadmap B2 (an aggregate over
-    // question_responses, gated on a minimum sample). Until then there is no
-    // honest number, so the tile does not render at all.
-    const peer = false, peerPct = '';
+    // Real, from question_peer_pct (0043): the share of students who got this
+    // right the first time they met it. The RPC returns null below a minimum
+    // cohort, and null means the tile does not render — a percentage over three
+    // answers is noise dressed as data, and this tile spent its whole life
+    // showing a hardcoded 71% before A1 removed it.
+    const pp = s.peerPct[q.qid];
+    const peer = typeof pp === 'number';
+    const peerPct = peer ? (pp + '%') : '';
     const paperLabel = '';                                 // not exposed to students
     const isCorrect = !!info.correct;
     const correctChoice = q.choices.find(c => c.letter === correct) || { text: '' };
@@ -1719,6 +1739,14 @@ class Component extends DCLogic {
     const RED = '#d70015', RED_BG = '#fdecec', RED_BORDER = '#f2c2c2';
     const BLUE_TINT = '#e8f1fd';
 
+    // PER-CHOICE percentages are a different statistic from the peer tile, and
+    // this one has no source: question_responses records whether you were right,
+    // not which option you picked, so `pct` has always been a hardcoded 0. It
+    // used to be gated behind the same `peer` flag as the tile — which meant
+    // switching real peer data on in 0043 would have lit up a row of 0% bars
+    // under every choice. showBar is now independently false until there is
+    // something real to put in it (it needs attempt_items.selected_letter
+    // aggregated, which is a smaller and differently-shaped dataset).
     const data = q.choices.map((c) => ({ letter: c.letter, text: c.text, pct: 0, correct: !!(correct && c.letter === correct) }));
 
     // EXAM MODE. The answer is still graded and still recorded — submit_answer
@@ -1761,7 +1789,7 @@ class Component extends DCLogic {
       else if (status === 'wrong') { statusStyle = { width: '20px', height: '20px', borderRadius: '50%', background: RED, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flex: 'none' }; statusChar = '✕'; }
       // disabled stays on s.submitted — an answered question is settled either
       // way; only the tick and cross wait for the set to end in exam mode
-      return { letter: c.letter, text: c.text, boxStyle, badgeStyle, disabled: s.submitted, onSelect: () => this.select(c.letter), showStatus: showMarks, showBar: showMarks && peer, barOuterStyle, barInnerStyle, pctStyle, pctLabel: c.pct + '%', statusStyle, statusChar };
+      return { letter: c.letter, text: c.text, boxStyle, badgeStyle, disabled: s.submitted, onSelect: () => this.select(c.letter), showStatus: showMarks, showBar: false, barOuterStyle, barInnerStyle, pctStyle, pctLabel: c.pct + '%', statusStyle, statusChar };
     });
 
     // The server row, and only the server row. ORing the block-local mirror in
