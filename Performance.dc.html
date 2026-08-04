@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804h"></script>
-<script src="./supabase-client.js?v=20260804h"></script>
-<script src="./shell.js?v=20260804h"></script>
+<script src="./support.js?v=20260804i"></script>
+<script src="./supabase-client.js?v=20260804i"></script>
+<script src="./shell.js?v=20260804i"></script>
 </head>
 <body>
 <x-dc>
@@ -190,7 +190,7 @@ class Component extends DCLogic {
       // per-set rows drive the accuracy trend; the per-topic table comes from
       // user_topic_progress (migration 0026) — all history, aggregated in the DB
       RecallAuth.authedFetch('/rest/v1/attempts?user_id=eq.' + encodeURIComponent(uid) + '&select=total,answered,correct,subject,duration_sec,created_at&order=created_at.asc').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,subject,topic,items_answered,items_correct').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,subject,topic,questions_done,items_answered,items_correct').then(r => r.json()),
       // The questions this student is CURRENTLY getting wrong — `correct` is the
       // most recent answer. It used to read ever_correct, which is monotone: a
       // question answered right once left the mistake pool for good, so a lapse
@@ -285,10 +285,22 @@ class Component extends DCLogic {
     const weeks = recent.map((a, i) => 'Set ' + (attempts.length - recent.length + i + 1));
 
     // performance by system — real, from user_topic_progress (all history)
+    //
+    // TWO DIFFERENT NUMBERS, AND THEY ARE NOT INTERCHANGEABLE. items_answered
+    // counts every answer including re-answers; questions_done counts distinct
+    // questions. This page took items_answered as "done" while Practice and
+    // Dashboard took questions_done, so the same topic read 36 here and 30
+    // there and one of them looked broken.
+    //
+    // "Done" is how many questions you have answered at least once — that is
+    // what a student means by it, and what the topic cards show. Accuracy stays
+    // on every attempt, because how often you were right genuinely is per
+    // answer, not per question.
     const sysData = st.topicProg
       .filter(t => t.topic && (t.items_answered || 0) > 0)
       .map(t => ({ name: t.topic, subject: t.subject, subjectId: t.subject_id,
-        p: Math.round(((t.items_correct || 0) / t.items_answered) * 100), done: t.items_answered + ' done' }))
+        p: Math.round(((t.items_correct || 0) / t.items_answered) * 100),
+        done: (t.questions_done || 0) + ' done' }))
       .sort((a, b) => a.p - b.p);
     const colorFor = (p) => p < 50 ? red : p < 62 ? amber : p < 75 ? blue : green;
     // Two courses can legitimately use the same topic name — "Others" exists in

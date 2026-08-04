@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804h"></script>
-<script src="./supabase-client.js?v=20260804h"></script>
-<script src="./shell.js?v=20260804h"></script>
+<script src="./support.js?v=20260804i"></script>
+<script src="./supabase-client.js?v=20260804i"></script>
+<script src="./shell.js?v=20260804i"></script>
 </head>
 <body>
 <x-dc>
@@ -142,6 +142,9 @@
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px">
           <!-- the course chip wears its university's mark, same as everywhere else -->
           <span style="{{ subjectChipStyle }}"><sc-if value="{{ subjectHasLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ subjectLogo }}" alt="{{ subjectLogoAlt }}" style="{{ subjectLogoStyle }}"></sc-if>{{ subjectChip }}</span>
+          <!-- which block you are in. The course alone does not say it: a
+               topic block and a Revision block look identical without it. -->
+          <sc-if value="{{ hasBlockChip }}" hint-placeholder-val="{{ true }}"><span style="{{ blockChipStyle }}">{{ blockChip }}</span></sc-if>
           <sc-if value="{{ hasPaper }}" hint-placeholder-val="{{ true }}"><span style="{{ paperChipStyle }}"><i data-lucide="book-marked" style="width:14px;height:14px"></i>{{ paperLabel }}</span></sc-if>
           <!-- why this question is here: wrong last time, flagged, or due -->
           <sc-for list="{{ whyChips }}" as="w" hint-placeholder-count="0"><span style="{{ w.style }}">{{ w.label }}</span></sc-for>
@@ -598,6 +601,7 @@ class Component extends DCLogic {
     loadErr: false,     // a failed load, distinct from "no questions exist"
     cappedTotal: 0,     // set when a topic fell back to a capped slice
     deepLinkMissed: '', // a ?qid= that is not in this block, so we can say so
+    testRow: null,      // the custom_tests row, so the header can name the block
     answeredOnServer: {}, // qid -> {correct} from question_responses, the durable record
     peerPct: {},        // qid -> % of the cohort who got it right cold, when known
     reportOpen: false, reportReason: '', reportNote: '', reportBusy: false,
@@ -817,14 +821,14 @@ class Component extends DCLogic {
     // then the address is already authoritative
     const testId = this.state.testId || this.urlParam('test');
     if (!testId) { this.loadBySubject(); return; }
-    RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + testId + '&select=pool').then(r => r.json()).then(rows => {
+    RecallAuth.authedFetch('/rest/v1/custom_tests?id=eq.' + testId + '&select=pool,title,topics,mode,question_count').then(r => r.json()).then(rows => {
       const t = Array.isArray(rows) && rows[0];
       const pool = t && Array.isArray(t.pool) ? t.pool.filter(Boolean) : null;
       if (!pool || !pool.length) { this.loadBySubject(); return; }
       // keep the test id for the whole session: progress (done/completed_at) is
       // written back to this custom_tests row, and the autosave key is per-test
       // (a test carries its own pool, so any topic hand-off is moot)
-      this.setState({ testId, topic: null }, () => {
+      this.setState({ testId, topic: null, testRow: t }, () => {
         this.fetchQuestions('id=in.(' + pool.map(encodeURIComponent).join(',') + ')&status=eq.Published').then(rowsQ => {
           const byId = {}; (Array.isArray(rowsQ) ? rowsQ : []).forEach(q => { byId[q.id] = q; });
           this.buildQuestions(pool.map(id => byId[id]).filter(Boolean));   // preserve pool order
@@ -1548,6 +1552,19 @@ class Component extends DCLogic {
       : RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&question_id=eq.' + encodeURIComponent(qid), { method: 'DELETE' });
     return req.then(r => {
       if (!r || !r.ok) { rollback(); throw new Error('save failed'); }
+      // UNFLAGGING MUST TAKE THE LOCAL NOTE WITH IT. Deleting the row deletes
+      // the note server-side; a local copy left behind is picked up by
+      // pushLocalNotes on the next load, written back, and the row — and so the
+      // flag — comes straight back. That is why unflagged questions returned:
+      // every one that survived had a note.
+      if (!want) {
+        try { localStorage.removeItem('pyq-notes-' + qid); } catch (e) {}
+        this.setState(st => { const n = { ...st.serverNotes }; delete n[qid]; return { serverNotes: n }; });
+      }
+      // Saved, Practice and Create Test all cache a slice that counts flags.
+      // Answering drops those caches; flagging did not, so a newly flagged
+      // question was missing from the Saved page until the cache expired.
+      if (window.RecallProgress) RecallProgress.changed();
     }).catch(err => { rollback(); throw err; });
   }
   // Real write to saved_questions (was a dead <a href> to the Saved page).
@@ -1830,18 +1847,28 @@ class Component extends DCLogic {
       headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
       body: JSON.stringify({ user_id: uid, question_id: qid, subject: this.state.subject || null, note: v })
     }).then(r => {
-      if (r && r.ok) this.setState(st => ({ saved: { ...st.saved, [qid]: true } }));
+      if (r && r.ok) {
+        this.setState(st => ({ saved: { ...st.saved, [qid]: true } }));
+        // it just changed the saved set, so the pages that cache a count of it
+        // must go and ask again
+        if (window.RecallProgress) RecallProgress.changed();
+      }
     }).catch(() => {});
   }
   // One-time lift of anything typed before notes were on the server. Called
   // from both the saved_questions load and once the questions themselves are
   // in, because whichever arrives second is the one that can actually do it —
   // saved_questions usually wins the race, and QUESTIONS is empty then.
+  // Restore a note the server has not got — but ONLY for a question that still
+  // has a saved row. saveNote() writes to saved_questions, so pushing a note for
+  // an unflagged question re-creates the row and silently re-flags it. This may
+  // recover a note; it may never create a flag.
   pushLocalNotes() {
     if (this._pushedNotes || !(this.QUESTIONS || []).length) return;
     this._pushedNotes = true;
     (this.QUESTIONS || []).forEach((q, i) => {
       if (!q || !q.qid) return;
+      if (!this.state.saved[q.qid]) return;          // not flagged: not ours to write
       const server = this.state.serverNotes[q.qid];
       if (server != null && server !== '') return;
       let local = '';
@@ -1948,6 +1975,14 @@ class Component extends DCLogic {
     const brand = (window.RecallBrand
       ? RecallBrand.forSubject({ name: s.subject, id: s.subjectId })
       : { hasLogo: false, logoUrl: '', uniName: '' });
+    // What block is this? A topic block is named by its topic; a Revision block
+    // carries its own title and RecallBlock.name says it the same way Practice
+    // does. Neither is the course, which the chip beside it already gives.
+    const blockLabel = (() => {
+      if (s.topic) return s.topic;
+      if (s.testRow && window.RecallBlock) return RecallBlock.name(s.testRow);
+      return '';
+    })();
     const subjectChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: BLUE_TINT, color: '#0066cc', display: 'inline-flex', alignItems: 'center' };
     const paperChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#ececf0', color: 'rgba(0,0,0,.6)', display: 'inline-flex', alignItems: 'center', gap: '6px' };
     const diffChipStyle = { fontSize: '12px', fontWeight: '400', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#ececf0', color: 'rgba(0,0,0,.6)', display: 'inline-flex', alignItems: 'center' };
@@ -2097,6 +2132,10 @@ class Component extends DCLogic {
       choices, paperLabel, hasPaper: !!(paperLabel && paperLabel.trim()),
       itemNo: s.idx + 1, itemTotal: this.QUESTIONS.length, qidLabel: q.qid,
       subjectChip: shortSubj,
+      // RecallBlock.name is the same namer Practice uses, so the runner and the
+      // block list can never describe one block two ways.
+      blockChip: blockLabel, hasBlockChip: !!blockLabel,
+      blockChipStyle: { fontSize: '12px', fontWeight: '500', letterSpacing: '-.1px', padding: '5px 11px', borderRadius: '8px', background: '#f0f0f4', color: 'rgba(0,0,0,.62)', display: 'inline-flex', alignItems: 'center' },
       subjectHasLogo: brand.hasLogo, subjectLogo: brand.logoUrl, subjectLogoAlt: brand.uniName,
       subjectLogoStyle: { width: '16px', height: '16px', objectFit: 'contain', marginRight: '6px', borderRadius: '3px' },
       // the stem renders as runs now, so a highlight can be drawn inside it —
