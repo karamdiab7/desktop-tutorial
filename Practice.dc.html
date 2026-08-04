@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804b"></script>
-<script src="./supabase-client.js?v=20260804b"></script>
-<script src="./shell.js?v=20260804b"></script>
+<script src="./support.js?v=20260804d"></script>
+<script src="./supabase-client.js?v=20260804d"></script>
+<script src="./shell.js?v=20260804d"></script>
 </head>
 <body>
 <x-dc>
@@ -71,6 +71,23 @@
           <p>{{ errMsg }}</p>
           <button onClick="{{ retry }}" class="errbtn" disabled="{{ retrying }}">{{ retryLabel }}</button>
         </div>
+      </sc-if>
+
+      <!-- DUE TODAY. The spacing schedule has been running since 0037 — every
+           answer gets a due_at the moment it is given — but nothing ever said
+           so, which made it a feature only the people who read the roadmap
+           could use. Shown only when something IS due: a card reading "0 due
+           today" every day is noise that teaches you to ignore the card. -->
+      <sc-if value="{{ hasDue }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ openDue }}" style="{{ dueStyle }}">
+          <span style="flex:none;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#fff"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"></path><circle cx="12" cy="12" r="9"></circle></svg></span>
+          <span style="flex:1;min-width:0;text-align:left">
+            <span style="display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#5fd07f">Due today</span>
+            <span style="display:block;font-size:17px;font-weight:600;letter-spacing:-.3px;color:#fff;margin-top:2px">{{ dueLabel }}</span>
+            <span style="display:block;font-size:13px;letter-spacing:-.12px;color:rgba(255,255,255,.55);margin-top:2px">{{ dueSub }}</span>
+          </span>
+          <span style="flex:none;color:rgba(255,255,255,.4);font-size:20px">›</span>
+        </button>
       </sc-if>
 
       <!-- Resume strip — every in-progress session, newest first -->
@@ -306,7 +323,7 @@ class Component extends DCLogic {
   state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
     view: 'library', subject: null, profile: {},
     subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRows: [],
-    savedCount: 0, navCtx: null };
+    savedCount: 0, dueRows: [], navCtx: null };
 
 
   componentDidMount() {
@@ -356,8 +373,10 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject').then(r => r.json()),
       // university logos, so a course is badged with its own university's mark
-      RecallBrand.load()
-    ]).then(([profRows, stats, enrolls, topicRows, topicProg, tests, progress, saved]) => {
+      RecallBrand.load(),
+      // what the spacing schedule says is ready to see again
+      RecallNav.dueCounts()
+    ]).then(([profRows, stats, enrolls, topicRows, topicProg, tests, progress, saved, brands, due]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
       const active = {};
@@ -401,7 +420,8 @@ class Component extends DCLogic {
       const fresh = {
         profile: prof, subjects, allSubjects, topicsBySubject, doneByTopic,
         customTests: Array.isArray(tests) ? tests : [], resumeRows,
-        savedCount: Array.isArray(saved) ? saved.length : 0, savedBySubject: (Array.isArray(saved) ? saved : []).reduce((m, x) => { m[x.subject] = (m[x.subject] || 0) + 1; return m; }, {})
+        savedCount: Array.isArray(saved) ? saved.length : 0, savedBySubject: (Array.isArray(saved) ? saved : []).reduce((m, x) => { m[x.subject] = (m[x.subject] || 0) + 1; return m; }, {}),
+        dueRows: Array.isArray(due) ? due : []
       };
       if (window.RecallCache) RecallCache.put('practice', fresh);
       this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh }, () => {
@@ -523,6 +543,12 @@ class Component extends DCLogic {
     const RING = 113.1;
     const showError = s.err && !s.hasData;
     const year = s.profile && s.profile.year ? ('Year ' + s.profile.year) : '';
+
+    const dueRows = (s.dueRows || []).filter(r => r && r.due > 0);
+    const dueTotal = dueRows.reduce((n, r) => n + (r.due || 0), 0);
+    const dueNames = dueRows.length === 1
+      ? ('In ' + dueRows[0].subject)
+      : dueRows.map(r => r.subject + ' (' + r.due + ')').join(' · ');
 
     const libLoading = s.loading && !s.hasData && s.subjects.length === 0;
     const libSubjects = (libLoading
@@ -680,6 +706,15 @@ class Component extends DCLogic {
         });
       })(),
       hasTests: (s.customTests || []).length > 0,
+      // Due today. One line names the courses rather than making you open
+      // Revision to find out which one is asking for you.
+      hasDue: dueTotal > 0,
+      dueLabel: dueTotal + ' question' + (dueTotal === 1 ? '' : 's') + ' ready for review',
+      dueSub: dueNames,
+      // goDue builds a real block from due_review_ids and opens the runner on
+      // it — better than dropping you on Revision to press one more button.
+      openDue: () => RecallNav.goDue({ id: dueRows[0].subject_id, name: dueRows[0].subject }, 40),
+      dueStyle: { display: 'flex', alignItems: 'center', gap: '16px', width: '100%', background: '#0d0d0f', border: 'none', borderRadius: '16px', padding: '18px 22px', cursor: 'pointer', fontFamily: 'inherit', marginBottom: '14px' },
       hasResume: resumeList.length > 0, resumeList,
       resumeStyle: { display: 'flex', alignItems: 'center', gap: '16px', width: '100%', background: '#0d0d0f', border: 'none', borderRadius: '16px', padding: '18px 22px', cursor: 'pointer', fontFamily: 'inherit', marginBottom: '14px', boxShadow: 'rgba(0,0,0,.22) 3px 5px 30px 0px' },
       savedMeta: s.savedCount ? (s.savedCount + ' marked question' + (s.savedCount === 1 ? '' : 's')) : 'Your marked & noted questions',

@@ -1153,6 +1153,7 @@
 
   window.RecallBrand = { load: loadBrands, forSubject: brandFor, tile: brandTile };
 
+
   // The one reset. Practice, Create Test and the rail all call this; nobody
   // deletes progress on their own any more.
   window.RecallReset = { open: openReset };

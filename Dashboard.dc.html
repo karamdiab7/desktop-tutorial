@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804b"></script>
-<script src="./supabase-client.js?v=20260804b"></script>
-<script src="./shell.js?v=20260804b"></script>
+<script src="./support.js?v=20260804d"></script>
+<script src="./supabase-client.js?v=20260804d"></script>
+<script src="./shell.js?v=20260804d"></script>
 </head>
 <body>
 <x-dc>
@@ -293,8 +293,11 @@ class Component extends DCLogic {
       RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json()),
       // the full topic list per course — courses and their topics are the focus
       // of this page, so topics the student hasn't started must show too
-      RecallAuth.authedFetch('/rest/v1/topic_stats?select=subject_id,topic,published_count&order=topic').then(r => r.json())
-    ]).then(([profRows, stats, enrolls, subjStats, topicProg, days, recentAttempts, saved, progress, topicAll]) => {
+      RecallAuth.authedFetch('/rest/v1/topic_stats?select=subject_id,topic,published_count&order=topic').then(r => r.json()),
+      // what the spacing schedule says is ready to see again — the banner
+      // for this was already built here, it just never had any data
+      RecallNav.dueCounts()
+    ]).then(([profRows, stats, enrolls, subjStats, topicProg, days, recentAttempts, saved, progress, topicAll, due]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
       // subscription state per subject (absorbed from the old My Courses page):
@@ -343,7 +346,8 @@ class Component extends DCLogic {
         recentAttempts: Array.isArray(recentAttempts) ? recentAttempts : [],
         topicAll: Array.isArray(topicAll) ? topicAll : [],
         lapsed,
-        flaggedCount: Array.isArray(saved) ? saved.length : 0, resume
+        flaggedCount: Array.isArray(saved) ? saved.length : 0, resume,
+        due: Array.isArray(due) ? due : []
       };
       if (window.RecallCache) RecallCache.put('dashboard', fresh);
       this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh });
