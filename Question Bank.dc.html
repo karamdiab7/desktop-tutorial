@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804d"></script>
-<script src="./supabase-client.js?v=20260804d"></script>
-<script src="./shell.js?v=20260804d"></script>
+<script src="./support.js?v=20260804e"></script>
+<script src="./supabase-client.js?v=20260804e"></script>
+<script src="./shell.js?v=20260804e"></script>
 </head>
 <body>
 <x-dc>
@@ -346,6 +346,13 @@
                   <sc-if value="{{ hasLecture }}" hint-placeholder-val="{{ true }}">
                     <a href="Lectures.dc.html" title="{{ lectureBy }}" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:980px;background:#ededf2;color:#1d1d1f;font-size:13.5px;font-weight:500;letter-spacing:-.15px"><i data-lucide="play-circle" style="width:15px;height:15px"></i>{{ lectureLabel }}</a>
                   </sc-if>
+                  <span style="flex:1"></span>
+                  <!-- Here, rather than in the toolbar, because this is the
+                       moment you find out: you have just read the answer and
+                       the explanation, and one of them is wrong. Before this
+                       there was no route from "this question is wrong" to the
+                       person who can fix it. -->
+                  <button onClick="{{ openReport }}" style="{{ reportBtnStyle }}"><i data-lucide="flag" style="width:14px;height:14px"></i>{{ reportBtnLabel }}</button>
                 </div>
               </div>
             </div>
@@ -462,6 +469,46 @@
     </div>
   </sc-if>
 
+  <!-- REPORT A PROBLEM -->
+  <sc-if value="{{ reportOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeReport }}" style="position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:45;display:flex;align-items:center;justify-content:center;padding:24px">
+      <div onClick="{{ stopEvt }}" style="width:100%;max-width:420px;background:#fff;border-radius:16px;padding:24px;box-shadow:rgba(0,0,0,.3) 0 30px 80px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:-.35px">Report a problem</h2>
+          <button onClick="{{ closeReport }}" title="Close" aria-label="Close the report form" style="width:28px;height:28px;border-radius:50%;border:none;background:#f0f0f4;color:rgba(0,0,0,.5);font-size:15px;cursor:pointer;font-family:inherit;flex:none">✕</button>
+        </div>
+        <p style="margin:0 0 16px;font-size:13.5px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.55)">{{ reportIntro }}</p>
+
+        <sc-if value="{{ reportSent }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:flex-start;gap:10px;background:#eaf6ee;border:1px solid #b6ddc2;border-radius:12px;padding:16px">
+            <i data-lucide="check" style="width:16px;height:16px;color:#1a7f37;flex:none;margin-top:1px"></i>
+            <div style="font-size:13.5px;line-height:1.5;letter-spacing:-.12px;color:rgba(0,0,0,.72)">Thank you — this question is now in the review queue. You can keep going.</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ reportForm }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+          <sc-for list="{{ reportReasons }}" as="rr" hint-placeholder-count="6">
+            <button onClick="{{ rr.onPick }}" style="{{ rr.style }}">
+              <span style="{{ rr.dotStyle }}"></span>
+              <span style="flex:1;text-align:left">{{ rr.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <textarea value="{{ reportNote }}" onInput="{{ onReportNote }}" placeholder="Anything else we should know? (optional)" style="width:100%;min-height:72px;border-radius:10px;border:1px solid rgba(0,0,0,.14);padding:10px 12px;font-size:14px;line-height:1.45;font-family:inherit;resize:vertical"></textarea>
+        <sc-if value="{{ reportHasErr }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:10px 0 0;font-size:13px;letter-spacing:-.12px;color:#d70015">{{ reportErr }}</p>
+        </sc-if>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <span style="flex:1"></span>
+          <button onClick="{{ closeReport }}" style="height:40px;padding:0 16px;border-radius:980px;border:1px solid rgba(0,0,0,.14);background:#fff;color:#1d1d1f;font-size:14px;font-family:inherit;cursor:pointer">Cancel</button>
+          <button onClick="{{ sendReport }}" disabled="{{ reportBusy }}" style="{{ reportSendStyle }}">{{ reportSendLabel }}</button>
+        </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
   <!-- KEYBOARD SHORTCUTS -->
   <sc-if value="{{ shortcutsOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeShortcuts }}" style="position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:45;display:flex;align-items:center;justify-content:center;padding:24px">
@@ -551,6 +598,8 @@ class Component extends DCLogic {
     loadErr: false,     // a failed load, distinct from "no questions exist"
     cappedTotal: 0,     // set when a topic fell back to a capped slice
     deepLinkMissed: '', // a ?qid= that is not in this block, so we can say so
+    reportOpen: false, reportReason: '', reportNote: '', reportBusy: false,
+    reportErr: '', reportedQids: {},   // qid -> true once reported this session
     trialUsed: 0,
     needSignIn: false,
     notes: '',
@@ -950,10 +999,12 @@ class Component extends DCLogic {
     }
 
     // while something is over the page, Escape is the only live key
-    if (s.figureSrc || s.shortcutsOpen) {
+    if (s.figureSrc || s.shortcutsOpen || s.reportOpen) {
       if (key === 'Escape') {
         stop();
-        if (s.figureSrc) this.closeFigure(); else this.setState({ shortcutsOpen: false });
+        if (s.figureSrc) this.closeFigure();
+        else if (s.reportOpen) this.closeReport();
+        else this.setState({ shortcutsOpen: false });
       }
       return;
     }
@@ -1161,6 +1212,51 @@ class Component extends DCLogic {
       selected: (snap.answers || {})[idx] || null, submitted: !!(snap.submittedMap || {})[idx],
       notes: this.loadNote(idx)
     }, () => this.pushLocalNotes());
+  }
+
+  // ---- report a problem ---------------------------------------------------
+  REPORT_REASONS = [
+    { k: 'wrong_answer', label: 'The marked answer looks wrong' },
+    { k: 'explanation',  label: 'The explanation is wrong or contradicts itself' },
+    { k: 'figure',       label: 'A figure is missing, wrong, or unreadable' },
+    { k: 'unclear',      label: 'The question is unclear or ambiguous' },
+    { k: 'typo',         label: 'Typo or formatting problem' },
+    { k: 'other',        label: 'Something else' }
+  ];
+  openReport() { this.setState({ reportOpen: true, reportReason: '', reportNote: '', reportErr: '' }); }
+  closeReport() { this.setState({ reportOpen: false }); }
+  onReportNote(e) { this.setState({ reportNote: e.target.value }); }
+  sendReport() {
+    const s = this.state, q = this.cur();
+    if (s.reportBusy) return;
+    if (!s.reportReason) { this.setState({ reportErr: 'Pick what is wrong with it first.' }); return; }
+    if (!q || !q.qid || q.qid === '—') { this.setState({ reportErr: 'This question is still loading.' }); return; }
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) {
+      this.setState({ reportErr: 'Sign in to report a question.' });
+      return;
+    }
+    this.setState({ reportBusy: true, reportErr: '' });
+    RecallAuth.authedFetch('/rest/v1/question_reports', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify({
+        user_id: RecallAuth.userId(), question_id: q.qid,
+        reason: s.reportReason, note: (s.reportNote || '').trim() || null
+      })
+    }).then(r => {
+      // A silent failure here is the worst outcome: the student believes they
+      // have told us, and they have not.
+      if (!r.ok) throw new Error('report failed');
+      this.setState(st => ({
+        reportBusy: false, reportNote: '',
+        reportedQids: { ...st.reportedQids, [q.qid]: true }
+      }));
+    }).catch(() => this.setState({
+      reportBusy: false,
+      reportErr: navigator.onLine
+        ? 'That did not send. Try again in a moment.'
+        : 'You appear to be offline. Reconnect and send again.'
+    }));
   }
 
   isLocked() { return !this.isEnrolled(); }
@@ -1989,6 +2085,29 @@ class Component extends DCLogic {
         : calcOut && calcOut.invalid ? 'Check those numbers.' : 'Fill in the fields above.',
       calcNote: (calcOut && calcOut.note) || '',
       calcHasNote: !!(calcOut && calcOut.note),
+      // report a problem
+      reportOpen: s.reportOpen,
+      openReport: () => this.openReport(), closeReport: () => this.closeReport(),
+      reportSent: !!s.reportedQids[q.qid],
+      reportForm: !s.reportedQids[q.qid],
+      reportIntro: 'Question ' + (q.qid || '') + ' — ' + (q.topic || 'this topic')
+        + '. Reports go straight to the people who wrote it.',
+      reportReasons: this.REPORT_REASONS.map(r => {
+        const on = s.reportReason === r.k;
+        return {
+          label: r.label, onPick: () => this.setState({ reportReason: r.k, reportErr: '' }),
+          style: { display: 'flex', alignItems: 'center', gap: '10px', width: '100%', textAlign: 'left', padding: '11px 13px', borderRadius: '10px', border: '1.5px solid ' + (on ? accent : 'rgba(0,0,0,.12)'), background: on ? '#f0f7ff' : '#fff', fontSize: '13.5px', letterSpacing: '-.12px', color: '#1d1d1f', fontFamily: 'inherit', cursor: 'pointer' },
+          dotStyle: { flex: 'none', width: '15px', height: '15px', borderRadius: '50%', border: '1.5px solid ' + (on ? accent : 'rgba(0,0,0,.25)'), background: on ? accent : '#fff', boxShadow: on ? 'inset 0 0 0 3px #fff' : 'none' }
+        };
+      }),
+      reportNote: s.reportNote, onReportNote: (e) => this.onReportNote(e),
+      reportBusy: s.reportBusy, reportErr: s.reportErr, reportHasErr: !!s.reportErr,
+      sendReport: () => this.sendReport(),
+      reportSendLabel: s.reportBusy ? 'Sending…' : 'Send report',
+      reportSendStyle: { height: '40px', padding: '0 18px', borderRadius: '980px', border: 'none', background: accent, color: '#fff', fontSize: '14px', fontWeight: '500', fontFamily: 'inherit', cursor: s.reportBusy ? 'progress' : 'pointer', opacity: s.reportBusy ? 0.6 : 1 },
+      // once reported, the button says so rather than inviting a duplicate
+      reportBtnLabel: s.reportedQids[q.qid] ? 'Reported' : 'Report a problem',
+      reportBtnStyle: { display: 'inline-flex', alignItems: 'center', gap: '7px', height: '38px', padding: '0 15px', borderRadius: '980px', border: 'none', background: s.reportedQids[q.qid] ? '#eaf6ee' : '#ededf2', color: s.reportedQids[q.qid] ? GREEN : 'rgba(0,0,0,.6)', fontSize: '13px', letterSpacing: '-.15px', fontFamily: 'inherit', cursor: 'pointer' },
       // keyboard shortcuts
       shortcutsOpen: s.shortcutsOpen,
       openShortcuts: () => this.setState({ shortcutsOpen: true }),
