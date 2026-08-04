@@ -33,8 +33,17 @@ for /f "tokens=5" %%p in ('netstat -aon ^| findstr ":8000" ^| findstr "LISTENING
 )
 
 REM --- 3. start the server in its own (minimized) window -------
+REM  tools/serve.py, not "python -m http.server": the built-in sends no
+REM  Cache-Control at all, so the browser invents its own freshness rule and
+REM  can serve a page from disk cache without asking. An edit is then live in
+REM  the file, committed, and simply not on screen. serve.py tells the browser
+REM  to revalidate HTML every time (a 304, so it costs nothing) while letting
+REM  the ?v= versioned scripts cache for a year.
 echo   Starting local server on port 8000...
-start "777Uni Local Server" /min cmd /c "python -m http.server 8000"
+REM  Relative path on purpose: step 1 already did cd /d "%~dp0", and nesting
+REM  quotes inside cmd /c "..." is where this line would otherwise break on a
+REM  folder with a space in its name.
+start "777Uni Local Server" /min cmd /c "python tools\serve.py 8000"
 
 REM --- 4. wait for it to come up, then open the browser ---------
 timeout /t 2 /nobreak >nul
