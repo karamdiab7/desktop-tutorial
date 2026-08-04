@@ -282,7 +282,8 @@ class Component extends DCLogic {
         // case — "I want to drill one topic" — started by clearing eight boxes,
         // and a student who never opened this step got a test spanning the whole
         // course without choosing to. The only default is the question pool
-        // (Unused); the topics are the student's call.
+        // (Incorrect, unless a page hands one over); the topics are the
+        // student's call.
         const topicSel = {};
         const subjQ = (Array.isArray(qRows) ? qRows : []).map(q => ({ id: q.id, topic_id: q.topic_id }));
         const attempted = {}, incorrect = {};

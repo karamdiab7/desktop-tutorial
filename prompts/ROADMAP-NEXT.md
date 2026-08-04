@@ -1,7 +1,14 @@
 # 777Uni — what to build next, in plain language
 
 Each item says: **what happens now**, **what should happen**, and **how long**.
-Nothing is started. Cross out anything you don't want, or move it up or down.
+Cross out anything you don't want, or move it up or down.
+
+> **Status, 4 August 2026.** This list is no longer untouched, and "Nothing is
+> started" — which is what this line used to say — would send the next reader to
+> rebuild finished work. Done: **all of Block A**, **all of Block C**, and B1's
+> engine plus the card that finally surfaces it. Dropped by decision: **B4**.
+> Still to build: **B2**, **B3**, **B5**, and Block D. Each heading below carries
+> its own state, so this summary and the items cannot drift apart.
 
 ---
 
@@ -10,6 +17,9 @@ Nothing is started. Cross out anything you don't want, or move it up or down.
 Everything else is hard to check while the app shows wrong numbers.
 
 ### A1 · Delete the fake "71%"
+
+> **Done. The runner shows a peer figure only when there is a real one to show (there is not yet), and Results stopped deriving one from a hardcoded 68.**
+
 **Now:** under every question it says *"71% of peers got this right."* That
 number is fake. It is typed into the code and shown on every single question.
 **Should be:** show nothing there, until A-block item B2 makes it real.
@@ -18,6 +28,9 @@ all of them.
 **Time:** 15 minutes.
 
 ### A2 · Make "practise a topic" go to the same place everywhere
+
+> **Done. RecallNav.goSubject is the single route; the rail opens the course in place rather than reloading.**
+
 **Now:** opening Cardiology from the **Dashboard** and opening Cardiology from
 the **Practice page** create *two separate sessions*. Different questions,
 separate answers. That's why answering in one doesn't show in the other, and why
@@ -27,18 +40,27 @@ the Practice page only gives 20 questions instead of the whole topic.
 **Time:** 1–2 hours.
 
 ### A3 · Check no other button has the same problem
+
+> **Done. Swept repo-wide; "Practise all topics" was the last offender and is gone.**
+
 **Now:** the Practice page had its own private way of opening a topic. Other
 buttons might too.
 **Should be:** every button uses the same one.
 **Time:** 30 minutes.
 
 ### A4 · Stop the app silently cutting a topic to 20 questions
+
+> **Done. A topic is served whole. The 20-cap survives only for the free preview of a course you have not bought, where it is the truth.**
+
 **Now:** when something goes wrong, the app quietly serves 20 questions and says
 nothing. That's how A2 stayed hidden.
 **Should be:** it says *"showing 20 of 92 — something went wrong."*
 **Time:** 30 minutes.
 
 ### A5 · Make Dashboard, Practice and Performance show live progress
+
+> **Done. user_topic_progress / user_subject_stats drive all three pages.**
+
 **Now:** the app records your answer immediately, but Dashboard, Practice and
 Performance read from an **older record** that only updates when you press "End
 test". So they lag behind. Create Test reads the live one, which is why it's
@@ -49,6 +71,9 @@ most.
 **Time:** 3–4 hours.
 
 ### A6 · Update instantly, and across open tabs
+
+> **Done. RecallProgress fires across tabs.**
+
 **Now:** the app shows the last-remembered numbers first, so after a reset it
 looks like nothing happened. And two open tabs don't tell each other anything.
 **Should be:** answering or resetting updates the screen straight away, in every
@@ -64,6 +89,9 @@ it is small, because the app **already records** what's needed and just doesn't
 use it.
 
 ### B1 · Bring back questions you got wrong, at the right time
+
+> **Engine done (0037: due_at on every answer, srs_gap_days, due_review_counts/ids, the Due pool). The card that tells you something is due shipped 4 Aug — until then the schedule ran in silence.**
+
 **Now:** you get a question wrong, and unless you go looking for it, you never
 see it again.
 **Should be:** the app schedules it — 1 day, then 3, 7, 16, 35, 90 (the
@@ -75,6 +103,9 @@ subscription. It also gets better the longer someone uses the app.
 **Time:** 1 day. This is the most valuable item on the whole list.
 
 ### B2 · Real peer percentages (replacing the fake one)
+
+> **NOT STARTED. The tile is built and stays hidden until this is real.**
+
 **Now:** fake 71%.
 **Should be:** the true figure, calculated from what your actual students
 answered. Shown only once enough students have answered it — otherwise it says
@@ -83,6 +114,9 @@ answered. Shown only once enough students have answered it — otherwise it says
 **Time:** half a day.
 
 ### B3 · Automatically catch wrong answer keys
+
+> **NOT STARTED.**
+
 **Now:** you found 47 questions with answer problems by hand, and it took a day.
 **Should be:** if 90% of students get a question wrong, that's usually **not a
 hard question — it's a wrong answer**. The app flags those into the admin
@@ -91,6 +125,9 @@ hard question — it's a wrong answer**. The app flags those into the admin
 **Time:** 2 hours.
 
 ### B5 · Let students report a bad question
+
+> **NOT STARTED.**
+
 **Now:** a student who spots a wrong answer has no way to tell you.
 **Should be:** one tap, straight into your admin list.
 **Time:** 2 hours.
@@ -100,6 +137,9 @@ hard question — it's a wrong answer**. The app flags those into the admin
 # BLOCK C — the things you asked for
 
 ### C1 · Create Test: don't pre-tick every topic
+
+> **Done. Nothing is pre-ticked.**
+
 **Now:** all topics are selected by default.
 **Should be:** nothing selected. The student chooses. The only default stays
 **"Which questions → Unused"**. The Start button stays off until they pick a
@@ -107,12 +147,18 @@ topic.
 **Time:** 1 hour.
 
 ### C2 · Show how many questions are left, per topic
+
+> **Done. Each topic shows its unused count.**
+
 **Now:** no way to see what's remaining.
 **Should be:** each topic row shows `Cardiology — 92 total · 47 unused · 12
 incorrect`, and the "unused" number drops as they build tests.
 **Time:** 2 hours.
 
 ### C3 · A reset that lets you choose what to reset
+
+> **Done. Tick-boxes for tests, saved and mistake history.**
+
 **Now:** reset exists only on the Practice page, and it wipes the entire course.
 **Should be:** choose **whole course** or **specific topics**.
 **Important:** it must clear *everything* — answers, created tests, unfinished
@@ -121,10 +167,16 @@ old score and the reset looks broken.
 **Time:** half a day.
 
 ### C4 · Put reset where people need it
+
+> **Done. On the course page and in the rail.**
+
 **Should be:** on Create Test, on Practice, and in the left menu.
 **Time:** 1 hour.
 
 ### C5 · Make the back button go back
+
+> **Done. Block identity lives in the URL, so Back and refresh both work.**
+
 **Now:** the arrow at the top left always goes to the Dashboard, no matter where
 you came from.
 **Should be:** it goes to the page you were actually on.
@@ -135,17 +187,26 @@ you came from.
 # BLOCK D — keeping students coming back
 
 ### D1 · Streaks and a daily goal
+
+> **NOT STARTED — out of scope for now.**
+
 The app **already counts** how many questions you answer each day — it just
 never shows it. A streak and a "20 today" goal is the cheapest way to bring
 people back daily.
 **Time:** 3 hours.
 
 ### D2 · A real mock exam
+
+> **NOT STARTED — out of scope for now.**
+
 Timed, no explanations until the end, then a score report showing where they
 rank. This is what students buy in the weeks before an exam.
 **Time:** 2–3 days.
 
 ### D3 · Works without internet
+
+> **NOT STARTED — out of scope for now.**
+
 Your students are on mobile data and on the bus. Download a block, answer
 offline, and it syncs when they're back online.
 **Time:** 3–4 days.
