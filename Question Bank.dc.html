@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804g"></script>
-<script src="./supabase-client.js?v=20260804g"></script>
-<script src="./shell.js?v=20260804g"></script>
+<script src="./support.js?v=20260804h"></script>
+<script src="./supabase-client.js?v=20260804h"></script>
+<script src="./shell.js?v=20260804h"></script>
 </head>
 <body>
 <x-dc>
@@ -598,6 +598,7 @@ class Component extends DCLogic {
     loadErr: false,     // a failed load, distinct from "no questions exist"
     cappedTotal: 0,     // set when a topic fell back to a capped slice
     deepLinkMissed: '', // a ?qid= that is not in this block, so we can say so
+    answeredOnServer: {}, // qid -> {correct} from question_responses, the durable record
     peerPct: {},        // qid -> % of the cohort who got it right cold, when known
     reportOpen: false, reportReason: '', reportNote: '', reportBusy: false,
     reportErr: '', reportedQids: {},   // qid -> true once reported this session
@@ -663,7 +664,7 @@ class Component extends DCLogic {
       // loadProgress restores idx from where you last were, which would quietly
       // overwrite the question the link asked for. loadProgress is async and has
       // several early returns, so chain on the promise rather than guessing.
-      () => this.loadProgress().then(() => this.applyDeepLink(), () => this.applyDeepLink()));
+      () => this.loadProgress().then(() => this.afterLoad(), () => this.afterLoad()));
   }
   // Ceiling for the unscoped subject fallback — a block is always finite.
   SUBJECT_FALLBACK_LIMIT = 20;
@@ -680,8 +681,13 @@ class Component extends DCLogic {
       }).catch(() => {});
   }
 
+  // ORDER BY created_at,id — a TOTAL order. created_at alone is not: the 57
+  // Rheumatology questions carry only 8 distinct timestamps, so Postgres was
+  // free to return the 49 tied rows in any order it liked, and the block came
+  // back reshuffled between visits. That is what made a session look like it had
+  // forgotten every answer.
   fetchQuestions(filter) {
-    return RecallAuth.authedFetch('/rest/v1/questions?' + filter + '&select=id,topic,stem,choices,image,images&order=created_at').then(r => r.json());
+    return RecallAuth.authedFetch('/rest/v1/questions?' + filter + '&select=id,topic,stem,choices,image,images&order=created_at,id').then(r => r.json());
   }
   // A COURSE IS NOT A BLOCK. Reaching the runner with no topic and no test used
   // to hand over 20 arbitrary questions out of 404 and call it studying: no
@@ -741,6 +747,14 @@ class Component extends DCLogic {
     this.fetchQuestions(filter)
       .then(rows => this.buildQuestions(rows))
       .catch(() => this.setState({ loading: false, loadErr: true }));
+  }
+  // Everything that has to happen once the block and the snapshot are both in.
+  // markServerAnswered runs here as well as from loadWhy, because the two arrive
+  // in whichever order the network decides.
+  afterLoad() {
+    this.markServerAnswered();
+    this.applyDeepLink();
+    this.openServerAnswered(this.state.idx);
   }
   // ---- which block am I in? -----------------------------------------------
   // The answer lives in the URL. It used to live in localStorage and be DELETED
@@ -892,12 +906,19 @@ class Component extends DCLogic {
       (Array.isArray(mistakes) ? mistakes : []).forEach(m => {
         if (m.question_id) wrong[m.question_id] = true;
       });
+      // WHAT THE SERVER KNOWS YOU HAVE ANSWERED. question_responses is the
+      // durable record; the snapshot is only a local convenience. Practice read
+      // this and said 13 done while the runner, reading the snapshot alone,
+      // showed 2 — so a lost snapshot looked exactly like a fresh block.
+      const answeredOnServer = {};
       (Array.isArray(resp) ? resp : []).forEach(r => {
         if (!r.question_id) return;
+        answeredOnServer[r.question_id] = { correct: !!r.correct };
         if (r.correct === false) wrong[r.question_id] = true;
         if (r.due_at && new Date(r.due_at).getTime() <= now) due[r.question_id] = true;
       });
-      this.setState({ wasWrong: wrong, isDue: due });
+      this.setState({ wasWrong: wrong, isDue: due, answeredOnServer },
+        () => this.markServerAnswered());
     }).catch(() => {});
   }
   isEnrolled() { return !!this.state.enrolled; }
@@ -1144,14 +1165,76 @@ class Component extends DCLogic {
     return 'recall-progress:' + (this.state.subject || '') + (this.state.topic ? (':topic:' + this.state.topic) : '');
   }
   progressQids() { return (this.QUESTIONS || []).map(q => q.qid); }
+
+  // ---- the snapshot is keyed by QUESTION ID, not by position ---------------
+  //
+  // In memory everything is keyed by array index — answers[3] is the answer to
+  // whatever question is third. That is fine while the page is open and wrong
+  // the moment it is stored, because the block does not always come back in the
+  // same order: 57 Rheumatology questions share 8 distinct created_at values, so
+  // before the sort was made total, Postgres returned them shuffled.
+  //
+  // The old guard noticed and refused to restore anything, which was right —
+  // restoring index-keyed answers against a different order attaches your
+  // answers to the wrong questions — but it meant one reshuffle threw away a
+  // whole block's progress.
+  //
+  // Translating at the boundary fixes it without touching the rest of the
+  // runner: positions in memory, ids on disk. A reordered block restores, and a
+  // mis-attachment is not expressible.
+  static toQid(map, qids) {
+    const out = {};
+    (qids || []).forEach((qid, i) => { if (map && map[i] !== undefined) out[qid] = map[i]; });
+    return out;
+  }
+  static toIdx(map, qids) {
+    const pos = {};
+    (qids || []).forEach((qid, i) => { pos[qid] = i; });
+    const out = {};
+    Object.keys(map || {}).forEach(qid => {
+      const i = pos[qid];
+      // a question that is no longer in the block simply drops out, rather than
+      // invalidating everything around it
+      if (i !== undefined) out[i] = map[qid];
+    });
+    return out;
+  }
+  // A v3 snapshot stored positions. Its own `qids` array says what those
+  // positions meant, so it converts exactly — an existing student mid-block
+  // must not lose their place to this fix.
+  static upgradeSnapshot(snap) {
+    if (!snap || snap.v >= 4) return snap;
+    const q = snap.qids || [];
+    // Written out rather than spread, so it is obvious which fields survive an
+    // upgrade and which are re-keyed.
+    return {
+      v: 4, qids: q, curQid: q[snap.idx] || null,
+      answers: this.toQid(snap.answers, q),
+      submittedMap: this.toQid(snap.submittedMap, q),
+      submittedInfo: this.toQid(snap.submittedInfo, q),
+      flags: this.toQid(snap.flags, q),
+      times: this.toQid(snap.times, q),
+      mode: snap.mode, when: snap.when,
+      subject: snap.subject, subjectId: snap.subjectId,
+      testId: snap.testId, topic: snap.topic
+    };
+  }
+
   buildSnapshot() {
     const s = this.state;
+    const qids = this.progressQids();
+    const K = this.constructor;
     // submittedInfo carries the server grading (correct letter, explanation, wrong-why);
     // without it a resumed answered question renders blank/Incorrect.
     // subject/subjectId/testId let Practice list every resumable session
     // without string-parsing the set_key.
-    return { v: 3, qids: this.progressQids(), idx: s.idx, answers: s.answers,
-      submittedMap: s.submittedMap, submittedInfo: s.submittedInfo, flags: s.flags, times: s.times, mode: s.mode, when: Date.now(),
+    return { v: 4, qids, curQid: qids[s.idx] || null,
+      answers: K.toQid(s.answers, qids),
+      submittedMap: K.toQid(s.submittedMap, qids),
+      submittedInfo: K.toQid(s.submittedInfo, qids),
+      flags: K.toQid(s.flags, qids),
+      times: K.toQid(s.times, qids),
+      mode: s.mode, when: Date.now(),
       subject: s.subject || '', subjectId: s.subjectId || null, testId: s.testId || null, topic: s.topic || null };
   }
   queueSave() {
@@ -1201,18 +1284,71 @@ class Component extends DCLogic {
     }
     let snap = (local && server) ? ((server.when || 0) >= (local.when || 0) ? server : local) : (server || local);
     if (!snap) return;
-    // only restore if the question set is identical (same ids, same order)
+    const K = this.constructor;
+    snap = K.upgradeSnapshot(snap);            // v3 stored positions; convert once
+
+    // No sequence check any more. Everything is keyed by question id, so a block
+    // that comes back in a different order restores correctly, and a question
+    // that has left the block drops out of the restore instead of invalidating
+    // it. The set_key already scopes the snapshot to this subject/topic/test, so
+    // there is no risk of restoring one block's answers into another.
     const cur = this.progressQids();
-    const same = Array.isArray(snap.qids) && snap.qids.length === cur.length && snap.qids.every((id, i) => id === cur[i]);
-    if (!same) return;
-    const idx = Math.min(Math.max(0, snap.idx || 0), cur.length - 1);
+    const answers = K.toIdx(snap.answers, cur);
+    const submittedMap = K.toIdx(snap.submittedMap, cur);
+    const idx = (() => {
+      const at = cur.indexOf(snap.curQid);
+      return at >= 0 ? at : 0;                 // where you were, if it is still here
+    })();
     this.setState({
-      idx, answers: snap.answers || {}, submittedMap: snap.submittedMap || {},
-      submittedInfo: snap.submittedInfo || {},
-      flags: snap.flags || {}, times: snap.times || {}, mode: snap.mode || this.state.mode,
-      selected: (snap.answers || {})[idx] || null, submitted: !!(snap.submittedMap || {})[idx],
+      idx, answers, submittedMap,
+      submittedInfo: K.toIdx(snap.submittedInfo, cur),
+      flags: K.toIdx(snap.flags, cur),
+      times: K.toIdx(snap.times, cur),
+      mode: snap.mode || this.state.mode,
+      selected: answers[idx] || null, submitted: !!submittedMap[idx],
       notes: this.loadNote(idx)
     }, () => this.pushLocalNotes());
+  }
+
+  // Fill in what the snapshot could not. Anything the server says was answered
+  // is marked answered here, WITHOUT overwriting a snapshot entry — the snapshot
+  // knows which letter you chose and the server does not.
+  //
+  // A question restored this way has no submittedInfo, so the explanation panel
+  // has nothing to show until it is opened; openServerAnswered() fetches it on
+  // demand rather than re-submitting an answer the student already gave.
+  markServerAnswered() {
+    const srv = this.state.answeredOnServer || {};
+    if (!Object.keys(srv).length || !(this.QUESTIONS || []).length) return;
+    let changed = false;
+    const map = { ...this.state.submittedMap };
+    this.QUESTIONS.forEach((q, i) => {
+      if (!q || !q.qid || map[i]) return;
+      if (srv[q.qid]) { map[i] = true; changed = true; }
+    });
+    if (changed) this.setState({ submittedMap: map });
+  }
+  // The grading for a question answered in an earlier session. get_answered_question
+  // (0048) serves it on the strength of the response row that already exists, so
+  // re-reading never records a second answer — which would inflate the attempt
+  // counts, move the spaced-repetition schedule and pollute the cohort figures.
+  openServerAnswered(i) {
+    const q = this.QUESTIONS[i];
+    const srv = (this.state.answeredOnServer || {})[q && q.qid];
+    if (!q || !srv || this.state.submittedInfo[i] || this._fetchingInfo === i) return;
+    this._fetchingInfo = i;
+    RecallAuth.authedFetch('/rest/v1/rpc/get_answered_question', {
+      method: 'POST', body: JSON.stringify({ p_question_id: q.qid })
+    }).then(r => r.json()).then(row => {
+      this._fetchingInfo = null;
+      if (!row) return;
+      this.setState(st => ({ submittedInfo: { ...st.submittedInfo, [i]: {
+        correctLetter: String(row.correctLetter || '').toUpperCase(),
+        correct: !!srv.correct,
+        explanationBlocks: row.explanationBlocks || [],
+        wrongWhy: row.wrongWhy || {}
+      } } }));
+    }).catch(() => { this._fetchingInfo = null; });
   }
 
   // ---- report a problem ---------------------------------------------------
@@ -1352,7 +1488,8 @@ class Component extends DCLogic {
   }
   goTo(i) {
     if (i < 0 || i >= this.QUESTIONS.length) return;
-    this.setState(st => ({ idx: i, selected: st.answers[i] || null, submitted: !!st.submittedMap[i], notes: this.loadNote(i) }), () => this.queueSave());
+    this.setState(st => ({ idx: i, selected: st.answers[i] || null, submitted: !!st.submittedMap[i], notes: this.loadNote(i) }),
+      () => { this.queueSave(); this.openServerAnswered(i); });
   }
   next() { this.goTo(this.state.idx + 1); }
   prev() { this.goTo(this.state.idx - 1); }
@@ -1874,7 +2011,13 @@ class Component extends DCLogic {
     const palette = this.QUESTIONS.map((qq, i) => {
       const isCur = i === s.idx;
       const done = !!s.submittedMap[i];
-      const gotRight = done && !!(s.submittedInfo[i] && s.submittedInfo[i].correct);
+      // submittedInfo only exists for questions answered in THIS session. One
+      // restored from question_responses is just as answered and just as right
+      // or wrong — the server said so — so fall back to that rather than
+      // painting every earlier answer as incorrect.
+      const gotRight = done && (s.submittedInfo[i]
+        ? !!s.submittedInfo[i].correct
+        : !!((s.answeredOnServer || {})[qq.qid] || {}).correct);
       const state = !done ? 'unanswered'
         : hideMarks ? 'answered'
         : gotRight ? 'correct' : 'incorrect';
@@ -1921,7 +2064,7 @@ class Component extends DCLogic {
     // would be unreachable by keyboard, so the first visible tile takes over.
     if (navShown.length && !navShown.some(p => p.tab === '0')) navShown[0].tab = '0';
     const navAnswered = palette.filter(p => p.state !== 'unanswered').length;
-    const navCorrect = this.QUESTIONS.filter((qq, i) => s.submittedMap[i] && s.submittedInfo[i] && s.submittedInfo[i].correct).length;
+    const navCorrect = palette.filter(p => p.state === 'correct').length;
     const navFlagged = palette.filter(p => p.flagged).length;
     const navTotal = this.QUESTIONS.length;
     const navUnanswered = Math.max(0, navTotal - navAnswered);

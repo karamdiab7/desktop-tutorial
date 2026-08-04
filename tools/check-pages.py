@@ -229,7 +229,10 @@ def check(page):
             problems.append(f'{rel}: template binds "{b}" but the script never produces it')
 
     # 5. this.foo() resolves
-    defined = set(re.findall(r'^\s{2}(?:async\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*[\(=]', src, re.M))
+    # `static` counts: a static method is reachable as this.foo() from another
+    # static, and as this.constructor.foo() from an instance. Missing the prefix
+    # made the checker report a correctly-defined method as absent.
+    defined = set(re.findall(r'^\s{2}(?:static\s+)?(?:async\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*[\(=]', src, re.M))
     for fn in sorted(set(re.findall(r'this\.([A-Za-z_][A-Za-z0-9_]*)\s*\(', src))
                      - defined - {'setState', 'forceUpdate', 'render'}):
         problems.append(f'{rel}: calls this.{fn}() but no such method is defined')

@@ -104,6 +104,7 @@ H.SHIMS = ''
   + 'if(!Array.prototype.forEach)Array.prototype.forEach=function(f){var i;for(i=0;i<this.length;i++)f(this[i],i,this)};'
   + 'if(!Array.prototype.indexOf)Array.prototype.indexOf=function(v){var i;for(i=0;i<this.length;i++)if(this[i]===v)return i;return -1};'
   + 'if(!Array.prototype.findIndex)Array.prototype.findIndex=function(f){var i;for(i=0;i<this.length;i++)if(f(this[i],i,this))return i;return -1};'
+  + 'if(!Object.keys)Object.keys=function(o){var k=[],n;for(n in o)if(Object.prototype.hasOwnProperty.call(o,n))k.push(n);return k};'
   + 'if(!String.prototype.trim)String.prototype.trim=function(){return this.replace(/^\\s+|\\s+$/g,"")};';
 
 // ---- reporting -----------------------------------------------------------
