@@ -508,7 +508,12 @@ class Component extends DCLogic {
     const prev = this.state.saved;
     this.setState(s => ({ saved: s.saved.filter(q => q.rowId !== rowId) }));
     RecallAuth.authedFetch('/rest/v1/saved_questions?id=eq.' + rowId, { method: 'DELETE' })
-      .then(r => { if (!r.ok) throw new Error('delete failed'); })
+      .then(r => {
+        if (!r.ok) throw new Error('delete failed');
+        // the flag count lives in four cached slices; removing here has to drop
+        // them or the runner and Practice go on showing the old number
+        if (window.RecallProgress) RecallProgress.changed();
+      })
       .catch(() => this.setState({ saved: prev, removeErr: 'Couldn’t remove that one — it’s back in your list.' }));
   }
 
@@ -542,6 +547,7 @@ class Component extends DCLogic {
         question_count: ids.length, mode: 'tutor', pool: ids, done: 0
       })
     }).then(r => r.json()).then(rows => {
+      if (window.RecallProgress) RecallProgress.changed();   // a new block exists
       const t = Array.isArray(rows) && rows[0];
       try { if (t && t.id) localStorage.setItem('recall-test-id', t.id); } catch (e) {}
       handoff();

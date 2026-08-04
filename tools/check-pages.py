@@ -19,6 +19,9 @@ browser:
   7. a SCREAMING_CASE class constant read under a name that does not exist
   8. spacing off the 8/16/24/32 scale, on pages that declare it, and the card
      drop shadow on page furniture that has opted into the scale
+  9. a page that writes a cache-backed table without calling
+     RecallProgress.changed(), which leaves every other page showing a stale
+     number (tools/page-map.py knows the relationships)
 
 Usage:  python tools/check-pages.py [page.dc.html ...]     (default: all)
 Exit code 1 if anything is wrong, so it can gate a commit.
@@ -290,17 +293,39 @@ def check(page):
     return problems
 
 
+def coupling_problems():
+    """Cross-page coupling, from tools/page-map.py.
+
+    Check 1-8 read one file at a time, and the bugs that cost the most this week
+    were not in one file: a page changed something another page depended on. The
+    map knows the relationships, so it gets to fail the build too.
+    """
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'page_map', os.path.join(ROOT, 'tools', 'page-map.py'))
+        pm = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pm)
+        tables, _stores, _helps, changed = pm.build()
+        return pm.problems(tables, changed)
+    except Exception as exc:
+        return ['page-map could not run: %s' % exc]
+
+
 def main():
     pages = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, '*.dc.html')))
     allp = []
     for p in pages:
         allp += check(p)
+    if not sys.argv[1:]:            # only on a full run; a single page has no map
+        allp += coupling_problems()
     if allp:
         print('FAIL')
         for p in allp:
             print('  ' + p)
         return 1
-    print(f'OK — {len(pages)} pages pass all 8 checks')
+    print(f'OK — {len(pages)} pages pass all 9 checks')
     return 0
 
 

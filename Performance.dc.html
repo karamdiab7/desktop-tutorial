@@ -250,6 +250,8 @@ class Component extends DCLogic {
         question_count: ids.length, mode: 'tutor', pool: ids, done: 0
       })
     }).then(r => r.json()).then(rowsOut => {
+      // a new block exists; Practice and Revision cache a list of them
+      if (window.RecallProgress) RecallProgress.changed();
       const t = Array.isArray(rowsOut) && rowsOut[0];
       try { if (t && t.id) localStorage.setItem('recall-test-id', t.id); } catch (e) {}
       handoff();
