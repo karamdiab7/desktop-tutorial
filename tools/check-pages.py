@@ -16,6 +16,9 @@ browser:
   6. a state alias used in a method that never declared it — e.g. writing
      `s.err` inside a renderVals() whose local is `st` (this exact bug shipped
      once; it renders the whole page as an error card)
+  7. a SCREAMING_CASE class constant read under a name that does not exist
+  8. spacing off the 8/16/24/32 scale, on pages that declare it, and the card
+     drop shadow on page furniture that has opted into the scale
 
 Usage:  python tools/check-pages.py [page.dc.html ...]     (default: all)
 Exit code 1 if anything is wrong, so it can gate a commit.
@@ -231,6 +234,14 @@ def check(page):
                      - defined - {'setState', 'forceUpdate', 'render'}):
         problems.append(f'{rel}: calls this.{fn}() but no such method is defined')
 
+    # 5b. this.CONSTANT resolves too. Check 5 only covers calls, so reading a
+    #     class constant by the wrong name — this.POOLS where the field is
+    #     POOL_DEFS — sailed through and threw at runtime instead. Scoped to
+    #     SCREAMING_CASE, which is what these constants are named and which
+    #     keeps ordinary properties (this.state, refs) out of it.
+    for const in sorted(set(re.findall(r'this\.([A-Z][A-Z0-9_]{2,})\b', src)) - defined):
+        problems.append(f'{rel}: reads this.{const} but no such constant is defined')
+
     # 6. a method must dereference state through the alias it actually bound to
     #    this.state. Writing `s.err` in a renderVals() whose local is `st`
     #    throws "s is not defined" and renders the page as one error card.
@@ -286,7 +297,7 @@ def main():
         for p in allp:
             print('  ' + p)
         return 1
-    print(f'OK — {len(pages)} pages pass all 7 checks')
+    print(f'OK — {len(pages)} pages pass all 8 checks')
     return 0
 
 

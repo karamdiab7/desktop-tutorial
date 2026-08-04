@@ -78,7 +78,11 @@
     <div style="display:flex;gap:11px;flex-wrap:wrap;margin-bottom:20px">
       <sc-if value="{{ showReview }}" hint-placeholder-val="{{ true }}">
       <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Button" size="lg" onClick="{{ goReview }}" hint-size="auto,48px">{{ reviewLabel }}</x-import>
-      <button onClick="{{ toggleSpaced }}" style="{{ spacedBtnStyle }}"><i data-lucide="{{ spacedIcon }}"></i>{{ spacedLabel }}</button>
+      <!-- Not a button. Every answer is scheduled by submit_answer the moment
+           you give it, so there was nothing for "Add to spaced review" to add —
+           it flipped a local flag, said "Added", and wrote nothing. This says
+           what is actually true and links to where the due ones live. -->
+      <a href="Create Test.dc.html" onClick="{{ goDue }}" style="{{ spacedBtnStyle }}"><i data-lucide="layers"></i>{{ spacedLabel }}</a>
       </sc-if>
       <dc-import name="PillCTA" label="Full analytics" href="Performance.dc.html" open="true" width="212" height="48" trigger="hover" hint-size="212px,48px"></dc-import>
     </div>
@@ -122,6 +126,11 @@
           </div>
         </x-import>
 
+        <!-- A perfect set with nothing flagged and nothing left over produces no
+             next steps at all, and this used to render as a heading over an
+             empty black rectangle. Nothing to suggest is a fine outcome; a card
+             announcing it is not. -->
+        <sc-if value="{{ hasNextSteps }}" hint-placeholder-val="{{ true }}">
         <x-import component-from-global-scope="CupertinoDesignSystem_c50699.Card" dark="{{ yes }}" radius="{{ n12 }}" padding="22px 24px" hint-size="100%,auto">
           <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#2997ff;margin-bottom:10px">What to do next</div>
           <div style="display:flex;flex-direction:column;gap:12px">
@@ -134,6 +143,7 @@
             </sc-for>
           </div>
         </x-import>
+        </sc-if>
       </div>
 
     </div>
@@ -145,7 +155,7 @@ class Component extends DCLogic {
   arcRef = React.createRef();
   numRef = React.createRef();
 
-  state = { spaced: false, set: null, retrying: false, retryErr: '' };
+  state = { set: null, retrying: false, retryErr: '' };
 
   SCORE = 72;
   CIRC = 515.2; // 2 * PI * 82
@@ -286,7 +296,16 @@ class Component extends DCLogic {
     if (window.lucide && window.lucide.createIcons) { try { window.lucide.createIcons(); } catch (e) {} }
   }
 
-  toggleSpaced() { this.setState(s => ({ spaced: !s.spaced })); }
+  // Revision, with the Due pool preselected — the questions this set just
+  // scheduled are the ones that page can now serve back.
+  goDue() {
+    const set = this.state.set || {};
+    try {
+      if (set.subject) localStorage.setItem('recall-subject', set.subject);
+      if (set.subjectId) localStorage.setItem('recall-subject-id', set.subjectId);
+      localStorage.setItem('recall-pool', 'due');
+    } catch (e) {}
+  }
 
   nav(label) {
     const map = { 'Dashboard': 'Dashboard.dc.html', 'My courses': 'Dashboard.dc.html', 'Browse': 'Browse.dc.html', 'Question bank': 'Practice.dc.html', 'Lectures': 'Lectures.dc.html', 'Create test': 'Create Test.dc.html', 'AI Tutor': 'AI Tutor.dc.html', 'Performance': 'Performance.dc.html', 'Results': 'Results.dc.html', 'Search': 'Search.dc.html', 'Account': 'Account.dc.html', 'Home': 'Home.dc.html', 'home': 'Home.dc.html' };
@@ -330,7 +349,12 @@ class Component extends DCLogic {
     const set = s.set;
     const fmtT = (sec) => { const m = Math.floor(sec / 60); return m + ':' + String(sec % 60).padStart(2, '0'); };
     const score = set ? Math.round((set.correct / set.total) * 100) : 72;
-    const vsPeers = score - 68;
+    // THERE IS NO PEER AVERAGE YET. "score - 68" was a made-up constant printed
+    // to a paying student as fact — "+32% vs peers", "above the peer average of
+    // 68%" — the same fake figure A1 removed from the runner, missed here
+    // because it was arithmetic rather than a literal. Real cohort percentages
+    // are roadmap B2; until they exist this says nothing rather than something
+    // invented. The runner's `hasPeer` gate is the pattern.
     const wrong = set ? (set.answered - set.correct) : 11;
     const unanswered = set ? (set.total - set.answered) : 0;
     const reviewable = wrong + unanswered;
@@ -338,13 +362,11 @@ class Component extends DCLogic {
       { value: String(set.correct), suffix: '/ ' + set.total, label: 'Correct', color: '#fff' },
       { value: String(wrong), suffix: '', label: 'Incorrect', color: wrong > 0 ? '#ff6b60' : '#fff' }
     ].concat(unanswered > 0 ? [{ value: String(unanswered), suffix: '', label: 'Unanswered', color: 'rgba(255,255,255,.55)' }] : []).concat([
-      { value: fmtT(set.timeSec || 0), suffix: '', label: 'Total time', color: '#fff' },
-      { value: (vsPeers >= 0 ? '+' : '') + vsPeers + '%', suffix: 'vs peers', label: vsPeers >= 0 ? 'Above average' : 'Below average', color: vsPeers >= 0 ? '#5fd07f' : '#ff6b60' }
+      { value: fmtT(set.timeSec || 0), suffix: '', label: 'Total time', color: '#fff' }
     ]) : [
       { value: '29', suffix: '/ 40', label: 'Correct', color: '#fff' },
       { value: '11', suffix: '', label: 'Incorrect', color: '#ff6b60' },
-      { value: '48:20', suffix: '', label: 'Total time', color: '#fff' },
-      { value: '+4%', suffix: 'vs peers', label: 'Above average', color: '#5fd07f' }
+      { value: '48:20', suffix: '', label: 'Total time', color: '#fff' }
     ];
     const setMeta = set ? (set.total + ' items · ' + (set.mode === 'exam' ? 'Exam' : 'Tutor') + ' mode · finished just now') : '40 items · Tutor mode · finished just now';
     const blockLabel = set ? ((set.subject || 'Cardiovascular System') + ' — Practice set') : 'Cardiovascular System — Block 3';
@@ -391,8 +413,7 @@ class Component extends DCLogic {
 
     const spacedBtnStyle = {
       display: 'inline-flex', alignItems: 'center', gap: '7px', height: '48px', padding: '0 18px',
-      borderRadius: '980px', border: '1px solid ' + (s.spaced ? '#b6ddc2' : '#d2d2d7'),
-      background: s.spaced ? '#eaf6ee' : '#fff', color: s.spaced ? GREEN : '#1d1d1f',
+      borderRadius: '980px', border: '1px solid #b6ddc2', background: '#eaf6ee', color: GREEN,
       fontSize: '15px', letterSpacing: '-.2px', fontFamily: 'inherit', cursor: 'pointer'
     };
 
@@ -444,29 +465,30 @@ class Component extends DCLogic {
       arcRef: this.arcRef, numRef: this.numRef,
       summary, systems, tiles, nextSteps, setMeta, blockLabel, correctFrac, crumbLabel,
       hasUnanswered: unanswered > 0,
+      hasNextSteps: nextSteps.length > 0,
       goReview: () => this.openItem(''),
-      toggleSpaced: () => this.toggleSpaced(),
       headline: (() => {
         if (!set) return 'Solid block. Now close the gaps.';
         if (unanswered > 0) return 'Set ended early. Finish the rest.';
         if (score >= 90) return 'Outstanding. Keep the streak.';
-        if (score >= 68) return 'Solid set. Now close the gaps.';
+        if (score >= 65) return 'Solid set. Now close the gaps.';
         if (score >= 40) return 'Good start. The gaps are clear.';
         return 'Tough set. Every miss is a lesson.';
       })(),
       headlineSub: (() => {
-        if (!set) return 'You scored above the peer average of 68%. Eleven items tripped you up — clear those and this system is yours.';
-        const peerBit = 'You scored ' + (vsPeers >= 0 ? 'above' : 'below') + ' the peer average of 68%. ';
+        if (!set) return 'Eleven items tripped you up — clear those and this system is yours.';
         const parts = [];
         if (wrong > 0) parts.push(wrong + ' item' + (wrong === 1 ? '' : 's') + ' tripped you up');
         if (unanswered > 0) parts.push(unanswered + ' left unanswered');
-        if (parts.length === 0) return peerBit + 'A clean sweep — nothing to review.';
-        return peerBit + parts.join(' and ') + ' — clear ' + (reviewable === 1 ? 'it' : 'those') + ' and this topic is yours.';
+        if (parts.length === 0) return 'A clean sweep — nothing to review.';
+        return parts.join(' and ').replace(/^./, c => c.toUpperCase())
+          + ' — clear ' + (reviewable === 1 ? 'it' : 'those') + ' and this topic is yours.';
       })(),
       showReview: !set || reviewable > 0,
       reviewLabel: set ? ('Review ' + reviewable + ' item' + (reviewable === 1 ? '' : 's')) : 'Review 11 incorrect',
-      spacedLabel: s.spaced ? 'Added to spaced review' : (set ? ('Add ' + reviewable + ' to spaced review') : 'Add 11 to spaced review'),
-      spacedIcon: s.spaced ? 'check' : 'layers', spacedBtnStyle
+      // states a fact rather than offering an action that already happened
+      spacedLabel: 'All ' + (set ? set.total : 40) + ' scheduled for review',
+      goDue: () => this.goDue(), spacedBtnStyle
     };
   }
 }

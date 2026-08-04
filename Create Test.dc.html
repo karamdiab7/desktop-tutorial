@@ -244,7 +244,16 @@ class Component extends DCLogic {
   }
 
   selectSubject(id, name) {
-    this.setState({ subject: id, subjectName: name, subjLoading: true, topics: [], topicSel: {}, subjQ: [], attempted: {}, incorrect: {}, flagged: {}, due: {}, pool: 'incorrect', count: 40 });
+    // A page that sent you here can name the pool it meant — Results links to
+    // Due after a set, because that is the one its own questions land in. Read
+    // once and cleared, like every other hand-off key.
+    let wanted = null;
+    try {
+      wanted = localStorage.getItem('recall-pool');
+      if (wanted) localStorage.removeItem('recall-pool');
+    } catch (e) {}
+    const pool = this.POOL_DEFS.some(p => p.k === wanted) ? wanted : 'incorrect';
+    this.setState({ subject: id, subjectName: name, subjLoading: true, topics: [], topicSel: {}, subjQ: [], attempted: {}, incorrect: {}, flagged: {}, due: {}, pool, count: 40 });
     const uid = RecallAuth.userId();
     // this subject's attempts → their items are a legacy source for the pools;
     // question_responses (0030) is authoritative and records every graded answer,
