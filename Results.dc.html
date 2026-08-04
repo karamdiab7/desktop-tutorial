@@ -109,7 +109,7 @@
           <p style="margin:0 0 15px;font-size:13px;line-height:1.45;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Tap any item to reopen it with the full explanation.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:7px">
             <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="40">
-              <a href="Question Bank.dc.html" title="{{ t.title }}" style="{{ t.style }}">{{ t.n }}<sc-if value="{{ t.flagged }}" hint-placeholder-val="{{ false }}"><span style="{{ t.flagDot }}"></span></sc-if></a>
+              <a href="Question Bank.dc.html" onClick="{{ t.onOpen }}" title="{{ t.title }}" style="{{ t.style }}">{{ t.n }}<sc-if value="{{ t.flagged }}" hint-placeholder-val="{{ false }}"><span style="{{ t.flagDot }}"></span></sc-if></a>
             </sc-for>
           </div>
           <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px">
@@ -158,7 +158,7 @@ class Component extends DCLogic {
     if (aid && signedIn) {
       Promise.all([
         RecallAuth.authedFetch('/rest/v1/attempts?id=eq.' + aid + '&select=total,answered,correct,duration_sec,mode,subject,subject_id,custom_test_id').then(r => r.json()),
-        RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=eq.' + aid + '&select=topic,status,flagged').then(r => r.json())
+        RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=eq.' + aid + '&select=question_id,topic,status,flagged').then(r => r.json())
       ]).then(([aRows, items]) => {
         const a = Array.isArray(aRows) && aRows[0];
         if (!a) { this.useLocalSet(); return; }
@@ -167,7 +167,7 @@ class Component extends DCLogic {
           // kept so "retry in exam mode" can rebuild THIS set rather than
           // sending the student to a page that no longer builds arbitrary sets
           subjectId: a.subject_id || null, customTestId: a.custom_test_id || null,
-          items: (Array.isArray(items) ? items : []).map(it => ({ topic: it.topic, status: it.status, flagged: !!it.flagged }))
+          items: (Array.isArray(items) ? items : []).map(it => ({ qid: it.question_id || '', topic: it.topic, status: it.status, flagged: !!it.flagged }))
         };
         this.applySet(set);
       }).catch(() => this.useLocalSet());
@@ -182,6 +182,37 @@ class Component extends DCLogic {
     this.applySet(set);
   }
 
+  // WHICH BLOCK WAS THIS? Every route back into the runner needs the answer, and
+  // all five of them used to navigate with nothing at all — landing you on a
+  // 20-question slice of the whole course that had no relation to the set you
+  // had just finished. Now that the runner sends an unscoped entry to the topic
+  // chooser instead, "Review this set" would merely bounce; either way it never
+  // took you back to the set. The identity is right here on the attempt.
+  reviewHandoff() {
+    const set = this.state.set || {};
+    try {
+      if (set.subject) localStorage.setItem('recall-subject', set.subject);
+      if (set.subjectId) localStorage.setItem('recall-subject-id', set.subjectId);
+      localStorage.removeItem('recall-test-id');
+      localStorage.removeItem('recall-topic');
+      if (set.customTestId) { localStorage.setItem('recall-test-id', set.customTestId); return; }
+      // No custom test: a topic block. Only hand over a topic when the set
+      // really is one topic — a mixed set has no single block to return to, and
+      // guessing would reopen the wrong one.
+      const topics = {};
+      (set.items || []).forEach(it => { if (it.topic) topics[it.topic] = 1; });
+      const only = Object.keys(topics);
+      if (only.length === 1) localStorage.setItem('recall-topic', only[0]);
+    } catch (e) {}
+  }
+  // Reopen one item. attempt_items keeps question_id, so a tile can use the
+  // same ?qid= deep link Search does and land on that exact question.
+  openItem(qid) {
+    this.reviewHandoff();
+    let u = 'Question Bank.dc.html';
+    if (qid) u += (u.indexOf('?') > 0 ? '&' : '?') + 'qid=' + encodeURIComponent(qid);
+    window.location.href = u;
+  }
   // Retry the SAME questions in exam mode. This used to be a link to the test
   // builder, which no longer builds arbitrary sets — that page is Revision now
   // and only serves incorrect/flagged/due. The ids are still on the block the
@@ -334,6 +365,7 @@ class Component extends DCLogic {
         };
         tiles.push({
           n: idx + 1, style, flagged: !!it.flagged, title: 'Item ' + (idx + 1) + ' · ' + (open ? 'Unanswered' : (bad ? 'Incorrect' : 'Correct')),
+          onOpen: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openItem(it.qid); },
           flagDot: { position: 'absolute', top: '-4px', right: '-4px', width: '9px', height: '9px', borderRadius: '50%', background: '#0071e3', border: '1.5px solid #fff' }
         });
       });
@@ -351,6 +383,7 @@ class Component extends DCLogic {
         };
         tiles.push({
           n: i, style, flagged: !!flagged[i], title: 'Item ' + i + ' · ' + (bad ? 'Incorrect' : 'Correct'),
+          onOpen: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openItem(''); },
           flagDot: { position: 'absolute', top: '-4px', right: '-4px', width: '9px', height: '9px', borderRadius: '50%', background: '#0071e3', border: '1.5px solid #fff' }
         });
       }
@@ -386,7 +419,16 @@ class Component extends DCLogic {
       }
       const flaggedCount = items.filter(it => it.flagged).length;
       if (flaggedCount > 0) nextSteps.push({ icon: 'bookmark', title: 'Review your flagged items', sub: flaggedCount + ' item' + (flaggedCount === 1 ? '' : 's') + ' you marked during the set', href: 'Saved.dc.html' });
-      if (unanswered > 0) nextSteps.push({ icon: 'circle-dashed', title: 'Finish the unanswered items', sub: unanswered + ' item' + (unanswered === 1 ? '' : 's') + ' still open in this set', href: 'Question Bank.dc.html' });
+      if (unanswered > 0) {
+        // lands on the FIRST one still open, which is what the card offers to do
+        const firstOpen = (items.find(it => it.status === 'unanswered') || {}).qid || '';
+        nextSteps.push({
+          icon: 'circle-dashed', title: 'Finish the unanswered items',
+          sub: unanswered + ' item' + (unanswered === 1 ? '' : 's') + ' still open in this set',
+          href: 'Question Bank.dc.html',
+          onClick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.openItem(firstOpen); }
+        });
+      }
     } else {
       nextSteps = [
         { icon: 'repeat', title: 'Retry this block in exam mode', sub: 'Same 40 items · timed, no feedback', href: 'Practice.dc.html' },
@@ -402,7 +444,7 @@ class Component extends DCLogic {
       arcRef: this.arcRef, numRef: this.numRef,
       summary, systems, tiles, nextSteps, setMeta, blockLabel, correctFrac, crumbLabel,
       hasUnanswered: unanswered > 0,
-      goReview: () => { window.location.href = 'Question Bank.dc.html'; },
+      goReview: () => this.openItem(''),
       toggleSpaced: () => this.toggleSpaced(),
       headline: (() => {
         if (!set) return 'Solid block. Now close the gaps.';

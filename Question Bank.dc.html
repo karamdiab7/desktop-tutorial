@@ -632,7 +632,39 @@ class Component extends DCLogic {
   fetchQuestions(filter) {
     return RecallAuth.authedFetch('/rest/v1/questions?' + filter + '&select=id,topic,stem,choices,image,images&order=created_at').then(r => r.json());
   }
+  // A COURSE IS NOT A BLOCK. Reaching the runner with no topic and no test used
+  // to hand over 20 arbitrary questions out of 404 and call it studying: no
+  // subject to it, no way to finish it, and no relation to the topic blocks all
+  // the progress and revision tooling is built around. You now get the topic
+  // chooser, which is the only way in besides a Revision block.
+  //
+  // The one exception is the sales path. Browse's "Preview free" on a course you
+  // have not bought is exactly this capped taster, and there are no topic blocks
+  // to choose from before you own the course — so a locked subject keeps it, and
+  // the isCapped banner that says "Showing 20 of 404" is then telling the truth.
   loadBySubject() {
+    const wholeCourse = !this.state.topic && !this.state.testId && !this.urlParam('test');
+    if (wholeCourse) {
+      // Wait for the entitlement answer rather than racing it — this decision
+      // turns entirely on it, and loadEntitlement used to be fire-and-forget.
+      Promise.resolve(this._entitled)
+        .then(ok => ok ? this.goPickTopic() : this.loadSubjectSlice(), () => this.loadSubjectSlice());
+      return;
+    }
+    this.loadSubjectSlice();
+  }
+  // Hand the course over the way Practice expects and let it open the chooser.
+  // RecallNav.goSubject expands that course and scrolls it into view, so you
+  // land on your topics rather than at the top of a list.
+  goPickTopic() {
+    const sub = { name: this.state.subject, id: this.state.subjectId };
+    // goSubject writes the hand-off keys itself — including clearing any stale
+    // recall-topic / recall-test-id, which is the whole point of using it rather
+    // than setting recall-subject here and hoping.
+    if (sub.name && window.RecallNav && RecallNav.goSubject) { RecallNav.goSubject(sub); return; }
+    window.location.href = 'Practice.dc.html';
+  }
+  loadSubjectSlice() {
     const sid = this.state.subjectId, name = this.state.subject;
     let filter = sid ? ('subject_id=eq.' + sid + '&status=eq.Published')
                      : ('subject=eq.' + encodeURIComponent(name || '') + '&status=eq.Published');
@@ -738,30 +770,37 @@ class Component extends DCLogic {
   // Resolve subject_id (prefer the funnel/Create Test hand-off), then load questions + entitlement.
   resolveAndLoad() {
     let sid = null; try { sid = localStorage.getItem('recall-subject-id') || null; } catch (e) {}
-    if (sid) { this.setState({ subjectId: sid }, () => { this.loadEntitlement(); this.loadQuestionSet(); }); return; }
+    if (sid) { this.setState({ subjectId: sid }, () => { this._entitled = this.loadEntitlement(); this.loadQuestionSet(); }); return; }
     const name = this.state.subject;
     RecallAuth.authedFetch('/rest/v1/subjects?name=eq.' + encodeURIComponent(name || '') + '&select=id').then(r => r.json()).then(rows => {
       const row = Array.isArray(rows) && rows[0];
-      this.setState({ subjectId: row ? row.id : null }, () => { this.loadEntitlement(); this.loadQuestionSet(); });
-    }).catch(() => { this.loadEntitlement(); this.loadQuestionSet(); });
+      this.setState({ subjectId: row ? row.id : null }, () => { this._entitled = this.loadEntitlement(); this.loadQuestionSet(); });
+    }).catch(() => { this._entitled = this.loadEntitlement(); this.loadQuestionSet(); });
   }
   // Enrollment + trial usage drive the trial banner (submit_answer enforces the gate server-side).
+  // Returns the enrollment lookup, because one caller has to WAIT for it:
+  // loadBySubject decides between the topic chooser and the free taster on
+  // exactly this answer, and fire-and-forget would make that a coin toss with
+  // whichever request happened to land first.
   loadEntitlement() {
-    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return;
+    if (!(window.RecallAuth && RecallAuth.isSignedIn())) return Promise.resolve(false);
     const uid = RecallAuth.userId(), sid = this.state.subjectId, name = this.state.subject;
+    let entitled = Promise.resolve(false);
     if (sid) {
-      RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&subject_id=eq.' + sid + '&select=status,expires_at').then(r => r.json())
+      entitled = RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&subject_id=eq.' + sid + '&select=status,expires_at').then(r => r.json())
         .then(rows => {
           const now = Date.now();
           const enrolled = (Array.isArray(rows) ? rows : []).some(e => e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now));
           this.setState({ enrolled });
-        }).catch(() => {});
+          return enrolled;
+        }).catch(() => false);
     }
     RecallAuth.authedFetch('/rest/v1/trial_usage?user_id=eq.' + encodeURIComponent(uid) + '&subject=eq.' + encodeURIComponent(name || '') + '&select=questions_used').then(r => r.json())
       .then(rows => { const row = Array.isArray(rows) && rows[0]; if (row) this.setState({ trialUsed: row.questions_used || 0 }); }).catch(() => {});
     this.loadSaved();
     this.loadWhy();
     this.loadHighlights();
+    return entitled;
   }
   // Reflect which questions the user has already saved so the button shows the right state.
   loadSaved() {
@@ -1480,7 +1519,7 @@ class Component extends DCLogic {
     this.QUESTIONS = [];
     this.setState({ subject, subjectId: sid, topic: null, testId: null, program: prog, funnelOpen: false, loading: true, bootMsg: '', enrolled: false, trialUsed: 0,
       idx: 0, selected: null, submitted: false, answers: {}, submittedMap: {}, submittedInfo: {}, times: {}, flags: {} },
-      () => { this.loadEntitlement(); this.loadQuestionSet(); });   // load the newly-picked subject live
+      () => { this._entitled = this.loadEntitlement(); this.loadQuestionSet(); });   // load the newly-picked subject live
   }
 
   // The old highlighter lived here: it wrapped the selection in a <mark> in the
