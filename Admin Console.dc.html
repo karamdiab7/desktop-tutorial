@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260804f"></script>
-<script src="./supabase-client.js?v=20260804f"></script>
+<script src="./support.js?v=20260804g"></script>
+<script src="./supabase-client.js?v=20260804g"></script>
 </head>
 <body>
 <x-dc>
@@ -2712,8 +2712,10 @@ class Component extends DCLogic {
             + (mine[0].note ? ' — “' + String(mine[0].note).slice(0, 80) + '”' : ''));
         }
         const sk = suspect[qq.id];
-        if (sk) parts.unshift('⚠ only ' + sk.pct_correct + '% get this right first time ('
-          + sk.answers + ' answers) — check the key');
+        // `reason` says WHICH signal fired: the crowd converging on a different
+        // option is a mis-keyed answer, a low score on its own is a hard question.
+        if (sk) parts.unshift('⚠ ' + (sk.reason || 'check the key') + ' — '
+          + sk.pct_correct + '% correct of ' + sk.answers);
         const issueLabel = parts.join(' · ');
         return { id: qq.id, stem: qq.stem, choiceCount: (qq.choices || []).length, hasImg: imgN > 0, noExp, status: qq.status, selected: sel,
           hasIssues: !!issueLabel, issueLabel,
