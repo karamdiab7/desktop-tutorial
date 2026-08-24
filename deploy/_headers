@@ -1,0 +1,42 @@
+# Cloudflare Pages response headers.
+#
+# These two cache rules are the SAME TWO tools/serve.py sends locally, and they
+# have to stay the same two. The ?v= scheme in every page is only real if the
+# host honours it: python -m http.server sends no Cache-Control at all, the
+# browser invents its own freshness rule, and an edit goes live on disk without
+# ever reaching a screen. A host with no rules here does exactly that, in
+# production, where nobody is watching for it.
+#
+# Cloudflare matches PATHS, not query strings -- which is fine, and is worth
+# stating rather than discovering. `immutable` on /shell.js is safe precisely
+# BECAUSE every change to it arrives at a new ?v=, and the query string is part
+# of the browser's cache key. A new version is a new URL and gets fetched. That
+# is the same reasoning serve.py:51 uses when it keys off the presence of ?v=.
+#
+# Everything else revalidates. Unversioned images cost a 304 with no body on a
+# repeat visit; if that ever matters, version them the way the scripts are
+# versioned rather than lengthening the TTL and hoping.
+
+/*
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# The four versioned scripts. Named one by one, not globbed: a glob would
+# silently cover the next script somebody adds without a ?v=, and freeze it in
+# every browser cache for a year.
+/shell.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/supabase-client.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/support.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/image-slot.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -25,3 +25,8 @@ __pycache__/
 
 # graphify local build-cost data (per-machine, not shared)
 graphify-out/cost.json
+
+# The deployable build (tools/build-site.py). Generated, never committed --
+# committing it would mean two copies of every page and one of them stale.
+dist/
+.tmp-negative/
