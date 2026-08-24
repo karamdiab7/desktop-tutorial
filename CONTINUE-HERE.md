@@ -9,6 +9,11 @@
 > an empty list where it used to return 15+. Free-tier projects auto-pause after
 > inactivity. **Restore it from the Supabase dashboard** — nobody else can.
 >
+> **Re-checked 25 August: still down.** The host returns NXDOMAIN while
+> `supabase.com` resolves from the same resolver, so it is not your network.
+> `python tools/healthcheck.py` is the one-line way to ask; it exits 0 when the
+> project is back, and that is the signal to start the owed list.
+>
 > Nothing said so for twenty days, because **every page still serves a 200 when
 > the data is gone.** `tools/healthcheck.py` now checks the database for exactly
 > that reason, and a GitHub Action runs it every 6 hours.

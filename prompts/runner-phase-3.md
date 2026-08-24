@@ -163,6 +163,11 @@ below.
 **The Supabase project is unreachable.** `ylvioepdnlzkmhnsvnxs.supabase.co` fails
 to resolve in Chrome, every query through the management API times out, and
 `get_advisors` returns an empty list where it previously returned 15+ notices.
+Re-checked 25 August, still down, and the DNS answer is worth writing down
+precisely: the host returns **NXDOMAIN** while `supabase.com` resolves normally
+from the same resolver. So this is not local network trouble and not a slow
+host -- the record is simply not published, which is what a paused project
+looks like.
 The management API still knows the project and reports the same URL, so it
 exists — it is not responding. Last database activity was 4 August; free-tier
 projects auto-pause after inactivity.
@@ -184,7 +189,12 @@ build gate only proves what was uploaded, not what is being served.
    due-review RPCs were — a grant is not a behaviour. Then check a seeded
    question shows bars only after submit, summing to 100, and an unseeded one
    shows none.
-3. **Re-run `get_advisors`** and record it.
+3. **Re-run `get_advisors`** and record it -- but only after a query has
+   actually returned rows. **An empty lint list is what a paused project
+   returns**, and it is indistinguishable from a clean bill of health if you
+   write it down without looking. It read `[]` on 25 August while the host did
+   not resolve. Record 0 notices only when the same session could also read the
+   catalogue.
 4. **A real Lighthouse run** for the three vitals recorded as absent.
 
 ### Yours alone
