@@ -4,6 +4,26 @@
 **Connected:** 25 August 2026, via Cloudflare's Git integration (no API token,
 no deploy workflow in this repo — Cloudflare builds from the branch itself).
 
+## First, the branch. This is what actually broke the first publish.
+
+Pages deploys a **production branch**, and it defaults to the repository's
+default branch. Ours was `main` — which sat at `d24f573` "Initial commit" and
+contained **one file, `README.md`**. The entire product was 252 commits ahead on
+`claude/test-wqbg7q`.
+
+So Cloudflare did exactly what it was told: checked out `main`, found one
+README, ran `python tools/build-site.py`, and failed because that file does not
+exist on that branch. Nothing published. Every path 404.
+
+No build-command setting can fix this, which is what makes it worth writing
+down — the settings below are all correct and all useless if the branch being
+built does not contain the script they name. **If the site 404s, check which
+branch Pages is building before touching anything else.**
+
+Fixed on 25 August by fast-forwarding `main` to the branch (a clean
+fast-forward: `main` was a direct ancestor, 252 behind and 0 ahead). `main` is
+now the real trunk and Pages' default is correct.
+
 ## The build settings, and why they are not optional
 
 ```

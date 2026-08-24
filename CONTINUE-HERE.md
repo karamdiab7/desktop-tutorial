@@ -1,7 +1,10 @@
 # 777Uni — Continue-here (session handoff)
 
 **Last updated:** 2026-08-25
-**Branch:** `claude/test-wqbg7q` — Phase 3 landed (`prompts/runner-phase-3.md`).
+**Branch:** `main` — Phase 3 landed (`prompts/runner-phase-3.md`).
+`main` was a one-file stub until 25 Aug; the branch `claude/test-wqbg7q` was
+the real trunk and has been fast-forwarded onto `main`. They now point at the
+same commit. Work on `main`.
 
 > ## READ THIS FIRST
 > **The Supabase project is unreachable and has been since roughly 4 August.**
