@@ -24,7 +24,7 @@ None. Every page that writes a cache-backed table invalidates the cache.
 | `question_highlights` | Question Bank.dc.html | Question Bank.dc.html |
 | `question_mistakes` | — | Create Test.dc.html, Question Bank.dc.html |
 | `question_reports` | Question Bank.dc.html | — |
-| `question_responses` | — | Create Test.dc.html, Performance.dc.html, Question Bank.dc.html, shell.js |
+| `question_responses` | — | Create Test.dc.html, Performance.dc.html, Practice.dc.html, Question Bank.dc.html, shell.js |
 | `questions` | Admin Console.dc.html | Admin Console.dc.html, Create Test.dc.html, Question Bank.dc.html, Saved.dc.html, Search.dc.html, shell.js |
 | `rpc` | shell.js | — |
 | `rpc:admin_analytics` | Admin Console.dc.html | — |
@@ -40,6 +40,7 @@ None. Every page that writes a cache-backed table invalidates the cache.
 | `rpc:due_review_ids` | shell.js | — |
 | `rpc:get_answered_question` | Question Bank.dc.html | — |
 | `rpc:get_saved_question_full` | Saved.dc.html | — |
+| `rpc:question_choice_pct` | Question Bank.dc.html | — |
 | `rpc:question_peer_pct` | Question Bank.dc.html | — |
 | `rpc:submit_answer` | Question Bank.dc.html | — |
 | `saved_questions` | Question Bank.dc.html, Saved.dc.html | Create Test.dc.html, Dashboard.dc.html, Practice.dc.html, Question Bank.dc.html, Saved.dc.html |
@@ -58,6 +59,7 @@ None. Every page that writes a cache-backed table invalidates the cache.
 
 | key | set by | read by |
 |---|---|---|
+| `cache:account` | Account.dc.html | Account.dc.html |
 | `cache:browse-store` | Browse.dc.html | Browse.dc.html |
 | `cache:createtest` | Create Test.dc.html | Create Test.dc.html |
 | `cache:dashboard` | Dashboard.dc.html | Dashboard.dc.html |
@@ -65,6 +67,7 @@ None. Every page that writes a cache-backed table invalidates the cache.
 | `cache:performance` | Performance.dc.html | Performance.dc.html |
 | `cache:practice` | Practice.dc.html | Practice.dc.html |
 | `cache:saved` | Saved.dc.html | Saved.dc.html |
+| `cache:search` | Search.dc.html | Search.dc.html |
 | `pyq-notes-` | Question Bank.dc.html | Question Bank.dc.html |
 | `recall-admin-accounts` | — | Admin Console.dc.html |
 | `recall-admin-bundle` | — | Admin Console.dc.html |
@@ -97,7 +100,7 @@ None. Every page that writes a cache-backed table invalidates the cache.
 | `RecallAuth` | Account.dc.html, Admin Console.dc.html, Auth.dc.html, Browse.dc.html, Create Test.dc.html, Creator Studio.dc.html, Dashboard.dc.html, My Courses.dc.html, Payment.dc.html, Paywall.dc.html, Performance.dc.html, Practice.dc.html, Question Bank.dc.html, Question Import.dc.html, Results.dc.html, Saved.dc.html, Search.dc.html |
 | `RecallBlock` | Practice.dc.html, Question Bank.dc.html |
 | `RecallBrand` | Practice.dc.html, Question Bank.dc.html, Saved.dc.html |
-| `RecallCache` | Browse.dc.html, Create Test.dc.html, Dashboard.dc.html, Performance.dc.html, Practice.dc.html, Saved.dc.html |
+| `RecallCache` | Account.dc.html, Browse.dc.html, Create Test.dc.html, Dashboard.dc.html, Performance.dc.html, Practice.dc.html, Results.dc.html, Saved.dc.html, Search.dc.html |
 | `RecallNav` | Dashboard.dc.html, My Courses.dc.html, Performance.dc.html, Practice.dc.html, Question Bank.dc.html, Saved.dc.html |
 | `RecallProgress` | Create Test.dc.html, Dashboard.dc.html, Performance.dc.html, Practice.dc.html, Question Bank.dc.html, Results.dc.html, Saved.dc.html |
 | `RecallReset` | Create Test.dc.html, Practice.dc.html |
