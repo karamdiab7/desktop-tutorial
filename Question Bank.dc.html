@@ -604,6 +604,7 @@ class Component extends DCLogic {
     testRow: null,      // the custom_tests row, so the header can name the block
     answeredOnServer: {}, // qid -> {correct} from question_responses, the durable record
     peerPct: {},        // qid -> % of the cohort who got it right cold, when known
+    choicePct: {},      // qid -> {letter: %} of what the cohort picked, when known
     reportOpen: false, reportReason: '', reportNote: '', reportBusy: false,
     reportErr: '', reportedQids: {},   // qid -> true once reported this session
     trialUsed: 0,
@@ -1430,7 +1431,7 @@ class Component extends DCLogic {
           submittedMap: { ...st.submittedMap, [i]: true },
           submittedInfo: { ...st.submittedInfo, [i]: info },
           trialUsed: this.isLocked() ? st.trialUsed + 1 : st.trialUsed
-        }), () => { this.queueSave(); this.pushTestProgress(false); this.loadPeerPct(q.qid); });
+        }), () => { this.queueSave(); this.pushTestProgress(false); this.loadPeerPct(q.qid); this.loadChoicePct(q.qid); });
       }).catch(() => this.setState({ grading: false }));
   }
   // How the rest of the cohort did, fetched after the answer is in so it never
@@ -1446,6 +1447,21 @@ class Component extends DCLogic {
     }).then(r => r.json()).then(v => {
       if (typeof v !== 'number') return;
       this.setState(st => ({ peerPct: { ...st.peerPct, [qid]: v } }));
+    }).catch(() => {});
+  }
+  // WHAT THE COHORT PICKED (0049). Same silence rule as loadPeerPct: null below
+  // the minimum sample, a failure is swallowed, and either way the bars simply
+  // do not appear. The server returns nothing at all for a question this
+  // student has not answered -- "63% picked C" usually gives the answer away,
+  // which is why that gate is on the function and not only on this call site.
+  loadChoicePct(qid) {
+    if (!qid || qid === '—') return;
+    if (this.state.choicePct[qid] !== undefined) return;
+    RecallAuth.authedFetch('/rest/v1/rpc/question_choice_pct', {
+      method: 'POST', body: JSON.stringify({ p_question_id: qid })
+    }).then(r => r.json()).then(v => {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) return;
+      this.setState(st => ({ choicePct: { ...st.choicePct, [qid]: v } }));
     }).catch(() => {});
   }
   goSignIn() { try { localStorage.setItem('recall-return', 'Question Bank.dc.html'); } catch (e) {} window.location.href = 'Auth.dc.html'; }
@@ -1903,15 +1919,21 @@ class Component extends DCLogic {
     const RED = '#d70015', RED_BG = '#fdecec', RED_BORDER = '#f2c2c2';
     const BLUE_TINT = '#e8f1fd';
 
-    // PER-CHOICE percentages are a different statistic from the peer tile, and
-    // this one has no source: question_responses records whether you were right,
-    // not which option you picked, so `pct` has always been a hardcoded 0. It
-    // used to be gated behind the same `peer` flag as the tile — which meant
-    // switching real peer data on in 0043 would have lit up a row of 0% bars
-    // under every choice. showBar is now independently false until there is
-    // something real to put in it (it needs attempt_items.selected_letter
-    // aggregated, which is a smaller and differently-shaped dataset).
-    const data = q.choices.map((c) => ({ letter: c.letter, text: c.text, pct: 0, correct: !!(correct && c.letter === correct) }));
+    // PER-CHOICE percentages are a different statistic from the peer tile: not
+    // how many got it right, but which option they chose. It spent its whole
+    // life hardcoded to 0 because question_responses recorded only correctness.
+    // 0045 kept the imported by_letter distribution and 0047 started recording
+    // first_letter, and 0049 blends the two -- so there is finally something
+    // real to put here.
+    //
+    // Missing or below the minimum cohort, question_choice_pct returns null and
+    // this stays an empty object, which means no bars rather than a row of 0%.
+    // It also returns null for a question this student has not answered, so
+    // nothing can be learned by asking early.
+    const dist = s.choicePct[q.qid] || null;
+    const hasDist = !!dist && Object.keys(dist).length > 0;
+    const data = q.choices.map((c) => ({ letter: c.letter, text: c.text, pct: (dist && typeof dist[c.letter] === 'number') ? dist[c.letter] : 0, correct: !!(correct && c.letter === correct) }));
+
 
     // EXAM MODE. The answer is still graded and still recorded — submit_answer
     // runs exactly as before, so progress and the review schedule are
@@ -1953,7 +1975,10 @@ class Component extends DCLogic {
       else if (status === 'wrong') { statusStyle = { width: '20px', height: '20px', borderRadius: '50%', background: RED, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flex: 'none' }; statusChar = '✕'; }
       // disabled stays on s.submitted — an answered question is settled either
       // way; only the tick and cross wait for the set to end in exam mode
-      return { letter: c.letter, text: c.text, boxStyle, badgeStyle, disabled: s.submitted, onSelect: () => this.select(c.letter), showStatus: showMarks, showBar: false, barOuterStyle, barInnerStyle, pctStyle, pctLabel: c.pct + '%', statusStyle, statusChar };
+      // showBar rides on showMarks: never before the answer is in (a
+      // distribution is a very strong hint) and never while an exam-mode set
+      // is live, which is the same promise the green and red already keep.
+      return { letter: c.letter, text: c.text, boxStyle, badgeStyle, disabled: s.submitted, onSelect: () => this.select(c.letter), showStatus: showMarks, showBar: showMarks && hasDist, barOuterStyle, barInnerStyle, pctStyle, pctLabel: c.pct + '%', statusStyle, statusChar };
     });
 
     // The server row, and only the server row. ORing the block-local mirror in
