@@ -113,10 +113,33 @@
 
   // ---- stale-while-revalidate cache (per user, so a shared device never
   //      shows someone else's numbers; JSON-safe state slices only) ----
+  // Bump when the SHAPE of any cached slice changes -- a new field, a renamed
+  // one, a different unit. A slice written by an older build is missing the
+  // field the new render reads, and a missing field reads as a WRONG NUMBER
+  // rather than as an error. That is not hypothetical: adding answeredIds to
+  // the practice slice would have painted every block "Not started" for one
+  // frame on every existing student's next visit, which is the exact bug that
+  // change was written to fix.
+  //
+  // The version sits in the key, so an old slice is not read, not migrated and
+  // not trusted -- it simply is not found, and the page falls through to its
+  // normal cold load. Stale entries are swept once on startup instead of being
+  // left to sit in localStorage until the quota complains.
+  var CACHE_SCHEMA = 'v2';
+  var CACHE_ROOT = 'recall-cache:';
   function cacheKey(key) {
     var uid = 'anon';
     try { uid = localStorage.getItem('sb-user-id') || 'anon'; } catch (e) {}
-    return 'recall-cache:' + uid + ':' + key;
+    return CACHE_ROOT + CACHE_SCHEMA + ':' + uid + ':' + key;
+  }
+  function sweepOldSchemas() {
+    try {
+      var live = CACHE_ROOT + CACHE_SCHEMA + ':';
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(CACHE_ROOT) === 0 && k.indexOf(live) !== 0) localStorage.removeItem(k);
+      }
+    } catch (e) {}
   }
   window.RecallCache = {
     get: function (key) {
@@ -139,11 +162,12 @@
       try {
         for (var i = localStorage.length - 1; i >= 0; i--) {
           var k = localStorage.key(i);
-          if (k && k.indexOf('recall-cache:') === 0) localStorage.removeItem(k);
+          if (k && k.indexOf(CACHE_ROOT) === 0) localStorage.removeItem(k);
         }
       } catch (e) {}
     }
   };
+  sweepOldSchemas();
 
   // ---- progress changed: refresh here, and in every other open tab ----------
   // The cached slices that describe progress. A change to any of them
