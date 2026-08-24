@@ -1,0 +1,65 @@
+# Deploying 777Uni to Cloudflare Pages
+
+**Project:** `desktop-tutorial` → https://desktop-tutorial.pages.dev
+**Connected:** 25 August 2026, via Cloudflare's Git integration (no API token,
+no deploy workflow in this repo — Cloudflare builds from the branch itself).
+
+## The build settings, and why they are not optional
+
+```
+Build command:      python tools/build-site.py
+Output directory:   dist
+Root directory:     /            (leave empty)
+```
+
+**`dist/` is in `.gitignore` (line 31) and is not tracked.** That is the whole
+reason the build command matters. Point Pages at `dist` with no build command
+and it checks out the branch, finds no `dist`, and publishes nothing — every
+path returns 404 while the project itself looks connected and healthy. That is
+exactly what the first connect did, and it is not an obvious failure to read:
+Cloudflare answers, so DNS and the connect both look fine.
+
+**Do not "fix" it by setting the output directory to `/`.** Serving the repo
+root publishes `questions.admin.json` (the answer keys), `backups/`, the
+migrations and `tools/`. `build-site.py` exists to make that impossible: it
+copies an allowlist into `dist/` and exits non-zero if a `.py`, `.sql`, `.md`,
+a keyfile or any JSON reached the output. Bypassing it bypasses the only thing
+standing between the answer keys and the open web.
+
+The build needs nothing installed. It imports `argparse`, `os`, `shutil` and
+`sys` and nothing else — no `pip install`, no `package.json`, no lockfile. A
+clean clone of the branch was built this way on 25 August: exit 0, 28 pages,
+49 asset files, 32.8 MB, leak gate clean.
+
+Comfortably inside Pages' limits: 79 files against a cap of 20,000, largest
+file 3.0 MB against a cap of 25 MB.
+
+## After the first successful publish
+
+1. **Set the `SITE_URL` repository variable** — GitHub → Settings → Secrets and
+   variables → Actions → Variables → `SITE_URL` = `https://desktop-tutorial.pages.dev`.
+   Until it is set, `.github/workflows/healthcheck.yml` runs the database half
+   only. The site half is what proves the cache headers survived the host and
+   that `questions.admin.json` really is unreachable in production — the build
+   gate only proves what was uploaded, not what is being served.
+
+2. **Verify from a machine, not by eye:**
+   ```
+   python tools/healthcheck.py --site https://desktop-tutorial.pages.dev
+   ```
+
+3. **Confirm `_headers` actually took effect.** `build-site.py` copies
+   `deploy/_headers` to `dist/_headers` and refuses to build without it, but a
+   file in the output is not a rule in force. On a live response expect
+   `Cache-Control: no-cache` plus `X-Content-Type-Options: nosniff` and
+   `X-Frame-Options: SAMEORIGIN` on a page, and
+   `Cache-Control: public, max-age=31536000, immutable` on `/shell.js`. The
+   pre-publish 404s carried `no-store` and neither security header, which is
+   how you can tell `_headers` is being ignored rather than applied.
+
+## What a correct deploy still cannot fix
+
+The site serves fine with no database. Every page returns 200 whether or not
+Supabase is reachable, which is the failure that went unnoticed for twenty
+days. A green Pages deployment says nothing about whether anyone can sign in.
+See the outage notice at the top of `CONTINUE-HERE.md`.

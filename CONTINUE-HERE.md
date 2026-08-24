@@ -90,7 +90,7 @@ A and C are done; B1, B2, B3 and B5 are done; B4 was dropped by decision.
 | M4 Student experience | ✅ | |
 | M5 Monetization | 🔴 | **blocked on your decision** — Stripe vs manual/bank transfer for Jordan. Enrollment is wired; only payment→enrollment is missing |
 | M6 Video lectures | 🔴 | **blocked on your decision** — Mux vs Cloudflare Stream. `get_lecture_playback` exists server-side, unwired (0 references in `Lectures.dc.html`) |
-| M7 Launch readiness | 🟡 | security done; **deploy build, cache headers, backups and monitoring all built in Phase 3** — only the Cloudflare connect and first publish are left, and they are yours |
+| M7 Launch readiness | 🟡 | security done; deploy build, cache headers, backups and monitoring all built in Phase 3. **Cloudflare Pages is connected** (`desktop-tutorial`) but has published nothing yet — it needs the build command set. `deploy/README.md` |
 
 ---
 
@@ -109,10 +109,15 @@ A and C are done; B1, B2, B3 and B5 are done; B4 was dropped by decision.
    decision to take deliberately rather than a lint to silence.
 
 ### Work with no blocker
-5. **Deploy off localhost.** `python tools/build-site.py` produces `dist/` from
-   an allowlist and refuses to build if anything that must not ship is in it;
-   `deploy/_headers` carries the same two cache rules `serve.py` sends. What is
-   left is connecting Cloudflare Pages and authorizing the first publish.
+5. **Deploy off localhost — connected, not yet published.** Cloudflare Pages
+   project `desktop-tutorial` answers at https://desktop-tutorial.pages.dev but
+   serves 404 for every path, because **`dist/` is gitignored** and the build
+   command was never set. Fix it in the dashboard — build command
+   `python tools/build-site.py`, output directory `dist` — then retry the
+   deployment. A clean clone was built this way on 25 Aug and passed. **Do not
+   set the output directory to `/`**: that publishes the answer keys. The full
+   reasoning, the post-publish `SITE_URL` step and what to verify on a live
+   response are in `deploy/README.md`.
 6. **Phase 5a is current** (`SCORECARD.md`, re-measured 25 Aug; SWR now on 9
    pages). **5b has real request/byte/timing numbers** but no Lighthouse score
    and no FCP/LCP/CLS — those need a DevTools run against a deployed URL.

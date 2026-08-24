@@ -202,5 +202,9 @@ build gate only proves what was uploaded, not what is being served.
 1. **Restore the project** — Supabase dashboard → Restore.
 2. **Rotate the `service_role` key** — it appeared in old screenshots.
 3. **Enable leaked-password protection** — one dashboard toggle.
-4. **Authorize the Cloudflare connect and the first publish.** `dist/` is built
-   and verified locally; publishing is not something to do on someone's behalf.
+4. **Finish the first publish.** The Cloudflare connect was authorized on
+   25 August — project `desktop-tutorial`. It has published nothing: `dist/` is
+   gitignored, so Pages checks out the branch, finds no output directory and
+   ships an empty site while still looking connected. Set the build command to
+   `python tools/build-site.py` and the output directory to `dist`, then retry.
+   See `deploy/README.md`.

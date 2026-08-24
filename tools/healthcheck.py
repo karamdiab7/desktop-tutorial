@@ -18,7 +18,7 @@ copied here. A second copy is a second thing to forget when the key is rotated.
 
 Usage
   python tools/healthcheck.py                          # database only
-  python tools/healthcheck.py --site https://777uni.pages.dev
+  python tools/healthcheck.py --site https://desktop-tutorial.pages.dev
 
 Exit codes
   0  everything checked is healthy
