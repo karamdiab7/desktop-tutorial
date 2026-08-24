@@ -7,23 +7,19 @@ the real trunk and has been fast-forwarded onto `main`. They now point at the
 same commit. Work on `main`.
 
 > ## READ THIS FIRST
-> **The Supabase project is unreachable and has been since roughly 4 August.**
-> The host does not resolve, every query times out, and `get_advisors` returns
-> an empty list where it used to return 15+. Free-tier projects auto-pause after
-> inactivity. **Restore it from the Supabase dashboard** — nobody else can.
+> **The site is live at https://777uni-app.pages.dev and the database is awake.**
+> Both were fixed on 25 August. `python tools/healthcheck.py --site
+> https://777uni-app.pages.dev` exits 0 and is the one command that proves it.
 >
-> **Re-checked 25 August: still down.** The host returns NXDOMAIN while
-> `supabase.com` resolves from the same resolver, so it is not your network.
-> `python tools/healthcheck.py` is the one-line way to ask; it exits 0 when the
-> project is back, and that is the signal to start the owed list.
+> The Supabase project had been paused since ~4 August and **nothing said so for
+> twenty days, because every page still serves a 200 when the data is gone.**
+> That is why the health check reads the database rather than pinging the site,
+> and why a GitHub Action runs it every 6 hours. Set the `SITE_URL` repository
+> variable to the URL above so the scheduled run covers the site half too.
 >
-> Nothing said so for twenty days, because **every page still serves a 200 when
-> the data is gone.** `tools/healthcheck.py` now checks the database for exactly
-> that reason, and a GitHub Action runs it every 6 hours.
->
-> Until it is back: nothing can sign in, migration 0049 cannot be applied, and
-> the browser checks Phase 3 still owes cannot be done. They are listed at the
-> bottom of `prompts/runner-phase-3.md`.
+> The Cloudflare project is `777uni-app`, **not** `desktop-tutorial` and not
+> `777uni` -- both of those names are taken by strangers. Pages project names are
+> globally unique across all of Cloudflare. See `deploy/README.md`.
 
 Single place to resume. Everything below was checked against the code or the
 database on the date above, not carried forward from the last version of this

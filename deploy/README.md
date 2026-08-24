@@ -1,8 +1,18 @@
 # Deploying 777Uni to Cloudflare Pages
 
-**Project:** `desktop-tutorial` → https://desktop-tutorial.pages.dev
-**Connected:** 25 August 2026, via Cloudflare's Git integration (no API token,
-no deploy workflow in this repo — Cloudflare builds from the branch itself).
+**Project:** `777uni-app` → **https://777uni-app.pages.dev**
+**Created:** 25 August 2026 over the Pages API, wired to
+`karamdiab7/desktop-tutorial`, production branch `main`. Cloudflare builds from
+the branch itself — no API token and no deploy workflow live in this repo.
+
+**The name is `777uni-app` because the two obvious names are gone.** Pages
+project names are globally unique across *every* Cloudflare account, not just
+yours. `desktop-tutorial` belongs to a stranger, and so does `777uni`. That cost
+real time: a stranger's `desktop-tutorial.pages.dev` resolves and returns 404,
+which is indistinguishable from your own project being broken. Before debugging
+a 404, confirm the project is actually **on your account** —
+`GET /accounts/{id}/pages/projects` listing zero projects is the fastest way to
+find out you are debugging someone else's site.
 
 ## First, the branch. This is what actually broke the first publish.
 
@@ -83,3 +93,19 @@ The site serves fine with no database. Every page returns 200 whether or not
 Supabase is reachable, which is the failure that went unnoticed for twenty
 days. A green Pages deployment says nothing about whether anyone can sign in.
 See the outage notice at the top of `CONTINUE-HERE.md`.
+
+
+## Two things the first live deploy taught us
+
+**A 200 from Pages does not mean the file exists.** Unknown paths are answered
+with the site's `index.html` and a 200, not a 404. The leak probe in
+`tools/healthcheck.py` read that as "the answer keys are published" and reported
+all four secret classes as leaked when none of them were. It now compares the
+response against a known-missing path instead of trusting the status. If you add
+a probe of your own, compare content — status alone cannot tell a leak from a
+miss on this host.
+
+**Pages strips `.html`.** `/Home.dc.html` 308-redirects to `/Home.dc`. The app
+works, but every internal link ending in `.dc.html` pays a redirect first. Worth
+revisiting if page-to-page navigation feels slow; it is a real extra round trip
+on every link, and it partly undoes the `?v=` caching work.
