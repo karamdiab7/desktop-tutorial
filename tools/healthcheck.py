@@ -131,18 +131,42 @@ def check_site(site, problems):
 
     # The build gate runs before publishing; this is the same question asked of
     # what is actually live, which is the only answer that counts.
-    leak = "/data/courses/internal-medicine/cardiology/questions.admin.json"
-    try:
-        status, _h, _b = get(site + leak)
-        problems.append("%s returns HTTP %s - THE ANSWER KEYS ARE PUBLISHED"
-                        % (leak, status))
-    except urllib.error.HTTPError as e:
-        if e.code in (403, 404):
-            print("  ok   answer keys are not on the site (%s)" % e.code)
-        else:
-            problems.append("%s returned HTTP %s" % (leak, e.code))
-    except Exception as e:                                      # noqa: BLE001
-        problems.append("could not probe %s: %s" % (leak, e))
+    #
+    # One path per CLASS of thing that must not ship, not one path total. They
+    # fail together or not at all, because the realistic way this breaks is not
+    # a stray file -- it is the output directory pointing at the repo root, and
+    # that publishes every one of these at once. A single probe would still
+    # catch that, but it would report it as "the answer keys are published" and
+    # send the reader looking for a file instead of at the setting.
+    leaks = [
+        ("/data/courses/internal-medicine/cardiology/questions.admin.json",
+         "THE ANSWER KEYS ARE PUBLISHED"),
+        ("/backups/before-4th-year.json",
+         "THE DATABASE BACKUPS ARE PUBLISHED"),
+        ("/supabase/migrations/0049_choice_distribution.sql",
+         "THE MIGRATIONS ARE PUBLISHED"),
+        ("/tools/healthcheck.py",
+         "THE TOOLING IS PUBLISHED"),
+    ]
+    served = []
+    for leak, what in leaks:
+        try:
+            status, _h, _b = get(site + leak)
+            problems.append("%s returns HTTP %s - %s" % (leak, status, what))
+            served.append(leak)
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 404):
+                problems.append("%s returned HTTP %s" % (leak, e.code))
+        except Exception as e:                                  # noqa: BLE001
+            problems.append("could not probe %s: %s" % (leak, e))
+
+    if len(served) == len(leaks):
+        problems.append("EVERY probed path is being served. That is not a stray "
+                        "file -- the Pages output directory is almost certainly "
+                        "the repo root instead of dist/. See deploy/README.md.")
+    elif not served:
+        print("  ok   nothing that must not ship is on the site (%d paths probed)"
+              % len(leaks))
 
 
 def main():
