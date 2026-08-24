@@ -166,6 +166,15 @@ class Component extends DCLogic {
     let aid = null; try { aid = localStorage.getItem('recall-last-attempt-id'); } catch (e) {}
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
     if (aid && signedIn) {
+      // A FINISHED ATTEMPT NEVER CHANGES, so this is the one page where a cache
+      // cannot go stale by definition -- the row is written once by "Finish
+      // set" and never updated. It is keyed by attempt id rather than by page,
+      // so coming back to an older result does not serve the newest one.
+      // Falling back to the local hand-off set stays untouched: that path
+      // exists for an attempt that was never persisted at all.
+      const ckey = 'results:' + aid;
+      const cached = window.RecallCache && RecallCache.get(ckey);
+      if (cached) this.applySet(cached);
       Promise.all([
         RecallAuth.authedFetch('/rest/v1/attempts?id=eq.' + aid + '&select=total,answered,correct,duration_sec,mode,subject,subject_id,custom_test_id').then(r => r.json()),
         RecallAuth.authedFetch('/rest/v1/attempt_items?attempt_id=eq.' + aid + '&select=question_id,topic,status,flagged').then(r => r.json())
@@ -179,8 +188,9 @@ class Component extends DCLogic {
           subjectId: a.subject_id || null, customTestId: a.custom_test_id || null,
           items: (Array.isArray(items) ? items : []).map(it => ({ qid: it.question_id || '', topic: it.topic, status: it.status, flagged: !!it.flagged }))
         };
+        if (window.RecallCache) RecallCache.put(ckey, set);
         this.applySet(set);
-      }).catch(() => this.useLocalSet());
+      }).catch(() => { if (!cached) this.useLocalSet(); });
     } else {
       this.useLocalSet();
     }

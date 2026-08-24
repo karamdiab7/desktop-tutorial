@@ -124,7 +124,56 @@ class Component extends DCLogic {
   // Program is set via the ProgramFunnel (Browse) - profiles is canonical.
   state = { loading: true, signedIn: false, fullName: '', email: '', profile: {}, uniName: '', majorName: '', courses: [], saved: false, saving: false, saveErr: '' };
 
-  componentDidMount() { this.load(); }
+  componentDidMount() {
+    // A cached account paints instantly, but THE COUNTDOWN IS NEVER CACHED --
+    // only the rows it is computed from. "Expires in 3 days", written to
+    // localStorage five days ago, is a lie with a number in it. derive() runs
+    // against the current clock on both the cached and the fresh path, so the
+    // cache can only ever make the page appear sooner, never make it wrong.
+    //
+    // The cache is read only when the session says we are signed in. A cached
+    // slice must never be what decides that: the key is scoped to 'anon' when
+    // signed out, so anything found there was not written by this account, and
+    // trusting it would show a signed-out visitor somebody's account page.
+    const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
+    const cached = signedIn && window.RecallCache && RecallCache.get('account');
+    if (cached) this.setState({ ...this.derive(cached), loading: false, signedIn: true });
+    this.load();
+  }
+
+  // The only place enrollment rows become words. One implementation, so the
+  // instant paint and the revalidated paint cannot describe the same
+  // subscription differently.
+  derive(raw) {
+    const prof = raw.prof || {};
+    const nameById = raw.nameById || {};
+    const now = Date.now();
+    const fmt = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+    // active rows show a live countdown when close; expired rows stay listed
+    // (distinct "Expired" state) so the renew path is obvious
+    const courses = (Array.isArray(raw.enrolls) ? raw.enrolls : [])
+      .filter(e => e.status === 'active')
+      .map(e => {
+        const exp = e.expires_at ? new Date(e.expires_at).getTime() : null;
+        const expired = exp != null && exp <= now;
+        const daysLeft = exp != null ? Math.max(0, Math.ceil((exp - now) / 86400000)) : null;
+        return {
+          name: nameById[e.subject_id] || 'Subject',
+          expiry: expired ? ('Expired ' + fmt(e.expires_at) + ' — renew below')
+            : exp == null ? 'No expiry'
+            : daysLeft <= 7 ? ('Expires in ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's'))
+            : ('Until ' + fmt(e.expires_at)),
+          expiryStyle: { flex: 'none', fontSize: '12px', letterSpacing: '-.12px',
+            color: expired ? '#ff6961' : (daysLeft != null && daysLeft <= 7 ? '#ffb340' : 'rgba(255,255,255,.45)'),
+            fontWeight: (expired || (daysLeft != null && daysLeft <= 7)) ? '600' : '400' },
+          active: !expired
+        };
+      });
+    return {
+      profile: prof, fullName: prof.name || '', email: prof.email || '',
+      uniName: raw.uniName || '', majorName: raw.majorName || '', courses
+    };
+  }
 
   load() {
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
@@ -139,31 +188,12 @@ class Component extends DCLogic {
     ]).then(([profRows, enrolls, stats, unis, majors]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const nameById = {}; (Array.isArray(stats) ? stats : []).forEach(x => nameById[x.subject_id] = x.subject);
-      const now = Date.now();
-      const fmt = (iso) => { try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
-      // active rows show a live countdown when close; expired rows stay listed
-      // (distinct "Expired" state) so the renew path is obvious
-      const courses = (Array.isArray(enrolls) ? enrolls : [])
-        .filter(e => e.status === 'active')
-        .map(e => {
-          const exp = e.expires_at ? new Date(e.expires_at).getTime() : null;
-          const expired = exp != null && exp <= now;
-          const daysLeft = exp != null ? Math.max(0, Math.ceil((exp - now) / 86400000)) : null;
-          return {
-            name: nameById[e.subject_id] || 'Subject',
-            expiry: expired ? ('Expired ' + fmt(e.expires_at) + ' — renew below')
-              : exp == null ? 'No expiry'
-              : daysLeft <= 7 ? ('Expires in ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's'))
-              : ('Until ' + fmt(e.expires_at)),
-            expiryStyle: { flex: 'none', fontSize: '12px', letterSpacing: '-.12px',
-              color: expired ? '#ff6961' : (daysLeft != null && daysLeft <= 7 ? '#ffb340' : 'rgba(255,255,255,.45)'),
-              fontWeight: (expired || (daysLeft != null && daysLeft <= 7)) ? '600' : '400' },
-            active: !expired
-          };
-        });
       const uniName = ((Array.isArray(unis) ? unis : []).find(u => u.id === prof.university_id) || {}).name || '';
       const majorName = ((Array.isArray(majors) ? majors : []).find(m => m.id === prof.major_id) || {}).name || '';
-      this.setState({ loading: false, signedIn: true, profile: prof, fullName: prof.name || '', email: prof.email || '', uniName, majorName, courses });
+      // the raw rows are what gets cached; the words are derived every time
+      const raw = { prof, enrolls: Array.isArray(enrolls) ? enrolls : [], nameById, uniName, majorName };
+      if (window.RecallCache) RecallCache.put('account', raw);
+      this.setState({ loading: false, signedIn: true, ...this.derive(raw) });
     }).catch(() => this.setState({ loading: false, signedIn: true }));
   }
 
@@ -176,7 +206,13 @@ class Component extends DCLogic {
     this.setState({ saving: true });
     RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid), { method: 'PATCH', body: JSON.stringify({ name }) })
       .then(r => {
-        if (r.ok) { try { localStorage.setItem('recall-profile', JSON.stringify({ name, email: this.state.email })); } catch (e) {} }
+        if (r.ok) {
+          try { localStorage.setItem('recall-profile', JSON.stringify({ name, email: this.state.email })); } catch (e) {}
+          // the cached slice still holds the OLD name; leaving it would show
+          // the student their previous name on the next visit and look like
+          // the save silently failed
+          if (window.RecallCache) RecallCache.drop('account');
+        }
         // a failed save must say so — otherwise the student believes it saved
         this.setState({ saving: false, saved: r.ok, saveErr: r.ok ? '' : 'Couldn’t save your name. Your change is still here — try again.' });
       }).catch(() => this.setState({ saving: false, saved: false,

@@ -110,24 +110,41 @@ class Component extends DCLogic {
   componentDidMount() {
     if (this.inputRef.current) this.inputRef.current.focus();
     const signedIn = !!(window.RecallAuth && RecallAuth.isSignedIn());
-    // subject catalogue (public counts) + this student's enrollments to mark locked
+    // THE CATALOGUE IS CACHED. THE SEARCH IS NOT.
+    //
+    // What loads here is the course list, this student's major and which
+    // courses they hold -- the frame the results are drawn against. It barely
+    // changes, and a search box that paints its filters instantly is the whole
+    // point of caching it. The query itself (onInput, below) always goes to the
+    // server: a cached result set would answer a question the student has not
+    // asked yet, and Search's worst historical defect was showing an answer it
+    // had not actually got.
+    const cached = window.RecallCache && RecallCache.get('search');
+    if (cached) this.setState(cached);
     RecallAuth.authedFetch('/rest/v1/subject_stats?select=subject_id,subject,published_count,major_id&order=subject')
-      .then(r => r.json()).then(rows => { if (Array.isArray(rows)) this.setState({ subjects: rows }); }).catch(() => {});
+      .then(r => r.json()).then(rows => { if (Array.isArray(rows)) this.setState({ subjects: rows }, () => this.cacheFrame()); }).catch(() => {});
     if (signedIn) {
       const uid = RecallAuth.userId();
       // major-assigned subjects only appear for that major (filtered at render); unassigned = shared (0028)
       RecallAuth.authedFetch('/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=major_id')
         .then(r => r.json()).then(rows => {
           const prof = (Array.isArray(rows) && rows[0]) || {};
-          this.setState({ majorId: prof.major_id || null });
+          this.setState({ majorId: prof.major_id || null }, () => this.cacheFrame());
         }).catch(() => {});
       RecallAuth.authedFetch('/rest/v1/enrollments?user_id=eq.' + encodeURIComponent(uid) + '&product=eq.qbank&select=subject_id,status,expires_at')
         .then(r => r.json()).then(rows => {
           const now = Date.now(), map = {};
           (Array.isArray(rows) ? rows : []).forEach(e => { if (e.status === 'active' && (!e.expires_at || new Date(e.expires_at).getTime() > now)) map[e.subject_id] = true; });
-          this.setState({ enrolled: map });
+          this.setState({ enrolled: map }, () => this.cacheFrame());
         }).catch(() => {});
     }
+  }
+  // Only the three frame fields, never qResults -- writing the result set here
+  // is how a cached search would come back as an answer.
+  cacheFrame() {
+    if (!window.RecallCache) return;
+    const s = this.state;
+    RecallCache.put('search', { subjects: s.subjects, enrolled: s.enrolled, majorId: s.majorId });
   }
 
   // A question result carries its topic, so the runner can build the block the
