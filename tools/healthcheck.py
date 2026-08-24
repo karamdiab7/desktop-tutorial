@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""777Uni - is the thing up, and is it up correctly?
+
+WHY THIS IS NOT JUST A PING. The failure that prompted it was silent: the
+Supabase project auto-paused after inactivity and the site kept serving pages
+perfectly. Every HTML request returned 200. Only the data was gone, so a
+plain uptime check on the site would have reported green the whole time. A
+health check for this product has to touch the database, or it is checking the
+wrong half.
+
+The second thing it checks is the cache headers, for the same reason: they fail
+silently too. A host that sends no Cache-Control still serves the site, and the
+?v= scheme quietly stops meaning anything -- an edit goes live and simply is not
+on anybody's screen. That is not visible from looking at the page.
+
+The anon key and the project URL are READ OUT OF supabase-client.js rather than
+copied here. A second copy is a second thing to forget when the key is rotated.
+
+Usage
+  python tools/healthcheck.py                          # database only
+  python tools/healthcheck.py --site https://777uni.pages.dev
+
+Exit codes
+  0  everything checked is healthy
+  1  something is down or misconfigured (the reason is printed)
+"""
+
+import argparse
+import base64
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TIMEOUT = 20
+
+
+def read_client():
+    """URL and anon key, from the file the browser actually loads."""
+    src = open(os.path.join(ROOT, "supabase-client.js"), encoding="utf-8").read()
+    url = re.search(r"var URL = '([^']+)'", src)
+    anon = re.search(r"var ANON = '([^']+)'", src)
+    if not url or not anon:
+        sys.exit("Could not read URL/ANON out of supabase-client.js - the shape "
+                 "of that file changed, and this check has to be updated with it.")
+    return url.group(1).rstrip("/"), anon.group(1)
+
+
+def get(url, headers=None, method="GET"):
+    req = urllib.request.Request(url, method=method)
+    for k, v in (headers or {}).items():
+        req.add_header(k, v)
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        return resp.status, dict(resp.headers), resp.read()
+
+
+def check_database(url, anon, problems):
+    # The key itself, before the network: an expired or wrong-role key is a
+    # different failure from the project being down, and says so.
+    try:
+        payload = anon.split(".")[1]
+        payload += "=" * (-len(payload) % 4)
+        claims = json.loads(base64.urlsafe_b64decode(payload))
+        if claims.get("role") != "anon":
+            problems.append("the key in supabase-client.js has role=%r, not 'anon' - "
+                            "a page must never carry anything else"
+                            % claims.get("role"))
+        else:
+            print("  ok   key is anon, ref %s" % claims.get("ref"))
+    except Exception as e:                                      # noqa: BLE001
+        problems.append("could not decode the anon key: %s" % e)
+
+    # A real read, not just a socket. subject_stats is the catalogue Browse
+    # shows to signed-out visitors, so anon is meant to be able to read it.
+    try:
+        status, _h, body = get(url + "/rest/v1/subject_stats?select=subject&limit=1",
+                               {"apikey": anon, "Authorization": "Bearer " + anon})
+        rows = json.loads(body)
+        if status != 200:
+            problems.append("catalogue read returned HTTP %s" % status)
+        elif not isinstance(rows, list):
+            problems.append("catalogue read did not return a list: %r" % rows[:120])
+        else:
+            print("  ok   database answered a catalogue read")
+    except urllib.error.HTTPError as e:
+        problems.append("catalogue read failed: HTTP %s %s"
+                        % (e.code, e.read()[:160].decode("utf-8", "replace")))
+    except Exception as e:                                      # noqa: BLE001
+        problems.append("database unreachable: %s. A paused project looks exactly "
+                        "like this while the site itself stays up." % e)
+
+
+def check_site(site, problems):
+    site = site.rstrip("/")
+
+    try:
+        status, headers, body = get(site + "/Home.dc.html")
+    except Exception as e:                                      # noqa: BLE001
+        problems.append("site unreachable: %s" % e)
+        return
+
+    if status != 200:
+        problems.append("Home.dc.html returned HTTP %s" % status)
+        return
+    if b"x-dc" not in body and b"<script" not in body:
+        problems.append("Home.dc.html served something that is not the app")
+    else:
+        print("  ok   site serves Home")
+
+    cc = (headers.get("Cache-Control") or "").lower()
+    if "no-cache" not in cc:
+        problems.append("HTML Cache-Control is %r, not no-cache - deploy/_headers "
+                        "is not in effect and every edit will be invisible until "
+                        "a browser decides otherwise" % cc)
+    else:
+        print("  ok   HTML revalidates")
+
+    try:
+        _s, jh, _b = get(site + "/shell.js?v=healthcheck")
+        jcc = (jh.get("Cache-Control") or "").lower()
+        if "immutable" not in jcc:
+            problems.append("shell.js Cache-Control is %r, not immutable - the ?v= "
+                            "scheme is costing a request per page for nothing" % jcc)
+        else:
+            print("  ok   versioned assets are immutable")
+    except Exception as e:                                      # noqa: BLE001
+        problems.append("shell.js unreachable: %s" % e)
+
+    # The build gate runs before publishing; this is the same question asked of
+    # what is actually live, which is the only answer that counts.
+    leak = "/data/courses/internal-medicine/cardiology/questions.admin.json"
+    try:
+        status, _h, _b = get(site + leak)
+        problems.append("%s returns HTTP %s - THE ANSWER KEYS ARE PUBLISHED"
+                        % (leak, status))
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404):
+            print("  ok   answer keys are not on the site (%s)" % e.code)
+        else:
+            problems.append("%s returned HTTP %s" % (leak, e.code))
+    except Exception as e:                                      # noqa: BLE001
+        problems.append("could not probe %s: %s" % (leak, e))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", default=os.environ.get("SITE_URL", ""),
+                    help="deployed site root; skipped if not given")
+    args = ap.parse_args()
+
+    url, anon = read_client()
+    problems = []
+
+    print("database %s" % url)
+    check_database(url, anon, problems)
+
+    if args.site:
+        print("site %s" % args.site)
+        check_site(args.site, problems)
+    else:
+        print("site (skipped - pass --site once it is deployed)")
+
+    if problems:
+        print("\nUNHEALTHY:")
+        for p in problems:
+            print("  " + p)
+        return 1
+
+    print("\nOK - healthy")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

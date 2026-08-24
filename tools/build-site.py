@@ -87,7 +87,16 @@ def copy_tree(src, dst, exclude_dirs, include_suffixes=None):
 
 def build(out):
     if os.path.isdir(out):
-        shutil.rmtree(out)
+        try:
+            shutil.rmtree(out)
+        except OSError as e:
+            # On Windows a server with dist/ as its working directory holds the
+            # directory open and rmtree dies with a traceback that says nothing
+            # about the actual cause.
+            print('FAIL: could not clear %s (%s).' % (out, e), file=sys.stderr)
+            print('      Something is using it -- a local server serving the '
+                  'build, or a file open in an editor.', file=sys.stderr)
+            return None
     os.makedirs(out)
 
     n_pages = 0
