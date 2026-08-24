@@ -323,7 +323,7 @@ class Component extends DCLogic {
   state = { loading: true, signedIn: false, err: false, hasData: false, retrying: false,
     view: 'library', subject: null, profile: {},
     subjects: [], allSubjects: [], topicsBySubject: {}, doneByTopic: {}, customTests: [], resumeRows: [],
-    savedCount: 0, dueRows: [], navCtx: null };
+    savedCount: 0, dueRows: [], answeredIds: null, navCtx: null };
 
 
   componentDidMount() {
@@ -369,14 +369,18 @@ class Component extends DCLogic {
       // history — replaces the old last-50-attempts client-side join that both
       // double-counted re-answers and forgot older activity
       RecallAuth.authedFetch('/rest/v1/user_topic_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=subject_id,topic,questions_done,questions_correct').then(r => r.json()),
-      RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,topics,title,question_count,mode,done,completed_at,created_at&order=created_at.desc').then(r => r.json()),
+      RecallAuth.authedFetch('/rest/v1/custom_tests?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject_id,subject,topics,title,question_count,mode,done,completed_at,created_at,pool&order=created_at.desc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/session_progress?user_id=eq.' + encodeURIComponent(uid) + '&select=set_key,snapshot,updated_at&order=updated_at.desc').then(r => r.json()),
       RecallAuth.authedFetch('/rest/v1/saved_questions?user_id=eq.' + encodeURIComponent(uid) + '&select=id,subject').then(r => r.json()),
       // university logos, so a course is badged with its own university's mark
       RecallBrand.load(),
       // what the spacing schedule says is ready to see again
-      RecallNav.dueCounts()
-    ]).then(([profRows, stats, enrolls, topicRows, topicProg, tests, progress, saved, brands, due]) => {
+      RecallNav.dueCounts(),
+      // which questions this student has answered, ever. A block's progress is
+      // counted from this rather than from custom_tests.done, which only the
+      // runner's test route ever writes — see mapTest().
+      RecallAuth.authedFetch('/rest/v1/question_responses?user_id=eq.' + encodeURIComponent(uid) + '&select=question_id').then(r => r.json())
+    ]).then(([profRows, stats, enrolls, topicRows, topicProg, tests, progress, saved, brands, due, answeredRows]) => {
       const prof = (Array.isArray(profRows) && profRows[0]) || {};
       const now = Date.now();
       const active = {};
@@ -398,12 +402,20 @@ class Component extends DCLogic {
         doneByTopic[(tp.subject_id || '') + '||' + tp.topic] = tp.questions_done || 0;
       });
       // every in-progress session (subject sessions AND custom tests), newest first
+      //
+      // How many are answered comes from question_responses, not from the
+      // snapshot's submittedMap. The snapshot is a local convenience that can be
+      // lost or superseded; the response rows are what actually happened, and
+      // using them here keeps this card, the block list and the runner itself
+      // quoting one number.
+      const answeredIdList = (Array.isArray(answeredRows) ? answeredRows : [])
+        .map(r => r.question_id).filter(Boolean);
+      const answeredLookup = new Set(answeredIdList);
       const resumeRows = [];
       (Array.isArray(progress) ? progress : []).forEach(prog => {
         const sn = prog && prog.snapshot;
         if (!sn || !Array.isArray(sn.qids) || !sn.qids.length) return;
-        const m = sn.submittedMap || {};
-        const answered = Object.keys(m).filter(k => m[k]).length;
+        const answered = sn.qids.filter(qid => answeredLookup.has(qid)).length;
         if (answered >= sn.qids.length) return;
         // v3 snapshots carry subject/subjectId/testId; older ones only had the set_key
         const key = String(prog.set_key || '');
@@ -421,7 +433,8 @@ class Component extends DCLogic {
         profile: prof, subjects, allSubjects, topicsBySubject, doneByTopic,
         customTests: Array.isArray(tests) ? tests : [], resumeRows,
         savedCount: Array.isArray(saved) ? saved.length : 0, savedBySubject: (Array.isArray(saved) ? saved : []).reduce((m, x) => { m[x.subject] = (m[x.subject] || 0) + 1; return m; }, {}),
-        dueRows: Array.isArray(due) ? due : []
+        dueRows: Array.isArray(due) ? due : [],
+        answeredIds: answeredIdList
       };
       if (window.RecallCache) RecallCache.put('practice', fresh);
       this.setState({ loading: false, signedIn: true, err: false, hasData: true, retrying: false, ...fresh }, () => {
@@ -654,9 +667,38 @@ class Component extends DCLogic {
       emptyCta: !s.signedIn ? 'Sign in' : 'Browse subjects',
       emptyGo: () => { window.location.href = !s.signedIn ? 'Auth.dc.html' : 'Browse.dc.html'; },
       myTestGroups: (() => {
+        // WHAT THIS BLOCK HAS ACTUALLY HAD ANSWERED.
+        //
+        // custom_tests.done is written by the runner's pushTestProgress(), and
+        // only when the block was entered AS a test. The same questions reached
+        // through their topic card record answers in question_responses and never
+        // touch that column — so a block could read "Not started" here while the
+        // topic card beside it, and the runner itself, both showed real progress.
+        // That is the shape reported: 53 questions, done = 0, 30 of them answered.
+        //
+        // The durable record is the truth, exactly as it now is inside the runner.
+        // t.done stays as the fallback for a block whose pool we did not fetch.
+        //
+        // answeredIds is null until the fetch lands, and that is not the same
+        // fact as an empty list. This render can be driven by a cache:practice
+        // slice written before the field existed; treating "not known" as
+        // "nothing answered" would paint every block Not started for one frame
+        // — the exact bug this code is here to fix, handed back to every
+        // existing student on their next visit. Unknown falls back to t.done.
+        const answeredSet = Array.isArray(s.answeredIds) ? new Set(s.answeredIds) : null;
+        const doneFor = (t) => {
+          const pool = Array.isArray(t.pool) ? t.pool : null;
+          if (!answeredSet || !pool || !pool.length) return t.done || 0;
+          let n = 0;
+          pool.forEach(qid => { if (answeredSet.has(qid)) n++; });
+          return n;
+        };
         const mapTest = (t) => {
           const count = t.question_count || 0;
-          const done = t.done || 0;
+          // clamped: done counts pool-and-answered while the ring divides by
+          // question_count, and a block whose count drifted from its pool would
+          // otherwise draw past the end of the circle
+          const done = count ? Math.min(doneFor(t), count) : doneFor(t);
           const pct = count ? Math.round((done / count) * 100) : 0;
           // completed_at is stamped by the Question Bank on Finish; the done>=count
           // fallback covers sets finished with every question answered
