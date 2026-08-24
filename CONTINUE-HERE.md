@@ -1,7 +1,21 @@
 # 777Uni — Continue-here (session handoff)
 
-**Last updated:** 2026-08-04
-**Branch:** `claude/test-wqbg7q` @ `4384b39` — clean, pushed, level with origin.
+**Last updated:** 2026-08-25
+**Branch:** `claude/test-wqbg7q` — Phase 3 landed (`prompts/runner-phase-3.md`).
+
+> ## READ THIS FIRST
+> **The Supabase project is unreachable and has been since roughly 4 August.**
+> The host does not resolve, every query times out, and `get_advisors` returns
+> an empty list where it used to return 15+. Free-tier projects auto-pause after
+> inactivity. **Restore it from the Supabase dashboard** — nobody else can.
+>
+> Nothing said so for twenty days, because **every page still serves a 200 when
+> the data is gone.** `tools/healthcheck.py` now checks the database for exactly
+> that reason, and a GitHub Action runs it every 6 hours.
+>
+> Until it is back: nothing can sign in, migration 0049 cannot be applied, and
+> the browser checks Phase 3 still owes cannot be done. They are listed at the
+> bottom of `prompts/runner-phase-3.md`.
 
 Single place to resume. Everything below was checked against the code or the
 database on the date above, not carried forward from the last version of this
@@ -23,19 +37,27 @@ on disk and simply not on screen. `tools/serve.py` revalidates HTML (cheap 304)
 and caches `?v=` assets for a year. Check nothing stale is already on port 8000:
 two servers can bind it and the old one wins.
 
-**Editing `shell.js` means bumping `?v=` in all 24 pages**, or the change is
-invisible. Currently `?v=20260804f`.
+**Editing `shell.js` means bumping `?v=` in all 23 pages that carry it**, or the
+change is invisible. Currently `?v=20260825a`.
+
+`RecallCache` keys now carry a schema version (`recall-cache:v2:…`). **Bump
+`CACHE_SCHEMA` in `shell.js` whenever the shape of a cached slice changes** — a
+missing field reads as a wrong number, not as an error.
 
 ## Verify it
 
 ```
-python tools/check-pages.py                              # 24 pages, 8 checks
+python tools/check-pages.py                              # 24 pages, 9 checks
 cscript //nologo //E:JScript tools/test-saved-blocks.js  # 14 cases
 cscript //nologo //E:JScript tools/test-search-deeplink.js   # 16 cases
+cscript //nologo //E:JScript tools/test-snapshot-keys.js     # 22 cases
+python tools/build-site.py                               # the deploy gate
+python tools/healthcheck.py                              # is it actually up
 python data/imports/doctor.py                            # content integrity
 ```
-All four green as of `4384b39`. Then drive it in Chrome — that is where the last
-dozen real bugs were found, not in the suites.
+All green as of Phase 3, except `healthcheck` and `doctor`, which need the
+database. Then drive it in Chrome — that is where the last dozen real bugs were
+found, not in the suites.
 
 ---
 
@@ -63,7 +85,7 @@ A and C are done; B1, B2, B3 and B5 are done; B4 was dropped by decision.
 | M4 Student experience | ✅ | |
 | M5 Monetization | 🔴 | **blocked on your decision** — Stripe vs manual/bank transfer for Jordan. Enrollment is wired; only payment→enrollment is missing |
 | M6 Video lectures | 🔴 | **blocked on your decision** — Mux vs Cloudflare Stream. `get_lecture_playback` exists server-side, unwired (0 references in `Lectures.dc.html`) |
-| M7 Launch readiness | 🟡 | security largely done (below); deploy, backups, monitoring not started |
+| M7 Launch readiness | 🟡 | security done; **deploy build, cache headers, backups and monitoring all built in Phase 3** — only the Cloudflare connect and first publish are left, and they are yours |
 
 ---
 
@@ -82,17 +104,16 @@ A and C are done; B1, B2, B3 and B5 are done; B4 was dropped by decision.
    decision to take deliberately rather than a lint to silence.
 
 ### Work with no blocker
-5. **Deploy off localhost.** When you do, set the same two cache rules on the
-   real host or the `?v=` scheme is decoration there too. See `tools/serve.py`.
-6. **Phase 5a/5b were never produced** — the page-by-page scorecard and the
-   Lighthouse run on the top five pages. The smoothness items themselves are all
-   in `shell.js` now (preconnect, view transitions, hover prefetch,
-   `prefers-reduced-motion`, `RecallCache`); the SWR cache is wired into 6 of
-   ~16 pages, so extending it is the remaining piece.
-7. **Per-choice answer distribution.** The bars under each choice are disabled
-   because `pct` has always been hardcoded 0 — `question_responses` records
-   whether you were right, not which option you picked. Real data would need
-   `attempt_items.selected_letter` aggregated.
+5. **Deploy off localhost.** `python tools/build-site.py` produces `dist/` from
+   an allowlist and refuses to build if anything that must not ship is in it;
+   `deploy/_headers` carries the same two cache rules `serve.py` sends. What is
+   left is connecting Cloudflare Pages and authorizing the first publish.
+6. **Phase 5a is current** (`SCORECARD.md`, re-measured 25 Aug; SWR now on 9
+   pages). **5b has real request/byte/timing numbers** but no Lighthouse score
+   and no FCP/LCP/CLS — those need a DevTools run against a deployed URL.
+7. **Per-choice answer distribution — built, not yet live.** Migration 0049
+   blends the imported `by_letter` seed with our `first_letter`, and the runner
+   reads it. It is inert until 0049 is applied, which needs the project back.
 
 ---
 
