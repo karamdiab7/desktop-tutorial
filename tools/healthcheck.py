@@ -49,8 +49,17 @@ def read_client():
     return url.group(1).rstrip("/"), anon.group(1)
 
 
+# Cloudflare 403s the default Python-urllib user-agent before the request ever
+# reaches the origin, and it does it to api.supabase.com too. A check that
+# cannot tell "Cloudflare blocked me" from "the site is down" would have
+# reported this site dead from the moment it went live, which is precisely the
+# silent-failure class this whole file exists to catch. So: send a real one.
+UA = "777uni-healthcheck/1.0 (+https://github.com/karamdiab7/desktop-tutorial)"
+
+
 def get(url, headers=None, method="GET"):
     req = urllib.request.Request(url, method=method)
+    req.add_header("User-Agent", UA)
     for k, v in (headers or {}).items():
         req.add_header(k, v)
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
@@ -96,17 +105,27 @@ def check_database(url, anon, problems):
 def check_site(site, problems):
     site = site.rstrip("/")
 
-    try:
-        status, headers, body = get(site + "/Home.dc.html")
-    except Exception as e:                                      # noqa: BLE001
-        problems.append("site unreachable: %s" % e)
+    # Cloudflare Pages strips .html and 308s /Home.dc.html -> /Home.dc; a plain
+    # file server has only the .html. Ask for both rather than assuming the
+    # host, so the same check works against the deploy and against serve.py.
+    # urllib only learned to follow 308 in 3.11, so do not rely on that.
+    status = headers = body = None
+    errors = []
+    for path in ("/Home.dc", "/Home.dc.html"):
+        try:
+            status, headers, body = get(site + path)
+            break
+        except Exception as e:                                  # noqa: BLE001
+            errors.append("%s: %s" % (path, e))
+    if body is None:
+        problems.append("site unreachable: %s" % "; ".join(errors))
         return
 
     if status != 200:
-        problems.append("Home.dc.html returned HTTP %s" % status)
+        problems.append("Home.dc returned HTTP %s" % status)
         return
     if b"x-dc" not in body and b"<script" not in body:
-        problems.append("Home.dc.html served something that is not the app")
+        problems.append("Home.dc served something that is not the app")
     else:
         print("  ok   site serves Home")
 
@@ -148,10 +167,33 @@ def check_site(site, problems):
         ("/tools/healthcheck.py",
          "THE TOOLING IS PUBLISHED"),
     ]
+    # A 200 DOES NOT MEAN THE FILE IS THERE. Cloudflare Pages answers unknown
+    # paths with the site's index.html and a 200, not a 404. Status alone said
+    # all four of these were published on the first real deploy; all four were
+    # actually the redirect stub. A check that cries wolf on every deploy gets
+    # ignored, and this one was worse than useless -- a genuine leak also
+    # returns 200, so it could not have told the two apart in either direction.
+    #
+    # So: learn what this host does with a path that certainly does not exist,
+    # then treat any probe that comes back byte-identical to that as absent.
+    # Hosts that return a real 404 (python -m http.server locally) give us
+    # nothing to compare against, and there any 200 is a genuine leak.
+    fallback = None
+    try:
+        _s, _h, fallback = get(site + "/__healthcheck_probe_no_such_path__")
+        print("  note this host serves a 200 fallback for unknown paths; "
+              "leak probes compare content, not status")
+    except urllib.error.HTTPError:
+        pass                       # a real 404. Good - status alone is enough.
+    except Exception:                                           # noqa: BLE001
+        pass
+
     served = []
     for leak, what in leaks:
         try:
-            status, _h, _b = get(site + leak)
+            status, _h, body = get(site + leak)
+            if fallback is not None and body == fallback:
+                continue           # the host's not-found page, not the file
             problems.append("%s returns HTTP %s - %s" % (leak, status, what))
             served.append(leak)
         except urllib.error.HTTPError as e:
