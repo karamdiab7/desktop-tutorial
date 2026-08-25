@@ -180,22 +180,33 @@ just as silently, and asks the live site for `questions.admin.json`, because the
 build gate only proves what was uploaded, not what is being served.
 `.github/workflows/healthcheck.yml` runs it every 6 hours and needs no secret.
 
-### Owed once the project is restored
+### Owed once the project is restored -- DONE 25 August, except where noted
 
-1. **Drive Block A in Chrome.** The Rheumatology case, and one block reached both
-   ways: Practice's card, the topic card and the runner must quote the same
-   number. Hard-reload once with a warm cache to prove the A1 guard.
-2. **Apply 0049 and probe it live** as a non-owner uuid, the way 0037's
-   due-review RPCs were — a grant is not a behaviour. Then check a seeded
-   question shows bars only after submit, summing to 100, and an unseeded one
-   shows none.
-3. **Re-run `get_advisors`** and record it -- but only after a query has
-   actually returned rows. **An empty lint list is what a paused project
-   returns**, and it is indistinguishable from a clean bill of health if you
-   write it down without looking. It read `[]` on 25 August while the host did
-   not resolve. Record 0 notices only when the same session could also read the
-   catalogue.
-4. **A real Lighthouse run** for the three vitals recorded as absent.
+The project was restored on 25 August and the list was worked through.
+
+1. **Block A in Chrome -- PARTIAL.** The live site renders, routes, and gates a
+   signed-out visitor correctly ("Sign in to practise"). Browse reads the real
+   catalogue over the network, so browser -> Pages -> Supabase is proven end to
+   end. The number-agreement check itself (Practice card, topic card and runner
+   quoting the same figure) **still needs a signed-in session** and nobody but
+   the account holder can create one.
+2. **0049 applied and probed live -- DONE.** Applied 25 August. Probed as
+   `7504ba1a-...` with `role authenticated`, not by reading the grants:
+   - answered `mcq-6509` -> `{A:88, B:0, C:3, D:2, E:7}`, sums to 100
+   - unanswered `mcq-10726` -> `null` **even though it has a full cohort of
+     data**, which is the only way to prove the earned-it gate rather than the
+     threshold is what withholds it
+   - not signed in -> `null`
+   - `anon` cannot execute the function or read the view; `authenticated`
+     cannot read the view either, only call the function
+   - largest-remainder rounding checked across **all 289** seeded questions:
+     289 sum to exactly 100, zero do not
+3. **`get_advisors` re-run -- DONE.** 30 lints, not the empty list a paused
+   project returns. 2 ERROR (`subject_stats` / `topic_stats` SECURITY DEFINER
+   views, a deliberate product decision), the rest WARN/INFO, plus leaked
+   password protection still off.
+4. **A real Lighthouse run -- STILL OWED.** Now possible against
+   https://777uni-app.pages.dev.
 
 ### Yours alone
 
