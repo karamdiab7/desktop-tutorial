@@ -110,7 +110,7 @@
           <p style="margin:0;font-size:13.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Online card payments are coming soon. Subjects are currently activated manually — your active subscriptions are listed above under “Your access”.</p>
         </x-import>
 
-        <button onClick="{{ signOut }}" style="width:100%;height:44px;border-radius:980px;border:1px solid #d2d2d7;background:#fff;color:#d70015;font-size:15px;font-weight:500;letter-spacing:-.2px;font-family:inherit;cursor:pointer">Sign out</button>
+        <button onClick="{{ signOut }}" style="{{ signOutStyle }}">Sign out</button>
       </div>
 
     </div>
@@ -246,7 +246,11 @@ class Component extends DCLogic {
       React.createElement('rect', { x: 3, y: 4, width: 18, height: 12, rx: 2 }), React.createElement('line', { x1: 2, y1: 20, x2: 22, y2: 20 }));
     const ua = navigator.userAgent || '';
     const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
-    const devices = [{
+    // Only when there IS a session. This said "signed in now" to a signed-out
+    // visitor and counted "1 of 2 used" against them -- the page telling
+    // someone they are logged in on a device while the card beside it says
+    // "Sign in to manage your account".
+    const devices = !s.signedIn ? [] : [{
       name: 'This browser', meta: browser + ' · signed in now', icon: laptop, current: true,
       remove: () => {}, btnLabel: '',
       btnStyle: { flex: 'none', border: 'none', background: 'transparent', fontFamily: 'inherit', fontSize: '13px', color: 'transparent', cursor: 'default', padding: '4px 6px', pointerEvents: 'none' }
@@ -263,7 +267,16 @@ class Component extends DCLogic {
       hasSaveErr: !!s.saveErr, saveErr: s.saveErr,
       courses: s.courses, courseCount: s.courses.filter(c => c.active).length,
       devices, deviceCount: devices.length,
-      invoices: [], noop: () => {}, signOut: () => this.signOut()
+      invoices: [], noop: () => {}, signOut: () => this.signOut(),
+      // hidden while signed out, and while still loading -- so it does not
+      // flash on screen before we know whether there is a session
+      signOutStyle: {
+        display: s.signedIn ? 'block' : 'none',
+        width: '100%', height: '44px', borderRadius: '980px',
+        border: '1px solid #d2d2d7', background: '#fff', color: '#d70015',
+        fontSize: '15px', fontWeight: 500, letterSpacing: '-.2px',
+        fontFamily: 'inherit', cursor: 'pointer'
+      }
     };
   }
 }
