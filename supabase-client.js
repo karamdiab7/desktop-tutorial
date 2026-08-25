@@ -166,6 +166,42 @@
     });
   }
 
+  // WHO IS THIS, for display. Lives here rather than in shell.js because the
+  // header needs it and the header does not load shell.js -- it loads this file
+  // for the session, and the name travels with the session.
+  //
+  // There were three copies of this two-line initials calculation before this
+  // existed (Account, Admin Console, and shell.js for subject branding) and a
+  // FOURTH place that gave up and hard-coded the string 'AM' into the avatar on
+  // every page: AppHeader. That is the bug this is here to make un-writable.
+  function profileName() {
+    try {
+      var raw = localStorage.getItem('recall-profile');
+      if (!raw) return '';
+      var p = JSON.parse(raw);
+      return (p && p.name) ? String(p.name) : '';
+    } catch (e) { return ''; }
+  }
+
+  function initials(name) {
+    var n = (name || '').trim();
+    if (!n) return '';                  // '' not '?' -- the caller decides what
+    return n.split(/\s+/).filter(Boolean).slice(0, 2)
+            .map(function (w) { return w[0].toUpperCase(); }).join('') || '';
+  }
+
+  // Where to send someone who needs to sign in, remembering where they were.
+  // Auth.dc.html validates this against its own allowlist -- never trust it as
+  // a redirect target just because it came from here.
+  function signInHref(fromPage) {
+    var here = fromPage;
+    if (here === undefined) {
+      try { here = decodeURIComponent((location.pathname.split('/').pop() || '')); }
+      catch (e) { here = ''; }
+    }
+    return here ? ('Auth.dc.html?next=' + encodeURIComponent(here)) : 'Auth.dc.html';
+  }
+
   window.RecallAuth = {
     URL: URL, ANON: ANON,
     storeSession: storeSession, clearSession: clearSession,
@@ -173,6 +209,7 @@
     uploadImage: uploadImage,
     signUp: signUp, signInWithPassword: signInWithPassword,
     resetPasswordForEmail: resetPasswordForEmail, signOut: signOut,
+    profileName: profileName, initials: initials, signInHref: signInHref,
     userId: function () { return get(K.uid); },
     isSignedIn: function () { return !!get(K.refresh); }
   };

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260825a"></script>
-<script src="./supabase-client.js?v=20260825a"></script>
-<script src="./shell.js?v=20260825a"></script>
+<script src="./support.js?v=20260825b"></script>
+<script src="./supabase-client.js?v=20260825b"></script>
+<script src="./shell.js?v=20260825b"></script>
 </head>
 <body>
 <x-dc>
@@ -141,7 +141,44 @@ class Component extends DCLogic {
     } catch (e) {}
     let ret = (role === 'creator' || role === 'creator-pending') ? 'Creator Studio.dc.html' : 'Dashboard.dc.html';
     try { const r = localStorage.getItem('recall-return'); if (r) { ret = r; localStorage.removeItem('recall-return'); } } catch (e) {}
+    const next = this.safeNext();
+    if (next) ret = next;                        // ?next= wins: it is this visit
     window.location.href = ret;
+  }
+
+  // WHERE ?next= MAY POINT. Until now the only way back was
+  // localStorage['recall-return'], written by exactly one caller in the whole
+  // app (Question Bank), so every other sign-in link dropped the student on the
+  // Dashboard no matter what they were trying to reach.
+  //
+  // A redirect target that arrives in the URL is attacker-controlled, so this
+  // is deliberately a whitelist of SHAPE, not a blacklist of bad values. After
+  // decoding it must be a bare page filename in this same directory: no slash,
+  // no colon, no backslash, no dot-dot, no query, no fragment. A string that
+  // survives that cannot address another origin, because the browser resolves
+  // it relative to this page -- which is what makes it safe rather than the
+  // list of names being exhaustive.
+  safeNext() {
+    let raw = '';
+    try {
+      raw = new URLSearchParams(window.location.search).get('next') || '';
+    } catch (e) { return ''; }
+    if (!raw) return '';
+
+    let v = raw;
+    try { v = decodeURIComponent(raw); } catch (e) { return ''; }   // malformed -> drop
+    v = v.trim();
+
+    if (!v) return '';
+    if (v.length > 120) return '';
+    // The backslash matters: browsers normalise \\evil.com to //evil.com, so
+    // omitting it from this class is an open redirect that looks closed.
+    if (/[\/\\:?#]/.test(v)) return '';
+    if (v.indexOf('..') !== -1) return '';
+    if (!/^[A-Za-z0-9 ._-]+$/.test(v)) return '';
+    if (!/\.dc(\.html)?$/.test(v)) return '';   // it must be an app page
+    if (/^Auth\.dc/.test(v)) return '';          // never bounce back to sign-in
+    return v;
   }
 
   friendly(msg) {

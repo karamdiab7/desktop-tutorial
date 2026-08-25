@@ -42,7 +42,7 @@ and caches `?v=` assets for a year. Check nothing stale is already on port 8000:
 two servers can bind it and the old one wins.
 
 **Editing `shell.js` means bumping `?v=` in all 23 pages that carry it**, or the
-change is invisible. Currently `?v=20260825a`.
+change is invisible. Currently `?v=20260825b` (bumped from `a` when `supabase-client.js` gained the shared auth helpers -- that file is served `immutable`, so a change without a bump reaches nobody who has visited before).
 
 `RecallCache` keys now carry a schema version (`recall-cache:v2:…`). **Bump
 `CACHE_SCHEMA` in `shell.js` whenever the shape of a cached slice changes** — a

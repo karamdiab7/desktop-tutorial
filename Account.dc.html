@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js?v=20260825a"></script>
-<script src="./supabase-client.js?v=20260825a"></script>
-<script src="./shell.js?v=20260825a"></script>
+<script src="./support.js?v=20260825b"></script>
+<script src="./supabase-client.js?v=20260825b"></script>
+<script src="./shell.js?v=20260825b"></script>
 </head>
 <body>
 <x-dc>
@@ -239,7 +239,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const prof = s.profile || {};
-    const initials = (s.fullName || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+    // One implementation, in supabase-client.js next to the session. There were
+    // three copies of this and a fourth place that hard-coded 'AM'.
+    const initials = ((window.RecallAuth && RecallAuth.initials) ? RecallAuth.initials(s.fullName) : '') || '?';
     const programLine = s.loading ? 'Loading...'
       : !s.signedIn ? 'Sign in to manage your account'
       : [s.uniName, s.majorName, prof.year ? ('Year ' + prof.year) : ''].filter(Boolean).join(' · ') || 'Set your program in Browse';

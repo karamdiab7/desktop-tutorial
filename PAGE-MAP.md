@@ -20,7 +20,7 @@ None. Every page that writes a cache-backed table invalidates the cache.
 | `enrollments` | — | Account.dc.html, Admin Console.dc.html, Browse.dc.html, Create Test.dc.html, Dashboard.dc.html, My Courses.dc.html, Payment.dc.html, Practice.dc.html, Question Bank.dc.html, Search.dc.html, shell.js |
 | `lectures` | Admin Console.dc.html | Admin Console.dc.html, Creator Studio.dc.html |
 | `majors` | Admin Console.dc.html | Account.dc.html, My Courses.dc.html, Payment.dc.html |
-| `profiles` | Account.dc.html, Admin Console.dc.html, Browse.dc.html | Account.dc.html, Admin Console.dc.html, Auth.dc.html, Browse.dc.html, Create Test.dc.html, Creator Studio.dc.html, Dashboard.dc.html, My Courses.dc.html, Payment.dc.html, Practice.dc.html, Question Import.dc.html, Search.dc.html |
+| `profiles` | Account.dc.html, Admin Console.dc.html, Browse.dc.html | Account.dc.html, Admin Console.dc.html, AppHeader.dc.html, Auth.dc.html, Browse.dc.html, Create Test.dc.html, Creator Studio.dc.html, Dashboard.dc.html, My Courses.dc.html, Payment.dc.html, Practice.dc.html, Question Import.dc.html, Search.dc.html |
 | `question_highlights` | Question Bank.dc.html | Question Bank.dc.html |
 | `question_mistakes` | — | Create Test.dc.html, Question Bank.dc.html |
 | `question_reports` | Question Bank.dc.html | — |
@@ -81,7 +81,7 @@ None. Every page that writes a cache-backed table invalidates the cache.
 | `recall-pay-subject` | Browse.dc.html, Create Test.dc.html, Dashboard.dc.html, My Courses.dc.html, Paywall.dc.html, Practice.dc.html, Search.dc.html | Payment.dc.html |
 | `recall-pay-subject-id` | Browse.dc.html, Create Test.dc.html, Dashboard.dc.html, My Courses.dc.html, Practice.dc.html, Search.dc.html | Payment.dc.html |
 | `recall-pool` | Create Test.dc.html, Results.dc.html | Create Test.dc.html |
-| `recall-profile` | Account.dc.html, Auth.dc.html | — |
+| `recall-profile` | Account.dc.html, AppHeader.dc.html, Auth.dc.html | AppHeader.dc.html |
 | `recall-program` | Browse.dc.html, Payment.dc.html | Browse.dc.html, Payment.dc.html, Question Bank.dc.html |
 | `recall-return` | Auth.dc.html, Question Bank.dc.html | Auth.dc.html |
 | `recall-role` | Admin Console.dc.html, Auth.dc.html, Creator Studio.dc.html | AppHeader.dc.html, Creator Studio.dc.html |
