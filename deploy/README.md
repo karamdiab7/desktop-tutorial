@@ -5,9 +5,18 @@
 `karamdiab7/desktop-tutorial`, production branch `main`. Cloudflare builds from
 the branch itself — no API token and no deploy workflow live in this repo.
 
-**The name is `777uni-app` because the two obvious names are gone.** Pages
-project names are globally unique across *every* Cloudflare account, not just
-yours. `desktop-tutorial` belongs to a stranger, and so does `777uni`. That cost
+**Two projects exist on this account: `777uni-app` and `777uni`.** Both are
+wired to the same repo and branch with the same build settings, and both serve.
+`777uni-app` was created after a create call for `777uni` came back "a project
+with this name already exists" (Cloudflare error 8000002) at a moment when the
+account listed zero projects -- so that first call had evidently landed after
+all. **Pick one and delete the other**, otherwise every deploy has to be
+triggered twice and the two can silently drift apart.
+
+`desktop-tutorial` really does belong to somebody else: it is absent from
+`cf-deploy.py list` while `desktop-tutorial.pages.dev` resolves and 404s. Pages
+project names are globally unique across *every* Cloudflare account, and a
+stranger's empty project is indistinguishable from your own being broken. That cost
 real time: a stranger's `desktop-tutorial.pages.dev` resolves and returns 404,
 which is indistinguishable from your own project being broken. Before debugging
 a 404, confirm the project is actually **on your account** —
@@ -137,8 +146,14 @@ GitHub App is connected, but a push to `main` did not reliably start a
 deployment. Check `deployments` before assuming, and trigger one if needed:
 
 ```
-POST /accounts/{id}/pages/projects/777uni-app/deployments
+python tools/cf-deploy.py deploy 777uni-app
+python tools/cf-deploy.py wait   777uni-app     # exits non-zero if it fails
+python tools/cf-deploy.py logs   777uni-app     # why it failed
 ```
+
+`cf-deploy.py list` is also the fastest way to answer "is this project even
+mine?" -- it prints the projects on YOUR account. Zero projects means you are
+debugging somebody else's website.
 
 The surest end-to-end check is to ask the live site for something only the new
 build has:
