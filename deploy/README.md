@@ -109,3 +109,40 @@ miss on this host.
 works, but every internal link ending in `.dc.html` pays a redirect first. Worth
 revisiting if page-to-page navigation feels slow; it is a real extra round trip
 on every link, and it partly undoes the `?v=` caching work.
+
+## Pushing is not deploying, and `git push origin main` may not push
+
+Two ways a change silently fails to reach the site, both hit on 25 August:
+
+**1. The wrong ref.** Work happens on `claude/test-wqbg7q`; `main` also exists
+locally. `git push origin main` pushes the *local* `main`, which is stale, and
+**exits 0 doing nothing** because it is already level with the remote. Four
+commits sat local-only while the pushes all reported success, and the site kept
+serving the old build. Push with an explicit refspec from whatever is checked
+out:
+
+```
+git push origin HEAD:main
+git push origin HEAD:claude/test-wqbg7q
+```
+
+Then verify rather than trust the exit code:
+
+```
+git rev-parse --short HEAD origin/main     # these must match
+```
+
+**2. The push did not trigger a build.** `deployments_enabled` is true and the
+GitHub App is connected, but a push to `main` did not reliably start a
+deployment. Check `deployments` before assuming, and trigger one if needed:
+
+```
+POST /accounts/{id}/pages/projects/777uni-app/deployments
+```
+
+The surest end-to-end check is to ask the live site for something only the new
+build has:
+
+```
+curl -s https://777uni-app.pages.dev/Account.dc | grep -c signOutStyle
+```
