@@ -47,6 +47,7 @@
               <div style="font-size:13.5px;letter-spacing:-.15px;color:rgba(0,0,0,.5)">{{ programLine }}</div>
             </div>
           </div>
+          <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
             <div>
               <label style="display:block;font-size:12px;font-weight:600;letter-spacing:-.1px;color:rgba(0,0,0,.55);margin-bottom:6px">Full name</label>
@@ -62,6 +63,10 @@
             <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;letter-spacing:-.12px;color:#1a7f37">Saved ✓</span></sc-if>
             <sc-if value="{{ hasSaveErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;letter-spacing:-.12px;color:#d70015">{{ saveErr }}</span></sc-if>
           </div>
+          </sc-if>
+          <sc-if value="{{ signedOut }}" hint-placeholder-val="{{ false }}">
+          <a href="Auth.dc.html" style="{{ signInBtnStyle }}">Sign in</a>
+          </sc-if>
         </x-import>
 
         <!-- DEVICES -->
@@ -110,7 +115,7 @@
           <p style="margin:0;font-size:13.5px;line-height:1.5;letter-spacing:-.15px;color:rgba(0,0,0,.55)">Online card payments are coming soon. Subjects are currently activated manually — your active subscriptions are listed above under “Your access”.</p>
         </x-import>
 
-        <button onClick="{{ signOut }}" style="{{ signOutStyle }}">Sign out</button>
+        <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ signOut }}" style="{{ signOutStyle }}">Sign out</button></sc-if>
       </div>
 
     </div>
@@ -268,14 +273,21 @@ class Component extends DCLogic {
       courses: s.courses, courseCount: s.courses.filter(c => c.active).length,
       devices, deviceCount: devices.length,
       invoices: [], noop: () => {}, signOut: () => this.signOut(),
-      // hidden while signed out, and while still loading -- so it does not
-      // flash on screen before we know whether there is a session
+      // Both are false while loading, so neither Sign in nor Sign out flashes
+      // on screen before we know whether there is a session.
+      signedIn: !!s.signedIn,
+      signedOut: !s.loading && !s.signedIn,
       signOutStyle: {
-        display: s.signedIn ? 'block' : 'none',
         width: '100%', height: '44px', borderRadius: '980px',
         border: '1px solid #d2d2d7', background: '#fff', color: '#d70015',
         fontSize: '15px', fontWeight: 500, letterSpacing: '-.2px',
         fontFamily: 'inherit', cursor: 'pointer'
+      },
+      signInBtnStyle: {
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        width: '100%', height: '44px', borderRadius: '980px',
+        background: '#0071e3', color: '#fff', fontSize: '15px',
+        fontWeight: 500, letterSpacing: '-.2px', textDecoration: 'none'
       }
     };
   }
