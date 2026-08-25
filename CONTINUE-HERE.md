@@ -1,7 +1,20 @@
 # 777Uni — Continue-here (session handoff)
 
 **Last updated:** 2026-08-25
-**Branch:** `main` — Phase 3 landed (`prompts/runner-phase-3.md`).
+**Branch:** `main` — Phase 3 landed (`prompts/runner-phase-3.md`);
+**Phase 4 is IN PROGRESS** (`prompts/runner-phase-4.md`).
+
+> ## RESUMING? START HERE
+> **`prompts/runner-phase-4.md` has a status board at the top** saying exactly
+> which phases are done and which is next. It also carries the owner's decisions
+> — plans, currency, phone, roles, expiry behaviour — which were agreed on
+> 25 August and do **not** need asking again.
+>
+> Done so far: the `reset_progress` repo/DB drift (Phase 0), the header's
+> hard-coded `AM` avatar and its missing Sign in / Sign out (1.1), and `?next=`
+> return-to-destination with a 26-case open-redirect test (1.3).
+>
+> **Next up: 1.2 — the eight signed-out dead ends.**
 `main` was a one-file stub until 25 Aug; the branch `claude/test-wqbg7q` was
 the real trunk and has been fast-forwarded onto `main`. They now point at the
 same commit. Work on `main`.
