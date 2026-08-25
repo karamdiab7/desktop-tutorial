@@ -205,17 +205,29 @@ The project was restored on 25 August and the list was worked through.
    project returns. 2 ERROR (`subject_stats` / `topic_stats` SECURITY DEFINER
    views, a deliberate product decision), the rest WARN/INFO, plus leaked
    password protection still off.
-4. **A real Lighthouse run -- STILL OWED.** Now possible against
-   https://777uni-app.pages.dev.
+4. **The three vitals -- MEASURED.** Against the live site in Chrome:
+   **FCP 444 ms, LCP 444 ms, CLS 0**, TTFB 46-51 ms over 3 runs, 31 requests /
+   82.5 KB cold. Recorded in `SCORECARD.md` with the method and its limits, and
+   explicitly **not** as a Lighthouse score -- no throttling, no mobile
+   emulation. Two of the three runs produced no paint entries at all because
+   Chrome does not record them for a hidden tab; those were discarded rather
+   than averaged in as zeros. A throttled Lighthouse score is still absent:
+   PageSpeed Insights returns 429 on its anonymous quota and there is no Node
+   here for the CLI.
 
 ### Yours alone
 
-1. **Restore the project** — Supabase dashboard → Restore.
-2. **Rotate the `service_role` key** — it appeared in old screenshots.
-3. **Enable leaked-password protection** — one dashboard toggle.
-4. **Finish the first publish.** The Cloudflare connect was authorized on
-   25 August — project `desktop-tutorial`. It has published nothing: `dist/` is
-   gitignored, so Pages checks out the branch, finds no output directory and
-   ships an empty site while still looking connected. Set the build command to
-   `python tools/build-site.py` and the output directory to `dist`, then retry.
+1. ~~Restore the project~~ -- **done 25 August.** The database is awake and
+   serving.
+2. **Rotate the `service_role` key** -- still owed. It appeared in old
+   screenshots.
+3. **Enable leaked-password protection** -- still owed. One dashboard toggle;
+   `get_advisors` still reports it off.
+4. ~~Finish the first publish~~ -- **done 25 August.** The site is live at
+   **https://777uni-app.pages.dev**, project `777uni-app`. The earlier note here
+   was wrong in a way worth recording: it named `desktop-tutorial` and blamed
+   the build settings. There was never a project on this account at all --
+   `desktop-tutorial.pages.dev` belongs to a stranger, and so does `777uni`.
    See `deploy/README.md`.
+5. **Sign in once so the last Block A check can run.** The number-agreement
+   check needs a session, and passwords are not something to hand over.

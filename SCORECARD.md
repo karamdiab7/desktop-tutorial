@@ -103,15 +103,52 @@ Heaviest resources on a typical page: `react-dom.production.min.js` 129 KB,
 separate decision. `window.Babel` is **not present** on these pages — there is
 no runtime Babel to remove, so that decision does not need taking.
 
+## 5b (cont.) — the three vitals, measured on the live site
+
+Taken 25 August against **https://777uni-app.pages.dev/Home.dc**, in Chrome,
+through the Performance API. **This is still not a Lighthouse score** and must
+not be quoted as one: there is no CPU or network throttling, no mobile
+emulation, and the viewport is desktop 1920x855.
+
+| | value | runs |
+|---|---|---|
+| TTFB | **45.9 – 50.6 ms** | 3 |
+| FCP | **444 ms** | 1 (see caveat) |
+| LCP | **444 ms** | 1 (see caveat) |
+| CLS | **0** | 3 |
+| DOMContentLoaded | 398 ms | 1 |
+| load | 477 ms (cold) | 1 |
+| requests / bytes | 31 / 82.5 KB cold, 30 / 60.3 KB warm | 3 |
+
+**Why FCP and LCP have one run and not three.** Chrome does not record paint
+timing for a hidden tab, and the automation harness leaves the tab
+`visibilityState: "hidden"` unless something forces it visible. Runs 2 and 3
+returned an empty `paint` entry list -- not a fast page, *no measurement at
+all*. Confirmed directly rather than assumed: `document.hidden === true` and
+`performance.getEntriesByType('paint').length === 0` in the same breath. Only
+run 1, taken while the tab was foregrounded for a screenshot, produced valid
+paint entries. Two nulls were discarded rather than averaged in as zeros, which
+would have reported a perfect FCP for a page nobody watched paint.
+
+CLS of 0 and TTFB are trustworthy across all three, because layout-shift and
+navigation timing are recorded regardless of visibility.
+
+**A caveat on LCP specifically.** WebGL fails in this Chrome (no GPU), so the
+3D showcase on Home never rendered. A visitor with working WebGL has a heavier
+element competing to be the largest contentful paint, so 444 ms is a floor for
+that page, not a promise.
+
 ### Still owed
 
-1. **FCP / LCP / CLS.** The Performance API returned no paint entries through
-   this harness, so those three are absent rather than estimated. They need a
-   DevTools or Lighthouse run against a deployed URL.
-2. **Every number above was taken signed out**, because the Supabase project is
-   unreachable and nothing could sign in. They are honest for the shell, the
-   scripts and the page payload; they say nothing about a page rendering real
-   data.
+1. **A throttled Lighthouse score.** The three vitals are now measured (above),
+   which is what the Phase 3 item was for, but a real Lighthouse run is still
+   absent: PageSpeed Insights returned HTTP 429 on its shared anonymous quota,
+   and there is no Node on this machine for the Lighthouse CLI. It needs either
+   a PSI API key or `npx lighthouse` somewhere with Node.
+2. **Every number here was taken signed out.** The Supabase project is back, so
+   this is now fixable, but these figures still describe the shell, the scripts
+   and the page payload -- they say nothing about a page rendering real data for
+   a signed-in student.
 3. **Skeletons on 3 pages** (Dashboard, Practice, Browse). Performance, Saved
    and Create Test still show a spinner or a text line on a cold first visit;
    repeat visits skip it via the SWR cache.
