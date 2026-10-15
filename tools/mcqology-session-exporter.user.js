@@ -72,11 +72,11 @@
       if (!/questions\?/.test(url) && text.indexOf('"options"') === -1) return;
       var json = JSON.parse(text);
       if (!json || !Array.isArray(json.data) || !json.data.length) return;
-      if (!json.data[0] || !('options' in json.data[0])) return;   // it's the questions feed
+      if (!json.data[0] || !('options' in json.data[0])) return; // it's the questions feed
       var sid = sessionIdFrom(url);
       var page = (String(url).match(PAGE_RE) || [])[1] || String(Object.keys(store[sid] || {}).length + 1);
       (store[sid] = store[sid] || {})[page] = json.data;
-      if (json.meta) metaStore[sid] = json.meta;   // carries total -> completeness check
+      if (json.meta) metaStore[sid] = json.meta; // carries total -> completeness check
       showButton(sid);
     } catch (e) {}
   }
@@ -203,7 +203,7 @@
         id: q.id,
         content: q.content,
         question: q.question,
-        explanation: q.explanation,      // the raw HTML — the whole point
+        explanation: q.explanation, // the raw HTML — the whole point
         year: q.year,
         options: (q.options || []).map(function (o) {
           return { text: o.text, is_correct: o.is_correct };
