@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MCQology Session Exporter (777Uni)
 // @namespace    777uni
-// @version      3.4
+// @version      3.5
 // @description  Downloads a whole question session as ONE self-contained JSON: all questions/pages in order, plus every figure embedded as base64.
 // @match        https://www.mcqology.com/*
 // @match        https://mcqology.com/*
@@ -28,6 +28,13 @@
 //               the repair for you, or when you need to send the file anywhere.
 //               ~50x smaller, and loses nothing a repair needs: emphasis and
 //               table structure live entirely in the `explanation` HTML.
+//
+// Changes in 3.5:
+//   - a FULL export with no answer stats is no longer refused. The first click
+//     warns ("no answer stats — click again to export anyway"); a second click
+//     within 6 seconds exports. Questions, answers, explanations and figures
+//     are complete without the stats; only the peer percentages and the
+//     wrong-key detector go without, until our own students fill them in.
 //
 // Changes in 3.4:
 //   - the button now reports how many questions carry the ANSWER DISTRIBUTION
@@ -254,15 +261,19 @@
 
       btn.onclick = function () {
         var merged = mergedFor(sid);
-        // A full export with no distribution at all is a capture that will look
-        // complete, import cleanly, and quietly be missing the statistics — so
-        // it is refused rather than warned about. TEXT ONLY is never blocked: a
-        // repair capture legitimately has none.
-        if (statsCount(merged) === 0) {
-          btn.textContent = '✋ no answer stats — answer the questions first, then export';
-          setTimeout(function () { showButton(sid); }, 4500);
+        // A full export with no distribution looks complete and imports cleanly,
+        // so it is never silent: the button is red and asks for a second click.
+        // TEXT ONLY is never gated — a repair capture legitimately has none.
+        // No distribution: warn on the first click, export on a second one.
+        // Everything else in the capture is complete; the statistics are the
+        // only thing missing, and that is the student's call, not ours.
+        if (statsCount(merged) === 0 && !btn._armed) {
+          btn._armed = true;
+          btn.textContent = '⚠ no answer stats — click again within 6s to export anyway';
+          setTimeout(function () { if (btn._armed) { btn._armed = false; showButton(sid); } }, 6000);
           return;
         }
+        btn._armed = false;
         var urls = figureUrls(merged);
         btn.disabled = true;
         btn.textContent = '⏳ fetching ' + urls.length + ' figures…';
